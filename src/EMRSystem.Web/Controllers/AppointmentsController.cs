@@ -1,0 +1,196 @@
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+using EMRSystem.Core.DTOs;
+using EMRSystem.Core.Interfaces;
+
+namespace EMRSystem.Web.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+[Authorize]
+public class AppointmentsController : ControllerBase
+{
+    private readonly IAppointmentService _appointmentService;
+
+    public AppointmentsController(IAppointmentService appointmentService)
+    {
+        _appointmentService = appointmentService;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetAppointments(
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10,
+        [FromQuery] int? patientId = null,
+        [FromQuery] int? doctorId = null,
+        [FromQuery] int? statusId = null,
+        [FromQuery] DateTime? date = null)
+    {
+        if (page < 1 || pageSize < 1 || pageSize > 100)
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "INVALID_PARAMETERS",
+                    Details = "Page must be >= 1, pageSize must be between 1 and 100"
+                }
+            });
+        }
+
+        var (appointments, totalCount) = await _appointmentService.GetAppointmentsAsync(
+            page, pageSize, patientId, doctorId, statusId, date);
+
+        return Ok(new ApiResponse<object>
+        {
+            Success = true,
+            Data = new
+            {
+                Appointments = appointments,
+                Pagination = new
+                {
+                    Page = page,
+                    PageSize = pageSize,
+                    TotalCount = totalCount,
+                    TotalPages = (int)Math.Ceiling(totalCount / (double)pageSize)
+                }
+            },
+            Message = "Appointments retrieved successfully"
+        });
+    }
+
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetAppointment(int id)
+    {
+        var appointment = await _appointmentService.GetAppointmentByIdAsync(id);
+
+        if (appointment == null)
+        {
+            return NotFound(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "APPOINTMENT_NOT_FOUND",
+                    Details = "Appointment not found"
+                }
+            });
+        }
+
+        return Ok(new ApiResponse<AppointmentDto>
+        {
+            Success = true,
+            Data = appointment,
+            Message = "Appointment retrieved successfully"
+        });
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "Admin,Receptionist,Doctor")]
+    public async Task<IActionResult> CreateAppointment([FromBody] CreateAppointmentDto dto)
+    {
+        try
+        {
+            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
+            {
+                return Unauthorized(new ApiErrorResponse
+                {
+                    Error = new ErrorDetail
+                    {
+                        Code = "INVALID_USER",
+                        Details = "Invalid user credentials"
+                    }
+                });
+            }
+
+            var appointment = await _appointmentService.CreateAppointmentAsync(dto, userId);
+
+            return CreatedAtAction(
+                nameof(GetAppointment),
+                new { id = appointment.AppointmentId },
+                new ApiResponse<AppointmentDto>
+                {
+                    Success = true,
+                    Data = appointment,
+                    Message = "Appointment created successfully"
+                });
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "CREATE_FAILED",
+                    Details = ex.Message
+                }
+            });
+        }
+    }
+
+    [HttpPatch("{id}")]
+    [Authorize(Roles = "Admin,Receptionist,Doctor")]
+    public async Task<IActionResult> UpdateAppointment(int id, [FromBody] UpdateAppointmentDto dto)
+    {
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
+        {
+            return Unauthorized(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "INVALID_USER",
+                    Details = "Invalid user credentials"
+                }
+            });
+        }
+
+        var appointment = await _appointmentService.UpdateAppointmentAsync(id, dto, userId);
+
+        if (appointment == null)
+        {
+            return NotFound(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "APPOINTMENT_NOT_FOUND",
+                    Details = "Appointment not found"
+                }
+            });
+        }
+
+        return Ok(new ApiResponse<AppointmentDto>
+        {
+            Success = true,
+            Data = appointment,
+            Message = "Appointment updated successfully"
+        });
+    }
+
+    [HttpDelete("{id}")]
+    [Authorize(Roles = "Admin")]
+    public async Task<IActionResult> DeleteAppointment(int id)
+    {
+        var result = await _appointmentService.DeleteAppointmentAsync(id);
+
+        if (!result)
+        {
+            return NotFound(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "APPOINTMENT_NOT_FOUND",
+                    Details = "Appointment not found"
+                }
+            });
+        }
+
+        return Ok(new ApiResponse<object>
+        {
+            Success = true,
+            Data = null,
+            Message = "Appointment deleted successfully"
+        });
+    }
+}

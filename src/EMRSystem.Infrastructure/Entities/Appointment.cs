@@ -43,4 +43,10 @@ public class Appointment
     public virtual Patient Patient { get; set; } = null!;
     public virtual Doctor Doctor { get; set; } = null!;
     public virtual AppointmentStatus Status { get; set; } = null!;
+
+    [ForeignKey("CreatedBy")]
+    public virtual User? CreatedByUser { get; set; }
+
+    [ForeignKey("UpdatedBy")]
+    public virtual User? UpdatedByUser { get; set; }
 }
