@@ -22,6 +22,76 @@ namespace EMRSystem.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AIFeedback", b =>
+                {
+                    b.Property<int>("FeedbackId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FeedbackId"));
+
+                    b.Property<int?>("ActualDiseaseId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("DoctorId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("FeedbackAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool?>("IsAccepted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("SuggestionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("FeedbackId");
+
+                    b.HasIndex("ActualDiseaseId");
+
+                    b.HasIndex("DoctorId");
+
+                    b.HasIndex("SuggestionId")
+                        .IsUnique();
+
+                    b.ToTable("AIFeedbacks");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AISuggestion", b =>
+                {
+                    b.Property<int>("SuggestionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SuggestionId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ModelVersion")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int>("RecordId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SuggestedDiagnosis")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("SuggestionId");
+
+                    b.HasIndex("RecordId")
+                        .IsUnique();
+
+                    b.ToTable("AISuggestions");
+                });
+
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Appointment", b =>
                 {
                     b.Property<int>("AppointmentId")
@@ -69,11 +139,15 @@ namespace EMRSystem.Infrastructure.Migrations
 
                     b.HasKey("AppointmentId");
 
+                    b.HasIndex("CreatedBy");
+
                     b.HasIndex("DoctorId");
 
                     b.HasIndex("PatientId");
 
                     b.HasIndex("StatusId");
+
+                    b.HasIndex("UpdatedBy");
 
                     b.ToTable("Appointments");
                 });
@@ -119,7 +193,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         {
                             StatusId = 1,
                             ColorCode = "#FFA500",
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4447),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5193),
                             Description = "Lịch hẹn đang chờ xác nhận",
                             StatusCode = "PENDING",
                             StatusName = "Chờ xác nhận"
@@ -128,7 +202,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         {
                             StatusId = 2,
                             ColorCode = "#0000FF",
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4449),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5195),
                             Description = "Lịch hẹn đã được xác nhận",
                             StatusCode = "CONFIRMED",
                             StatusName = "Đã xác nhận"
@@ -137,7 +211,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         {
                             StatusId = 3,
                             ColorCode = "#008000",
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4450),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5196),
                             Description = "Đã khám xong",
                             StatusCode = "COMPLETED",
                             StatusName = "Hoàn thành"
@@ -146,7 +220,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         {
                             StatusId = 4,
                             ColorCode = "#FF0000",
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4452),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5198),
                             Description = "Lịch hẹn bị hủy",
                             StatusCode = "CANCELLED",
                             StatusName = "Đã hủy"
@@ -155,7 +229,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         {
                             StatusId = 5,
                             ColorCode = "#808080",
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4453),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5226),
                             Description = "Bệnh nhân không đến khám",
                             StatusCode = "NO_SHOW",
                             StatusName = "Không đến"
@@ -207,7 +281,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             DepartmentId = 1,
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4419),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5158),
                             DepartmentName = "Khoa Nội",
                             Description = "Khoa Nội tổng hợp",
                             IsActive = true,
@@ -217,7 +291,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             DepartmentId = 2,
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4422),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5160),
                             DepartmentName = "Khoa Ngoại",
                             Description = "Khoa Ngoại tổng hợp",
                             IsActive = true,
@@ -227,7 +301,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             DepartmentId = 3,
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4423),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5162),
                             DepartmentName = "Khoa Nhi",
                             Description = "Khoa Nhi - Sơ sinh",
                             IsActive = true,
@@ -237,7 +311,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             DepartmentId = 4,
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4425),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5163),
                             DepartmentName = "Khoa Tim mạch",
                             Description = "Khoa Tim mạch can thiệp",
                             IsActive = true,
@@ -247,13 +321,50 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             DepartmentId = 5,
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4426),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5165),
                             DepartmentName = "Khoa Thần kinh",
                             Description = "Khoa Thần kinh - Tâm thần",
                             IsActive = true,
                             Location = "Tầng 6",
                             Phone = "0283123460"
                         });
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Disease", b =>
+                {
+                    b.Property<int>("DiseaseId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DiseaseId"));
+
+                    b.Property<string>("Category")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DiseaseName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("DiseaseNameEn")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Icd10Code")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.HasKey("DiseaseId");
+
+                    b.HasIndex("Icd10Code")
+                        .IsUnique();
+
+                    b.ToTable("Diseases");
                 });
 
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Doctor", b =>
@@ -358,7 +469,7 @@ namespace EMRSystem.Infrastructure.Migrations
                             ActionId = 1,
                             ActionCode = "LOGIN",
                             ActionName = "Đăng nhập",
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4364),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5098),
                             Description = "Người dùng đăng nhập vào hệ thống"
                         },
                         new
@@ -366,7 +477,7 @@ namespace EMRSystem.Infrastructure.Migrations
                             ActionId = 2,
                             ActionCode = "CREATE",
                             ActionName = "Tạo mới",
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4365),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5100),
                             Description = "Tạo mới bản ghi dữ liệu"
                         },
                         new
@@ -374,7 +485,7 @@ namespace EMRSystem.Infrastructure.Migrations
                             ActionId = 3,
                             ActionCode = "UPDATE",
                             ActionName = "Cập nhật",
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4367),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5101),
                             Description = "Chỉnh sửa bản ghi dữ liệu"
                         },
                         new
@@ -382,7 +493,7 @@ namespace EMRSystem.Infrastructure.Migrations
                             ActionId = 4,
                             ActionCode = "DELETE",
                             ActionName = "Xóa",
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4368),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5102),
                             Description = "Xóa bản ghi (thường là xóa mềm)"
                         },
                         new
@@ -390,7 +501,7 @@ namespace EMRSystem.Infrastructure.Migrations
                             ActionId = 5,
                             ActionCode = "BACKUP",
                             ActionName = "Sao lưu",
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4369),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5104),
                             Description = "Thực hiện sao lưu cơ sở dữ liệu"
                         },
                         new
@@ -398,9 +509,180 @@ namespace EMRSystem.Infrastructure.Migrations
                             ActionId = 6,
                             ActionCode = "RESTORE",
                             ActionName = "Khôi phục",
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4371),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5105),
                             Description = "Thực hiện khôi phục cơ sở dữ liệu"
                         });
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.MedicalRecord", b =>
+                {
+                    b.Property<int>("RecordId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("RecordId"));
+
+                    b.Property<string>("ChiefComplaint")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("ClinicalNotes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("DiagnosisText")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int?>("DiseaseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DoctorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PatientId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("RecordCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("StatusId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TreatmentPlan")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("VisitDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("VitalSigns")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("RecordId");
+
+                    b.HasIndex("DiseaseId");
+
+                    b.HasIndex("DoctorId");
+
+                    b.HasIndex("PatientId");
+
+                    b.HasIndex("RecordCode")
+                        .IsUnique();
+
+                    b.HasIndex("StatusId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("MedicalRecords");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.MedicalRecordStatus", b =>
+                {
+                    b.Property<int>("StatusId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StatusId"));
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int");
+
+                    b.Property<string>("StatusCode")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("StatusName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("StatusId");
+
+                    b.HasIndex("StatusCode")
+                        .IsUnique();
+
+                    b.ToTable("MedicalRecordStatuses");
+
+                    b.HasData(
+                        new
+                        {
+                            StatusId = 1,
+                            SortOrder = 1,
+                            StatusCode = "DRAFT",
+                            StatusName = "Nháp"
+                        },
+                        new
+                        {
+                            StatusId = 2,
+                            SortOrder = 2,
+                            StatusCode = "IN_PROGRESS",
+                            StatusName = "Đang khám"
+                        },
+                        new
+                        {
+                            StatusId = 3,
+                            SortOrder = 3,
+                            StatusCode = "COMPLETED",
+                            StatusName = "Hoàn thành"
+                        },
+                        new
+                        {
+                            StatusId = 4,
+                            SortOrder = 4,
+                            StatusCode = "ARCHIVED",
+                            StatusName = "Lưu trữ"
+                        });
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Medicine", b =>
+                {
+                    b.Property<int>("MedicineId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MedicineId"));
+
+                    b.Property<string>("ActiveIngredient")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Manufacturer")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("MedicineCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("MedicineName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("MedicineId");
+
+                    b.HasIndex("MedicineCode")
+                        .IsUnique();
+
+                    b.ToTable("Medicines");
                 });
 
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Patient", b =>
@@ -479,6 +761,118 @@ namespace EMRSystem.Infrastructure.Migrations
                     b.ToTable("Patients");
                 });
 
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Prescription", b =>
+                {
+                    b.Property<int>("PrescriptionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PrescriptionId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DoctorId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PrescriptionCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("RecordId")
+                        .HasColumnType("int");
+
+                    b.HasKey("PrescriptionId");
+
+                    b.HasIndex("DoctorId");
+
+                    b.HasIndex("PrescriptionCode")
+                        .IsUnique();
+
+                    b.HasIndex("RecordId")
+                        .IsUnique();
+
+                    b.ToTable("Prescriptions");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.PrescriptionDetail", b =>
+                {
+                    b.Property<int>("DetailId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("DetailId"));
+
+                    b.Property<string>("Dosage")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Duration")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Frequency")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("MedicineId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int>("PrescriptionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("DetailId");
+
+                    b.HasIndex("MedicineId");
+
+                    b.HasIndex("PrescriptionId", "MedicineId")
+                        .IsUnique();
+
+                    b.ToTable("PrescriptionDetails");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.RecordSymptom", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("AddedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<int>("RecordId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SymptomId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SymptomId");
+
+                    b.HasIndex("RecordId", "SymptomId")
+                        .IsUnique();
+
+                    b.ToTable("RecordSymptoms");
+                });
+
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.RefreshToken", b =>
                 {
                     b.Property<int>("TokenId")
@@ -548,24 +942,57 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             RoleId = 1,
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4251),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(4957),
                             Description = "Quản trị viên toàn quyền hệ thống",
                             RoleName = "Admin"
                         },
                         new
                         {
                             RoleId = 2,
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4252),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(4959),
                             Description = "Bác sĩ chuyên môn",
                             RoleName = "Doctor"
                         },
                         new
                         {
                             RoleId = 3,
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4254),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(4960),
                             Description = "Nhân viên tiếp nhận và hành chính",
                             RoleName = "Receptionist"
                         });
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Symptom", b =>
+                {
+                    b.Property<int>("SymptomId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SymptomId"));
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("SymptomCode")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("SymptomName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("SymptomId");
+
+                    b.HasIndex("SymptomCode")
+                        .IsUnique()
+                        .HasFilter("[SymptomCode] IS NOT NULL");
+
+                    b.HasIndex("SymptomName")
+                        .IsUnique();
+
+                    b.ToTable("Symptoms");
                 });
 
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.SystemLog", b =>
@@ -667,7 +1094,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             UserId = 1,
-                            CreatedAt = new DateTime(2026, 5, 11, 10, 7, 38, 598, DateTimeKind.Utc).AddTicks(4397),
+                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5131),
                             Email = "khang.admin@emr.vn",
                             FullName = "Lương Duy Khang",
                             IsActive = true,
@@ -677,8 +1104,49 @@ namespace EMRSystem.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AIFeedback", b =>
+                {
+                    b.HasOne("EMRSystem.Infrastructure.Entities.Disease", "ActualDisease")
+                        .WithMany("AIFeedbacks")
+                        .HasForeignKey("ActualDiseaseId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("EMRSystem.Infrastructure.Entities.Doctor", "Doctor")
+                        .WithMany()
+                        .HasForeignKey("DoctorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EMRSystem.Infrastructure.Entities.AISuggestion", "AISuggestion")
+                        .WithOne("AIFeedback")
+                        .HasForeignKey("EMRSystem.Infrastructure.Entities.AIFeedback", "SuggestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AISuggestion");
+
+                    b.Navigation("ActualDisease");
+
+                    b.Navigation("Doctor");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AISuggestion", b =>
+                {
+                    b.HasOne("EMRSystem.Infrastructure.Entities.MedicalRecord", "MedicalRecord")
+                        .WithOne("AISuggestion")
+                        .HasForeignKey("EMRSystem.Infrastructure.Entities.AISuggestion", "RecordId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MedicalRecord");
+                });
+
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Appointment", b =>
                 {
+                    b.HasOne("EMRSystem.Infrastructure.Entities.User", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedBy");
+
                     b.HasOne("EMRSystem.Infrastructure.Entities.Doctor", "Doctor")
                         .WithMany("Appointments")
                         .HasForeignKey("DoctorId")
@@ -697,11 +1165,19 @@ namespace EMRSystem.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("EMRSystem.Infrastructure.Entities.User", "UpdatedByUser")
+                        .WithMany()
+                        .HasForeignKey("UpdatedBy");
+
+                    b.Navigation("CreatedByUser");
+
                     b.Navigation("Doctor");
 
                     b.Navigation("Patient");
 
                     b.Navigation("Status");
+
+                    b.Navigation("UpdatedByUser");
                 });
 
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Doctor", b =>
@@ -721,6 +1197,105 @@ namespace EMRSystem.Infrastructure.Migrations
                     b.Navigation("Department");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.MedicalRecord", b =>
+                {
+                    b.HasOne("EMRSystem.Infrastructure.Entities.Disease", "Disease")
+                        .WithMany("MedicalRecords")
+                        .HasForeignKey("DiseaseId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("EMRSystem.Infrastructure.Entities.Doctor", "Doctor")
+                        .WithMany("MedicalRecords")
+                        .HasForeignKey("DoctorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EMRSystem.Infrastructure.Entities.Patient", "Patient")
+                        .WithMany("MedicalRecords")
+                        .HasForeignKey("PatientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EMRSystem.Infrastructure.Entities.MedicalRecordStatus", "Status")
+                        .WithMany("MedicalRecords")
+                        .HasForeignKey("StatusId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EMRSystem.Infrastructure.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Disease");
+
+                    b.Navigation("Doctor");
+
+                    b.Navigation("Patient");
+
+                    b.Navigation("Status");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Prescription", b =>
+                {
+                    b.HasOne("EMRSystem.Infrastructure.Entities.Doctor", "Doctor")
+                        .WithMany()
+                        .HasForeignKey("DoctorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EMRSystem.Infrastructure.Entities.MedicalRecord", "MedicalRecord")
+                        .WithOne("Prescription")
+                        .HasForeignKey("EMRSystem.Infrastructure.Entities.Prescription", "RecordId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Doctor");
+
+                    b.Navigation("MedicalRecord");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.PrescriptionDetail", b =>
+                {
+                    b.HasOne("EMRSystem.Infrastructure.Entities.Medicine", "Medicine")
+                        .WithMany("PrescriptionDetails")
+                        .HasForeignKey("MedicineId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EMRSystem.Infrastructure.Entities.Prescription", "Prescription")
+                        .WithMany("PrescriptionDetails")
+                        .HasForeignKey("PrescriptionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Medicine");
+
+                    b.Navigation("Prescription");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.RecordSymptom", b =>
+                {
+                    b.HasOne("EMRSystem.Infrastructure.Entities.MedicalRecord", "MedicalRecord")
+                        .WithMany("RecordSymptoms")
+                        .HasForeignKey("RecordId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EMRSystem.Infrastructure.Entities.Symptom", "Symptom")
+                        .WithMany("RecordSymptoms")
+                        .HasForeignKey("SymptomId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("MedicalRecord");
+
+                    b.Navigation("Symptom");
                 });
 
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.RefreshToken", b =>
@@ -764,6 +1339,11 @@ namespace EMRSystem.Infrastructure.Migrations
                     b.Navigation("Role");
                 });
 
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AISuggestion", b =>
+                {
+                    b.Navigation("AIFeedback");
+                });
+
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AppointmentStatus", b =>
                 {
                     b.Navigation("Appointments");
@@ -774,9 +1354,18 @@ namespace EMRSystem.Infrastructure.Migrations
                     b.Navigation("Doctors");
                 });
 
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Disease", b =>
+                {
+                    b.Navigation("AIFeedbacks");
+
+                    b.Navigation("MedicalRecords");
+                });
+
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Doctor", b =>
                 {
                     b.Navigation("Appointments");
+
+                    b.Navigation("MedicalRecords");
                 });
 
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.LogAction", b =>
@@ -784,14 +1373,45 @@ namespace EMRSystem.Infrastructure.Migrations
                     b.Navigation("SystemLogs");
                 });
 
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.MedicalRecord", b =>
+                {
+                    b.Navigation("AISuggestion");
+
+                    b.Navigation("Prescription");
+
+                    b.Navigation("RecordSymptoms");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.MedicalRecordStatus", b =>
+                {
+                    b.Navigation("MedicalRecords");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Medicine", b =>
+                {
+                    b.Navigation("PrescriptionDetails");
+                });
+
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Patient", b =>
                 {
                     b.Navigation("Appointments");
+
+                    b.Navigation("MedicalRecords");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Prescription", b =>
+                {
+                    b.Navigation("PrescriptionDetails");
                 });
 
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Role", b =>
                 {
                     b.Navigation("Users");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.Symptom", b =>
+                {
+                    b.Navigation("RecordSymptoms");
                 });
 
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.User", b =>
