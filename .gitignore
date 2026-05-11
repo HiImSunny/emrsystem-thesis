@@ -36,6 +36,7 @@ logs/
 # Ignore OS files
 .DS_Store
 Thumbs.db
+*.stackdump
 
 # Ignore publish output
 publish/
