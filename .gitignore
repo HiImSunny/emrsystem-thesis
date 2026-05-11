@@ -1,0 +1,58 @@
+# Ignore build outputs
+bin/
+obj/
+*.user
+*.suo
+
+# Ignore IDE files
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore environment files
+appsettings.Development.json
+.env
+.env.local
+
+# Ignore NuGet packages
+*.nupkg
+*.snupkg
+packages/
+
+# Ignore migration snapshots (optional - keep if you want version control)
+# **/Migrations/
+
+# Ignore test results
+TestResults/
+*.trx
+*.coverage
+
+# Ignore logs
+*.log
+logs/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore publish output
+publish/
+dist/
+
+# Ignore Python (for AI service)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+
+# Ignore sensitive data
+*.bak
+*.key
+*.pem
+*.pfx

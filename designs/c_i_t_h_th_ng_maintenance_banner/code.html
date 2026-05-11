@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cài đặt Hệ thống - EMRSystem</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#cbdbf5",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface-container": "#e5eeff",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "secondary": "#5c5f61",
+                      "outline-variant": "#c1c7d2",
+                      "tertiary-fixed": "#6ffbbe",
+                      "on-error": "#ffffff",
+                      "on-background": "#0b1c30",
+                      "tertiary": "#00462e",
+                      "on-tertiary-container": "#50e0a4",
+                      "surface-container-low": "#eff4ff",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed": "#191c1e",
+                      "surface-variant": "#d3e4fe",
+                      "primary": "#003e6f",
+                      "outline": "#727781",
+                      "on-primary-container": "#a4caff",
+                      "primary-fixed-dim": "#a2c9ff",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#a2c9ff",
+                      "surface-tint": "#1b60a2",
+                      "secondary-container": "#e0e3e5",
+                      "on-primary-fixed-variant": "#004881",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-high": "#dce9ff",
+                      "on-tertiary-fixed": "#002113",
+                      "surface-bright": "#f8f9ff",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#eaf1ff",
+                      "on-surface": "#0b1c30",
+                      "tertiary-container": "#006041",
+                      "on-primary-fixed": "#001c38",
+                      "surface": "#f8f9ff",
+                      "primary-fixed": "#d3e4ff",
+                      "on-secondary-fixed-variant": "#444749",
+                      "on-surface-variant": "#414750",
+                      "on-primary": "#ffffff",
+                      "inverse-surface": "#213145",
+                      "secondary-fixed": "#e0e3e5",
+                      "on-secondary-container": "#626567",
+                      "error": "#ba1a1a",
+                      "primary-container": "#005596",
+                      "secondary-fixed-dim": "#c4c7c9",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "background": "#f8f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "32px",
+                      "lg": "24px",
+                      "gutter": "20px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "margin-mobile": "16px",
+                      "base": "4px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "display-lg": ["Inter"],
+                      "data-tabular": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "label-bold": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "body-md": ["Inter"]
+              },
+              "fontSize": {
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                      "label-bold": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        input:focus, select:focus {
+            outline: none !important;
+            border-color: #005596 !important;
+            box-shadow: 0 0 0 3px rgba(0, 85, 150, 0.15) !important;
+        }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none flex flex-col p-md gap-sm z-50">
+<div class="mb-xl px-md">
+<h1 class="font-headline-md text-headline-md font-extrabold text-primary dark:text-primary-fixed-dim tracking-tight">EMRSystem</h1>
+<p class="font-label-md text-label-md text-on-surface-variant">Quản trị Hệ thống</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="manage_accounts">manage_accounts</span>
+<span class="font-label-md text-label-md">Quản lý Tài khoản</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="corporate_fare">corporate_fare</span>
+<span class="font-label-md text-label-md">Quản lý Vai trò &amp; Phòng ban</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="font-label-md text-label-md">Nhật ký Hệ thống</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="settings_backup_restore">settings_backup_restore</span>
+<span class="font-label-md text-label-md">Sao lưu &amp; Khôi phục</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-md"><a class="flex items-center gap-md px-md py-sm bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-lg font-label-bold active:scale-[0.98] transition-transform mb-1" href="#"><span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span><span class="font-label-md text-label-md">Cài đặt</span></a>
+<a class="flex items-center gap-md px-md py-sm text-error hover:bg-error-container/10 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md">Đăng xuất</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 z-40 w-[calc(100%-280px)] bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm flex items-center justify-between px-xl h-[64px]">
+<div class="flex items-center gap-md">
+<div class="relative">
+<span class="absolute inset-y-0 left-3 flex items-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]" data-icon="search">search</span>
+</span>
+<input class="bg-surface-container-low border-none rounded-full py-1.5 pl-10 pr-4 text-body-sm w-64 focus:ring-2 focus:ring-primary/20" placeholder="Tìm kiếm cài đặt..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="p-sm text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-all active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-sm text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-all active:opacity-80">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="flex items-center gap-sm pl-sm border-l border-outline-variant">
+<div class="text-right">
+<p class="font-label-bold text-on-surface">Admin User</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Quản trị viên</p>
+</div>
+<img alt="Admin User Avatar" class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9TOfW9TUDjiN-76yLCpbrADVTR5bfRKSUrn3CBfW3kTcH4cY8aTYAwK-N-f39-Nnho-jrYSINPV-aAY1HctpwXzdFJwgukBjtFyUJWz5v5lb54MQRLv79VMFERu7E9rUYrH_GQezf-7ps8HZxWua9IcwV6gRmevuEpQzkg6LFkgVvFdbxBeyM2tK2_lJjpHwpy7CksJeSz3lOaaJtNVzu1XbrnWyOYxJqJoyAKWBnsLH9bpVN4L_kJrjZe1WzSTgDvQff8jjA-Q"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-[64px] min-h-screen p-xl bg-background">
+<div class="max-w-5xl mx-auto">
+<!-- Header & Breadcrumbs -->
+<div class="mb-xl">
+<nav aria-label="Breadcrumb" class="flex mb-base">
+<ol class="flex items-center space-x-2 text-label-md text-on-surface-variant">
+<li class=""><a class="hover:text-primary transition-colors" href="#">Hệ thống</a></li>
+<li><span class="material-symbols-outlined text-[14px]">chevron_right</span></li>
+<li class="text-on-surface font-semibold">Cài đặt Hệ thống</li>
+</ol>
+</nav>
+<h2 class="font-headline-md text-headline-md text-primary font-bold">Cài đặt Hệ thống</h2>
+</div>
+<div class="grid grid-cols-12 gap-lg">
+<!-- SECTION 1 — Cài đặt chung -->
+<section class="col-span-12 lg:col-span-8 space-y-lg">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant bg-surface-container-low/30">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="settings_applications">settings_applications</span>
+                                Cài đặt chung
+                            </h3>
+</div>
+<div class="p-lg space-y-md">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface-variant block">Tên bệnh viện</label>
+<input class="w-full px-md py-sm border border-outline rounded-lg text-body-md bg-white focus:border-primary transition-all" type="text" value="Bệnh viện Đa khoa Quốc tế EMR"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface-variant block">Múi giờ</label>
+<select class="w-full px-md py-sm border border-outline rounded-lg text-body-md bg-white focus:border-primary transition-all">
+<option>(GMT+07:00) Bangkok, Hanoi, Jakarta</option>
+<option>(GMT+08:00) Singapore, Beijing</option>
+</select>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface-variant block">Địa chỉ</label>
+<input class="w-full px-md py-sm border border-outline rounded-lg text-body-md bg-white focus:border-primary transition-all" type="text" value="123 Đường Giải Phóng, Quận Hai Bà Trưng, Hà Nội"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface-variant block">Logo bệnh viện</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center bg-surface-bright hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="w-16 h-16 rounded-full bg-primary-container/10 flex items-center justify-center mb-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-[32px]" data-icon="upload_file">upload_file</span>
+</div>
+<p class="font-body-md text-on-surface font-medium">Nhấp để tải lên hoặc kéo thả</p>
+<p class="text-label-md text-on-surface-variant">PNG, JPG hoặc SVG (Tối đa 2MB)</p>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION 3 — Cài đặt sao lưu tự động -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant bg-surface-container-low/30">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="cloud_upload">cloud_upload</span>
+                                Cài đặt sao lưu tự động
+                            </h3>
+</div>
+<div class="p-lg">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface-variant block">Tần suất sao lưu</label>
+<select class="w-full px-md py-sm border border-outline rounded-lg text-body-md bg-white focus:border-primary transition-all">
+<option>Hàng ngày</option>
+<option>Hàng tuần</option>
+<option>Hàng tháng</option>
+</select>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface-variant block">Giờ thực hiện</label>
+<div class="relative">
+<input class="w-full px-md py-sm border border-outline rounded-lg text-body-md bg-white focus:border-primary transition-all" type="time" value="02:00"/>
+</div>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface-variant block">Số bản sao tối đa</label>
+<input class="w-full px-md py-sm border border-outline rounded-lg text-body-md bg-white focus:border-primary transition-all" type="number" value="30"/>
+</div>
+</div>
+<div class="mt-md p-md bg-surface-container-low rounded-lg flex gap-md items-start">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<p class="text-body-sm text-on-surface-variant italic">Các bản sao lưu sẽ được mã hóa chuẩn AES-256 trước khi lưu trữ vào hệ thống Cloud an toàn của bệnh viện.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2 — Cài đặt bảo mật (Sidebar Right) -->
+<aside class="col-span-12 lg:col-span-4 space-y-lg">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden sticky top-[88px]">
+<div class="px-lg py-md border-b border-outline-variant bg-surface-container-low/30">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+                                Cài đặt bảo mật
+                            </h3>
+</div>
+<div class="p-lg space-y-lg">
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface-variant block">Hết hạn JWT Token (phút)</label>
+<input class="w-full px-md py-sm border border-outline rounded-lg text-body-md bg-white focus:border-primary transition-all" type="number" value="60"/>
+<p class="text-[11px] text-on-surface-variant">Thời gian phiên đăng nhập duy trì trước khi cần đăng nhập lại.</p>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface-variant block">Số lần đăng nhập sai tối đa</label>
+<input class="w-full px-md py-sm border border-outline rounded-lg text-body-md bg-white focus:border-primary transition-all" type="number" value="5"/>
+<p class="text-[11px] text-on-surface-variant">Tài khoản sẽ bị khóa tạm thời nếu vượt quá số lần này.</p>
+</div>
+<div class="pt-sm border-t border-outline-variant">
+<div class="flex items-center justify-between py-sm">
+<div class="flex flex-col">
+<span class="font-label-bold text-on-surface">Xác thực 2 bước (2FA)</span>
+<span class="text-label-md text-on-surface-variant">Yêu cầu OTP qua email/SMS</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between py-sm">
+<div class="flex flex-col">
+<span class="font-label-bold text-on-surface">Mã hóa dữ liệu bệnh nhân</span>
+<span class="text-label-md text-on-surface-variant">Mã hóa cấp độ DB</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" disabled="" type="checkbox"/>
+<div class="w-11 h-6 bg-primary opacity-50 rounded-full after:content-[''] after:absolute after:top-[2px] after:end-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Additional Context Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant bg-surface-container-low/30">
+<h3 class="font-headline-sm text-headline-sm text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="notification_important">notification_important</span>
+            Cài đặt Banner Bảo trì
+        </h3>
+</div>
+<div class="p-lg space-y-md">
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface-variant block">Tiêu đề thông báo</label>
+<input class="w-full px-md py-sm border border-outline rounded-lg text-body-md bg-white focus:border-primary transition-all" placeholder="Ví dụ: Bảo trì hệ thống định kỳ" type="text"/>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface-variant block">Nội dung</label>
+<textarea class="w-full px-md py-sm border border-outline rounded-lg text-body-md bg-white focus:border-primary transition-all min-h-[80px]" placeholder="Chi tiết thông báo bảo trì..."></textarea>
+</div>
+<div class="space-y-xs">
+<label class="font-label-bold text-on-surface-variant block">Thời gian bảo trì</label>
+<input class="w-full px-md py-sm border border-outline rounded-lg text-body-md bg-white focus:border-primary transition-all" type="datetime-local"/>
+</div>
+<div class="flex items-center justify-between py-sm">
+<span class="font-label-bold text-on-surface">Hiển thị thông báo</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<button class="w-full py-sm font-label-bold bg-primary text-on-primary rounded-lg shadow-sm hover:bg-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+            Lưu thông báo
+        </button>
+<div class="pt-md border-t border-outline-variant">
+<p class="font-label-bold text-on-surface-variant mb-sm uppercase text-[10px] tracking-wider">Xem trước hiển thị</p>
+<div class="bg-error-container/20 border border-error/20 p-md rounded-lg flex gap-md">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+<div>
+<p class="font-label-bold text-on-error-container text-body-sm">Thông báo bảo trì hệ thống</p>
+<p class="text-body-sm text-on-surface-variant">Hệ thống sẽ được bảo trì vào lúc 02:00 AM ngày 15/10. Vui lòng lưu lại dữ liệu.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Global Footer Actions -->
+<div class="mt-xl flex items-center justify-end gap-md p-lg bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm">
+<button class="px-xl py-sm font-label-bold border border-primary text-primary rounded-lg hover:bg-primary-container/10 transition-colors">
+                    Hủy bỏ
+                </button>
+<button class="px-xl py-sm font-label-bold bg-primary text-on-primary rounded-lg shadow-sm hover:bg-primary-container active:scale-[0.98] transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="save">save</span>
+                    Lưu cài đặt
+                </button>
+</div>
+</div>
+</main>
+</body></html>

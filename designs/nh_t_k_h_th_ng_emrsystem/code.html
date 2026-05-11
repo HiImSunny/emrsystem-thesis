@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#626567",
+                    "surface-container-low": "#eff4ff",
+                    "secondary-container": "#e0e3e5",
+                    "on-secondary-fixed-variant": "#444749",
+                    "on-secondary-fixed": "#191c1e",
+                    "on-tertiary-container": "#50e0a4",
+                    "on-primary-fixed-variant": "#004881",
+                    "surface-variant": "#d3e4fe",
+                    "on-primary-container": "#a4caff",
+                    "on-background": "#0b1c30",
+                    "inverse-on-surface": "#eaf1ff",
+                    "outline-variant": "#c1c7d2",
+                    "on-tertiary-fixed": "#002113",
+                    "primary": "#003e6f",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-highest": "#d3e4fe",
+                    "background": "#f8f9ff",
+                    "tertiary-container": "#006041",
+                    "surface-container": "#e5eeff",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#e0e3e5",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-bright": "#f8f9ff",
+                    "secondary-fixed-dim": "#c4c7c9",
+                    "surface-dim": "#cbdbf5",
+                    "surface-container-high": "#dce9ff",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#1b60a2",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-surface-variant": "#414750",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#213145",
+                    "inverse-primary": "#a2c9ff",
+                    "tertiary-fixed": "#6ffbbe",
+                    "tertiary": "#00462e",
+                    "primary-fixed-dim": "#a2c9ff",
+                    "surface": "#f8f9ff",
+                    "primary-fixed": "#d3e4ff",
+                    "secondary": "#5c5f61",
+                    "outline": "#727781",
+                    "on-surface": "#0b1c30",
+                    "primary-container": "#005596",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed": "#001c38"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xs": "4px",
+                    "margin-mobile": "16px",
+                    "base": "4px",
+                    "margin-desktop": "32px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "xl": "32px",
+                    "gutter": "20px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-bold": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "data-tabular": ["Inter"],
+                    "label-md": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-bold": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface dark:bg-inverse-surface border-r border-outline-variant dark:border-outline shadow-sm dark:shadow-none z-50">
+<div class="flex flex-col h-full p-md gap-sm">
+<!-- Header Logo Area -->
+<div class="px-md py-lg mb-md">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim leading-none">EMRSystem</h1>
+<p class="text-label-md font-label-md text-on-surface-variant mt-xs">Quản trị Hệ thống</p>
+</div>
+</div>
+</div>
+<!-- Main Navigation Tabs -->
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="manage_accounts">manage_accounts</span>
+<span class="font-label-md text-label-md">Quản lý Tài khoản</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="corporate_fare">corporate_fare</span>
+<span class="font-label-md text-label-md">Quản lý Vai trò &amp; Phòng ban</span>
+</a>
+<!-- Active Tab: Nhật ký Hệ thống -->
+<a class="flex items-center gap-md px-md py-sm bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-lg font-label-bold shadow-sm scale-[0.98] transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+<span class="font-label-md text-label-md">Nhật ký Hệ thống</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high dark:hover:bg-on-surface-variant rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="settings_backup_restore">settings_backup_restore</span>
+<span class="font-label-md text-label-md">Sao lưu &amp; Khôi phục</span>
+</a>
+</nav>
+<!-- Footer Navigation -->
+<div class="mt-auto border-t border-outline-variant pt-md flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant dark:text-surface-variant hover:bg-surface-container-high rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Cài đặt</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-error hover:bg-error-container/20 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined text-error" data-icon="logout">logout</span>
+<span class="font-label-md text-label-md text-error">Đăng xuất</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopAppBar (Shared Component) -->
+<header class="fixed top-0 right-0 z-40 w-[calc(100%-280px)] bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm flex items-center justify-between px-xl h-[64px] ml-[280px]">
+<div class="flex items-center gap-xl flex-1">
+<h2 class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed-dim whitespace-nowrap">EMRSystem Dashboard</h2>
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="w-full bg-surface-container rounded-full pl-10 pr-4 py-2 border-none focus:ring-2 focus:ring-primary text-body-md outline-none" placeholder="Tìm kiếm nhanh..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all text-on-surface-variant relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/50 transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-sm pl-sm">
+<div class="text-right">
+<p class="text-label-md font-label-bold text-on-surface">Admin User</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Hệ thống</p>
+</div>
+<img alt="Admin User Avatar" class="w-10 h-10 rounded-full border border-outline-variant shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWAYsmkmqxuwtTUyH0e83AbwCpfm14Dj6dcNt1HshwqFtpGJEAh9S056AZM3F760_jHBQYTMkd2s2bVu72bUTxrwUufWss5zMGrxPuE4v8enAHzQbs-Xdp01it0mEiebKcha7xiq4sEdUXMyv_Xk30r06N-2DkM1QbgMSwH-av4mFyYc7PD9Bw-8LU9KWyw6g-NYg02Aigjh8dpjnB1bvmbQnZYbGraRoL6nI1ri2prSECbm2gsLdDfS7_8W1UuorMcgruWWGyCg"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-[64px] min-h-screen">
+<div class="p-xl max-w-[1400px] mx-auto">
+<!-- Page Header Section -->
+<div class="mb-xl">
+<div class="flex items-center gap-sm text-primary mb-xs">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span class="font-label-bold text-label-bold uppercase tracking-widest">Hệ thống giám sát</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary mb-xs">Nhật ký Hệ thống</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Theo dõi và giám sát mọi hoạt động trên hệ thống để đảm bảo tính bảo mật và minh bạch cho dữ liệu y tế.</p>
+</div>
+<!-- Filter Bar Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-lg mb-lg">
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-md items-end">
+<!-- Date Range Picker -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Khoảng thời gian</label>
+<div class="relative">
+<input class="w-full bg-white border border-outline rounded-lg px-md py-sm text-body-md focus:ring-2 focus:ring-primary outline-none" placeholder="20/05/2024 - 27/05/2024" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]" data-icon="calendar_month">calendar_month</span>
+</div>
+</div>
+<!-- Search by Username -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Người dùng</label>
+<div class="relative">
+<input class="w-full bg-white border border-outline rounded-lg px-md py-sm text-body-md focus:ring-2 focus:ring-primary outline-none" placeholder="Tên đăng nhập hoặc ID" type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]" data-icon="person_search">person_search</span>
+</div>
+</div>
+<!-- Dropdown for Action Type -->
+<div class="flex flex-col gap-xs lg:col-span-1">
+<label class="font-label-md text-on-surface-variant">Loại hành động</label>
+<select class="w-full bg-white border border-outline rounded-lg px-md py-[10px] text-body-md focus:ring-2 focus:ring-primary outline-none appearance-none cursor-pointer">
+<option>Tất cả hành động</option>
+<option>Đăng nhập / Đăng xuất</option>
+<option>Cập nhật HSBA</option>
+<option>Xóa tài khoản</option>
+<option>Xem dữ liệu nhạy cảm</option>
+<option>Cấp quyền vai trò</option>
+</select>
+</div>
+<!-- Additional Filter or Spacer -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant">Địa chỉ IP</label>
+<input class="w-full bg-white border border-outline rounded-lg px-md py-sm text-body-md focus:ring-2 focus:ring-primary outline-none" placeholder="192.168..." type="text"/>
+</div>
+<!-- Action Button -->
+<button class="bg-primary text-on-primary font-label-bold py-[10px] px-lg rounded-lg shadow-sm hover:opacity-90 transition-all flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="filter_list">filter_list</span>
+                        Lọc dữ liệu
+                    </button>
+</div>
+</section>
+<!-- Data Table Section -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-lg py-md font-label-bold text-on-surface uppercase tracking-wider text-[11px]">Thời gian</th>
+<th class="px-lg py-md font-label-bold text-on-surface uppercase tracking-wider text-[11px]">Người dùng</th>
+<th class="px-lg py-md font-label-bold text-on-surface uppercase tracking-wider text-[11px]">Hành động</th>
+<th class="px-lg py-md font-label-bold text-on-surface uppercase tracking-wider text-[11px]">Đối tượng</th>
+<th class="px-lg py-md font-label-bold text-on-surface uppercase tracking-wider text-[11px]">IP Address</th>
+<th class="px-lg py-md font-label-bold text-on-surface uppercase tracking-wider text-[11px] text-right">Thao tác</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- High Alert Row -->
+<tr class="bg-error-container/30 hover:bg-error-container/40 transition-colors group">
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-data-tabular text-body-md font-semibold">27/05/2024</span>
+<span class="text-label-md text-on-surface-variant">14:22:05</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-error text-on-error flex items-center justify-center text-[10px] font-bold">NV</div>
+<div>
+<p class="font-body-md font-semibold">nguyen_van_a</p>
+<p class="text-label-md text-on-surface-variant">ID: #USR-0291</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error text-on-error-container text-[11px] font-bold">
+<span class="material-symbols-outlined text-[14px]" data-icon="report" style="font-variation-settings: 'FILL' 1;">report</span>
+                                        VIEW_SENSITIVE_DATA
+                                    </span>
+</td>
+<td class="px-lg py-md text-body-md font-medium text-on-surface">Patient #PT-99812 (HSBA)</td>
+<td class="px-lg py-md font-data-tabular text-body-sm text-on-surface-variant">192.168.1.45</td>
+<td class="px-lg py-md text-right">
+<button class="p-xs hover:bg-error/10 rounded-full text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Standard Row 1 -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-data-tabular text-body-md">27/05/2024</span>
+<span class="text-label-md text-on-surface-variant">14:15:30</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-[10px] font-bold">LT</div>
+<div>
+<p class="font-body-md font-semibold">le_thi_b</p>
+<p class="text-label-md text-on-surface-variant">ID: #USR-0552</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold">
+                                        UPDATE_PATIENT_RECORD
+                                    </span>
+</td>
+<td class="px-lg py-md text-body-md text-on-surface">Patient #PT-88120</td>
+<td class="px-lg py-md font-data-tabular text-body-sm text-on-surface-variant">10.0.4.12</td>
+<td class="px-lg py-md text-right">
+<button class="p-xs hover:bg-primary/10 rounded-full text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Standard Row 2 -->
+<tr class="hover:bg-surface-container transition-colors bg-surface-container-low/30">
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-data-tabular text-body-md">27/05/2024</span>
+<span class="text-label-md text-on-surface-variant">13:58:11</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-on-tertiary-fixed flex items-center justify-center text-[10px] font-bold">AD</div>
+<div>
+<p class="font-body-md font-semibold">admin_master</p>
+<p class="text-label-md text-on-surface-variant">ID: #ADM-0001</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-primary-container text-on-primary-container text-[11px] font-bold">
+                                        USER_LOGIN_SUCCESS
+                                    </span>
+</td>
+<td class="px-lg py-md text-body-md text-on-surface">Hệ thống Quản trị</td>
+<td class="px-lg py-md font-data-tabular text-body-sm text-on-surface-variant">172.16.0.8</td>
+<td class="px-lg py-md text-right">
+<button class="p-xs hover:bg-primary/10 rounded-full text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- High Alert Row 2 -->
+<tr class="bg-error-container/30 hover:bg-error-container/40 transition-colors group">
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-data-tabular text-body-md font-semibold">27/05/2024</span>
+<span class="text-label-md text-on-surface-variant">13:40:22</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-error text-on-error flex items-center justify-center text-[10px] font-bold">PH</div>
+<div>
+<p class="font-body-md font-semibold">pham_hoang_c</p>
+<p class="text-label-md text-on-surface-variant">ID: #USR-1182</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-error text-on-error-container text-[11px] font-bold">
+<span class="material-symbols-outlined text-[14px]" data-icon="report" style="font-variation-settings: 'FILL' 1;">report</span>
+                                        VIEW_SENSITIVE_DATA
+                                    </span>
+</td>
+<td class="px-lg py-md text-body-md font-medium text-on-surface">Patient #PT-77231 (Personal Data)</td>
+<td class="px-lg py-md font-data-tabular text-body-sm text-on-surface-variant">192.168.1.102</td>
+<td class="px-lg py-md text-right">
+<button class="p-xs hover:bg-error/10 rounded-full text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Standard Row 3 -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-lg py-md">
+<div class="flex flex-col">
+<span class="font-data-tabular text-body-md">27/05/2024</span>
+<span class="text-label-md text-on-surface-variant">13:30:05</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-[10px] font-bold">TP</div>
+<div>
+<p class="font-body-md font-semibold">tran_phi_d</p>
+<p class="text-label-md text-on-surface-variant">ID: #USR-0922</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-sm py-xs rounded-full bg-tertiary-container text-on-tertiary-container text-[11px] font-bold">
+                                        CREATE_BILLING_INVOICE
+                                    </span>
+</td>
+<td class="px-lg py-md text-body-md text-on-surface">Invoice #INV-2024-009</td>
+<td class="px-lg py-md font-data-tabular text-body-sm text-on-surface-variant">10.0.5.21</td>
+<td class="px-lg py-md text-right">
+<button class="p-xs hover:bg-primary/10 rounded-full text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="px-lg py-md bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<p class="text-body-sm text-on-surface-variant">Hiển thị 1 - 5 trên tổng số 1,248 nhật ký</p>
+<nav class="flex items-center gap-xs">
+<button class="p-sm text-on-surface-variant hover:bg-surface-variant/50 rounded-lg transition-colors flex items-center gap-xs text-label-md font-label-bold">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_left">chevron_left</span>
+                            Trang trước
+                        </button>
+<div class="flex items-center">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-label-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-variant/50 font-label-bold">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-variant/50 font-label-bold">3</button>
+<span class="px-xs text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-variant/50 font-label-bold">250</button>
+</div>
+<button class="p-sm text-primary hover:bg-primary/10 rounded-lg transition-colors flex items-center gap-xs text-label-md font-label-bold">
+                            Trang sau
+                            <span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</nav>
+</div>
+</section>
+<!-- Audit Trail Summary Bento Grid (Extra Context) -->
+<section class="mt-xl grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="bg-primary-container rounded-xl p-lg text-on-primary-container flex flex-col justify-between shadow-sm border border-primary/20">
+<div>
+<div class="flex items-center justify-between mb-md">
+<span class="material-symbols-outlined text-[32px]" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="bg-white/20 px-sm py-xs rounded-lg text-[10px] font-bold uppercase">An toàn</span>
+</div>
+<h3 class="text-headline-sm font-bold mb-xs">Cảnh báo bảo mật</h3>
+<p class="text-body-sm opacity-90">Không phát hiện nỗ lực xâm nhập bất thường trong 24 giờ qua.</p>
+</div>
+<div class="mt-md pt-md border-t border-white/20">
+<span class="text-display-lg font-bold">0</span>
+<span class="text-label-md ml-xs uppercase">Sự cố critical</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center justify-between mb-md">
+<span class="material-symbols-outlined text-[32px] text-tertiary" data-icon="activity_zone">activity_zone</span>
+<span class="bg-tertiary/10 text-tertiary px-sm py-xs rounded-lg text-[10px] font-bold uppercase">Hoạt động</span>
+</div>
+<h3 class="text-headline-sm font-bold text-on-surface mb-xs">Lưu lượng Nhật ký</h3>
+<p class="text-body-sm text-on-surface-variant">Hệ thống đang ghi nhận trung bình 120 dòng log mỗi phút.</p>
+</div>
+<div class="mt-md pt-md border-t border-outline-variant flex items-end gap-xs h-12">
+<div class="bg-primary/20 w-full rounded-t-sm h-1/2"></div>
+<div class="bg-primary/20 w-full rounded-t-sm h-3/4"></div>
+<div class="bg-primary/40 w-full rounded-t-sm h-2/3"></div>
+<div class="bg-primary/60 w-full rounded-t-sm h-full"></div>
+<div class="bg-primary w-full rounded-t-sm h-4/5"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col justify-between shadow-sm">
+<div>
+<div class="flex items-center justify-between mb-md">
+<span class="material-symbols-outlined text-[32px] text-secondary" data-icon="storage">storage</span>
+<span class="bg-secondary/10 text-secondary px-sm py-xs rounded-lg text-[10px] font-bold uppercase">Lưu trữ</span>
+</div>
+<h3 class="text-headline-sm font-bold text-on-surface mb-xs">Dung lượng Log</h3>
+<p class="text-body-sm text-on-surface-variant">Sử dụng 4.2GB / 10GB hạn ngạch lưu trữ nhật ký nhanh.</p>
+</div>
+<div class="mt-md w-full bg-outline-variant h-2 rounded-full overflow-hidden">
+<div class="bg-secondary w-[42%] h-full"></div>
+</div>
+<p class="mt-xs text-label-md text-secondary font-semibold">Tự động xoay vòng sau 30 ngày</p>
+</div>
+</section>
+</div>
+</main>
+<!-- Contextual Floating Action (Log Export) -->
+<button class="fixed bottom-lg right-xl bg-primary-container text-on-primary-container h-14 px-lg rounded-full shadow-lg flex items-center gap-sm hover:scale-105 transition-all z-50">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+<span class="font-label-bold uppercase tracking-wider">Xuất Báo cáo Nhật ký</span>
+</button>
+</body></html>

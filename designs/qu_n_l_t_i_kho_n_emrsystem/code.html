@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quản lý Tài khoản - EMRSystem</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#5c5f61",
+                        "surface-variant": "#d3e4fe",
+                        "outline-variant": "#c1c7d2",
+                        "on-tertiary-container": "#50e0a4",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "on-secondary-fixed-variant": "#444749",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#191c1e",
+                        "on-primary-fixed-variant": "#004881",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e5eeff",
+                        "secondary-fixed-dim": "#c4c7c9",
+                        "surface-container-low": "#eff4ff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "secondary-container": "#e0e3e5",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#213145",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "primary-fixed": "#d3e4ff",
+                        "primary": "#003e6f",
+                        "error": "#ba1a1a",
+                        "on-surface": "#0b1c30",
+                        "surface-container-high": "#dce9ff",
+                        "on-primary": "#ffffff",
+                        "inverse-primary": "#a2c9ff",
+                        "surface-tint": "#1b60a2",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-background": "#0b1c30",
+                        "background": "#f8f9ff",
+                        "tertiary-container": "#006041",
+                        "outline": "#727781",
+                        "on-surface-variant": "#414750",
+                        "tertiary": "#00462e",
+                        "on-tertiary-fixed": "#002113",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001c38",
+                        "primary-container": "#005596",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#626567",
+                        "secondary-fixed": "#e0e3e5",
+                        "surface": "#f8f9ff",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "surface-dim": "#cbdbf5",
+                        "on-primary-container": "#a4caff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "gutter": "20px",
+                        "margin-mobile": "16px",
+                        "base": "4px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "data-tabular": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-bold": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-tabular": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-bold": ["12px", {"lineHeight": "16px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .sidebar-active { background-color: #005596; color: #ffffff; }
+    </style>
+</head>
+<body class="text-on-surface">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface border-r border-outline-variant flex flex-col p-md gap-sm shadow-sm z-50">
+<div class="flex items-center gap-sm mb-lg px-sm">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">EMRSystem</h1>
+<p class="font-label-md text-label-md text-secondary">Quản trị Hệ thống</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-xs">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm bg-primary-container text-on-primary-container rounded-lg font-label-bold" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">manage_accounts</span>
+<span class="font-label-md text-label-md">Quản lý Tài khoản</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+<span class="font-label-md text-label-md">Quản lý Vai trò &amp; Phòng ban</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+<span class="font-label-md text-label-md">Nhật ký Hệ thống</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors group" href="#">
+<span class="material-symbols-outlined text-[20px]">settings_backup_restore</span>
+<span class="font-label-md text-label-md">Sao lưu &amp; Khôi phục</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-xs pt-md border-t border-outline-variant">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-md text-label-md">Cài đặt</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-error hover:bg-error-container/10 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-label-md text-label-md">Đăng xuất</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar (Execution from JSON) -->
+<header class="fixed top-0 right-0 z-40 w-[calc(100%-280px)] bg-surface-container-lowest border-b border-outline-variant shadow-sm h-[64px] flex items-center justify-between px-xl">
+<div class="flex items-center gap-md w-1/2">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface border-none rounded-full pl-10 pr-4 py-2 text-body-sm focus:ring-2 focus:ring-primary-container" placeholder="Tìm kiếm hệ thống..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-variant/50 rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-variant/50 rounded-full transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="flex items-center gap-sm pl-md border-l border-outline-variant">
+<div class="text-right">
+<p class="font-label-bold text-label-bold leading-none">Admin User</p>
+<p class="font-label-md text-label-md text-secondary">Quản trị viên</p>
+</div>
+<img alt="Admin User Avatar" class="w-9 h-9 rounded-full bg-primary-fixed-dim" data-alt="A professional studio portrait of a Vietnamese administrative professional in a modern healthcare setting. The lighting is soft and high-key, reflecting a clinical yet welcoming atmosphere. The background is a blurred hospital administrative office with glass partitions and soft blue accents. The style is clean, corporate, and minimalist." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKM0Nb4Ogl5ZNEOerucPLSNTnfWsgThrjID-e3HTp68HV1dyWmLdcMG--zeU1w_P0ms8eO2Tj4k-3b0pAK6imPmCockKWELg1Ri-XHB3OtgoTDrbOSEUQH9VkmYKIjdc79eekd6kA8gQIxKKz4_ET4JJ4UBouUCYrHvlLeraTK6Cag15RVKafjnFbebjOhDGF3NeGo4FWM8Kwsj2dYJn7B9L0VNVFT0E2_y17oEOhhWs4Kd_9Rt1Vjn77bisR5GdSn0mxAmeRj4Q"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[280px] pt-[64px] min-h-screen p-xl">
+<div class="max-w-[1400px] mx-auto">
+<!-- Header Section -->
+<div class="flex items-center justify-between mb-xl">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Quản lý Tài khoản</h2>
+<p class="font-body-md text-body-md text-secondary">Quản lý danh sách người dùng và phân quyền truy cập hệ thống EMR.</p>
+</div>
+<button class="flex items-center gap-sm bg-primary-container text-white px-lg py-sm rounded-lg font-label-bold shadow-md hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add</span>
+                    Thêm tài khoản mới
+                </button>
+</div>
+<!-- Filters Area -->
+<div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant shadow-sm mb-lg">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Tìm theo tên/username</label>
+<input class="border border-outline rounded-lg px-md py-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="Nhập từ khóa..." type="text"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Vai trò</label>
+<select class="border border-outline rounded-lg px-md py-sm text-body-md bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none">
+<option>Tất cả vai trò</option>
+<option>Bác sĩ</option>
+<option>Điều dưỡng</option>
+<option>Kỹ thuật viên</option>
+<option>Quản trị viên</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Khoa/Phòng</label>
+<select class="border border-outline rounded-lg px-md py-sm text-body-md bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none">
+<option>Tất cả khoa phòng</option>
+<option>Khoa Nội</option>
+<option>Khoa Ngoại</option>
+<option>Khoa Cấp cứu</option>
+<option>Phòng Tài chính</option>
+</select>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Trạng thái</label>
+<select class="border border-outline rounded-lg px-md py-sm text-body-md bg-white focus:border-primary focus:ring-1 focus:ring-primary outline-none appearance-none">
+<option>Tất cả trạng thái</option>
+<option>Đang hoạt động</option>
+<option>Bị khóa</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Data Table Section -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-lg py-md font-label-bold text-label-bold text-on-surface-variant">Họ tên</th>
+<th class="px-lg py-md font-label-bold text-label-bold text-on-surface-variant">Username / Email</th>
+<th class="px-lg py-md font-label-bold text-label-bold text-on-surface-variant">Vai trò</th>
+<th class="px-lg py-md font-label-bold text-label-bold text-on-surface-variant">Khoa/Phòng</th>
+<th class="px-lg py-md font-label-bold text-label-bold text-on-surface-variant">Thông tin nhạy cảm</th>
+<th class="px-lg py-md font-label-bold text-label-bold text-on-surface-variant">Trạng thái</th>
+<th class="px-lg py-md font-label-bold text-label-bold text-on-surface-variant text-center">Hành động</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim flex items-center justify-center font-bold text-primary text-xs">NL</div>
+<span class="font-body-md text-body-md font-semibold">Nguyễn Văn Lộc</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-sm text-body-sm text-on-surface">loc.nv</p>
+<p class="font-label-md text-label-md text-secondary">loc.nguyen@hospital.vn</p>
+</td>
+<td class="px-lg py-md font-body-sm">Bác sĩ Trưởng khoa</td>
+<td class="px-lg py-md font-body-sm">Khoa Nội tổng quát</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="font-data-tabular text-secondary">090****888</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer text-primary hover:scale-110 transition-transform">visibility</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-[11px] font-bold uppercase tracking-wider">Đang hoạt động</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center justify-center gap-md">
+<button class="text-primary hover:text-primary-container"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">lock_open</span></button>
+<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">password</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container/50 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center font-bold text-secondary text-xs">HT</div>
+<span class="font-body-md text-body-md font-semibold">Hoàng Thu Thảo</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-sm text-body-sm text-on-surface">thao.ht</p>
+<p class="font-label-md text-label-md text-secondary">thao.hoang@hospital.vn</p>
+</td>
+<td class="px-lg py-md font-body-sm">Điều dưỡng</td>
+<td class="px-lg py-md font-body-sm">Khoa Cấp cứu</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="font-data-tabular text-secondary">035****123</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer text-primary">visibility</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 rounded-full bg-error-container text-on-error-container text-[11px] font-bold uppercase tracking-wider">Bị khóa</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center justify-center gap-md">
+<button class="text-primary hover:text-primary-container"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-error hover:text-error-container"><span class="material-symbols-outlined">lock</span></button>
+<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">password</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full bg-primary-fixed-dim flex items-center justify-center font-bold text-primary text-xs">PD</div>
+<span class="font-body-md text-body-md font-semibold">Phạm Minh Đức</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<p class="font-body-sm text-body-sm text-on-surface">duc.pm</p>
+<p class="font-label-md text-label-md text-secondary">duc.pham@hospital.vn</p>
+</td>
+<td class="px-lg py-md font-body-sm">Kỹ thuật viên</td>
+<td class="px-lg py-md font-body-sm">Khoa Chẩn đoán hình ảnh</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-sm">
+<span class="font-data-tabular text-secondary">091****999</span>
+<span class="material-symbols-outlined text-[16px] cursor-pointer text-primary">visibility</span>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-sm py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant text-[11px] font-bold uppercase tracking-wider">Đang hoạt động</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center justify-center gap-md">
+<button class="text-primary hover:text-primary-container"><span class="material-symbols-outlined">edit</span></button>
+<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">lock_open</span></button>
+<button class="text-secondary hover:text-on-surface"><span class="material-symbols-outlined">password</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-lg bg-surface-container-low flex items-center justify-between">
+<p class="font-label-md text-label-md text-secondary">Hiển thị 1-10 trên 245 tài khoản</p>
+<div class="flex items-center gap-xs">
+<button class="p-2 hover:bg-surface-variant rounded-lg"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-8 h-8 bg-primary text-white rounded-lg font-label-bold">1</button>
+<button class="w-8 h-8 hover:bg-surface-variant rounded-lg font-label-bold">2</button>
+<button class="w-8 h-8 hover:bg-surface-variant rounded-lg font-label-bold">3</button>
+<button class="p-2 hover:bg-surface-variant rounded-lg"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Overlay (Thêm/Sửa tài khoản) -->
+<div class="fixed inset-0 z-[100] bg-on-surface/40 backdrop-blur-sm flex items-center justify-center px-md overflow-y-auto">
+<div class="bg-surface-container-lowest w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden my-lg">
+<div class="bg-primary-container px-xl py-lg flex items-center justify-between text-white">
+<div>
+<h3 class="font-headline-sm text-headline-sm">Thêm tài khoản mới</h3>
+<p class="font-label-md text-label-md opacity-80">Điền thông tin chi tiết cho nhân viên mới</p>
+</div>
+<button class="hover:bg-white/10 rounded-full p-2 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="p-xl grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Full Name -->
+<div class="flex flex-col gap-xs col-span-2 md:col-span-1">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Họ và tên <span class="text-error">*</span></label>
+<input class="border border-outline-variant rounded-lg px-md py-sm text-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all" placeholder="VD: Nguyễn Văn A" type="text"/>
+</div>
+<!-- Username -->
+<div class="flex flex-col gap-xs col-span-2 md:col-span-1">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Tên đăng nhập <span class="text-error">*</span></label>
+<input class="border border-outline-variant rounded-lg px-md py-sm text-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all" placeholder="VD: an.nv" type="text"/>
+</div>
+<!-- Email -->
+<div class="flex flex-col gap-xs col-span-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Email công vụ <span class="text-error">*</span></label>
+<input class="border border-outline-variant rounded-lg px-md py-sm text-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all" placeholder="email@hospital.vn" type="email"/>
+</div>
+<!-- Password -->
+<div class="flex flex-col gap-xs col-span-2 md:col-span-1">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Mật khẩu <span class="text-error">*</span></label>
+<div class="relative">
+<input class="w-full border border-outline-variant rounded-lg px-md py-sm text-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all" placeholder="••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline cursor-pointer">visibility</span>
+</div>
+</div>
+<!-- Role -->
+<div class="flex flex-col gap-xs col-span-2 md:col-span-1">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Vai trò hệ thống <span class="text-error">*</span></label>
+<select class="border border-outline-variant rounded-lg px-md py-sm text-body-md bg-white focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none appearance-none transition-all">
+<option value="">Chọn vai trò</option>
+<option>Bác sĩ</option>
+<option>Điều dưỡng</option>
+<option>Kỹ thuật viên</option>
+<option>Tiếp đón</option>
+</select>
+</div>
+<!-- Department -->
+<div class="flex flex-col gap-xs col-span-2">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Khoa / Phòng ban công tác <span class="text-error">*</span></label>
+<select class="border border-outline-variant rounded-lg px-md py-sm text-body-md bg-white focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none appearance-none transition-all">
+<option value="">Chọn khoa phòng</option>
+<option>Khoa Nội</option>
+<option>Khoa Ngoại</option>
+<option>Khoa Sản</option>
+<option>Khoa Nhi</option>
+<option>Khoa Dược</option>
+</select>
+</div>
+<!-- ID/CCCD (Masked in View, Open in Form) -->
+<div class="flex flex-col gap-xs col-span-2 md:col-span-1">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Số CCCD</label>
+<input class="border border-outline-variant rounded-lg px-md py-sm text-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all" placeholder="12 chữ số" type="text"/>
+</div>
+<!-- Phone -->
+<div class="flex flex-col gap-xs col-span-2 md:col-span-1">
+<label class="font-label-bold text-label-bold text-on-surface-variant">Số điện thoại</label>
+<input class="border border-outline-variant rounded-lg px-md py-sm text-body-md focus:border-primary focus:ring-2 focus:ring-primary-fixed outline-none transition-all" placeholder="0xxx xxx xxx" type="text"/>
+</div>
+<div class="col-span-2 flex items-center justify-end gap-md pt-lg border-t border-outline-variant mt-md">
+<button class="px-lg py-sm rounded-lg font-label-bold text-primary border border-primary hover:bg-primary/5 transition-colors" type="button">Hủy bỏ</button>
+<button class="px-xl py-sm rounded-lg font-label-bold text-white bg-primary shadow-md hover:opacity-90 transition-opacity" type="submit">Lưu thông tin</button>
+</div>
+</form>
+</div>
+</div>
+</body></html>
