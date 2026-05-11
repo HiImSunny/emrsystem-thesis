@@ -1,0 +1,101 @@
+namespace EMRSystem.Core.DTOs;
+
+public class CreateMedicalRecordDto
+{
+    public int PatientId { get; set; }
+    public int DoctorId { get; set; }
+    public string ChiefComplaint { get; set; } = string.Empty;
+    public List<int>? SymptomIds { get; set; }
+}
+
+public class MedicalRecordDto
+{
+    public int RecordId { get; set; }
+    public string RecordCode { get; set; } = string.Empty;
+    public int PatientId { get; set; }
+    public string PatientName { get; set; } = string.Empty;
+    public int DoctorId { get; set; }
+    public string DoctorName { get; set; } = string.Empty;
+    public DateTime VisitDate { get; set; }
+    public string ChiefComplaint { get; set; } = string.Empty;
+    public VitalSignsDto? VitalSigns { get; set; }
+    public string? ClinicalNotes { get; set; }
+    public int? DiseaseId { get; set; }
+    public string? DiseaseName { get; set; }
+    public string? DiagnosisText { get; set; }
+    public string? TreatmentPlan { get; set; }
+    public string StatusCode { get; set; } = string.Empty;
+    public string StatusName { get; set; } = string.Empty;
+    public List<SymptomDto> Symptoms { get; set; } = new();
+    public AISuggestionDto? AISuggestion { get; set; }
+    public DateTime CreatedAt { get; set; }
+}
+
+public class VitalSignsDto
+{
+    public decimal? Temperature { get; set; }
+    public string? BloodPressure { get; set; }
+    public int? HeartRate { get; set; }
+    public int? RespiratoryRate { get; set; }
+    public decimal? Weight { get; set; }
+    public decimal? Height { get; set; }
+    public int? SpO2 { get; set; }
+}
+
+public class UpdateVitalSignsDto
+{
+    public VitalSignsDto VitalSigns { get; set; } = new();
+}
+
+public class UpdateDiagnosisDto
+{
+    public int? DiseaseId { get; set; }
+    public string? DiagnosisText { get; set; }
+    public string? TreatmentPlan { get; set; }
+    public string? ClinicalNotes { get; set; }
+}
+
+public class SymptomDto
+{
+    public int SymptomId { get; set; }
+    public string SymptomName { get; set; } = string.Empty;
+    public string? Note { get; set; }
+}
+
+public class AISuggestionDto
+{
+    public int SuggestionId { get; set; }
+    public string SuggestedDiagnosis { get; set; } = string.Empty;
+    public string ModelVersion { get; set; } = string.Empty;
+    public DateTime CreatedAt { get; set; }
+    public AIFeedbackDto? Feedback { get; set; }
+}
+
+public class AIFeedbackDto
+{
+    public int FeedbackId { get; set; }
+    public bool? IsAccepted { get; set; }
+    public int? ActualDiseaseId { get; set; }
+    public string? Comment { get; set; }
+    public DateTime FeedbackAt { get; set; }
+}
+
+public class AIPredictRequestDto
+{
+    public List<int> SymptomIds { get; set; } = new();
+    public int Age { get; set; }
+    public string Gender { get; set; } = string.Empty;
+}
+
+public class AIPredictResponseDto
+{
+    public string SuggestedDiagnosis { get; set; } = string.Empty;
+    public string ModelVersion { get; set; } = string.Empty;
+}
+
+public class AIFeedbackRequestDto
+{
+    public bool IsAccepted { get; set; }
+    public int? ActualDiseaseId { get; set; }
+    public string? Comment { get; set; }
+}

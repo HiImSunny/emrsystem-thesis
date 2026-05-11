@@ -46,4 +46,5 @@ public class Doctor
     public virtual User User { get; set; } = null!;
     public virtual Department Department { get; set; } = null!;
     public virtual ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();
+    public virtual ICollection<MedicalRecord> MedicalRecords { get; set; } = new List<MedicalRecord>();
 }

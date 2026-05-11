@@ -24,6 +24,20 @@ public class ApplicationDbContext : DbContext
     public DbSet<AppointmentStatus> AppointmentStatuses { get; set; }
     public DbSet<Appointment> Appointments { get; set; }
 
+    // Medical Records & AI
+    public DbSet<MedicalRecordStatus> MedicalRecordStatuses { get; set; }
+    public DbSet<Symptom> Symptoms { get; set; }
+    public DbSet<Disease> Diseases { get; set; }
+    public DbSet<MedicalRecord> MedicalRecords { get; set; }
+    public DbSet<RecordSymptom> RecordSymptoms { get; set; }
+    public DbSet<AISuggestion> AISuggestions { get; set; }
+    public DbSet<AIFeedback> AIFeedbacks { get; set; }
+
+    // Prescriptions
+    public DbSet<Medicine> Medicines { get; set; }
+    public DbSet<Prescription> Prescriptions { get; set; }
+    public DbSet<PrescriptionDetail> PrescriptionDetails { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -130,6 +144,143 @@ public class ApplicationDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
+        // MedicalRecordStatus
+        modelBuilder.Entity<MedicalRecordStatus>(entity =>
+        {
+            entity.HasIndex(e => e.StatusCode).IsUnique();
+        });
+
+        // Symptom
+        modelBuilder.Entity<Symptom>(entity =>
+        {
+            entity.HasIndex(e => e.SymptomName).IsUnique();
+            entity.HasIndex(e => e.SymptomCode).IsUnique();
+        });
+
+        // Disease
+        modelBuilder.Entity<Disease>(entity =>
+        {
+            entity.HasIndex(e => e.Icd10Code).IsUnique();
+        });
+
+        // MedicalRecord
+        modelBuilder.Entity<MedicalRecord>(entity =>
+        {
+            entity.HasIndex(e => e.RecordCode).IsUnique();
+
+            entity.HasOne(e => e.Patient)
+                .WithMany(p => p.MedicalRecords)
+                .HasForeignKey(e => e.PatientId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.Doctor)
+                .WithMany(d => d.MedicalRecords)
+                .HasForeignKey(e => e.DoctorId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.User)
+                .WithMany()
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.Disease)
+                .WithMany(d => d.MedicalRecords)
+                .HasForeignKey(e => e.DiseaseId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.Status)
+                .WithMany(s => s.MedicalRecords)
+                .HasForeignKey(e => e.StatusId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // RecordSymptom
+        modelBuilder.Entity<RecordSymptom>(entity =>
+        {
+            entity.HasIndex(e => new { e.RecordId, e.SymptomId }).IsUnique();
+
+            entity.HasOne(e => e.MedicalRecord)
+                .WithMany(m => m.RecordSymptoms)
+                .HasForeignKey(e => e.RecordId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(e => e.Symptom)
+                .WithMany(s => s.RecordSymptoms)
+                .HasForeignKey(e => e.SymptomId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // AISuggestion
+        modelBuilder.Entity<AISuggestion>(entity =>
+        {
+            entity.HasIndex(e => e.RecordId).IsUnique();
+
+            entity.HasOne(e => e.MedicalRecord)
+                .WithOne(m => m.AISuggestion)
+                .HasForeignKey<AISuggestion>(e => e.RecordId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // AIFeedback
+        modelBuilder.Entity<AIFeedback>(entity =>
+        {
+            entity.HasIndex(e => e.SuggestionId).IsUnique();
+
+            entity.HasOne(e => e.AISuggestion)
+                .WithOne(s => s.AIFeedback)
+                .HasForeignKey<AIFeedback>(e => e.SuggestionId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(e => e.Doctor)
+                .WithMany()
+                .HasForeignKey(e => e.DoctorId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.ActualDisease)
+                .WithMany(d => d.AIFeedbacks)
+                .HasForeignKey(e => e.ActualDiseaseId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // Medicine
+        modelBuilder.Entity<Medicine>(entity =>
+        {
+            entity.HasIndex(e => e.MedicineCode).IsUnique();
+        });
+
+        // Prescription
+        modelBuilder.Entity<Prescription>(entity =>
+        {
+            entity.HasIndex(e => e.PrescriptionCode).IsUnique();
+            entity.HasIndex(e => e.RecordId).IsUnique();
+
+            entity.HasOne(e => e.MedicalRecord)
+                .WithOne(m => m.Prescription)
+                .HasForeignKey<Prescription>(e => e.RecordId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(e => e.Doctor)
+                .WithMany()
+                .HasForeignKey(e => e.DoctorId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // PrescriptionDetail
+        modelBuilder.Entity<PrescriptionDetail>(entity =>
+        {
+            entity.HasIndex(e => new { e.PrescriptionId, e.MedicineId }).IsUnique();
+
+            entity.HasOne(e => e.Prescription)
+                .WithMany(p => p.PrescriptionDetails)
+                .HasForeignKey(e => e.PrescriptionId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(e => e.Medicine)
+                .WithMany(m => m.PrescriptionDetails)
+                .HasForeignKey(e => e.MedicineId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
         // Seed data
         SeedData(modelBuilder);
     }
@@ -187,6 +338,14 @@ public class ApplicationDbContext : DbContext
             new AppointmentStatus { StatusId = 3, StatusCode = "COMPLETED", StatusName = "Hoàn thành", Description = "Đã khám xong", ColorCode = "#008000", CreatedAt = DateTime.UtcNow },
             new AppointmentStatus { StatusId = 4, StatusCode = "CANCELLED", StatusName = "Đã hủy", Description = "Lịch hẹn bị hủy", ColorCode = "#FF0000", CreatedAt = DateTime.UtcNow },
             new AppointmentStatus { StatusId = 5, StatusCode = "NO_SHOW", StatusName = "Không đến", Description = "Bệnh nhân không đến khám", ColorCode = "#808080", CreatedAt = DateTime.UtcNow }
+        );
+
+        // Seed MedicalRecordStatuses
+        modelBuilder.Entity<MedicalRecordStatus>().HasData(
+            new MedicalRecordStatus { StatusId = 1, StatusCode = "DRAFT", StatusName = "Nháp", SortOrder = 1 },
+            new MedicalRecordStatus { StatusId = 2, StatusCode = "IN_PROGRESS", StatusName = "Đang khám", SortOrder = 2 },
+            new MedicalRecordStatus { StatusId = 3, StatusCode = "COMPLETED", StatusName = "Hoàn thành", SortOrder = 3 },
+            new MedicalRecordStatus { StatusId = 4, StatusCode = "ARCHIVED", StatusName = "Lưu trữ", SortOrder = 4 }
         );
     }
 }
