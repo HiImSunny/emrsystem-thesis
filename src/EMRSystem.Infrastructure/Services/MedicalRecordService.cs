@@ -1,19 +1,25 @@
 using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using EMRSystem.Core.DTOs;
 using EMRSystem.Core.Interfaces;
 using EMRSystem.Infrastructure.Data;
 using EMRSystem.Infrastructure.Entities;
+using System.Net.Http.Json;
 
 namespace EMRSystem.Infrastructure.Services;
 
 public class MedicalRecordService : IMedicalRecordService
 {
     private readonly ApplicationDbContext _context;
+    private readonly IHttpClientFactory _httpClientFactory;
+    private readonly string _aiServiceUrl;
 
-    public MedicalRecordService(ApplicationDbContext context)
+    public MedicalRecordService(ApplicationDbContext context, IHttpClientFactory httpClientFactory, IConfiguration configuration)
     {
         _context = context;
+        _httpClientFactory = httpClientFactory;
+        _aiServiceUrl = configuration["AIService:BaseUrl"] ?? "http://localhost:5000";
     }
 
     public async Task<MedicalRecordDto?> CreateAsync(CreateMedicalRecordDto dto, int userId)
@@ -157,15 +163,71 @@ public class MedicalRecordService : IMedicalRecordService
         var record = await _context.MedicalRecords.FindAsync(recordId);
         if (record == null) return null;
 
-        // TODO: Call Flask AI service
-        // For now, mock response
-        var mockDiagnosis = "AI prediction: Based on symptoms, possible diagnosis pending ML model integration";
+        try
+        {
+            // Call Flask AI service
+            var httpClient = _httpClientFactory.CreateClient();
+            httpClient.Timeout = TimeSpan.FromSeconds(30);
+
+            var requestBody = new
+            {
+                symptom_ids = dto.SymptomIds,
+                age = dto.Age,
+                gender = dto.Gender
+            };
+
+            var response = await httpClient.PostAsJsonAsync(
+                $"{_aiServiceUrl}/api/predict",
+                requestBody
+            );
+
+            if (!response.IsSuccessStatusCode)
+            {
+                // Fallback to mock if AI service fails
+                return await CreateMockSuggestion(recordId);
+            }
+
+            var result = await response.Content.ReadFromJsonAsync<FlaskPredictionResponse>();
+            if (result?.Success != true || result.Data == null)
+            {
+                return await CreateMockSuggestion(recordId);
+            }
+
+            var suggestion = new AISuggestion
+            {
+                RecordId = recordId,
+                SuggestedDiagnosis = result.Data.SuggestedDiagnosis,
+                ModelVersion = result.Data.ModelVersion,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            _context.AISuggestions.Add(suggestion);
+            await _context.SaveChangesAsync();
+
+            return new AISuggestionDto
+            {
+                SuggestionId = suggestion.SuggestionId,
+                SuggestedDiagnosis = suggestion.SuggestedDiagnosis,
+                ModelVersion = suggestion.ModelVersion,
+                CreatedAt = suggestion.CreatedAt
+            };
+        }
+        catch (Exception)
+        {
+            // Fallback to mock on error
+            return await CreateMockSuggestion(recordId);
+        }
+    }
+
+    private async Task<AISuggestionDto> CreateMockSuggestion(int recordId)
+    {
+        var mockDiagnosis = "AI prediction: Service unavailable - mock response";
 
         var suggestion = new AISuggestion
         {
             RecordId = recordId,
             SuggestedDiagnosis = mockDiagnosis,
-            ModelVersion = "v1.0.0-mock",
+            ModelVersion = "v1.0.0-fallback",
             CreatedAt = DateTime.UtcNow
         };
 
@@ -222,3 +284,21 @@ public class MedicalRecordService : IMedicalRecordService
         return $"{prefix}{(lastNumber + 1):D4}";
     }
 }
+
+// Flask API response models
+internal class FlaskPredictionResponse
+{
+    public bool Success { get; set; }
+    public FlaskPredictionData? Data { get; set; }
+}
+
+internal class FlaskPredictionData
+{
+    public string SuggestedDiagnosis { get; set; } = string.Empty;
+    public int DiseaseId { get; set; }
+    public string DiseaseName { get; set; } = string.Empty;
+    public string Icd10Code { get; set; } = string.Empty;
+    public double Confidence { get; set; }
+    public string ModelVersion { get; set; } = string.Empty;
+}
+
