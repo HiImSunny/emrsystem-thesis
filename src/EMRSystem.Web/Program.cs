@@ -54,6 +54,7 @@ builder.Services.AddAuthorization();
 // Add services
 builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IEncryptionService, EncryptionService>();
 
 // Add controllers
 builder.Services.AddControllers();
