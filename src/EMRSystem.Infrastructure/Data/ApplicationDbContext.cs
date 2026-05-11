@@ -94,8 +94,8 @@ public class ApplicationDbContext : DbContext
         );
 
         // Seed default Admin user (password: Password123)
-        // BCrypt hash for "Password123"
-        string adminPasswordHash = "$2a$11$8Z3qJ5K9X7Y6W5V4U3T2R.eH0Z1Q2W3E4R5T6Y7U8I9O0P1A2S3D4F";
+        // BCrypt hash for "Password123" with work factor 11
+        string adminPasswordHash = "$2a$11$nYjBDgieGW0kDmCo9meoEux6Cx7YYs4qbQ/aQM5VzblhrQrti19v.";
 
         modelBuilder.Entity<User>().HasData(
             new User
