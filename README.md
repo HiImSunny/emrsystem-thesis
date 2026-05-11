@@ -12,10 +12,12 @@ Hệ thống quản lý bệnh án điện tử (Electronic Medical Records) v�
 - **Password Hashing:** BCrypt.Net
 - **API Documentation:** Swagger/OpenAPI
 
-### AI Service (Dự kiến - Phase 4)
-- **Language:** Python 3.8+
-- **Framework:** Flask
-- **ML Libraries:** Scikit-learn, Pandas, NumPy
+### AI Service (Phase 4) ✅
+- **Language:** Python 3.14
+- **Framework:** Flask 3.0
+- **ML Libraries:** Scikit-learn 1.8, Pandas, NumPy
+- **Models:** Random Forest, SVM, Logistic Regression
+- **Ensemble:** Majority voting
 
 ### Frontend (Dự kiến - Phase 3+)
 - HTML5, CSS3, JavaScript
@@ -33,7 +35,8 @@ EMRSystem/
 ├── src/
 │   ├── EMRSystem.Web/              # Presentation Layer (Controllers, Views)
 │   ├── EMRSystem.Core/             # Business Logic Layer (Services, DTOs, Interfaces)
-│   └── EMRSystem.Infrastructure/   # Data Access Layer (EF Core, Entities, Repositories)
+│   ├── EMRSystem.Infrastructure/   # Data Access Layer (EF Core, Entities, Repositories)
+│   └── EMRSystem.AI/               # AI Service (Flask, ML models)
 ├── tests/
 │   └── EMRSystem.Tests.Unit/       # Unit Tests
 └── docs/                           # Tài liệu tham khảo
@@ -56,12 +59,60 @@ EMRSystem/
 - [x] Seed data: 3 roles, 6 log actions, 1 admin user
 - [x] Audit logging (SystemLogs)
 
+### Phase 3: Module Bệnh nhân & Lịch hẹn ✅
+- [x] Mã hóa dữ liệu nhạy cảm (AES-256): CCCD, SĐT
+- [x] CRUD API bệnh nhân với encryption
+- [x] Quản lý khoa (Departments)
+- [x] Quản lý bác sĩ (Doctors)
+- [x] Đặt lịch hẹn (Appointments)
+- [x] 5 trạng thái lịch hẹn: Pending, Confirmed, Completed, Cancelled, No Show
+
+### Phase 4: AI Service & Module Khám bệnh ✅
+- [x] Flask AI microservice (Python)
+- [x] 3 ML models: Random Forest, SVM, Logistic Regression
+- [x] Ensemble voting cho dự đoán cuối
+- [x] API Endpoints:
+  - `POST /api/medical-records` - Tạo hồ sơ khám
+  - `GET /api/medical-records/{id}` - Chi tiết hồ sơ
+  - `PATCH /api/medical-records/{id}/vital-signs` - Cập nhật sinh hiệu
+  - `PATCH /api/medical-records/{id}/diagnosis` - Cập nhật chẩn đoán
+  - `POST /api/medical-records/{id}/ai-predict` - Gợi ý AI
+  - `POST /api/medical-records/{id}/ai-feedback` - Phản hồi từ bác sĩ
+- [x] 10 entities: MedicalRecord, Symptom, Disease, AISuggestion, AIFeedback, Medicine, Prescription, etc.
+- [x] Integration ASP.NET ↔ Flask qua HTTP
+
 ## Cài đặt
 
 ### Yêu cầu
 - .NET 8.0 SDK
 - SQL Server 2019+
+- Python 3.14+ (cho AI service)
 - Git
+
+### Quick Start (Windows)
+
+**Cách nhanh nhất:**
+```bash
+# 1. Clone repo
+git clone https://github.com/HiImSunny/emrsystem-thesis.git
+cd emrsystem-thesis
+
+# 2. Tạo database
+dotnet ef database update --project src/EMRSystem.Infrastructure --startup-project src/EMRSystem.Web
+
+# 3. Setup Python venv (chỉ lần đầu)
+cd src/EMRSystem.AI
+python -m venv venv
+venv\Scripts\pip install -r requirements.txt
+cd ../..
+
+# 4. Chạy tất cả
+start.bat
+```
+
+Double-click `start.bat` → mở 2 terminal:
+- Flask AI: http://localhost:5000
+- ASP.NET: http://localhost:5173/swagger
 
 ### Bước 1: Clone repository
 ```bash
@@ -91,15 +142,50 @@ export JWT_SECRET_KEY="your-secret-key-at-least-32-characters-long-for-security"
 dotnet ef database update --project src/EMRSystem.Infrastructure --startup-project src/EMRSystem.Web
 ```
 
-### Bước 4: Chạy ứng dụng
+### Bước 4: Setup Python AI Service
 
 ```bash
+cd src/EMRSystem.AI
+python -m venv venv
+
+# Windows
+venv\Scripts\pip install -r requirements.txt
+
+# Linux/Mac
+source venv/bin/activate
+pip install -r requirements.txt
+cd ../..
+```
+
+### Bước 5: Chạy ứng dụng
+
+**Option 1: Startup script (khuyến nghị)**
+```bash
+# Windows
+start.bat
+
+# Linux/Mac
+chmod +x start.sh
+./start.sh
+```
+
+**Option 2: Manual**
+```bash
+# Terminal 1: Flask AI
+cd src/EMRSystem.AI
+venv\Scripts\python app.py  # Windows
+# source venv/bin/activate && python app.py  # Linux/Mac
+
+# Terminal 2: ASP.NET
 dotnet run --project src/EMRSystem.Web
 ```
 
 Truy cập:
-- API: `https://localhost:5001`
-- Swagger UI: `https://localhost:5001/swagger`
+- **Flask AI:** http://localhost:5000
+  - Health check: GET /health
+  - Predict: POST /api/predict
+- **ASP.NET API:** http://localhost:5173
+- **Swagger UI:** http://localhost:5173/swagger
 
 ## Tài khoản mặc định
 
@@ -183,9 +269,9 @@ Làm mới access token.
 
 - [x] **Phase 1:** Thiết lập hạ tầng
 - [x] **Phase 2:** Xác thực & phân quyền
-- [ ] **Phase 3:** Module bệnh nhân & lịch hẹn
-- [ ] **Phase 4:** AI Service & module khám bệnh
-- [ ] **Phase 5:** Kê đơn, báo cáo, audit logs
+- [x] **Phase 3:** Module bệnh nhân & lịch hẹn
+- [x] **Phase 4:** AI Service & module khám bệnh
+- [ ] **Phase 5:** Kê đơn, báo cáo, audit logs, UI
 
 ## Bảo mật
 
