@@ -17,6 +17,13 @@ public class ApplicationDbContext : DbContext
     public DbSet<LogAction> LogActions { get; set; }
     public DbSet<SystemLog> SystemLogs { get; set; }
 
+    // Clinical
+    public DbSet<Department> Departments { get; set; }
+    public DbSet<Doctor> Doctors { get; set; }
+    public DbSet<Patient> Patients { get; set; }
+    public DbSet<AppointmentStatus> AppointmentStatuses { get; set; }
+    public DbSet<Appointment> Appointments { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -70,6 +77,59 @@ public class ApplicationDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
+        // Department
+        modelBuilder.Entity<Department>(entity =>
+        {
+            entity.HasIndex(e => e.DepartmentName).IsUnique();
+        });
+
+        // Doctor
+        modelBuilder.Entity<Doctor>(entity =>
+        {
+            entity.HasIndex(e => e.LicenseNumber).IsUnique();
+
+            entity.HasOne(e => e.User)
+                .WithMany()
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.Department)
+                .WithMany(d => d.Doctors)
+                .HasForeignKey(e => e.DepartmentId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // Patient
+        modelBuilder.Entity<Patient>(entity =>
+        {
+            entity.HasIndex(e => e.IdCard).IsUnique();
+        });
+
+        // AppointmentStatus
+        modelBuilder.Entity<AppointmentStatus>(entity =>
+        {
+            entity.HasIndex(e => e.StatusCode).IsUnique();
+        });
+
+        // Appointment
+        modelBuilder.Entity<Appointment>(entity =>
+        {
+            entity.HasOne(e => e.Patient)
+                .WithMany(p => p.Appointments)
+                .HasForeignKey(e => e.PatientId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.Doctor)
+                .WithMany(d => d.Appointments)
+                .HasForeignKey(e => e.DoctorId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(e => e.Status)
+                .WithMany(s => s.Appointments)
+                .HasForeignKey(e => e.StatusId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
         // Seed data
         SeedData(modelBuilder);
     }
@@ -109,6 +169,24 @@ public class ApplicationDbContext : DbContext
                 IsActive = true,
                 CreatedAt = DateTime.UtcNow
             }
+        );
+
+        // Seed Departments
+        modelBuilder.Entity<Department>().HasData(
+            new Department { DepartmentId = 1, DepartmentName = "Khoa Nội", Description = "Khoa Nội tổng hợp", Phone = "0283123456", Location = "Tầng 2", IsActive = true, CreatedAt = DateTime.UtcNow },
+            new Department { DepartmentId = 2, DepartmentName = "Khoa Ngoại", Description = "Khoa Ngoại tổng hợp", Phone = "0283123457", Location = "Tầng 3", IsActive = true, CreatedAt = DateTime.UtcNow },
+            new Department { DepartmentId = 3, DepartmentName = "Khoa Nhi", Description = "Khoa Nhi - Sơ sinh", Phone = "0283123458", Location = "Tầng 4", IsActive = true, CreatedAt = DateTime.UtcNow },
+            new Department { DepartmentId = 4, DepartmentName = "Khoa Tim mạch", Description = "Khoa Tim mạch can thiệp", Phone = "0283123459", Location = "Tầng 5", IsActive = true, CreatedAt = DateTime.UtcNow },
+            new Department { DepartmentId = 5, DepartmentName = "Khoa Thần kinh", Description = "Khoa Thần kinh - Tâm thần", Phone = "0283123460", Location = "Tầng 6", IsActive = true, CreatedAt = DateTime.UtcNow }
+        );
+
+        // Seed AppointmentStatuses
+        modelBuilder.Entity<AppointmentStatus>().HasData(
+            new AppointmentStatus { StatusId = 1, StatusCode = "PENDING", StatusName = "Chờ xác nhận", Description = "Lịch hẹn đang chờ xác nhận", ColorCode = "#FFA500", CreatedAt = DateTime.UtcNow },
+            new AppointmentStatus { StatusId = 2, StatusCode = "CONFIRMED", StatusName = "Đã xác nhận", Description = "Lịch hẹn đã được xác nhận", ColorCode = "#0000FF", CreatedAt = DateTime.UtcNow },
+            new AppointmentStatus { StatusId = 3, StatusCode = "COMPLETED", StatusName = "Hoàn thành", Description = "Đã khám xong", ColorCode = "#008000", CreatedAt = DateTime.UtcNow },
+            new AppointmentStatus { StatusId = 4, StatusCode = "CANCELLED", StatusName = "Đã hủy", Description = "Lịch hẹn bị hủy", ColorCode = "#FF0000", CreatedAt = DateTime.UtcNow },
+            new AppointmentStatus { StatusId = 5, StatusCode = "NO_SHOW", StatusName = "Không đến", Description = "Bệnh nhân không đến khám", ColorCode = "#808080", CreatedAt = DateTime.UtcNow }
         );
     }
 }
