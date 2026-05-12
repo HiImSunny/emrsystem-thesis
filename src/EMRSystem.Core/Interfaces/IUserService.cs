@@ -9,5 +9,6 @@ public interface IUserService
     Task<UserDto> CreateUserAsync(CreateUserDto dto);
     Task<UserDto?> UpdateUserAsync(int userId, UpdateUserDto dto);
     Task<bool> ResetPasswordAsync(int userId, string newPassword);
+    Task<bool> ChangePasswordAsync(int userId, string currentPassword, string newPassword);
     Task<bool> UpdateUserStatusAsync(int userId, bool isActive);
 }

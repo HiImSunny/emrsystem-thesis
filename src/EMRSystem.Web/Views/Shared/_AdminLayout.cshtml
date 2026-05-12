@@ -212,12 +212,12 @@
                     <form id="profilePasswordForm">
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
                             <div class="emr-form-group">
-                                <label class="emr-form-label">Mật khẩu mới</label>
-                                <input type="password" class="emr-form-input" id="profileNewPassword" minlength="6">
+                                <label class="emr-form-label">Mật khẩu hiện tại</label>
+                                <input type="password" class="emr-form-input" id="profileCurrentPassword" minlength="6">
                             </div>
                             <div class="emr-form-group">
-                                <label class="emr-form-label">Xác nhận mật khẩu</label>
-                                <input type="password" class="emr-form-input" id="profileConfirmPassword" minlength="6">
+                                <label class="emr-form-label">Mật khẩu mới</label>
+                                <input type="password" class="emr-form-input" id="profileNewPassword" minlength="6">
                             </div>
                         </div>
                     </form>
@@ -338,8 +338,8 @@
             document.getElementById('profileRole').value = currentUserProfile?.roleName || '';
             document.getElementById('profileFullName').value = currentUserProfile?.fullName || '';
             document.getElementById('profileEmail').value = currentUserProfile?.email || '';
+            document.getElementById('profileCurrentPassword').value = '';
             document.getElementById('profileNewPassword').value = '';
-            document.getElementById('profileConfirmPassword').value = '';
             document.getElementById('profileModal').classList.remove('hidden');
         }
 
@@ -350,8 +350,8 @@
         async function saveProfile() {
             const fullName = document.getElementById('profileFullName').value.trim();
             const email = document.getElementById('profileEmail').value.trim();
+            const currentPassword = document.getElementById('profileCurrentPassword').value;
             const newPassword = document.getElementById('profileNewPassword').value;
-            const confirmPassword = document.getElementById('profileConfirmPassword').value;
             const saveBtn = document.getElementById('profileSaveBtn');
 
             if (!fullName || !email) {
@@ -359,14 +359,17 @@
                 return;
             }
 
-            if (newPassword || confirmPassword) {
+            if (currentPassword || newPassword) {
+                if (!currentPassword) {
+                    Toast.error('Vui lòng nhập mật khẩu hiện tại');
+                    return;
+                }
                 if (newPassword.length < 6) {
                     Toast.error('Mật khẩu mới tối thiểu 6 ký tự');
                     return;
                 }
-
-                if (newPassword !== confirmPassword) {
-                    Toast.error('Xác nhận mật khẩu không khớp');
+                if (currentPassword === newPassword) {
+                    Toast.error('Mật khẩu mới phải khác mật khẩu hiện tại');
                     return;
                 }
             }
@@ -380,9 +383,7 @@
                 });
 
                 if (newPassword) {
-                    await API.patch('/users/me/password', {
-                        newPassword
-                    });
+                    await API.patch('/users/me/password', { currentPassword, newPassword });
                 }
 
                 currentUserProfile = profileResponse.data;

@@ -271,8 +271,20 @@ public class UsersController : ControllerBase
     }
 
     [HttpPatch("me/password")]
-    public async Task<IActionResult> ResetCurrentUserPassword([FromBody] ResetPasswordDto dto)
+    public async Task<IActionResult> ResetCurrentUserPassword([FromBody] ChangePasswordDto dto)
     {
+        if (string.IsNullOrWhiteSpace(dto.CurrentPassword))
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "INVALID_REQUEST",
+                    Details = "Current password is required"
+                }
+            });
+        }
+
         if (string.IsNullOrWhiteSpace(dto.NewPassword))
         {
             return BadRequest(new ApiErrorResponse
@@ -298,15 +310,29 @@ public class UsersController : ControllerBase
             });
         }
 
-        var success = await _userService.ResetPasswordAsync(userId.Value, dto.NewPassword);
-        if (!success)
+        try
         {
-            return NotFound(new ApiErrorResponse
+            var success = await _userService.ChangePasswordAsync(userId.Value, dto.CurrentPassword, dto.NewPassword);
+            if (!success)
+            {
+                return NotFound(new ApiErrorResponse
+                {
+                    Error = new ErrorDetail
+                    {
+                        Code = "USER_NOT_FOUND",
+                        Details = $"User with ID {userId.Value} not found"
+                    }
+                });
+            }
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new ApiErrorResponse
             {
                 Error = new ErrorDetail
                 {
-                    Code = "USER_NOT_FOUND",
-                    Details = $"User with ID {userId.Value} not found"
+                    Code = "PASSWORD_UPDATE_FAILED",
+                    Details = ex.Message
                 }
             });
         }
