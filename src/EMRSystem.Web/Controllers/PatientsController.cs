@@ -78,7 +78,7 @@ public class PatientsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin,Receptionist")]
+    [Authorize(Roles = "Admin,Doctor,Receptionist")]
     public async Task<IActionResult> CreatePatient([FromBody] CreatePatientDto dto)
     {
         try
@@ -109,7 +109,7 @@ public class PatientsController : ControllerBase
     }
 
     [HttpPatch("{id}")]
-    [Authorize(Roles = "Admin,Receptionist")]
+    [Authorize(Roles = "Admin,Doctor,Receptionist")]
     public async Task<IActionResult> UpdatePatient(int id, [FromBody] UpdatePatientDto dto)
     {
         var patient = await _patientService.UpdatePatientAsync(id, dto);

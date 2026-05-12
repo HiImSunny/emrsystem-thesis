@@ -5,7 +5,10 @@ public class CreateMedicalRecordDto
     public int PatientId { get; set; }
     public int DoctorId { get; set; }
     public string ChiefComplaint { get; set; } = string.Empty;
+    public VitalSignsDto? VitalSigns { get; set; }
+    public string? ClinicalNotes { get; set; }
     public List<int>? SymptomIds { get; set; }
+    public List<string>? CustomSymptoms { get; set; }
 }
 
 public class MedicalRecordDto
@@ -14,6 +17,8 @@ public class MedicalRecordDto
     public string RecordCode { get; set; } = string.Empty;
     public int PatientId { get; set; }
     public string PatientName { get; set; } = string.Empty;
+    public DateTime PatientDateOfBirth { get; set; }
+    public string PatientGender { get; set; } = string.Empty;
     public int DoctorId { get; set; }
     public string DoctorName { get; set; } = string.Empty;
     public DateTime VisitDate { get; set; }
@@ -22,13 +27,29 @@ public class MedicalRecordDto
     public string? ClinicalNotes { get; set; }
     public int? DiseaseId { get; set; }
     public string? DiseaseName { get; set; }
+    public string? DiseaseIcd10Code { get; set; }
     public string? DiagnosisText { get; set; }
     public string? TreatmentPlan { get; set; }
     public string StatusCode { get; set; } = string.Empty;
     public string StatusName { get; set; } = string.Empty;
     public List<SymptomDto> Symptoms { get; set; } = new();
     public AISuggestionDto? AISuggestion { get; set; }
+    public PrescriptionSummaryDto? Prescription { get; set; }
     public DateTime CreatedAt { get; set; }
+}
+
+public class MedicalRecordListDto
+{
+    public int RecordId { get; set; }
+    public string RecordCode { get; set; } = string.Empty;
+    public int PatientId { get; set; }
+    public string PatientName { get; set; } = string.Empty;
+    public string DoctorName { get; set; } = string.Empty;
+    public DateTime VisitDate { get; set; }
+    public string StatusCode { get; set; } = string.Empty;
+    public string StatusName { get; set; } = string.Empty;
+    public string ChiefComplaint { get; set; } = string.Empty;
+    public string? DiagnosisText { get; set; }
 }
 
 public class VitalSignsDto
@@ -45,6 +66,7 @@ public class VitalSignsDto
 public class UpdateVitalSignsDto
 {
     public VitalSignsDto VitalSigns { get; set; } = new();
+    public string? ClinicalNotes { get; set; }
 }
 
 public class UpdateDiagnosisDto
@@ -59,6 +81,7 @@ public class SymptomDto
 {
     public int SymptomId { get; set; }
     public string SymptomName { get; set; } = string.Empty;
+    public string? SymptomCode { get; set; }
     public string? Note { get; set; }
 }
 
@@ -66,9 +89,23 @@ public class AISuggestionDto
 {
     public int SuggestionId { get; set; }
     public string SuggestedDiagnosis { get; set; } = string.Empty;
+    public int? DiseaseId { get; set; }
+    public string? DiseaseName { get; set; }
+    public string? Icd10Code { get; set; }
+    public double? Confidence { get; set; }
     public string ModelVersion { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
+    public List<AIDiagnosisCandidateDto> Candidates { get; set; } = new();
     public AIFeedbackDto? Feedback { get; set; }
+}
+
+public class AIDiagnosisCandidateDto
+{
+    public string Source { get; set; } = string.Empty;
+    public int DiseaseId { get; set; }
+    public string DiseaseName { get; set; } = string.Empty;
+    public string Icd10Code { get; set; } = string.Empty;
+    public double Confidence { get; set; }
 }
 
 public class AIFeedbackDto
@@ -76,6 +113,7 @@ public class AIFeedbackDto
     public int FeedbackId { get; set; }
     public bool? IsAccepted { get; set; }
     public int? ActualDiseaseId { get; set; }
+    public string? ActualDiseaseName { get; set; }
     public string? Comment { get; set; }
     public DateTime FeedbackAt { get; set; }
 }
@@ -98,4 +136,17 @@ public class AIFeedbackRequestDto
     public bool IsAccepted { get; set; }
     public int? ActualDiseaseId { get; set; }
     public string? Comment { get; set; }
+}
+
+public class UpdateSymptomsDto
+{
+    public List<int> SymptomIds { get; set; } = new();
+    public List<string> CustomSymptoms { get; set; } = new();
+}
+
+public class PrescriptionSummaryDto
+{
+    public int PrescriptionId { get; set; }
+    public string PrescriptionCode { get; set; } = string.Empty;
+    public DateTime CreatedAt { get; set; }
 }

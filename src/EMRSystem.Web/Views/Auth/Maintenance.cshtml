@@ -1,0 +1,102 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maintenance - EMR System</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle at top left, rgba(37, 99, 235, 0.14), transparent 36%),
+                linear-gradient(135deg, #f8fafc, #eef2ff);
+            font-family: "Inter", sans-serif;
+            color: var(--color-text);
+        }
+
+        .maintenance-shell {
+            width: min(92vw, 680px);
+            padding: 32px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .maintenance-title {
+            margin: 0 0 12px;
+            font-size: clamp(32px, 5vw, 44px);
+            line-height: 1.05;
+        }
+
+        .maintenance-subtitle {
+            margin: 0 0 20px;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        .maintenance-status {
+            display: grid;
+            gap: 12px;
+            padding: 18px;
+            border-radius: 18px;
+            background: var(--color-surface-2);
+        }
+    </style>
+</head>
+<body>
+    <div class="maintenance-shell">
+        <div class="emr-badge emr-badge-warning" style="margin-bottom: 16px;">Maintenance Mode</div>
+        <h1 class="maintenance-title">Hệ thống đang tạm dừng để bảo trì.</h1>
+        <p class="maintenance-subtitle">
+            EMR System đang khóa truy cập tạm thời trong lúc sao lưu hoặc khôi phục dữ liệu.
+            Trang này sẽ tự kiểm tra lại trạng thái mỗi 5 giây.
+        </p>
+
+        <div class="maintenance-status">
+            <div>
+                <div class="text-muted text-sm">Lý do</div>
+                <div id="maintenanceReason" style="font-weight: 600;">Đang tải...</div>
+            </div>
+            <div>
+                <div class="text-muted text-sm">Bắt đầu</div>
+                <div id="maintenanceStartedAt">-</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/api.js" asp-append-version="true"></script>
+    <script>
+        async function loadMaintenanceStatus() {
+            try {
+                const response = await fetch('/api/system/maintenance-status');
+                const payload = await response.json();
+                const status = payload.data;
+
+                document.getElementById('maintenanceReason').textContent = status.reason || 'System maintenance in progress.';
+                document.getElementById('maintenanceStartedAt').textContent = status.startedAt
+                    ? formatDate(status.startedAt)
+                    : '-';
+
+                if (!status.isEnabled) {
+                    window.location.href = localStorage.getItem('accessToken') ? '/dashboard' : '/login';
+                }
+            } catch (error) {
+                console.error('Failed to load maintenance status', error);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMaintenanceStatus();
+            setInterval(loadMaintenanceStatus, 5000);
+        });
+    </script>
+</body>
+</html>

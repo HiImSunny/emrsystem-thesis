@@ -3,6 +3,24 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
+<div class="card" style="margin-bottom: 24px;">
+    <div class="card-header">
+        <h2 class="card-title">Maintenance Mode</h2>
+    </div>
+    <div class="card-body">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div>
+                <div class="text-muted text-sm">Tráº¡ng thÃ¡i hiá»‡n táº¡i</div>
+                <div id="maintenanceStatusText" style="font-weight: 700;">Äang táº£i...</div>
+                <div id="maintenanceReasonText" class="text-muted text-sm" style="margin-top: 6px;">
+                    KhÃ´i phá»¥c CSDL sáº½ tá»± báº­t maintenance mode trong lÃºc thá»±c thi.
+                </div>
+            </div>
+            <span class="badge badge-success" id="maintenanceBadge">Normal</span>
+        </div>
+    </div>
+</div>
+
 <!-- Backup Section -->
 <div class="card">
     <div class="card-header">
@@ -95,6 +113,29 @@
             } catch (error) {
                 console.error('Failed to load backup list:', error);
                 Toast.error('Không thể tải danh sách backup');
+            }
+        }
+
+        async function loadMaintenanceStatus() {
+            try {
+                const response = await fetch('/api/system/maintenance-status');
+                const payload = await response.json();
+                const status = payload.data;
+                const badge = document.getElementById('maintenanceBadge');
+
+                if (status.isEnabled) {
+                    badge.className = 'badge badge-warning';
+                    badge.textContent = 'Maintenance';
+                    document.getElementById('maintenanceStatusText').textContent = 'Äang báº£o trÃ¬';
+                    document.getElementById('maintenanceReasonText').textContent = status.reason || 'Há»‡ thá»‘ng Ä‘ang khÃ³a truy cáº­p táº¡m thá»i.';
+                } else {
+                    badge.className = 'badge badge-success';
+                    badge.textContent = 'Normal';
+                    document.getElementById('maintenanceStatusText').textContent = 'Hoáº¡t Ä‘á»™ng bÃ¬nh thÆ°á»ng';
+                    document.getElementById('maintenanceReasonText').textContent = 'KhÃ´i phá»¥c CSDL sáº½ tá»± báº­t maintenance mode trong lÃºc thá»±c thi.';
+                }
+            } catch (error) {
+                console.error('Failed to load maintenance status:', error);
             }
         }
 
@@ -204,6 +245,9 @@
         }
 
         // Load on page load
-        document.addEventListener('DOMContentLoaded', loadBackupList);
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMaintenanceStatus();
+            loadBackupList();
+        });
     </script>
 }

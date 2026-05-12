@@ -8,6 +8,7 @@ using EMRSystem.Core.Interfaces;
 using EMRSystem.Core.Services;
 using EMRSystem.Infrastructure.Data;
 using EMRSystem.Infrastructure.Services;
+using EMRSystem.Web.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -77,6 +78,7 @@ builder.Services.AddScoped<ISystemLogService, SystemLogService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IPrescriptionService, PrescriptionService>();
 builder.Services.AddScoped<ISystemService, SystemService>();
+builder.Services.AddSingleton<IMaintenanceModeService, MaintenanceModeService>();
 
 // Add controllers
 builder.Services.AddControllers();
@@ -132,6 +134,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+app.UseMiddleware<MaintenanceModeMiddleware>();
 
 app.UseAuthentication();
 app.UseAuthorization();

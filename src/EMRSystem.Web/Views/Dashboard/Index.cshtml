@@ -3,25 +3,115 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<!-- KPI Cards -->
+<style>
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1.3fr 0.9fr;
+        gap: 24px;
+        margin-bottom: 24px;
+    }
+
+    .analytics-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-bottom: 24px;
+    }
+
+    .mini-chart {
+        display: flex;
+        align-items: end;
+        gap: 10px;
+        min-height: 180px;
+        padding-top: 12px;
+    }
+
+    .mini-chart-bar {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .mini-chart-bar-fill {
+        width: 100%;
+        border-radius: 18px 18px 10px 10px;
+        background: linear-gradient(180deg, var(--color-primary), rgba(37, 99, 235, 0.3));
+        min-height: 8px;
+    }
+
+    .mini-chart-bar-label {
+        font-size: 12px;
+        color: var(--color-text-muted);
+    }
+
+    .mini-chart-bar-value {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--color-text);
+    }
+
+    .distribution-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .distribution-item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .distribution-track {
+        margin-top: 6px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--color-surface-2);
+        overflow: hidden;
+    }
+
+    .distribution-track-fill {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #0ea5e9, #2563eb);
+    }
+
+    .quick-actions-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    @@media (max-width: 1100px) {
+        .dashboard-grid,
+        .analytics-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
 <div class="emr-kpi-grid">
     <div class="emr-kpi-card">
         <div class="emr-kpi-icon primary">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
             </svg>
         </div>
         <div class="emr-kpi-content">
             <div class="emr-kpi-label">Tổng bệnh nhân</div>
             <div class="emr-kpi-value" id="totalPatients">-</div>
-            <div class="emr-kpi-change positive" id="patientsChange"></div>
+            <div class="emr-kpi-change" id="patientsChange"></div>
         </div>
     </div>
 
     <div class="emr-kpi-card">
         <div class="emr-kpi-icon info">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
         </div>
         <div class="emr-kpi-content">
@@ -33,11 +123,11 @@
     <div class="emr-kpi-card">
         <div class="emr-kpi-icon warning">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
         </div>
         <div class="emr-kpi-content">
-            <div class="emr-kpi-label">Chờ xử lý</div>
+            <div class="emr-kpi-label">Chờ xác nhận</div>
             <div class="emr-kpi-value" id="pendingAppointments">-</div>
         </div>
     </div>
@@ -45,7 +135,7 @@
     <div class="emr-kpi-card">
         <div class="emr-kpi-icon success">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
         </div>
         <div class="emr-kpi-content">
@@ -57,7 +147,7 @@
     <div class="emr-kpi-card">
         <div class="emr-kpi-icon primary">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
         </div>
         <div class="emr-kpi-content">
@@ -69,7 +159,7 @@
     <div class="emr-kpi-card">
         <div class="emr-kpi-icon success">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
         </div>
         <div class="emr-kpi-content">
@@ -79,51 +169,93 @@
     </div>
 </div>
 
-<!-- Main Grid -->
-<div style="display: grid; grid-template-columns: 1fr 400px; gap: 24px; margin-bottom: 24px;">
-    <!-- Recent Appointments -->
+<div class="analytics-grid">
     <div class="emr-card">
         <div class="emr-card-header">
-            <h2 class="emr-card-title">Lịch hẹn gần đây</h2>
-            <a href="/appointments" class="emr-btn emr-btn-secondary emr-btn-sm">Xem tất cả</a>
+            <h2 class="emr-card-title">Lượt khám 7 ngày</h2>
         </div>
         <div class="emr-card-body">
-            <div class="emr-table-container">
-                <table class="emr-table" id="appointmentsTable">
-                    <thead>
-                        <tr>
-                            <th>Thời gian</th>
-                            <th>Bệnh nhân</th>
-                            <th>Bác sĩ</th>
-                            <th>Trạng thái</th>
-                            <th>Thao tác</th>
-                        </tr>
-                    </thead>
-                    <tbody id="appointmentsBody">
-                        <tr>
-                            <td colspan="5" style="text-align: center; padding: 40px;">
-                                <div class="emr-skeleton" style="height: 20px; width: 100%; margin-bottom: 8px;"></div>
-                                <div class="emr-skeleton" style="height: 20px; width: 100%; margin-bottom: 8px;"></div>
-                                <div class="emr-skeleton" style="height: 20px; width: 100%;"></div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="mini-chart" id="dailyVisitsChart"></div>
+        </div>
+    </div>
+
+    <div class="emr-card">
+        <div class="emr-card-header">
+            <h2 class="emr-card-title">Lượt khám theo tuần</h2>
+        </div>
+        <div class="emr-card-body">
+            <div class="mini-chart" id="weeklyVisitsChart"></div>
+        </div>
+    </div>
+
+    <div class="emr-card">
+        <div class="emr-card-header">
+            <h2 class="emr-card-title">Lượt khám theo tháng</h2>
+        </div>
+        <div class="emr-card-body">
+            <div class="mini-chart" id="monthlyVisitsChart"></div>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div class="emr-card">
+            <div class="emr-card-header">
+                <h2 class="emr-card-title">Lịch hẹn gần đây</h2>
+                <a href="/appointments" class="emr-btn emr-btn-secondary emr-btn-sm" id="viewAppointmentsBtn">Xem tất cả</a>
             </div>
-            <div id="emptyAppointments" class="emr-empty-state" style="display: none;">
-                <svg class="emr-empty-state-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                </svg>
-                <h3 class="emr-empty-state-title">Chưa có lịch hẹn</h3>
-                <p class="emr-empty-state-text">Tạo lịch hẹn mới để bắt đầu</p>
-                <a href="/appointments" class="emr-btn emr-btn-primary">Tạo lịch hẹn</a>
+            <div class="emr-card-body">
+                <div class="emr-table-container">
+                    <table class="emr-table">
+                        <thead>
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Bệnh nhân</th>
+                                <th>Bác sĩ</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsBody">
+                            <tr>
+                                <td colspan="4" style="text-align: center; padding: 40px;">
+                                    <div class="emr-skeleton" style="height: 20px; margin-bottom: 10px;"></div>
+                                    <div class="emr-skeleton" style="height: 20px; margin-bottom: 10px;"></div>
+                                    <div class="emr-skeleton" style="height: 20px;"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyAppointments" class="emr-empty-state" style="display: none;">
+                    <h3 class="emr-empty-state-title">Chưa có lịch hẹn</h3>
+                    <p class="emr-empty-state-text">Không có lịch hẹn gần đây để hiển thị.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="emr-card">
+            <div class="emr-card-header">
+                <h2 class="emr-card-title">Tỷ lệ bệnh và độ chính xác AI</h2>
+            </div>
+            <div class="emr-card-body" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px;">
+                <div>
+                    <div class="distribution-list" id="topDiseasesList"></div>
+                </div>
+                <div>
+                    <div class="emr-kpi-card" style="height: 100%;">
+                        <div class="emr-kpi-content">
+                            <div class="emr-kpi-label">AI Acceptance Rate</div>
+                            <div class="emr-kpi-value" id="aiAcceptanceRate">-</div>
+                            <div class="text-muted text-sm" id="aiFeedbackSummary">Chưa có phản hồi</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Right Column -->
     <div style="display: flex; flex-direction: column; gap: 24px;">
-        <!-- System Status -->
         <div class="emr-card">
             <div class="emr-card-header">
                 <h2 class="emr-card-title">Tình trạng hệ thống</h2>
@@ -131,55 +263,42 @@
             <div class="emr-card-body">
                 <div style="display: flex; flex-direction: column; gap: 16px;">
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 14px; color: var(--color-text);">Web Server</span>
+                        <span>Web Server</span>
                         <span class="emr-badge emr-badge-success">Online</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 14px; color: var(--color-text);">Database</span>
+                        <span>Database</span>
                         <span class="emr-badge" id="databaseStatus">-</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span style="font-size: 14px; color: var(--color-text);">AI Service</span>
+                        <span>AI Service</span>
                         <span class="emr-badge" id="aiServiceStatus">-</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--color-border);">
-                        <span style="font-size: 13px; color: var(--color-text-muted);">Database Version</span>
-                        <span style="font-size: 13px; font-weight: 500;" id="databaseVersion">-</span>
+                        <span class="text-muted text-sm">Database Version</span>
+                        <span style="font-weight: 600;" id="databaseVersion">-</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Quick Actions -->
         <div class="emr-card">
             <div class="emr-card-header">
                 <h2 class="emr-card-title">Thao tác nhanh</h2>
             </div>
             <div class="emr-card-body">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                    <a href="/patients" class="emr-btn emr-btn-primary" style="flex-direction: column; padding: 20px; height: auto;">
-                        <svg style="width: 32px; height: 32px; margin-bottom: 8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
-                        </svg>
+                <div class="quick-actions-grid">
+                    <a href="/patients" class="emr-btn emr-btn-primary" data-roles="Admin,Doctor,Receptionist" style="flex-direction: column; padding: 20px; height: auto;">
                         <span style="font-size: 13px;">Thêm bệnh nhân</span>
                     </a>
-                    <a href="/appointments" class="emr-btn emr-btn-primary" style="flex-direction: column; padding: 20px; height: auto;">
-                        <svg style="width: 32px; height: 32px; margin-bottom: 8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-                        </svg>
+                    <a href="/appointments" class="emr-btn emr-btn-primary" data-roles="Doctor,Receptionist" style="flex-direction: column; padding: 20px; height: auto;">
                         <span style="font-size: 13px;">Tạo lịch hẹn</span>
                     </a>
-                    <a href="/prescriptions" class="emr-btn emr-btn-secondary" style="flex-direction: column; padding: 20px; height: auto;">
-                        <svg style="width: 32px; height: 32px; margin-bottom: 8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                        </svg>
-                        <span style="font-size: 13px;">Viết đơn thuốc</span>
+                    <a href="/medical-records" class="emr-btn emr-btn-secondary" data-roles="Doctor,Receptionist" style="flex-direction: column; padding: 20px; height: auto;">
+                        <span style="font-size: 13px;">Lập hồ sơ khám</span>
                     </a>
-                    <a href="/medical-records" class="emr-btn emr-btn-secondary" style="flex-direction: column; padding: 20px; height: auto;">
-                        <svg style="width: 32px; height: 32px; margin-bottom: 8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
-                        </svg>
-                        <span style="font-size: 13px;">Phân tích AI</span>
+                    <a href="/prescriptions" class="emr-btn emr-btn-secondary" data-roles="Doctor" style="flex-direction: column; padding: 20px; height: auto;">
+                        <span style="font-size: 13px;">Kê đơn thuốc</span>
                     </a>
                 </div>
             </div>
@@ -191,28 +310,117 @@
     <script>
         let refreshInterval;
 
-        // Load dashboard stats
+        function getCurrentRole() {
+            if (window.currentUserRole) {
+                return window.currentUserRole;
+            }
+
+            const token = API.getToken();
+            if (!token) {
+                return '';
+            }
+
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            return payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] || '';
+        }
+
+        function filterQuickActions(role) {
+            document.querySelectorAll('[data-roles]').forEach((element) => {
+                const allowedRoles = element.dataset.roles.split(',').map((item) => item.trim());
+                if (!allowedRoles.includes(role)) {
+                    element.style.display = 'none';
+                }
+            });
+
+            if (role !== 'Doctor' && role !== 'Receptionist') {
+                document.getElementById('viewAppointmentsBtn').style.display = 'none';
+            }
+        }
+
+        function updateHealthStatus(elementId, isOnline) {
+            const element = document.getElementById(elementId);
+            element.textContent = isOnline ? 'Online' : 'Offline';
+            element.className = isOnline ? 'emr-badge emr-badge-success' : 'emr-badge emr-badge-error';
+        }
+
+        function renderMiniChart(containerId, points) {
+            const container = document.getElementById(containerId);
+            const max = Math.max(...points.map((point) => point.value), 1);
+
+            container.innerHTML = points.map((point) => {
+                const height = Math.max(12, Math.round((point.value / max) * 140));
+                return `
+                    <div class="mini-chart-bar">
+                        <div class="mini-chart-bar-value">${point.value}</div>
+                        <div class="mini-chart-bar-fill" style="height: ${height}px;"></div>
+                        <div class="mini-chart-bar-label">${point.label}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTopDiseases(items) {
+            const container = document.getElementById('topDiseasesList');
+            if (!items.length) {
+                container.innerHTML = '<div class="text-muted text-sm">Chưa có dữ liệu bệnh để thống kê.</div>';
+                return;
+            }
+
+            const max = Math.max(...items.map((item) => item.count), 1);
+            container.innerHTML = items.map((item) => {
+                const width = Math.max(8, Math.round((item.count / max) * 100));
+                return `
+                    <div class="distribution-item">
+                        <div>
+                            <div style="font-weight: 600;">${item.diseaseName}</div>
+                            <div class="text-muted text-sm">${item.icd10Code || 'N/A'}</div>
+                            <div class="distribution-track">
+                                <div class="distribution-track-fill" style="width: ${width}%;"></div>
+                            </div>
+                        </div>
+                        <div style="font-weight: 700;">${item.count}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAiAccuracy(aiAccuracy) {
+            document.getElementById('aiAcceptanceRate').textContent = `${aiAccuracy.acceptanceRate || 0}%`;
+            document.getElementById('aiFeedbackSummary').textContent =
+                `${aiAccuracy.acceptedCount || 0} chấp nhận / ${aiAccuracy.rejectedCount || 0} từ chối / ${aiAccuracy.totalFeedbacks || 0} tổng phản hồi`;
+        }
+
         async function loadDashboardStats() {
             try {
                 const response = await API.get('/dashboard/stats');
+                if (!response.success || !response.data) {
+                    return;
+                }
 
-                if (response.success && response.data) {
-                    const stats = response.data;
+                const stats = response.data;
+                document.getElementById('totalPatients').textContent = stats.totalPatients || 0;
+                document.getElementById('totalAppointmentsToday').textContent = stats.totalAppointmentsToday || 0;
+                document.getElementById('pendingAppointments').textContent = stats.pendingAppointments || 0;
+                document.getElementById('completedAppointmentsToday').textContent = stats.completedAppointmentsToday || 0;
+                document.getElementById('totalMedicalRecordsToday').textContent = stats.totalMedicalRecordsToday || 0;
+                document.getElementById('totalActiveUsers').textContent = stats.totalActiveUsers || 0;
 
-                    // Update KPIs
-                    document.getElementById('totalPatients').textContent = stats.totalPatients || 0;
-                    document.getElementById('totalAppointmentsToday').textContent = stats.totalAppointmentsToday || 0;
-                    document.getElementById('pendingAppointments').textContent = stats.pendingAppointments || 0;
-                    document.getElementById('completedAppointmentsToday').textContent = stats.completedAppointmentsToday || 0;
-                    document.getElementById('totalMedicalRecordsToday').textContent = stats.totalMedicalRecordsToday || 0;
-                    document.getElementById('totalActiveUsers').textContent = stats.totalActiveUsers || 0;
+                renderMiniChart('dailyVisitsChart', stats.dailyVisits || []);
+                renderMiniChart('weeklyVisitsChart', stats.weeklyVisits || []);
+                renderMiniChart('monthlyVisitsChart', stats.monthlyVisits || []);
+                renderTopDiseases(stats.topDiseases || []);
+                renderAiAccuracy(stats.aiAccuracy || {});
 
-                    // Show percentage change for patients (example)
-                    const changeEl = document.getElementById('patientsChange');
-                    if (stats.totalPatients > 0) {
-                        changeEl.textContent = '+3.2%';
-                        changeEl.classList.add('positive');
-                    }
+                const latest = stats.dailyVisits?.[stats.dailyVisits.length - 1]?.value || 0;
+                const previous = stats.dailyVisits?.[stats.dailyVisits.length - 2]?.value || 0;
+                const changeElement = document.getElementById('patientsChange');
+                if (previous === 0) {
+                    changeElement.textContent = latest > 0 ? 'Dữ liệu mới tăng' : 'Không thay đổi';
+                    changeElement.className = 'emr-kpi-change';
+                } else {
+                    const delta = Math.round(((latest - previous) / previous) * 100);
+                    changeElement.textContent = `${delta >= 0 ? '+' : ''}${delta}% so với hôm qua`;
+                    changeElement.className = `emr-kpi-change ${delta >= 0 ? 'positive' : 'negative'}`;
                 }
             } catch (error) {
                 console.error('Failed to load dashboard stats:', error);
@@ -222,29 +430,19 @@
         async function loadSystemHealth() {
             try {
                 const response = await API.get('/dashboard/health');
-
-                if (response.success && response.data) {
-                    const health = response.data;
-                    updateHealthStatus('databaseStatus', health.databaseOnline);
-                    updateHealthStatus('aiServiceStatus', health.aiServiceOnline);
-                    document.getElementById('databaseVersion').textContent = health.databaseVersion || 'N/A';
+                if (!response.success || !response.data) {
+                    return;
                 }
+
+                const health = response.data;
+                updateHealthStatus('databaseStatus', health.databaseOnline);
+                updateHealthStatus('aiServiceStatus', health.aiServiceOnline);
+                document.getElementById('databaseVersion').textContent = health.databaseVersion || 'N/A';
             } catch (error) {
                 console.error('Failed to load system health:', error);
                 updateHealthStatus('databaseStatus', false);
                 updateHealthStatus('aiServiceStatus', false);
                 document.getElementById('databaseVersion').textContent = 'N/A';
-            }
-        }
-
-        function updateHealthStatus(elementId, isOnline) {
-            const element = document.getElementById(elementId);
-            if (isOnline) {
-                element.textContent = 'Online';
-                element.className = 'emr-badge emr-badge-success';
-            } else {
-                element.textContent = 'Offline';
-                element.className = 'emr-badge emr-badge-error';
             }
         }
 
@@ -261,31 +459,26 @@
             }
         }
 
-        function formatAppointmentDate(dateString, timeSlot) {
-            const date = new Date(dateString);
-            return `
-                <div style="font-weight: 500;">${timeSlot || '--:--'}</div>
-                <div class="text-muted text-sm">${date.toLocaleDateString('vi-VN')}</div>
-            `;
-        }
-
         async function loadRecentAppointments() {
             try {
                 const response = await API.get('/appointments?page=1&pageSize=5');
+                const appointments = response.data?.appointments || [];
                 const tbody = document.getElementById('appointmentsBody');
                 const emptyState = document.getElementById('emptyAppointments');
-                const appointments = response.data?.appointments || [];
 
-                if (appointments.length === 0) {
+                if (!appointments.length) {
                     tbody.innerHTML = '';
                     emptyState.style.display = 'block';
                     return;
                 }
 
-                tbody.innerHTML = appointments.map(appointment => `
+                tbody.innerHTML = appointments.map((appointment) => `
                     <tr>
-                        <td>${formatAppointmentDate(appointment.appointmentDate, appointment.timeSlot)}</td>
-                        <td style="font-weight: 500;">${appointment.patientName}</td>
+                        <td>
+                            <div style="font-weight: 600;">${appointment.timeSlot || '--:--'}</div>
+                            <div class="text-muted text-sm">${formatDateOnly(appointment.appointmentDate)}</div>
+                        </td>
+                        <td>${appointment.patientName}</td>
                         <td>
                             <div>${appointment.doctorName}</div>
                             <div class="text-muted text-sm">${appointment.departmentName}</div>
@@ -295,16 +488,11 @@
                                 ${appointment.statusName}
                             </span>
                         </td>
-                        <td>
-                            <div class="emr-table-actions" style="opacity: 1;">
-                                <a class="emr-btn emr-btn-secondary emr-btn-sm" href="/appointments">Xem</a>
-                            </div>
-                        </td>
                     </tr>
                 `).join('');
                 emptyState.style.display = 'none';
             } catch (error) {
-                console.error('Failed to load appointments:', error);
+                console.error('Failed to load recent appointments:', error);
                 document.getElementById('appointmentsBody').innerHTML = '';
                 document.getElementById('emptyAppointments').style.display = 'block';
             }
@@ -315,23 +503,21 @@
                 loadDashboardStats();
                 loadSystemHealth();
                 loadRecentAppointments();
-            }, 30000); // Refresh every 30s
+            }, 30000);
         }
 
-        function stopAutoRefresh() {
-            if (refreshInterval) {
-                clearInterval(refreshInterval);
-            }
-        }
-
-        // Initialize
         document.addEventListener('DOMContentLoaded', () => {
+            filterQuickActions(getCurrentRole());
             loadDashboardStats();
             loadSystemHealth();
             loadRecentAppointments();
             startAutoRefresh();
         });
 
-        window.addEventListener('beforeunload', stopAutoRefresh);
+        window.addEventListener('beforeunload', () => {
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+            }
+        });
     </script>
 }

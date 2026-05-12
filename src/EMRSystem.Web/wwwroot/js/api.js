@@ -56,6 +56,12 @@ const API = {
           throw new Error('Session expired. Please login again.');
         }
 
+        if (response.status === 503) {
+          const maintenanceReason = data?.error?.details || 'System maintenance in progress.';
+          window.location.href = '/maintenance';
+          throw new Error(maintenanceReason);
+        }
+
         // Handle API error response
         if (data.error) {
           throw new Error(data.error.details || 'An error occurred');

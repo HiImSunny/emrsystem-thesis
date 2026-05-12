@@ -25,3 +25,10 @@ public class BackupListDto
     public DateTime CreatedAt { get; set; }
     public string Description { get; set; } = string.Empty;
 }
+
+public class MaintenanceStatusDto
+{
+    public bool IsEnabled { get; set; }
+    public string Reason { get; set; } = string.Empty;
+    public DateTime? StartedAt { get; set; }
+}
