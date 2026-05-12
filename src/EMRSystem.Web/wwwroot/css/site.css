@@ -135,6 +135,14 @@ body {
   margin-left: auto;
 }
 
+.emr-sidebar-toggle-icon {
+  display: block;
+}
+
+.emr-sidebar-toggle-icon-expand {
+  display: none;
+}
+
 .emr-sidebar-toggle:hover {
   background: rgba(255,255,255,0.1);
 }
@@ -152,6 +160,10 @@ body {
 .emr-sidebar-nav::-webkit-scrollbar-thumb {
   background: rgba(255,255,255,0.2);
   border-radius: 2px;
+}
+
+.emr-nav-icon-dashboard path {
+  stroke-width: 2.35;
 }
 
 .emr-nav-section {
@@ -227,9 +239,104 @@ body {
 }
 
 .emr-sidebar.collapsed .emr-nav-label,
-.emr-sidebar.collapsed .emr-sidebar-logo {
+.emr-sidebar.collapsed .emr-sidebar-logo,
+.emr-sidebar.collapsed .emr-nav-section-label {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.emr-sidebar.collapsed .emr-nav-label {
+  flex: 0 0 0;
+  margin: 0;
+}
+
+.emr-sidebar.collapsed .emr-sidebar-header {
+  justify-content: center;
+  gap: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.emr-sidebar.collapsed .emr-sidebar-toggle {
+  margin-left: 0;
+}
+
+.emr-sidebar.collapsed .emr-sidebar-toggle-icon-collapse {
+  display: none;
+}
+
+.emr-sidebar.collapsed .emr-sidebar-toggle-icon-expand {
+  display: block;
+}
+
+.emr-sidebar.collapsed .emr-sidebar-nav {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.emr-sidebar.collapsed .emr-sidebar-nav::-webkit-scrollbar {
+  width: 0;
+}
+
+.emr-sidebar.collapsed .emr-nav-link {
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  padding: 12px 0;
+  width: 100%;
+}
+
+.emr-sidebar.collapsed .emr-nav-icon {
+  margin: 0;
+}
+
+.emr-sidebar.collapsed .emr-nav-item {
+  display: flex;
+  justify-content: center;
+}
+
+.emr-sidebar.collapsed .emr-sidebar-footer {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.emr-sidebar.collapsed .emr-sidebar-footer-actions {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.emr-sidebar.collapsed .emr-sidebar-footer-link {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Tooltips for collapsed state */
+.emr-sidebar.collapsed .emr-nav-link {
+  position: relative;
+}
+
+.emr-sidebar.collapsed .emr-nav-link::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 72px;
+  background: #1e293b;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
   opacity: 0;
   pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.emr-sidebar.collapsed .emr-nav-link:hover::after {
+  opacity: 1;
 }
 
 .emr-sidebar-footer {
