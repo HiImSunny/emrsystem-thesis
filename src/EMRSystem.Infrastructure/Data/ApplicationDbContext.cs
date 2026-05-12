@@ -10,6 +10,11 @@ public class ApplicationDbContext : DbContext
     {
     }
 
+    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    {
+        // Configuration handled in Program.cs
+    }
+
     // Auth & System
     public DbSet<Role> Roles { get; set; }
     public DbSet<User> Users { get; set; }

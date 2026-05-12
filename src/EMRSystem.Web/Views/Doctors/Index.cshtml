@@ -4,137 +4,129 @@
 }
 
 <!-- Toolbar -->
-<div class="card">
-    <div class="card-body">
-        <div class="flex-between">
-            <div class="flex gap-2">
-                <select id="departmentFilter" class="form-control form-select" style="width: 200px;">
-                    <option value="">Tất cả khoa</option>
-                </select>
-            </div>
-            <button class="btn btn-primary" onclick="openCreateModal()" id="addDoctorBtn">
-                <span>+</span> Thêm bác sĩ
-            </button>
+<div class="emr-card mb-lg">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="display: flex; gap: 12px; align-items: center;">
+            <select id="departmentFilter" class="emr-form-input" style="width: 200px;">
+                <option value="">Tất cả khoa</option>
+            </select>
         </div>
+        <button class="emr-btn emr-btn-primary" onclick="openCreateModal()" id="addDoctorBtn">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+            </svg>
+            Thêm bác sĩ
+        </button>
     </div>
 </div>
 
 <!-- Doctors Table -->
-<div class="card">
-    <div class="card-body">
-        <div class="table-container">
-            <table class="table" role="table" aria-label="Danh sách bác sĩ">
-                <thead>
-                    <tr>
-                        <th>STT</th>
-                        <th>Họ tên</th>
-                        <th>Khoa</th>
-                        <th>Chuyên khoa</th>
-                        <th>Số giấy phép</th>
-                        <th>Số điện thoại</th>
-                        <th>Email</th>
-                        <th>Trạng thái</th>
-                        <th>Thao tác</th>
-                    </tr>
-                </thead>
-                <tbody id="doctorsTableBody">
-                    <tr>
-                        <td colspan="9" class="text-center">Đang tải...</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+<div class="emr-card">
+    <div class="emr-table-container">
+        <table class="emr-table">
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>Họ tên</th>
+                    <th>Khoa</th>
+                    <th>Chuyên khoa</th>
+                    <th>Số giấy phép</th>
+                    <th>Số điện thoại</th>
+                    <th>Email</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="doctorsTableBody">
+                <tr>
+                    <td colspan="9" style="text-align: center; padding: 40px;">
+                        <div class="emr-skeleton" style="height: 20px; margin-bottom: 8px;"></div>
+                        <div class="emr-skeleton" style="height: 20px; margin-bottom: 8px;"></div>
+                        <div class="emr-skeleton" style="height: 20px;"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
-        <!-- Pagination -->
-        <div class="flex-between mt-2">
-            <div id="pageInfo" class="text-secondary"></div>
-            <div class="flex gap-1">
-                <button class="btn btn-secondary btn-sm" id="prevBtn" onclick="changePage(-1)" disabled>Trước</button>
-                <button class="btn btn-secondary btn-sm" id="nextBtn" onclick="changePage(1)">Sau</button>
-            </div>
+    <div id="emptyDoctors" class="emr-empty-state" style="display: none;">
+        <svg class="emr-empty-state-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <h3 class="emr-empty-state-title">Chưa có bác sĩ</h3>
+        <p class="emr-empty-state-text">Thêm bác sĩ mới để bắt đầu</p>
+    </div>
+
+    <div id="pagination" style="display: flex; justify-content: space-between; align-items: center; padding: 16px; border-top: 1px solid var(--color-border); display: none;">
+        <div class="text-muted text-sm" id="pageInfo">Trang 1</div>
+        <div style="display: flex; gap: 8px;">
+            <button class="emr-btn emr-btn-secondary emr-btn-sm" id="prevBtn" onclick="prevPage()">Trước</button>
+            <button class="emr-btn emr-btn-secondary emr-btn-sm" id="nextBtn" onclick="nextPage()">Sau</button>
         </div>
     </div>
 </div>
 
-<!-- Create/Edit Doctor Modal -->
-<div class="modal-overlay" id="doctorModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-        <div class="modal-header">
-            <h3 class="modal-title" id="modalTitle">Thêm bác sĩ</h3>
-            <button class="modal-close" onclick="Modal.close('doctorModal')" aria-label="Đóng">&times;</button>
+<!-- Create/Edit Modal -->
+<div class="emr-modal-overlay hidden" id="doctorModal">
+    <div class="emr-modal" style="max-width: 600px;">
+        <div class="emr-modal-header">
+            <h3 class="emr-modal-title" id="modalTitle">Thêm bác sĩ</h3>
+            <button class="emr-modal-close" onclick="closeModal()">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
         </div>
-        <div class="modal-body">
+        <div class="emr-modal-body">
             <form id="doctorForm">
                 <input type="hidden" id="doctorId">
-
-                <div class="form-group" id="userIdGroup">
-                    <label class="form-label required" for="userId">Tài khoản người dùng</label>
-                    <select id="userId" class="form-control form-select" required aria-required="true">
+                <div class="emr-form-group" id="userIdGroup">
+                    <label class="emr-form-label">Tài khoản người dùng *</label>
+                    <select id="userId" class="emr-form-input" required>
                         <option value="">Chọn tài khoản</option>
                     </select>
-                    <small class="text-secondary">Chỉ hiển thị tài khoản có vai trò Doctor</small>
+                    <small class="text-muted text-sm">Chỉ hiển thị tài khoản có vai trò Doctor</small>
                 </div>
 
-                <div class="form-group">
-                    <label class="form-label required" for="departmentId">Khoa</label>
-                    <select id="departmentId" class="form-control form-select" required aria-required="true">
+                <div class="emr-form-group">
+                    <label class="emr-form-label">Khoa *</label>
+                    <select id="departmentId" class="emr-form-input" required>
                         <option value="">Chọn khoa</option>
                     </select>
                 </div>
-
-                <div class="form-group">
-                    <label class="form-label required" for="licenseNumber">Số giấy phép hành nghề</label>
-                    <input type="text" id="licenseNumber" class="form-control" required aria-required="true" maxlength="50">
+                <div class="emr-form-group">
+                    <label class="emr-form-label">Số giấy phép hành nghề *</label>
+                    <input type="text" id="licenseNumber" class="emr-form-input" required maxlength="50">
                 </div>
-
-                <div class="form-group">
-                    <label class="form-label required" for="specialization">Chuyên khoa</label>
-                    <input type="text" id="specialization" class="form-control" required aria-required="true" maxlength="100" placeholder="Nội khoa, Ngoại khoa, Tim mạch...">
+                <div class="emr-form-group">
+                    <label class="emr-form-label">Chuyên khoa *</label>
+                    <input type="text" id="specialization" class="emr-form-input" required maxlength="100" placeholder="Nội khoa, Ngoại khoa, Tim mạch...">
                 </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="qualifications">Trình độ / Bằng cấp</label>
-                    <textarea id="qualifications" class="form-control" rows="3" maxlength="500" placeholder="Bác sĩ, Thạc sĩ, Tiến sĩ..."></textarea>
+                <div class="emr-form-group">
+                    <label class="emr-form-label">Trình độ / Bằng cấp</label>
+                    <textarea id="qualifications" class="emr-form-input" rows="2" maxlength="500" placeholder="Bác sĩ, Thạc sĩ, Tiến sĩ..."></textarea>
                 </div>
-
-                <div class="form-group">
-                    <label class="form-label required" for="doctorPhone">Số điện thoại</label>
-                    <input type="tel" id="doctorPhone" class="form-control" required aria-required="true" maxlength="15" placeholder="0123456789">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Số điện thoại *</label>
+                        <input type="tel" id="doctorPhone" class="emr-form-input" required maxlength="15" placeholder="0123456789">
+                    </div>
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Email *</label>
+                        <input type="email" id="doctorEmail" class="emr-form-input" required maxlength="100">
+                    </div>
                 </div>
-
-                <div class="form-group">
-                    <label class="form-label required" for="doctorEmail">Email</label>
-                    <input type="email" id="doctorEmail" class="form-control" required aria-required="true" maxlength="100">
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">
+                <div class="emr-form-group">
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
                         <input type="checkbox" id="isActive" checked>
-                        Hoạt động
+                        <span>Hoạt động</span>
                     </label>
                 </div>
             </form>
         </div>
-        <div class="modal-footer">
-            <button class="btn btn-secondary" onclick="Modal.close('doctorModal')">Hủy</button>
-            <button class="btn btn-primary" onclick="saveDoctor()">Lưu</button>
-        </div>
-    </div>
-</div>
-
-<!-- Detail Modal -->
-<div class="modal-overlay" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-    <div class="modal">
-        <div class="modal-header">
-            <h3 class="modal-title" id="detailTitle">Thông tin bác sĩ</h3>
-            <button class="modal-close" onclick="Modal.close('detailModal')" aria-label="Đóng">&times;</button>
-        </div>
-        <div class="modal-body" id="detailContent">
-            <!-- Content loaded dynamically -->
-        </div>
-        <div class="modal-footer">
-            <button class="btn btn-secondary" onclick="Modal.close('detailModal')">Đóng</button>
-            <button class="btn btn-primary" id="editFromDetailBtn" onclick="editFromDetail()">Chỉnh sửa</button>
+        <div class="emr-modal-footer">
+            <button class="emr-btn emr-btn-secondary" onclick="closeModal()">Hủy</button>
+            <button class="emr-btn emr-btn-primary" onclick="saveDoctor()" id="saveBtn">Lưu</button>
         </div>
     </div>
 </div>
@@ -144,66 +136,49 @@
         let currentUserRole = null;
         let currentPage = 1;
         let pageSize = 10;
-        let totalPages = 1;
         let currentDepartmentFilter = '';
         let isEditMode = false;
-        let currentDoctorId = null;
 
-        // Check user role
-        function checkUserRole() {
+        // Check role
+        function checkRole() {
             const token = API.getToken();
             if (token) {
-                try {
-                    const payload = JSON.parse(atob(token.split('.')[1]));
-                    currentUserRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
-                } catch (e) {
-                    console.error('Failed to parse token:', e);
-                }
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                currentUserRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
             }
-
             if (currentUserRole !== 'Admin') {
-                const addBtn = document.getElementById('addDoctorBtn');
-                if (addBtn) addBtn.style.display = 'none';
+                document.getElementById('addDoctorBtn').style.display = 'none';
             }
         }
 
-        // Load departments for filter and form
+        // Load departments
         async function loadDepartments() {
             try {
                 const response = await API.get('/departments');
                 if (response.success && response.data) {
                     const filterSelect = document.getElementById('departmentFilter');
                     const formSelect = document.getElementById('departmentId');
-
-                    const options = response.data
-                        .filter(d => d.isActive)
-                        .map(d => `<option value="${d.departmentId}">${d.departmentName}</option>`)
-                        .join('');
-
+                    const options = response.data.filter(d => d.isActive).map(d => `<option value="${d.departmentId}">${d.departmentName}</option>`).join('');
                     filterSelect.innerHTML += options;
                     formSelect.innerHTML += options;
                 }
             } catch (error) {
-                console.error('Failed to load departments:', error);
+                console.error('Load departments failed:', error);
             }
         }
 
-        // Load doctor users for form
+        // Load doctor users
         async function loadDoctorUsers() {
             try {
                 const response = await API.get('/users');
                 if (response.success && response.data) {
                     const userSelect = document.getElementById('userId');
                     const doctorUsers = response.data.filter(u => u.roleName === 'Doctor' && u.isActive);
-
-                    const options = doctorUsers
-                        .map(u => `<option value="${u.userId}">${u.fullName} (${u.username})</option>`)
-                        .join('');
-
+                    const options = doctorUsers.map(u => `<option value="${u.userId}">${u.fullName} (${u.username})</option>`).join('');
                     userSelect.innerHTML = '<option value="">Chọn tài khoản</option>' + options;
                 }
             } catch (error) {
-                console.error('Failed to load users:', error);
+                console.error('Load users failed:', error);
             }
         }
 
@@ -212,77 +187,62 @@
             try {
                 let url = `/doctors?page=${page}&pageSize=${pageSize}`;
                 if (departmentId) url += `&departmentId=${departmentId}`;
-
                 const response = await API.get(url);
+                const tbody = document.getElementById('doctorsTableBody');
+                const emptyState = document.getElementById('emptyDoctors');
+                const pagination = document.getElementById('pagination');
 
-                if (response.success && response.data) {
-                    renderDoctors(response.data);
-                    updatePagination(response.data.length);
+                if (response.success && response.data?.length > 0) {
+                    const startIndex = (currentPage - 1) * pageSize;
+                    tbody.innerHTML = response.data.map((doctor, index) => `
+                        <tr>
+                            <td>${startIndex + index + 1}</td>
+                            <td><strong>${doctor.fullName}</strong></td>
+                            <td>${doctor.departmentName}</td>
+                            <td>${doctor.specialization}</td>
+                            <td>${doctor.licenseNumber}</td>
+                            <td>${doctor.phone}</td>
+                            <td>${doctor.email}</td>
+                            <td><span class="emr-badge ${doctor.isActive ? 'emr-badge-success' : 'emr-badge-error'}">${doctor.isActive ? 'Hoạt động' : 'Ngừng hoạt động'}</span></td>
+                            <td>
+                                <div class="emr-table-actions">
+                                    ${currentUserRole === 'Admin' ? `
+                                        <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="openEditModal(${doctor.doctorId})">Sửa</button>
+                                        <button class="emr-btn emr-btn-danger emr-btn-sm" onclick="deleteDoctor(${doctor.doctorId})">Xóa</button>
+                                    ` : '<span class="text-muted">-</span>'}
+                                </div>
+                            </td>
+                        </tr>
+                    `).join('');
+                    emptyState.style.display = 'none';
+                    pagination.style.display = 'flex';
+                    document.getElementById('pageInfo').textContent = `Trang ${currentPage}`;
+                    document.getElementById('prevBtn').disabled = currentPage === 1;
+                    document.getElementById('nextBtn').disabled = response.data.length < pageSize;
+                } else {
+                    tbody.innerHTML = '';
+                    emptyState.style.display = 'block';
+                    pagination.style.display = 'none';
                 }
             } catch (error) {
-                console.error('Failed to load doctors:', error);
-                Toast.error('Không thể tải danh sách bác sĩ');
+                console.error('Load doctors failed:', error);
             }
         }
 
-        // Render doctors table
-        function renderDoctors(doctors) {
-            const tbody = document.getElementById('doctorsTableBody');
-
-            if (doctors.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="9" class="text-center">Không có dữ liệu</td></tr>';
-                return;
+        // Pagination
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                loadDoctors(currentPage, currentDepartmentFilter);
             }
-
-            const startIndex = (currentPage - 1) * pageSize;
-            tbody.innerHTML = doctors.map((doctor, index) => `
-                <tr>
-                    <td>${startIndex + index + 1}</td>
-                    <td>${doctor.fullName}</td>
-                    <td>${doctor.departmentName}</td>
-                    <td>${doctor.specialization}</td>
-                    <td>${doctor.licenseNumber}</td>
-                    <td>${doctor.phone}</td>
-                    <td>${doctor.email}</td>
-                    <td>
-                        <span class="badge ${doctor.isActive ? 'badge-success' : 'badge-danger'}" role="status">
-                            ${doctor.isActive ? 'Hoạt động' : 'Ngừng hoạt động'}
-                        </span>
-                    </td>
-                    <td>
-                        <div class="flex gap-1">
-                            <button class="btn btn-secondary btn-sm" onclick="openDetailModal(${doctor.doctorId})" aria-label="Xem chi tiết bác sĩ ${doctor.fullName}">
-                                <span aria-hidden="true">👁️</span>
-                            </button>
-                            ${currentUserRole === 'Admin' ? `
-                                <button class="btn btn-secondary btn-sm" onclick="openEditModal(${doctor.doctorId})" aria-label="Sửa bác sĩ ${doctor.fullName}">
-                                    <span aria-hidden="true">✏️</span>
-                                </button>
-                                <button class="btn btn-danger btn-sm" onclick="deleteDoctor(${doctor.doctorId})" aria-label="Xóa bác sĩ ${doctor.fullName}">
-                                    <span aria-hidden="true">🗑️</span>
-                                </button>
-                            ` : ''}
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
         }
 
-        // Update pagination
-        function updatePagination(count) {
-            document.getElementById('pageInfo').textContent = `Trang ${currentPage}`;
-            document.getElementById('prevBtn').disabled = currentPage === 1;
-            document.getElementById('nextBtn').disabled = count < pageSize;
-        }
-
-        // Change page
-        function changePage(delta) {
-            currentPage += delta;
-            if (currentPage < 1) currentPage = 1;
+        function nextPage() {
+            currentPage++;
             loadDoctors(currentPage, currentDepartmentFilter);
         }
 
-        // Handle filter change
+        // Filter change
         function handleFilterChange() {
             currentDepartmentFilter = document.getElementById('departmentFilter').value;
             currentPage = 1;
@@ -292,10 +252,9 @@
         // Open create modal
         function openCreateModal() {
             if (currentUserRole !== 'Admin') {
-                Toast.error('Bạn không có quyền thực hiện thao tác này');
+                alert('Không có quyền');
                 return;
             }
-
             isEditMode = false;
             document.getElementById('modalTitle').textContent = 'Thêm bác sĩ';
             document.getElementById('doctorForm').reset();
@@ -303,19 +262,21 @@
             document.getElementById('isActive').checked = true;
             document.getElementById('userIdGroup').style.display = 'block';
             document.getElementById('userId').disabled = false;
-            Modal.open('doctorModal');
+            document.getElementById('doctorModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('doctorModal').classList.add('hidden');
         }
 
         // Open edit modal
         async function openEditModal(doctorId) {
             if (currentUserRole !== 'Admin') {
-                Toast.error('Bạn không có quyền thực hiện thao tác này');
+                alert('Không có quyền');
                 return;
             }
-
             try {
                 const response = await API.get(`/doctors/${doctorId}`);
-
                 if (response.success && response.data) {
                     const doctor = response.data;
                     isEditMode = true;
@@ -331,165 +292,100 @@
                     document.getElementById('doctorPhone').value = doctor.phone;
                     document.getElementById('doctorEmail').value = doctor.email;
                     document.getElementById('isActive').checked = doctor.isActive;
-                    Modal.open('doctorModal');
+                    document.getElementById('doctorModal').classList.remove('hidden');
                 }
             } catch (error) {
-                Toast.error('Không thể tải thông tin bác sĩ');
+                alert('Không thể tải thông tin bác sĩ');
             }
-        }
-
-        // Open detail modal
-        async function openDetailModal(doctorId) {
-            try {
-                const response = await API.get(`/doctors/${doctorId}`);
-
-                if (response.success && response.data) {
-                    const doctor = response.data;
-                    currentDoctorId = doctorId;
-
-                    document.getElementById('detailContent').innerHTML = `
-                        <div class="form-group">
-                            <label class="form-label">Họ tên:</label>
-                            <p>${doctor.fullName}</p>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Tài khoản:</label>
-                            <p>${doctor.username}</p>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Khoa:</label>
-                            <p>${doctor.departmentName}</p>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Chuyên khoa:</label>
-                            <p>${doctor.specialization}</p>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Số giấy phép:</label>
-                            <p>${doctor.licenseNumber}</p>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Trình độ:</label>
-                            <p>${doctor.qualifications || '-'}</p>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Số điện thoại:</label>
-                            <p>${doctor.phone}</p>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Email:</label>
-                            <p>${doctor.email}</p>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Trạng thái:</label>
-                            <p><span class="badge ${doctor.isActive ? 'badge-success' : 'badge-danger'}">${doctor.isActive ? 'Hoạt động' : 'Ngừng hoạt động'}</span></p>
-                        </div>
-                    `;
-
-                    const editBtn = document.getElementById('editFromDetailBtn');
-                    if (currentUserRole !== 'Admin') {
-                        editBtn.style.display = 'none';
-                    } else {
-                        editBtn.style.display = 'inline-block';
-                    }
-
-                    Modal.open('detailModal');
-                }
-            } catch (error) {
-                Toast.error('Không thể tải thông tin bác sĩ');
-            }
-        }
-
-        // Edit from detail modal
-        function editFromDetail() {
-            Modal.close('detailModal');
-            openEditModal(currentDoctorId);
         }
 
         // Save doctor
         async function saveDoctor() {
-            const form = document.getElementById('doctorForm');
-            const validation = FormValidator.validate(form);
+            const licenseNumber = document.getElementById('licenseNumber').value.trim();
+            const specialization = document.getElementById('specialization').value.trim();
+            const phone = document.getElementById('doctorPhone').value.trim();
+            const email = document.getElementById('doctorEmail').value.trim();
+            const departmentId = document.getElementById('departmentId').value;
 
-            if (!validation.isValid) {
-                Toast.error('Vui lòng điền đầy đủ thông tin bắt buộc');
+            if (!licenseNumber || !specialization || !phone || !email || !departmentId) {
+                alert('Vui lòng điền đầy đủ thông tin bắt buộc');
+                return;
+            }
+
+            if (!/^[0-9]{10,15}$/.test(phone.replace(/[\s\-]/g, ''))) {
+                alert('Số điện thoại không hợp lệ (10-15 chữ số)');
+                return;
+            }
+
+            if (!/^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(email)) {
+                alert('Email không hợp lệ');
                 return;
             }
 
             const doctorId = document.getElementById('doctorId').value;
             const data = {
-                departmentId: parseInt(document.getElementById('departmentId').value),
-                licenseNumber: document.getElementById('licenseNumber').value.trim(),
-                specialization: document.getElementById('specialization').value.trim(),
+                departmentId: parseInt(departmentId),
+                licenseNumber: licenseNumber,
+                specialization: specialization,
                 qualifications: document.getElementById('qualifications').value.trim() || null,
-                phone: document.getElementById('doctorPhone').value.trim(),
-                email: document.getElementById('doctorEmail').value.trim(),
+                phone: phone,
+                email: email,
                 isActive: document.getElementById('isActive').checked
             };
 
             if (!isEditMode) {
-                data.userId = parseInt(document.getElementById('userId').value);
-            }
-
-            // Validate phone
-            if (!/^[0-9]{10,15}$/.test(data.phone.replace(/[\s\-]/g, ''))) {
-                Toast.error('Số điện thoại không hợp lệ (10-15 chữ số)');
-                return;
-            }
-
-            // Validate email
-            if (!/^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(data.email)) {
-                Toast.error('Email không hợp lệ');
-                return;
+                const userId = document.getElementById('userId').value;
+                if (!userId) {
+                    alert('Vui lòng chọn tài khoản người dùng');
+                    return;
+                }
+                data.userId = parseInt(userId);
             }
 
             try {
-                let response;
-                if (isEditMode) {
-                    response = await API.patch(`/doctors/${doctorId}`, data);
-                } else {
-                    response = await API.post('/doctors', data);
-                }
+                document.getElementById('saveBtn').disabled = true;
+                const response = isEditMode
+                    ? await API.patch(`/doctors/${doctorId}`, data)
+                    : await API.post('/doctors', data);
 
                 if (response.success) {
-                    Toast.success(isEditMode ? 'Cập nhật bác sĩ thành công' : 'Thêm bác sĩ thành công');
-                    Modal.close('doctorModal');
+                    alert(isEditMode ? 'Cập nhật bác sĩ thành công' : 'Thêm bác sĩ thành công');
+                    closeModal();
                     loadDoctors(currentPage, currentDepartmentFilter);
                 }
             } catch (error) {
-                Toast.error(error.message || 'Có lỗi xảy ra');
+                alert(error.message || 'Có lỗi xảy ra');
+            } finally {
+                document.getElementById('saveBtn').disabled = false;
             }
         }
 
         // Delete doctor
         async function deleteDoctor(doctorId) {
             if (currentUserRole !== 'Admin') {
-                Toast.error('Bạn không có quyền thực hiện thao tác này');
+                alert('Không có quyền');
                 return;
             }
-
-            const confirmed = await confirmAction('Bạn có chắc muốn xóa bác sĩ này? Thao tác này không thể hoàn tác.');
-
-            if (!confirmed) return;
-
+            if (!confirm('Bạn có chắc muốn xóa bác sĩ này? Thao tác này không thể hoàn tác.')) {
+                return;
+            }
             try {
                 const response = await API.delete(`/doctors/${doctorId}`);
-
                 if (response.success) {
-                    Toast.success('Xóa bác sĩ thành công');
+                    alert('Xóa bác sĩ thành công');
                     loadDoctors(currentPage, currentDepartmentFilter);
                 }
             } catch (error) {
-                Toast.error(error.message || 'Không thể xóa bác sĩ. Có thể bác sĩ đang có lịch hẹn hoặc hồ sơ bệnh án.');
+                alert(error.message || 'Không thể xóa bác sĩ. Có thể bác sĩ đang có lịch hẹn hoặc hồ sơ bệnh án.');
             }
         }
 
         // Event listeners
         document.getElementById('departmentFilter').addEventListener('change', handleFilterChange);
 
-        // Load on page load
+        // Init
         document.addEventListener('DOMContentLoaded', () => {
-            checkUserRole();
+            checkRole();
             loadDepartments();
             loadDoctorUsers();
             loadDoctors();

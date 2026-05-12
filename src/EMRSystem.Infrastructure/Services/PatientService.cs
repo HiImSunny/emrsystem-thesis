@@ -42,6 +42,11 @@ public class PatientService : IPatientService
                 Gender = p.Gender,
                 Phone = p.Phone, // Encrypted, will decrypt below
                 Email = p.Email,
+                BloodType = p.BloodType,
+                LastVisit = p.Appointments
+                    .OrderByDescending(a => a.AppointmentDate)
+                    .Select(a => (DateTime?)a.AppointmentDate)
+                    .FirstOrDefault(),
                 IsActive = p.IsActive
             })
             .ToListAsync();

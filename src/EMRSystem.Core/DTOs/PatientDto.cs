@@ -59,5 +59,7 @@ public class PatientListDto
     public string Gender { get; set; } = string.Empty;
     public string Phone { get; set; } = string.Empty; // Decrypted
     public string? Email { get; set; }
+    public string? BloodType { get; set; }
+    public DateTime? LastVisit { get; set; }
     public bool IsActive { get; set; }
 }
