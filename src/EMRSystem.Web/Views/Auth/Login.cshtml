@@ -1,3 +1,6 @@
+@{
+    Layout = null;
+}
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -7,84 +10,406 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="~/css/clinical-clarity.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <style>
         body {
+            margin: 0;
+            padding: 0;
+            background: var(--color-bg);
+        }
+
+        .login-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Left Panel */
+        .login-left {
+            flex: 1;
+            background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+            color: white;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-logo {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .login-tagline {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 60px;
+        }
+
+        .login-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .login-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .login-feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.15);
+            border-radius: var(--radius-md);
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 100vh;
-            background: linear-gradient(135deg, var(--primary) 0%, #001a6e 100%);
+            flex-shrink: 0;
         }
 
-        .login-container {
-            width: 100%;
-            max-width: 400px;
-            padding: 20px;
+        .login-feature-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .login-feature-content h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+        }
+
+        .login-feature-content p {
+            font-size: 14px;
+            opacity: 0.8;
+            margin: 0;
+        }
+
+        .login-status {
+            margin-top: auto;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .login-status-title {
+            font-size: 13px;
+            opacity: 0.7;
+            margin-bottom: 12px;
+        }
+
+        .login-status-items {
+            display: flex;
+            gap: 24px;
+        }
+
+        .login-status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .login-status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--color-success);
+        }
+
+        .login-status-dot.offline {
+            background: var(--color-error);
+        }
+
+        /* Right Panel */
+        .login-right {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background: var(--color-bg);
         }
 
         .login-card {
-            background: white;
+            background: var(--color-surface);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-lg);
-            padding: 40px;
+            padding: 48px;
+            width: 100%;
+            max-width: 420px;
         }
 
-        .login-header {
+        .login-card-header {
             text-align: center;
             margin-bottom: 32px;
         }
 
-        .login-logo {
-            font-size: 32px;
+        .login-card-title {
+            font-size: 24px;
             font-weight: 700;
-            color: var(--primary);
+            color: var(--color-text);
             margin-bottom: 8px;
         }
 
-        .login-subtitle {
-            color: var(--text-secondary);
+        .login-card-subtitle {
             font-size: 14px;
+            color: var(--color-text-muted);
+        }
+
+        .login-form-group {
+            margin-bottom: 20px;
+        }
+
+        .login-input-wrapper {
+            position: relative;
+        }
+
+        .login-input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            color: var(--color-text-muted);
+            pointer-events: none;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px 16px 12px 48px;
+            border: 1.5px solid var(--color-border);
+            border-radius: var(--radius-md);
+            background: var(--color-surface-2);
+            font-size: 14px;
+            font-family: inherit;
+            transition: all var(--transition-fast);
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: white;
+            box-shadow: 0 0 0 3px var(--color-primary-light);
+        }
+
+        .login-input.error {
+            border-color: var(--color-error);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-sm);
+            margin-top: 8px;
+        }
+
+        .login-btn:hover:not(:disabled) {
+            background: var(--color-primary-hover);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .login-error {
+            margin-top: 20px;
+            padding: 12px 16px;
+            background: rgba(220, 38, 38, 0.1);
+            border-left: 4px solid var(--color-error);
+            border-radius: var(--radius-md);
+            color: var(--color-error);
+            font-size: 14px;
+            display: none;
+        }
+
+        .login-error.show {
+            display: block;
+            animation: slideDown 0.2s ease;
+        }
+
+        @@keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @@media (max-width: 968px) {
+            .login-left {
+                display: none;
+            }
+
+            .login-right {
+                flex: 1;
+            }
+        }
+
+        @@media (max-width: 480px) {
+            .login-right {
+                padding: 20px;
+            }
+
+            .login-card {
+                padding: 32px 24px;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="login-container">
-        <div class="login-card">
-            <div class="login-header">
-                <div class="login-logo">EMR System</div>
-                <div class="login-subtitle">Hệ thống quản lý hồ sơ bệnh án điện tử</div>
+    <div class="login-layout">
+        <!-- Left Panel -->
+        <div class="login-left">
+            <div class="login-logo">EMRSystem</div>
+            <div class="login-tagline">Hệ thống quản lý hồ sơ bệnh án điện tử</div>
+
+            <ul class="login-features">
+                <li class="login-feature">
+                    <div class="login-feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <div class="login-feature-content">
+                        <h3>Bảo mật cao</h3>
+                        <p>Mã hóa dữ liệu nhạy cảm với AES-256</p>
+                    </div>
+                </li>
+                <li class="login-feature">
+                    <div class="login-feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <div class="login-feature-content">
+                        <h3>Hiệu suất cao</h3>
+                        <p>Truy cập nhanh, xử lý dữ liệu real-time</p>
+                    </div>
+                </li>
+                <li class="login-feature">
+                    <div class="login-feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                        </svg>
+                    </div>
+                    <div class="login-feature-content">
+                        <h3>AI hỗ trợ chẩn đoán</h3>
+                        <p>Machine Learning phân tích triệu chứng</p>
+                    </div>
+                </li>
+                <li class="login-feature">
+                    <div class="login-feature-icon">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <div class="login-feature-content">
+                        <h3>Quản lý toàn diện</h3>
+                        <p>Bệnh nhân, lịch hẹn, đơn thuốc tập trung</p>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="login-status">
+                <div class="login-status-title">Trạng thái hệ thống</div>
+                <div class="login-status-items">
+                    <div class="login-status-item">
+                        <span class="login-status-dot"></span>
+                        <span>Web Server</span>
+                    </div>
+                    <div class="login-status-item">
+                        <span class="login-status-dot" id="dbStatusDot"></span>
+                        <span>Database</span>
+                    </div>
+                    <div class="login-status-item">
+                        <span class="login-status-dot" id="aiStatusDot"></span>
+                        <span>AI Service</span>
+                    </div>
+                </div>
             </div>
+        </div>
 
-            <form id="loginForm">
-                <div class="form-group">
-                    <label class="form-label required" for="username">Tên đăng nhập</label>
-                    <input type="text" id="username" class="form-control" required autofocus aria-required="true">
+        <!-- Right Panel -->
+        <div class="login-right">
+            <div class="login-card">
+                <div class="login-card-header">
+                    <h1 class="login-card-title">Đăng nhập</h1>
+                    <p class="login-card-subtitle">Nhập thông tin để truy cập hệ thống</p>
                 </div>
 
-                <div class="form-group">
-                    <label class="form-label required" for="password">Mật khẩu</label>
-                    <input type="password" id="password" class="form-control" required aria-required="true">
-                </div>
+                <form id="loginForm">
+                    <div class="login-form-group">
+                        <label class="emr-form-label" for="username">Tên đăng nhập</label>
+                        <div class="login-input-wrapper">
+                            <svg class="login-input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                            <input type="text" id="username" class="login-input" required autofocus autocomplete="username">
+                        </div>
+                    </div>
 
-                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 24px;" id="loginBtn">
-                    Đăng nhập
-                </button>
-            </form>
+                    <div class="login-form-group">
+                        <label class="emr-form-label" for="password">Mật khẩu</label>
+                        <div class="login-input-wrapper">
+                            <svg class="login-input-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                            <input type="password" id="password" class="login-input" required autocomplete="current-password">
+                        </div>
+                    </div>
 
-            <div id="errorMessage" class="hidden" role="alert" aria-live="polite" style="margin-top: 16px; padding: 12px; background-color: #FEF2F2; border-left: 4px solid var(--error); border-radius: var(--radius-md);">
-                <p style="color: var(--error); margin: 0; font-size: 14px;" id="errorText"></p>
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        Đăng nhập
+                    </button>
+
+                    <div class="login-error" id="errorMessage" role="alert"></div>
+                </form>
             </div>
         </div>
     </div>
 
     <script src="~/js/api.js" asp-append-version="true"></script>
     <script>
-        // Clear any old tokens when landing on login page
+        // Clear tokens on login page
         localStorage.removeItem('token');
         localStorage.removeItem('refreshToken');
 
-        // Handle login form submit
+        // Check system status
+        async function checkSystemStatus() {
+            try {
+                const response = await fetch('/api/dashboard/health');
+                const data = await response.json();
+
+                if (data.success && data.data) {
+                    const health = data.data;
+                    document.getElementById('dbStatusDot').classList.toggle('offline', !health.databaseOnline);
+                    document.getElementById('aiStatusDot').classList.toggle('offline', !health.aiServiceOnline);
+                }
+            } catch (error) {
+                document.getElementById('dbStatusDot').classList.add('offline');
+                document.getElementById('aiStatusDot').classList.add('offline');
+            }
+        }
+
+        // Handle login
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
 
@@ -92,40 +417,45 @@
             const password = document.getElementById('password').value;
             const loginBtn = document.getElementById('loginBtn');
             const errorMessage = document.getElementById('errorMessage');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+
+            // Clear previous errors
+            errorMessage.classList.remove('show');
+            usernameInput.classList.remove('error');
+            passwordInput.classList.remove('error');
 
             if (!username || !password) {
                 showError('Vui lòng nhập đầy đủ thông tin');
+                if (!username) usernameInput.classList.add('error');
+                if (!password) passwordInput.classList.add('error');
                 return;
             }
 
             try {
                 loginBtn.disabled = true;
                 loginBtn.textContent = 'Đang đăng nhập...';
-                errorMessage.classList.add('hidden');
 
                 const response = await fetch('/api/auth/login', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ username, password })
                 });
 
                 const data = await response.json();
 
                 if (response.ok && data.success) {
-                    // Save tokens
                     API.setToken(data.data.accessToken);
                     localStorage.setItem('refreshToken', data.data.refreshToken);
-
-                    // Redirect to dashboard
                     window.location.href = '/dashboard';
                 } else {
-                    showError(data.error?.details || 'Đăng nhập thất bại');
+                    showError(data.error?.details || 'Tên đăng nhập hoặc mật khẩu không đúng');
+                    usernameInput.classList.add('error');
+                    passwordInput.classList.add('error');
                 }
             } catch (error) {
                 console.error('Login error:', error);
-                showError('Có lỗi xảy ra. Vui lòng thử lại.');
+                showError('Không thể kết nối đến server. Vui lòng thử lại.');
             } finally {
                 loginBtn.disabled = false;
                 loginBtn.textContent = 'Đăng nhập';
@@ -134,10 +464,12 @@
 
         function showError(message) {
             const errorMessage = document.getElementById('errorMessage');
-            const errorText = document.getElementById('errorText');
-            errorText.textContent = message;
-            errorMessage.classList.remove('hidden');
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
         }
+
+        // Initialize
+        checkSystemStatus();
     </script>
 </body>
 </html>

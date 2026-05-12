@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using EMRSystem.Core.DTOs;
 using EMRSystem.Core.Interfaces;
 
@@ -7,7 +8,7 @@ namespace EMRSystem.Web.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(Roles = "Admin")]
+[Authorize]
 public class UsersController : ControllerBase
 {
     private readonly IUserService _userService;
@@ -18,6 +19,7 @@ public class UsersController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> GetAllUsers()
     {
         var users = await _userService.GetAllUsersAsync();
@@ -31,6 +33,7 @@ public class UsersController : ControllerBase
     }
 
     [HttpGet("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> GetUserById(int id)
     {
         var user = await _userService.GetUserByIdAsync(id);
@@ -55,7 +58,45 @@ public class UsersController : ControllerBase
         });
     }
 
+    [HttpGet("me")]
+    public async Task<IActionResult> GetCurrentUser()
+    {
+        var userId = GetCurrentUserId();
+        if (userId == null)
+        {
+            return Unauthorized(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "INVALID_USER",
+                    Details = "Invalid user credentials"
+                }
+            });
+        }
+
+        var user = await _userService.GetUserByIdAsync(userId.Value);
+        if (user == null)
+        {
+            return NotFound(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "USER_NOT_FOUND",
+                    Details = $"User with ID {userId.Value} not found"
+                }
+            });
+        }
+
+        return Ok(new ApiResponse<UserDto>
+        {
+            Success = true,
+            Data = user,
+            Message = "Current user retrieved successfully"
+        });
+    }
+
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> CreateUser([FromBody] CreateUserDto dto)
     {
         if (!ModelState.IsValid)
@@ -98,6 +139,7 @@ public class UsersController : ControllerBase
     }
 
     [HttpPatch("{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> UpdateUser(int id, [FromBody] UpdateUserDto dto)
     {
         try
@@ -136,7 +178,62 @@ public class UsersController : ControllerBase
         }
     }
 
+    [HttpPatch("me")]
+    public async Task<IActionResult> UpdateCurrentUser([FromBody] UpdateUserDto dto)
+    {
+        var userId = GetCurrentUserId();
+        if (userId == null)
+        {
+            return Unauthorized(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "INVALID_USER",
+                    Details = "Invalid user credentials"
+                }
+            });
+        }
+
+        dto.RoleId = null;
+
+        try
+        {
+            var user = await _userService.UpdateUserAsync(userId.Value, dto);
+
+            if (user == null)
+            {
+                return NotFound(new ApiErrorResponse
+                {
+                    Error = new ErrorDetail
+                    {
+                        Code = "USER_NOT_FOUND",
+                        Details = $"User with ID {userId.Value} not found"
+                    }
+                });
+            }
+
+            return Ok(new ApiResponse<UserDto>
+            {
+                Success = true,
+                Data = user,
+                Message = "Profile updated successfully"
+            });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "PROFILE_UPDATE_FAILED",
+                    Details = ex.Message
+                }
+            });
+        }
+    }
+
     [HttpPatch("{id}/password")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> ResetPassword(int id, [FromBody] ResetPasswordDto dto)
     {
         if (string.IsNullOrWhiteSpace(dto.NewPassword))
@@ -173,7 +270,57 @@ public class UsersController : ControllerBase
         });
     }
 
+    [HttpPatch("me/password")]
+    public async Task<IActionResult> ResetCurrentUserPassword([FromBody] ResetPasswordDto dto)
+    {
+        if (string.IsNullOrWhiteSpace(dto.NewPassword))
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "INVALID_REQUEST",
+                    Details = "New password is required"
+                }
+            });
+        }
+
+        var userId = GetCurrentUserId();
+        if (userId == null)
+        {
+            return Unauthorized(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "INVALID_USER",
+                    Details = "Invalid user credentials"
+                }
+            });
+        }
+
+        var success = await _userService.ResetPasswordAsync(userId.Value, dto.NewPassword);
+        if (!success)
+        {
+            return NotFound(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "USER_NOT_FOUND",
+                    Details = $"User with ID {userId.Value} not found"
+                }
+            });
+        }
+
+        return Ok(new ApiResponse<object>
+        {
+            Success = true,
+            Data = null,
+            Message = "Password updated successfully"
+        });
+    }
+
     [HttpPatch("{id}/status")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> UpdateUserStatus(int id, [FromBody] UpdateUserStatusDto dto)
     {
         var success = await _userService.UpdateUserStatusAsync(id, dto.IsActive);
@@ -196,5 +343,11 @@ public class UsersController : ControllerBase
             Data = null,
             Message = $"User {(dto.IsActive ? "activated" : "deactivated")} successfully"
         });
+    }
+
+    private int? GetCurrentUserId()
+    {
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        return int.TryParse(userIdClaim, out var userId) ? userId : null;
     }
 }

@@ -38,21 +38,24 @@ public class DashboardService : IDashboardService
             PendingAppointments = await _context.Appointments
                 .CountAsync(a => a.StatusId == 1), // Pending
             CompletedAppointmentsToday = await _context.Appointments
-                .CountAsync(a => a.AppointmentDate >= today && a.AppointmentDate < tomorrow && a.StatusId == 3), // Completed
-            SystemHealth = await GetSystemHealthAsync()
+                .CountAsync(a => a.AppointmentDate >= today && a.AppointmentDate < tomorrow && a.StatusId == 3) // Completed
         };
 
         return stats;
     }
 
-    private async Task<SystemHealthDto> GetSystemHealthAsync()
+    public async Task<SystemHealthDto> GetSystemHealthAsync()
     {
+        var aiServiceOnlineTask = CheckAiServiceAsync();
+        var databaseOnline = await CheckDatabaseAsync();
+        var databaseVersion = await GetDatabaseVersionAsync();
+
         var health = new SystemHealthDto
         {
             WebServerOnline = true, // If this runs, web server is online
-            DatabaseOnline = await CheckDatabaseAsync(),
-            AiServiceOnline = await CheckAiServiceAsync(),
-            DatabaseVersion = await GetDatabaseVersionAsync()
+            DatabaseOnline = databaseOnline,
+            AiServiceOnline = await aiServiceOnlineTask,
+            DatabaseVersion = databaseVersion
         };
 
         return health;
@@ -77,9 +80,11 @@ public class DashboardService : IDashboardService
         {
             var aiServiceUrl = _configuration["AiService:BaseUrl"] ?? "http://localhost:5000";
             var client = _httpClientFactory.CreateClient();
-            client.Timeout = TimeSpan.FromSeconds(5);
+            client.Timeout = TimeSpan.FromMilliseconds(1500);
 
-            var response = await client.GetAsync($"{aiServiceUrl}/health");
+            var response = await client.GetAsync(
+                $"{aiServiceUrl}/health",
+                HttpCompletionOption.ResponseHeadersRead);
             return response.IsSuccessStatusCode;
         }
         catch
@@ -93,14 +98,22 @@ public class DashboardService : IDashboardService
         try
         {
             var version = await _context.Database
-                .SqlQueryRaw<string>("SELECT @@VERSION")
+                .SqlQueryRaw<string>(
+                    """
+                    SELECT CONCAT(
+                        'SQL Server ',
+                        CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(128)),
+                        ' ',
+                        CAST(SERVERPROPERTY('ProductLevel') AS nvarchar(128))
+                    ) AS [Value]
+                    """)
                 .FirstOrDefaultAsync();
 
-            return version ?? "Unknown";
+            return string.IsNullOrWhiteSpace(version) ? "SQL Server (unknown version)" : version;
         }
         catch
         {
-            return "Unknown";
+            return "SQL Server (version unavailable)";
         }
     }
 }

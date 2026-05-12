@@ -1,63 +1,63 @@
 @{
-    ViewData["Title"] = "Quản lý đơn thuốc";
+    ViewData["Title"] = "Đơn thuốc";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<!-- View Prescription -->
-<div class="card">
-    <div class="card-header">
-        <h2 class="card-title">Xem đơn thuốc</h2>
-    </div>
-    <div class="card-body">
-        <div class="form-group">
-            <label class="form-label">Mã đơn thuốc hoặc ID</label>
-            <div class="flex gap-2">
-                <input type="text" id="prescriptionSearch" class="form-control" placeholder="Nhập mã đơn thuốc hoặc ID..." style="max-width: 400px;">
-                <button class="btn btn-primary" onclick="searchPrescription()">Tìm kiếm</button>
-            </div>
+<!-- Search -->
+<div class="emr-card mb-lg">
+    <div style="display: flex; gap: 12px; align-items: center;">
+        <div class="emr-search" style="flex: 1; max-width: 400px;">
+            <svg class="emr-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input type="text" class="emr-search-input" placeholder="Nhập ID đơn thuốc..." id="prescriptionSearch">
         </div>
+        <button class="emr-btn emr-btn-primary" onclick="searchPrescription()">Tìm kiếm</button>
     </div>
 </div>
 
 <!-- Prescription Details -->
-<div class="card hidden" id="prescriptionCard">
-    <div class="card-header">
-        <h2 class="card-title">Chi tiết đơn thuốc</h2>
-        <button class="btn btn-accent" onclick="printPrescription()" aria-label="In đơn thuốc">
-            <span aria-hidden="true">🖨️</span> In đơn thuốc
+<div class="emr-card hidden" id="prescriptionCard">
+    <div class="emr-card-header">
+        <h2 class="emr-card-title">Chi tiết đơn thuốc</h2>
+        <button class="emr-btn emr-btn-accent" onclick="printPrescription()">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            In đơn thuốc
         </button>
     </div>
-    <div class="card-body">
-        <!-- Prescription Info -->
+    <div class="emr-card-body">
+        <!-- Info Grid -->
         <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px;">
             <div>
-                <div class="form-label">Mã đơn thuốc</div>
-                <div id="prescriptionCode">-</div>
+                <div class="text-muted text-sm">Mã đơn thuốc</div>
+                <div class="font-semibold" id="prescriptionCode">-</div>
             </div>
             <div>
-                <div class="form-label">Ngày kê đơn</div>
-                <div id="prescriptionDate">-</div>
+                <div class="text-muted text-sm">Ngày kê đơn</div>
+                <div class="font-semibold" id="prescriptionDate">-</div>
             </div>
             <div>
-                <div class="form-label">Bác sĩ kê đơn</div>
-                <div id="doctorName">-</div>
+                <div class="text-muted text-sm">Bác sĩ kê đơn</div>
+                <div class="font-semibold" id="doctorName">-</div>
             </div>
             <div>
-                <div class="form-label">Mã hồ sơ bệnh án</div>
-                <div id="recordId">-</div>
+                <div class="text-muted text-sm">Mã hồ sơ bệnh án</div>
+                <div class="font-semibold" id="recordId">-</div>
             </div>
         </div>
 
         <!-- Notes -->
-        <div class="form-group">
-            <div class="form-label">Ghi chú</div>
-            <div id="prescriptionNotes" style="padding: 12px; background-color: var(--bg-gray); border-radius: var(--radius-md);">-</div>
+        <div class="emr-form-group">
+            <div class="text-muted text-sm">Ghi chú</div>
+            <div id="prescriptionNotes" style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">-</div>
         </div>
 
-        <!-- Medicine Details -->
-        <div class="form-label mt-3">Danh sách thuốc</div>
-        <div class="table-container">
-            <table class="table" role="table" aria-label="Danh sách thuốc trong đơn">
+        <!-- Medicine Table -->
+        <div class="text-muted text-sm mb-lg">Danh sách thuốc</div>
+        <div class="emr-table-container">
+            <table class="emr-table">
                 <thead>
                     <tr>
                         <th>STT</th>
@@ -72,7 +72,7 @@
                 </thead>
                 <tbody id="medicineTableBody">
                     <tr>
-                        <td colspan="8" class="text-center">Chưa có dữ liệu</td>
+                        <td colspan="8" style="text-align: center;">Chưa có dữ liệu</td>
                     </tr>
                 </tbody>
             </table>
@@ -81,71 +81,46 @@
 </div>
 
 <!-- Print Modal -->
-<div class="modal-overlay" id="printModal">
-    <div class="modal" style="max-width: 800px;">
-        <div class="modal-header">
-            <h3 class="modal-title">In đơn thuốc</h3>
-            <button class="modal-close" onclick="Modal.close('printModal')">&times;</button>
+<div class="emr-modal-overlay hidden" id="printModal">
+    <div class="emr-modal" style="max-width: 800px;">
+        <div class="emr-modal-header">
+            <h3 class="emr-modal-title">In đơn thuốc</h3>
+            <button class="emr-modal-close" onclick="closePrintModal()">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
         </div>
-        <div class="modal-body">
+        <div class="emr-modal-body">
             <div id="printContent" style="padding: 20px; background: white;">
-                <!-- Print content will be loaded here -->
+                <!-- Print content -->
             </div>
         </div>
-        <div class="modal-footer">
-            <button class="btn btn-secondary" onclick="Modal.close('printModal')">Đóng</button>
-            <button class="btn btn-primary" onclick="window.print()">🖨️ In</button>
+        <div class="emr-modal-footer">
+            <button class="emr-btn emr-btn-secondary" onclick="closePrintModal()">Đóng</button>
+            <button class="emr-btn emr-btn-primary" onclick="window.print()">In</button>
         </div>
     </div>
 </div>
-
-@section Styles {
-    <style>
-        @@media print {
-            body * {
-                visibility: hidden;
-            }
-            #printContent, #printContent * {
-                visibility: visible;
-            }
-            #printContent {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-            }
-        }
-    </style>
-}
 
 @section Scripts {
     <script>
         let currentPrescriptionId = null;
 
-        // Search prescription
         async function searchPrescription() {
             const search = document.getElementById('prescriptionSearch').value.trim();
 
             if (!search) {
-                Toast.error('Vui lòng nhập mã đơn thuốc hoặc ID');
+                alert('Vui lòng nhập ID đơn thuốc');
                 return;
             }
 
-            try {
-                // Try to parse as ID
-                const id = parseInt(search);
-                if (!isNaN(id)) {
-                    await loadPrescription(id);
-                } else {
-                    Toast.error('Vui lòng nhập ID hợp lệ');
-                }
-            } catch (error) {
-                console.error('Search failed:', error);
+            const id = parseInt(search);
+            if (isNaN(id)) {
+                alert('ID không hợp lệ');
+                return;
             }
-        }
 
-        // Load prescription by ID
-        async function loadPrescription(id) {
             try {
                 const response = await API.get(`/prescriptions/${id}`);
 
@@ -155,20 +130,18 @@
                     document.getElementById('prescriptionCard').classList.remove('hidden');
                 }
             } catch (error) {
-                Toast.error('Không tìm thấy đơn thuốc');
+                alert('Không tìm thấy đơn thuốc');
                 document.getElementById('prescriptionCard').classList.add('hidden');
             }
         }
 
-        // Display prescription
         function displayPrescription(prescription) {
             document.getElementById('prescriptionCode').textContent = prescription.prescriptionCode;
-            document.getElementById('prescriptionDate').textContent = formatDate(prescription.createdAt);
+            document.getElementById('prescriptionDate').textContent = new Date(prescription.createdAt).toLocaleDateString('vi-VN');
             document.getElementById('doctorName').textContent = prescription.doctorName;
             document.getElementById('recordId').textContent = prescription.recordId;
             document.getElementById('prescriptionNotes').textContent = prescription.notes || 'Không có ghi chú';
 
-            // Render medicine table
             const tbody = document.getElementById('medicineTableBody');
             tbody.innerHTML = prescription.details.map((detail, index) => `
                 <tr>
@@ -184,10 +157,9 @@
             `).join('');
         }
 
-        // Print prescription
         async function printPrescription() {
             if (!currentPrescriptionId) {
-                Toast.error('Không có đơn thuốc để in');
+                alert('Không có đơn thuốc để in');
                 return;
             }
 
@@ -200,9 +172,9 @@
 
                     printContent.innerHTML = `
                         <div style="text-align: center; margin-bottom: 30px;">
-                            <h2 style="margin: 0; color: var(--primary);">ĐơN THUỐC</h2>
+                            <h2 style="margin: 0; color: var(--color-primary);">ĐƠN THUỐC</h2>
                             <p style="margin: 5px 0;">Mã: ${data.prescriptionCode}</p>
-                            <p style="margin: 5px 0;">Ngày: ${formatDateOnly(data.createdAt)}</p>
+                            <p style="margin: 5px 0;">Ngày: ${new Date(data.createdAt).toLocaleDateString('vi-VN')}</p>
                         </div>
 
                         <div style="margin-bottom: 20px;">
@@ -243,14 +215,17 @@
                         </div>
                     `;
 
-                    Modal.open('printModal');
+                    document.getElementById('printModal').classList.remove('hidden');
                 }
             } catch (error) {
-                Toast.error('Không thể tải thông tin in đơn thuốc');
+                alert('Không thể tải thông tin in đơn thuốc');
             }
         }
 
-        // Enter key to search
+        function closePrintModal() {
+            document.getElementById('printModal').classList.add('hidden');
+        }
+
         document.getElementById('prescriptionSearch').addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
                 searchPrescription();

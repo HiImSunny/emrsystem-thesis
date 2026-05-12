@@ -29,4 +29,18 @@ public class DashboardController : ControllerBase
             Message = "Dashboard stats retrieved successfully"
         });
     }
+
+    [AllowAnonymous]
+    [HttpGet("health")]
+    public async Task<IActionResult> GetHealth()
+    {
+        var health = await _dashboardService.GetSystemHealthAsync();
+
+        return Ok(new ApiResponse<SystemHealthDto>
+        {
+            Success = true,
+            Data = health,
+            Message = "System health retrieved successfully"
+        });
+    }
 }
