@@ -5,11 +5,23 @@ public class PrescriptionDto
     public int PrescriptionId { get; set; }
     public string PrescriptionCode { get; set; } = string.Empty;
     public int RecordId { get; set; }
+    public string? RecordCode { get; set; }
     public int DoctorId { get; set; }
     public string DoctorName { get; set; } = string.Empty;
+    public string? PatientName { get; set; }
     public string? Notes { get; set; }
     public DateTime CreatedAt { get; set; }
     public List<PrescriptionDetailDto> Details { get; set; } = new();
+}
+
+public class PrescriptionListDto
+{
+    public int PrescriptionId { get; set; }
+    public string PrescriptionCode { get; set; } = string.Empty;
+    public string DoctorName { get; set; } = string.Empty;
+    public string PatientName { get; set; } = string.Empty;
+    public string? Diagnosis { get; set; }
+    public DateTime CreatedAt { get; set; }
 }
 
 public class PrescriptionDetailDto

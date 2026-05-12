@@ -7,7 +7,7 @@ namespace EMRSystem.Web.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-[Authorize(Roles = "Admin")]
+[Authorize]
 public class DashboardController : ControllerBase
 {
     private readonly IDashboardService _dashboardService;
@@ -18,6 +18,7 @@ public class DashboardController : ControllerBase
     }
 
     [HttpGet("stats")]
+    [Authorize(Roles = "Admin,Doctor")]
     public async Task<IActionResult> GetStats()
     {
         var stats = await _dashboardService.GetDashboardStatsAsync();

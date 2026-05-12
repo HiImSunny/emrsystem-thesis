@@ -24,24 +24,37 @@ public class DashboardService : IDashboardService
 
     public async Task<DashboardStatsDto> GetDashboardStatsAsync()
     {
-        var today = DateTime.UtcNow.Date;
+        var today = DateTime.Today;
         var tomorrow = today.AddDays(1);
 
-        var stats = new DashboardStatsDto
+        return new DashboardStatsDto
         {
-            TotalPatients = await _context.Patients.CountAsync(),
+            TotalPatients = await _context.Patients.CountAsync(p => p.IsActive),
             TotalActiveUsers = await _context.Users.CountAsync(u => u.IsActive),
             TotalAppointmentsToday = await _context.Appointments
                 .CountAsync(a => a.AppointmentDate >= today && a.AppointmentDate < tomorrow),
             TotalMedicalRecordsToday = await _context.MedicalRecords
-                .CountAsync(m => m.CreatedAt >= today && m.CreatedAt < tomorrow),
-            PendingAppointments = await _context.Appointments
-                .CountAsync(a => a.StatusId == 1), // Pending
+                .CountAsync(m => m.VisitDate >= today && m.VisitDate < tomorrow),
+            PendingAppointments = await _context.Appointments.CountAsync(a => a.StatusId == 1),
             CompletedAppointmentsToday = await _context.Appointments
-                .CountAsync(a => a.AppointmentDate >= today && a.AppointmentDate < tomorrow && a.StatusId == 3) // Completed
+                .CountAsync(a => a.AppointmentDate >= today && a.AppointmentDate < tomorrow && a.StatusId == 3),
+            DailyVisits = await BuildDailyTrendAsync(today),
+            WeeklyVisits = await BuildWeeklyTrendAsync(today),
+            MonthlyVisits = await BuildMonthlyTrendAsync(today),
+            TopDiseases = await _context.MedicalRecords
+                .Where(m => m.DiseaseId != null)
+                .GroupBy(m => new { m.Disease!.DiseaseName, m.Disease.Icd10Code })
+                .Select(group => new DashboardDiseaseStatDto
+                {
+                    DiseaseName = group.Key.DiseaseName,
+                    Icd10Code = group.Key.Icd10Code,
+                    Count = group.Count()
+                })
+                .OrderByDescending(item => item.Count)
+                .Take(5)
+                .ToListAsync(),
+            AiAccuracy = await BuildAiAccuracyAsync()
         };
-
-        return stats;
     }
 
     public async Task<SystemHealthDto> GetSystemHealthAsync()
@@ -50,15 +63,110 @@ public class DashboardService : IDashboardService
         var databaseOnline = await CheckDatabaseAsync();
         var databaseVersion = await GetDatabaseVersionAsync();
 
-        var health = new SystemHealthDto
+        return new SystemHealthDto
         {
-            WebServerOnline = true, // If this runs, web server is online
+            WebServerOnline = true,
             DatabaseOnline = databaseOnline,
             AiServiceOnline = await aiServiceOnlineTask,
             DatabaseVersion = databaseVersion
         };
+    }
 
-        return health;
+    private async Task<List<DashboardTrendPointDto>> BuildDailyTrendAsync(DateTime today)
+    {
+        var start = today.AddDays(-6);
+        var dailyCounts = await _context.MedicalRecords
+            .Where(m => m.VisitDate >= start && m.VisitDate < today.AddDays(1))
+            .GroupBy(m => m.VisitDate.Date)
+            .Select(group => new
+            {
+                Date = group.Key,
+                Count = group.Count()
+            })
+            .ToListAsync();
+
+        return Enumerable.Range(0, 7)
+            .Select(offset =>
+            {
+                var date = start.AddDays(offset);
+                var match = dailyCounts.FirstOrDefault(item => item.Date == date);
+                return new DashboardTrendPointDto
+                {
+                    Label = date.ToString("dd/MM"),
+                    Value = match?.Count ?? 0
+                };
+            })
+            .ToList();
+    }
+
+    private async Task<List<DashboardTrendPointDto>> BuildWeeklyTrendAsync(DateTime today)
+    {
+        var startOfWeek = today.AddDays(-(int)today.DayOfWeek + (int)DayOfWeek.Monday);
+        if (today.DayOfWeek == DayOfWeek.Sunday)
+        {
+            startOfWeek = today.AddDays(-6);
+        }
+
+        var points = new List<DashboardTrendPointDto>();
+        for (var offset = 0; offset < 4; offset++)
+        {
+            var weekStart = startOfWeek.AddDays(offset * -7);
+            var weekEnd = weekStart.AddDays(7);
+            var count = await _context.MedicalRecords
+                .CountAsync(m => m.VisitDate >= weekStart && m.VisitDate < weekEnd);
+
+            points.Add(new DashboardTrendPointDto
+            {
+                Label = $"{weekStart:dd/MM}",
+                Value = count
+            });
+        }
+
+        points.Reverse();
+        return points;
+    }
+
+    private async Task<List<DashboardTrendPointDto>> BuildMonthlyTrendAsync(DateTime today)
+    {
+        var monthStarts = Enumerable.Range(0, 6)
+            .Select(offset =>
+            {
+                var date = new DateTime(today.Year, today.Month, 1).AddMonths(-offset);
+                return date;
+            })
+            .Reverse()
+            .ToList();
+
+        var points = new List<DashboardTrendPointDto>();
+        foreach (var monthStart in monthStarts)
+        {
+            var nextMonth = monthStart.AddMonths(1);
+            var count = await _context.MedicalRecords
+                .CountAsync(m => m.VisitDate >= monthStart && m.VisitDate < nextMonth);
+
+            points.Add(new DashboardTrendPointDto
+            {
+                Label = monthStart.ToString("MM/yyyy"),
+                Value = count
+            });
+        }
+
+        return points;
+    }
+
+    private async Task<DashboardAiAccuracyDto> BuildAiAccuracyAsync()
+    {
+        var totalFeedbacks = await _context.AIFeedbacks.CountAsync();
+        var acceptedCount = await _context.AIFeedbacks.CountAsync(f => f.IsAccepted == true);
+        var rejectedCount = await _context.AIFeedbacks.CountAsync(f => f.IsAccepted == false);
+
+        return new DashboardAiAccuracyDto
+        {
+            TotalFeedbacks = totalFeedbacks,
+            AcceptedCount = acceptedCount,
+            RejectedCount = rejectedCount,
+            AcceptanceRate = totalFeedbacks == 0 ? 0 : Math.Round((double)acceptedCount * 100 / totalFeedbacks, 1)
+        };
     }
 
     private async Task<bool> CheckDatabaseAsync()
@@ -85,6 +193,7 @@ public class DashboardService : IDashboardService
             var response = await client.GetAsync(
                 $"{aiServiceUrl}/health",
                 HttpCompletionOption.ResponseHeadersRead);
+
             return response.IsSuccessStatusCode;
         }
         catch

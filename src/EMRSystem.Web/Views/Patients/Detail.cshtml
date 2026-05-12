@@ -1,0 +1,204 @@
+@{
+    ViewData["Title"] = "Chi tiết bệnh nhân";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    var patientId = (int?)ViewData["PatientId"] ?? 0;
+}
+
+<style>
+    .patient-detail-grid {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 24px;
+    }
+
+    .patient-meta-list {
+        display: grid;
+        gap: 16px;
+    }
+
+    .patient-meta-item {
+        padding: 14px 16px;
+        border-radius: 16px;
+        background: var(--color-surface-2);
+    }
+
+    @@media (max-width: 1024px) {
+        .patient-detail-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 12px; flex-wrap: wrap;">
+    <div>
+        <div class="text-muted text-sm">Patient ID</div>
+        <h1 style="margin: 4px 0 0;">BN-@patientId.ToString("D5")</h1>
+    </div>
+    <div style="display: flex; gap: 12px;">
+        <a href="/patients" class="emr-btn emr-btn-secondary">Quay lại danh sách</a>
+        <a href="/medical-records?patientId=@patientId" class="emr-btn emr-btn-primary" id="openRecordsBtn">Mở hồ sơ khám</a>
+    </div>
+</div>
+
+<div class="patient-detail-grid">
+    <div class="emr-card">
+        <div class="emr-card-header">
+            <h2 class="emr-card-title">Thông tin cá nhân</h2>
+        </div>
+        <div class="emr-card-body">
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 24px;">
+                <div class="emr-user-avatar" id="patientAvatar" style="width: 60px; height: 60px; font-size: 24px;">-</div>
+                <div>
+                    <div style="font-size: 22px; font-weight: 700;" id="patientName">Đang tải...</div>
+                    <div class="text-muted text-sm" id="patientStatus">-</div>
+                </div>
+            </div>
+
+            <div class="patient-meta-list">
+                <div class="patient-meta-item">
+                    <div class="text-muted text-sm">CCCD</div>
+                    <div id="patientIdCard" style="font-weight: 600;">-</div>
+                </div>
+                <div class="patient-meta-item">
+                    <div class="text-muted text-sm">Ngày sinh / Giới tính</div>
+                    <div id="patientBirthGender" style="font-weight: 600;">-</div>
+                </div>
+                <div class="patient-meta-item">
+                    <div class="text-muted text-sm">Liên hệ</div>
+                    <div id="patientContact" style="font-weight: 600;">-</div>
+                </div>
+                <div class="patient-meta-item">
+                    <div class="text-muted text-sm">Nhóm máu / Dị ứng</div>
+                    <div id="patientClinicalMeta" style="font-weight: 600;">-</div>
+                </div>
+                <div class="patient-meta-item">
+                    <div class="text-muted text-sm">Tiền sử bệnh</div>
+                    <div id="patientHistoryText">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div class="emr-card">
+            <div class="emr-card-header">
+                <h2 class="emr-card-title">Lịch sử khám</h2>
+                <span class="text-muted text-sm" id="recordCountText">-</span>
+            </div>
+            <div class="emr-card-body">
+                <div class="emr-table-container">
+                    <table class="emr-table">
+                        <thead>
+                            <tr>
+                                <th>Mã hồ sơ</th>
+                                <th>Ngày khám</th>
+                                <th>Bác sĩ</th>
+                                <th>Lý do khám</th>
+                                <th>Chẩn đoán</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsBody">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 40px;">
+                                    <div class="emr-skeleton" style="height: 20px; margin-bottom: 8px;"></div>
+                                    <div class="emr-skeleton" style="height: 20px; margin-bottom: 8px;"></div>
+                                    <div class="emr-skeleton" style="height: 20px;"></div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyHistory" class="emr-empty-state" style="display: none;">
+                    <h3 class="emr-empty-state-title">Chưa có hồ sơ khám</h3>
+                    <p class="emr-empty-state-text">Bệnh nhân này chưa có lịch sử khám bệnh.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const patientId = @patientId;
+
+        function formatGender(value) {
+            switch (value) {
+                case 'Male': return 'Nam';
+                case 'Female': return 'Nữ';
+                default: return 'Khác';
+            }
+        }
+
+        async function loadPatientDetail() {
+            try {
+                const response = await API.get(`/patients/${patientId}`);
+                if (!response.success || !response.data) {
+                    return;
+                }
+
+                const patient = response.data;
+                document.getElementById('patientAvatar').textContent = patient.fullName?.[0]?.toUpperCase() || '?';
+                document.getElementById('patientName').textContent = patient.fullName;
+                document.getElementById('patientStatus').textContent = patient.isActive ? 'Đang hoạt động' : 'Ngưng hoạt động';
+                document.getElementById('patientIdCard').textContent = patient.idCard || '-';
+                document.getElementById('patientBirthGender').textContent = `${formatDateOnly(patient.dateOfBirth)} / ${formatGender(patient.gender)}`;
+                document.getElementById('patientContact').textContent = [patient.phone, patient.email].filter(Boolean).join(' • ') || '-';
+                document.getElementById('patientClinicalMeta').textContent = `${patient.bloodType || 'Chưa rõ'} / ${patient.allergies || 'Không có'}`;
+                document.getElementById('patientHistoryText').textContent = patient.medicalHistory || 'Không có ghi chú';
+            } catch (error) {
+                console.error('Failed to load patient detail:', error);
+            }
+        }
+
+        async function loadPatientHistory() {
+            try {
+                const response = await API.get(`/medical-records/by-patient/${patientId}`);
+                const records = response.data || [];
+                const tbody = document.getElementById('recordsBody');
+                const emptyState = document.getElementById('emptyHistory');
+
+                document.getElementById('recordCountText').textContent = `${records.length} hồ sơ`;
+
+                if (!records.length) {
+                    tbody.innerHTML = '';
+                    emptyState.style.display = 'block';
+                    return;
+                }
+
+                tbody.innerHTML = records.map((record) => `
+                    <tr>
+                        <td>${record.recordCode}</td>
+                        <td>${formatDateOnly(record.visitDate)}</td>
+                        <td>${record.doctorName}</td>
+                        <td>${record.chiefComplaint}</td>
+                        <td>${record.diagnosisText || '-'}</td>
+                        <td>
+                            <span class="emr-badge emr-badge-${record.statusCode === 'COMPLETED' ? 'success' : 'warning'}">
+                                ${record.statusName}
+                            </span>
+                        </td>
+                    </tr>
+                `).join('');
+                emptyState.style.display = 'none';
+            } catch (error) {
+                console.error('Failed to load patient history:', error);
+                document.getElementById('recordsBody').innerHTML = '';
+                document.getElementById('emptyHistory').style.display = 'block';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = API.getToken();
+            if (token) {
+                const payload = JSON.parse(atob(token.split('.')[1]));
+                const role = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
+                if (role !== 'Doctor' && role !== 'Receptionist') {
+                    document.getElementById('openRecordsBtn').style.display = 'none';
+                }
+            }
+            loadPatientDetail();
+            loadPatientHistory();
+        });
+    </script>
+}

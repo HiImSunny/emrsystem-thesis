@@ -19,7 +19,7 @@ public class MedicalRecordsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin,Doctor,Receptionist")]
+    [Authorize(Roles = "Doctor,Receptionist")]
     public async Task<IActionResult> Create([FromBody] CreateMedicalRecordDto dto)
     {
         if (!ModelState.IsValid)
@@ -68,8 +68,21 @@ public class MedicalRecordsController : ControllerBase
         });
     }
 
+    [HttpGet("by-patient/{patientId}")]
+    [Authorize(Roles = "Doctor,Receptionist")]
+    public async Task<IActionResult> GetByPatient(int patientId)
+    {
+        var result = await _medicalRecordService.GetByPatientAsync(patientId);
+
+        return Ok(new ApiResponse<IReadOnlyList<MedicalRecordListDto>>
+        {
+            Success = true,
+            Data = result
+        });
+    }
+
     [HttpGet("{id}")]
-    [Authorize(Roles = "Admin,Doctor")]
+    [Authorize(Roles = "Doctor,Receptionist")]
     public async Task<IActionResult> GetById(int id)
     {
         var result = await _medicalRecordService.GetByIdAsync(id);
@@ -93,7 +106,7 @@ public class MedicalRecordsController : ControllerBase
     }
 
     [HttpPatch("{id}/vital-signs")]
-    [Authorize(Roles = "Doctor,Receptionist")]
+    [Authorize(Roles = "Doctor")]
     public async Task<IActionResult> UpdateVitalSigns(int id, [FromBody] UpdateVitalSignsDto dto)
     {
         if (!ModelState.IsValid)
@@ -125,6 +138,30 @@ public class MedicalRecordsController : ControllerBase
         {
             Success = true,
             Message = "Vital signs updated successfully"
+        });
+    }
+
+    [HttpPatch("{id}/symptoms")]
+    [Authorize(Roles = "Doctor")]
+    public async Task<IActionResult> UpdateSymptoms(int id, [FromBody] UpdateSymptomsDto dto)
+    {
+        var success = await _medicalRecordService.UpdateSymptomsAsync(id, dto);
+        if (!success)
+        {
+            return NotFound(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "NOT_FOUND",
+                    Details = "Medical record not found"
+                }
+            });
+        }
+
+        return Ok(new ApiResponse<object>
+        {
+            Success = true,
+            Message = "Symptoms updated successfully"
         });
     }
 

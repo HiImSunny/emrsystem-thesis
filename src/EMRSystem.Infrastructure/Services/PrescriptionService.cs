@@ -17,9 +17,10 @@ public class PrescriptionService : IPrescriptionService
 
     public async Task<PrescriptionDto> CreatePrescriptionAsync(CreatePrescriptionDto dto)
     {
-        // Verify medical record exists
         var record = await _context.MedicalRecords
+            .Include(r => r.Patient)
             .Include(r => r.Doctor)
+            .Include(r => r.Prescription)
             .FirstOrDefaultAsync(r => r.RecordId == dto.RecordId);
 
         if (record == null)
@@ -27,12 +28,14 @@ public class PrescriptionService : IPrescriptionService
             throw new InvalidOperationException("Medical record not found");
         }
 
-        // Generate prescription code
-        var prescriptionCode = await GeneratePrescriptionCodeAsync();
+        if (record.Prescription != null)
+        {
+            throw new InvalidOperationException("Medical record already has a prescription");
+        }
 
         var prescription = new Prescription
         {
-            PrescriptionCode = prescriptionCode,
+            PrescriptionCode = await GeneratePrescriptionCodeAsync(),
             RecordId = dto.RecordId,
             DoctorId = dto.DoctorId,
             Notes = dto.Notes,
@@ -42,10 +45,9 @@ public class PrescriptionService : IPrescriptionService
         _context.Prescriptions.Add(prescription);
         await _context.SaveChangesAsync();
 
-        // Add prescription details
         foreach (var detail in dto.Details)
         {
-            var prescriptionDetail = new PrescriptionDetail
+            _context.PrescriptionDetails.Add(new PrescriptionDetail
             {
                 PrescriptionId = prescription.PrescriptionId,
                 MedicineId = detail.MedicineId,
@@ -53,56 +55,83 @@ public class PrescriptionService : IPrescriptionService
                 Frequency = detail.Frequency,
                 Duration = detail.Duration.ToString(),
                 Note = detail.Instructions
-            };
-
-            _context.PrescriptionDetails.Add(prescriptionDetail);
+            });
         }
 
         await _context.SaveChangesAsync();
 
-        // Load relationships
-        await _context.Entry(prescription)
-            .Reference(p => p.Doctor)
-            .LoadAsync();
-
-        await _context.Entry(prescription)
-            .Collection(p => p.PrescriptionDetails)
-            .Query()
-            .Include(pd => pd.Medicine)
-            .LoadAsync();
-
-        return MapToPrescriptionDto(prescription);
+        return (await GetPrescriptionByIdAsync(prescription.PrescriptionId))!;
     }
 
-    public async Task<PrescriptionDto?> GetPrescriptionByIdAsync(int prescriptionId)
+    public async Task<(IEnumerable<PrescriptionListDto> Prescriptions, int TotalCount)> GetPrescriptionsAsync(int page, int pageSize, string? search = null)
     {
-        var prescription = await _context.Prescriptions
-            .Include(p => p.Doctor)
-            .Include(p => p.PrescriptionDetails)
-                .ThenInclude(pd => pd.Medicine)
-            .FirstOrDefaultAsync(p => p.PrescriptionId == prescriptionId);
-
-        if (prescription == null) return null;
-
-        return MapToPrescriptionDto(prescription);
-    }
-
-    public async Task<PrescriptionPrintDto?> GetPrescriptionForPrintAsync(int prescriptionId)
-    {
-        var prescription = await _context.Prescriptions
+        var query = _context.Prescriptions
             .Include(p => p.Doctor)
             .Include(p => p.MedicalRecord)
                 .ThenInclude(r => r.Patient)
             .Include(p => p.MedicalRecord)
                 .ThenInclude(r => r.Disease)
-            .Include(p => p.PrescriptionDetails)
-                .ThenInclude(pd => pd.Medicine)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            query = query.Where(p =>
+                p.PrescriptionCode.Contains(search) ||
+                p.MedicalRecord.Patient.FullName.Contains(search) ||
+                p.Doctor.FullName.Contains(search));
+        }
+
+        var totalCount = await query.CountAsync();
+        var prescriptions = await query
+            .OrderByDescending(p => p.CreatedAt)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .Select(p => new PrescriptionListDto
+            {
+                PrescriptionId = p.PrescriptionId,
+                PrescriptionCode = p.PrescriptionCode,
+                DoctorName = p.Doctor.FullName,
+                PatientName = p.MedicalRecord.Patient.FullName,
+                Diagnosis = p.MedicalRecord.Disease != null ? p.MedicalRecord.Disease.DiseaseName : p.MedicalRecord.DiagnosisText,
+                CreatedAt = p.CreatedAt
+            })
+            .ToListAsync();
+
+        return (prescriptions, totalCount);
+    }
+
+    public async Task<PrescriptionDto?> GetPrescriptionByIdAsync(int prescriptionId)
+    {
+        var prescription = await LoadPrescriptionQuery()
             .FirstOrDefaultAsync(p => p.PrescriptionId == prescriptionId);
 
-        if (prescription == null) return null;
+        return prescription == null ? null : MapToPrescriptionDto(prescription);
+    }
+
+    public async Task<PrescriptionDto?> GetPrescriptionByRecordIdAsync(int recordId)
+    {
+        var prescription = await LoadPrescriptionQuery()
+            .FirstOrDefaultAsync(p => p.RecordId == recordId);
+
+        return prescription == null ? null : MapToPrescriptionDto(prescription);
+    }
+
+    public async Task<PrescriptionPrintDto?> GetPrescriptionForPrintAsync(int prescriptionId)
+    {
+        var prescription = await LoadPrescriptionQuery()
+            .FirstOrDefaultAsync(p => p.PrescriptionId == prescriptionId);
+
+        if (prescription == null)
+        {
+            return null;
+        }
 
         var patient = prescription.MedicalRecord.Patient;
-        var age = DateTime.UtcNow.Year - patient.DateOfBirth.Year;
+        var age = DateTime.Today.Year - patient.DateOfBirth.Year;
+        if (patient.DateOfBirth.Date > DateTime.Today.AddYears(-age))
+        {
+            age--;
+        }
 
         return new PrescriptionPrintDto
         {
@@ -112,21 +141,22 @@ public class PrescriptionService : IPrescriptionService
             PatientName = patient.FullName,
             PatientGender = patient.Gender,
             PatientAge = age,
-            Diagnosis = prescription.MedicalRecord.Disease?.DiseaseName,
+            Diagnosis = prescription.MedicalRecord.Disease?.DiseaseName ?? prescription.MedicalRecord.DiagnosisText,
             Notes = prescription.Notes,
-            Details = prescription.PrescriptionDetails.Select(pd => new PrescriptionDetailDto
-            {
-                DetailId = pd.DetailId,
-                MedicineId = pd.MedicineId,
-                MedicineName = pd.Medicine.MedicineName,
-                Unit = pd.Medicine.Unit,
-                Quantity = int.TryParse(pd.Duration, out var qty) ? qty : 0,
-                Dosage = pd.Dosage,
-                Frequency = pd.Frequency,
-                Duration = int.TryParse(pd.Duration, out var dur) ? dur : 0,
-                Instructions = pd.Note
-            }).ToList()
+            Details = prescription.PrescriptionDetails.Select(MapToPrescriptionDetailDto).ToList()
         };
+    }
+
+    private IQueryable<Prescription> LoadPrescriptionQuery()
+    {
+        return _context.Prescriptions
+            .Include(p => p.Doctor)
+            .Include(p => p.MedicalRecord)
+                .ThenInclude(r => r.Patient)
+            .Include(p => p.MedicalRecord)
+                .ThenInclude(r => r.Disease)
+            .Include(p => p.PrescriptionDetails)
+                .ThenInclude(pd => pd.Medicine);
     }
 
     private async Task<string> GeneratePrescriptionCodeAsync()
@@ -144,10 +174,8 @@ public class PrescriptionService : IPrescriptionService
             return $"{prefix}001";
         }
 
-        var lastNumber = int.Parse(lastPrescription.PrescriptionCode.Substring(prefix.Length));
-        var newNumber = lastNumber + 1;
-
-        return $"{prefix}{newNumber:D3}";
+        var lastNumber = int.Parse(lastPrescription.PrescriptionCode[prefix.Length..]);
+        return $"{prefix}{lastNumber + 1:D3}";
     }
 
     private static PrescriptionDto MapToPrescriptionDto(Prescription prescription)
@@ -157,22 +185,31 @@ public class PrescriptionService : IPrescriptionService
             PrescriptionId = prescription.PrescriptionId,
             PrescriptionCode = prescription.PrescriptionCode,
             RecordId = prescription.RecordId,
+            RecordCode = prescription.MedicalRecord.RecordCode,
             DoctorId = prescription.DoctorId,
             DoctorName = prescription.Doctor.FullName,
+            PatientName = prescription.MedicalRecord.Patient.FullName,
             Notes = prescription.Notes,
             CreatedAt = prescription.CreatedAt,
-            Details = prescription.PrescriptionDetails.Select(pd => new PrescriptionDetailDto
-            {
-                DetailId = pd.DetailId,
-                MedicineId = pd.MedicineId,
-                MedicineName = pd.Medicine.MedicineName,
-                Unit = pd.Medicine.Unit,
-                Quantity = int.TryParse(pd.Duration, out var qty) ? qty : 0,
-                Dosage = pd.Dosage,
-                Frequency = pd.Frequency,
-                Duration = int.TryParse(pd.Duration, out var dur) ? dur : 0,
-                Instructions = pd.Note
-            }).ToList()
+            Details = prescription.PrescriptionDetails
+                .Select(MapToPrescriptionDetailDto)
+                .ToList()
+        };
+    }
+
+    private static PrescriptionDetailDto MapToPrescriptionDetailDto(PrescriptionDetail detail)
+    {
+        return new PrescriptionDetailDto
+        {
+            DetailId = detail.DetailId,
+            MedicineId = detail.MedicineId,
+            MedicineName = detail.Medicine.MedicineName,
+            Unit = detail.Medicine.Unit,
+            Quantity = int.TryParse(detail.Duration, out var quantity) ? quantity : 0,
+            Dosage = detail.Dosage,
+            Frequency = detail.Frequency,
+            Duration = int.TryParse(detail.Duration, out var duration) ? duration : 0,
+            Instructions = detail.Note
         };
     }
 }

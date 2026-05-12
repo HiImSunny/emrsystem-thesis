@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace EMRSystem.Web.Controllers.Views;
 
-[Authorize]
+[Authorize(Roles = "Admin")]
 public class DoctorsViewController : Controller
 {
     [Route("doctors")]

@@ -15,4 +15,10 @@ public class AuthViewController : Controller
     {
         return View("~/Views/Auth/AccessDenied.cshtml");
     }
+
+    [Route("maintenance")]
+    public IActionResult Maintenance()
+    {
+        return View("~/Views/Auth/Maintenance.cshtml");
+    }
 }

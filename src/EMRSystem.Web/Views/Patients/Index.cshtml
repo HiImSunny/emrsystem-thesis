@@ -186,7 +186,7 @@
                 userRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
             }
 
-            if (userRole !== 'Admin' && userRole !== 'Receptionist') {
+            if (userRole !== 'Admin' && userRole !== 'Doctor' && userRole !== 'Receptionist') {
                 document.getElementById('fabBtn').style.display = 'none';
             }
         }
@@ -230,7 +230,7 @@
                             <td>
                                 <div class="emr-table-actions">
                                     <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="viewPatient(${p.patientId})">Xem</button>
-                                    ${userRole === 'Admin' || userRole === 'Receptionist' ? `<button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editPatient(${p.patientId})">Sửa</button>` : ''}
+                                    ${userRole === 'Admin' || userRole === 'Doctor' || userRole === 'Receptionist' ? `<button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editPatient(${p.patientId})">Sửa</button>` : ''}
                                 </div>
                             </td>
                         </tr>
@@ -293,7 +293,7 @@
 
         // Modal
         function openCreateModal() {
-            if (userRole !== 'Admin' && userRole !== 'Receptionist') {
+            if (userRole !== 'Admin' && userRole !== 'Doctor' && userRole !== 'Receptionist') {
                 alert('Không có quyền');
                 return;
             }

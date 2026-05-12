@@ -86,7 +86,7 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin,Receptionist,Doctor")]
+    [Authorize(Roles = "Receptionist,Doctor")]
     public async Task<IActionResult> CreateAppointment([FromBody] CreateAppointmentDto dto)
     {
         try
@@ -130,7 +130,7 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpPatch("{id}")]
-    [Authorize(Roles = "Admin,Receptionist,Doctor")]
+    [Authorize(Roles = "Receptionist,Doctor")]
     public async Task<IActionResult> UpdateAppointment(int id, [FromBody] UpdateAppointmentDto dto)
     {
         var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -169,7 +169,7 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Receptionist,Doctor")]
     public async Task<IActionResult> DeleteAppointment(int id)
     {
         var result = await _appointmentService.DeleteAppointmentAsync(id);
