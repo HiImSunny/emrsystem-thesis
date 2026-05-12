@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập - EMR System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/clinical-clarity.css" asp-append-version="true" />
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, #001a6e 100%);
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 40px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">EMR System</div>
+                <div class="login-subtitle">Hệ thống quản lý hồ sơ bệnh án điện tử</div>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label required" for="username">Tên đăng nhập</label>
+                    <input type="text" id="username" class="form-control" required autofocus aria-required="true">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required" for="password">Mật khẩu</label>
+                    <input type="password" id="password" class="form-control" required aria-required="true">
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 24px;" id="loginBtn">
+                    Đăng nhập
+                </button>
+            </form>
+
+            <div id="errorMessage" class="hidden" role="alert" aria-live="polite" style="margin-top: 16px; padding: 12px; background-color: #FEF2F2; border-left: 4px solid var(--error); border-radius: var(--radius-md);">
+                <p style="color: var(--error); margin: 0; font-size: 14px;" id="errorText"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/api.js" asp-append-version="true"></script>
+    <script>
+        // Clear any old tokens when landing on login page
+        localStorage.removeItem('token');
+        localStorage.removeItem('refreshToken');
+
+        // Handle login form submit
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const errorMessage = document.getElementById('errorMessage');
+
+            if (!username || !password) {
+                showError('Vui lòng nhập đầy đủ thông tin');
+                return;
+            }
+
+            try {
+                loginBtn.disabled = true;
+                loginBtn.textContent = 'Đang đăng nhập...';
+                errorMessage.classList.add('hidden');
+
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Save tokens
+                    API.setToken(data.data.accessToken);
+                    localStorage.setItem('refreshToken', data.data.refreshToken);
+
+                    // Redirect to dashboard
+                    window.location.href = '/dashboard';
+                } else {
+                    showError(data.error?.details || 'Đăng nhập thất bại');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showError('Có lỗi xảy ra. Vui lòng thử lại.');
+            } finally {
+                loginBtn.disabled = false;
+                loginBtn.textContent = 'Đăng nhập';
+            }
+        });
+
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            errorText.textContent = message;
+            errorMessage.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+@{
+    ViewData["Title"] = "Quản lý đơn thuốc";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- View Prescription -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Xem đơn thuốc</h2>
+    </div>
+    <div class="card-body">
+        <div class="form-group">
+            <label class="form-label">Mã đơn thuốc hoặc ID</label>
+            <div class="flex gap-2">
+                <input type="text" id="prescriptionSearch" class="form-control" placeholder="Nhập mã đơn thuốc hoặc ID..." style="max-width: 400px;">
+                <button class="btn btn-primary" onclick="searchPrescription()">Tìm kiếm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Prescription Details -->
+<div class="card hidden" id="prescriptionCard">
+    <div class="card-header">
+        <h2 class="card-title">Chi tiết đơn thuốc</h2>
+        <button class="btn btn-accent" onclick="printPrescription()" aria-label="In đơn thuốc">
+            <span aria-hidden="true">🖨️</span> In đơn thuốc
+        </button>
+    </div>
+    <div class="card-body">
+        <!-- Prescription Info -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px;">
+            <div>
+                <div class="form-label">Mã đơn thuốc</div>
+                <div id="prescriptionCode">-</div>
+            </div>
+            <div>
+                <div class="form-label">Ngày kê đơn</div>
+                <div id="prescriptionDate">-</div>
+            </div>
+            <div>
+                <div class="form-label">Bác sĩ kê đơn</div>
+                <div id="doctorName">-</div>
+            </div>
+            <div>
+                <div class="form-label">Mã hồ sơ bệnh án</div>
+                <div id="recordId">-</div>
+            </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="form-group">
+            <div class="form-label">Ghi chú</div>
+            <div id="prescriptionNotes" style="padding: 12px; background-color: var(--bg-gray); border-radius: var(--radius-md);">-</div>
+        </div>
+
+        <!-- Medicine Details -->
+        <div class="form-label mt-3">Danh sách thuốc</div>
+        <div class="table-container">
+            <table class="table" role="table" aria-label="Danh sách thuốc trong đơn">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Tên thuốc</th>
+                        <th>Đơn vị</th>
+                        <th>Số lượng</th>
+                        <th>Liều dùng</th>
+                        <th>Tần suất</th>
+                        <th>Thời gian (ngày)</th>
+                        <th>Hướng dẫn</th>
+                    </tr>
+                </thead>
+                <tbody id="medicineTableBody">
+                    <tr>
+                        <td colspan="8" class="text-center">Chưa có dữ liệu</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Print Modal -->
+<div class="modal-overlay" id="printModal">
+    <div class="modal" style="max-width: 800px;">
+        <div class="modal-header">
+            <h3 class="modal-title">In đơn thuốc</h3>
+            <button class="modal-close" onclick="Modal.close('printModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="printContent" style="padding: 20px; background: white;">
+                <!-- Print content will be loaded here -->
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="Modal.close('printModal')">Đóng</button>
+            <button class="btn btn-primary" onclick="window.print()">🖨️ In</button>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        @@media print {
+            body * {
+                visibility: hidden;
+            }
+            #printContent, #printContent * {
+                visibility: visible;
+            }
+            #printContent {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        let currentPrescriptionId = null;
+
+        // Search prescription
+        async function searchPrescription() {
+            const search = document.getElementById('prescriptionSearch').value.trim();
+
+            if (!search) {
+                Toast.error('Vui lòng nhập mã đơn thuốc hoặc ID');
+                return;
+            }
+
+            try {
+                // Try to parse as ID
+                const id = parseInt(search);
+                if (!isNaN(id)) {
+                    await loadPrescription(id);
+                } else {
+                    Toast.error('Vui lòng nhập ID hợp lệ');
+                }
+            } catch (error) {
+                console.error('Search failed:', error);
+            }
+        }
+
+        // Load prescription by ID
+        async function loadPrescription(id) {
+            try {
+                const response = await API.get(`/prescriptions/${id}`);
+
+                if (response.success && response.data) {
+                    currentPrescriptionId = id;
+                    displayPrescription(response.data);
+                    document.getElementById('prescriptionCard').classList.remove('hidden');
+                }
+            } catch (error) {
+                Toast.error('Không tìm thấy đơn thuốc');
+                document.getElementById('prescriptionCard').classList.add('hidden');
+            }
+        }
+
+        // Display prescription
+        function displayPrescription(prescription) {
+            document.getElementById('prescriptionCode').textContent = prescription.prescriptionCode;
+            document.getElementById('prescriptionDate').textContent = formatDate(prescription.createdAt);
+            document.getElementById('doctorName').textContent = prescription.doctorName;
+            document.getElementById('recordId').textContent = prescription.recordId;
+            document.getElementById('prescriptionNotes').textContent = prescription.notes || 'Không có ghi chú';
+
+            // Render medicine table
+            const tbody = document.getElementById('medicineTableBody');
+            tbody.innerHTML = prescription.details.map((detail, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${detail.medicineName}</strong></td>
+                    <td>${detail.unit}</td>
+                    <td>${detail.quantity}</td>
+                    <td>${detail.dosage}</td>
+                    <td>${detail.frequency}</td>
+                    <td>${detail.duration}</td>
+                    <td>${detail.instructions || '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Print prescription
+        async function printPrescription() {
+            if (!currentPrescriptionId) {
+                Toast.error('Không có đơn thuốc để in');
+                return;
+            }
+
+            try {
+                const response = await API.get(`/prescriptions/${currentPrescriptionId}/print`);
+
+                if (response.success && response.data) {
+                    const data = response.data;
+                    const printContent = document.getElementById('printContent');
+
+                    printContent.innerHTML = `
+                        <div style="text-align: center; margin-bottom: 30px;">
+                            <h2 style="margin: 0; color: var(--primary);">ĐơN THUỐC</h2>
+                            <p style="margin: 5px 0;">Mã: ${data.prescriptionCode}</p>
+                            <p style="margin: 5px 0;">Ngày: ${formatDateOnly(data.createdAt)}</p>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <p><strong>Bệnh nhân:</strong> ${data.patientName}</p>
+                            <p><strong>Giới tính:</strong> ${data.patientGender} | <strong>Tuổi:</strong> ${data.patientAge}</p>
+                            <p><strong>Chẩn đoán:</strong> ${data.diagnosis || 'N/A'}</p>
+                        </div>
+
+                        <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                            <thead>
+                                <tr style="background-color: #f3f4f6;">
+                                    <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">STT</th>
+                                    <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Tên thuốc</th>
+                                    <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">SL</th>
+                                    <th style="border: 1px solid #ddd; padding: 8px; text-align: left;">Cách dùng</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${data.details.map((detail, index) => `
+                                    <tr>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">${index + 1}</td>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">${detail.medicineName}</td>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">${detail.quantity} ${detail.unit}</td>
+                                        <td style="border: 1px solid #ddd; padding: 8px;">
+                                            ${detail.dosage}, ${detail.frequency}, ${detail.duration} ngày
+                                            ${detail.instructions ? '<br><em>' + detail.instructions + '</em>' : ''}
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+
+                        ${data.notes ? `<p><strong>Ghi chú:</strong> ${data.notes}</p>` : ''}
+
+                        <div style="margin-top: 40px; text-align: right;">
+                            <p><strong>Bác sĩ kê đơn</strong></p>
+                            <p style="margin-top: 60px;">${data.doctorName}</p>
+                        </div>
+                    `;
+
+                    Modal.open('printModal');
+                }
+            } catch (error) {
+                Toast.error('Không thể tải thông tin in đơn thuốc');
+            }
+        }
+
+        // Enter key to search
+        document.getElementById('prescriptionSearch').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchPrescription();
+            }
+        });
+    </script>
+}

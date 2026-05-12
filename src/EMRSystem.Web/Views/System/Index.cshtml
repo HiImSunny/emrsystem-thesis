@@ -1,0 +1,209 @@
+@{
+    ViewData["Title"] = "Quản lý hệ thống";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Backup Section -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Sao lưu cơ sở dữ liệu</h2>
+    </div>
+    <div class="card-body">
+        <p style="color: var(--text-secondary); margin-bottom: 16px;">
+            Tạo bản sao lưu đầy đủ cơ sở dữ liệu. File backup sẽ được mã hóa AES-256.
+        </p>
+        <div class="form-group">
+            <label class="form-label" for="backupDescription">Mô tả (tùy chọn)</label>
+            <input type="text" id="backupDescription" class="form-control" placeholder="VD: Backup trước khi nâng cấp..." style="max-width: 500px;">
+        </div>
+        <button class="btn btn-primary" onclick="createBackup()" id="backupBtn" aria-label="Tạo backup cơ sở dữ liệu">
+            <span aria-hidden="true">💾</span> Tạo backup
+        </button>
+    </div>
+</div>
+
+<!-- Backup List -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Danh sách backup</h2>
+        <button class="btn btn-secondary btn-sm" onclick="loadBackupList()" aria-label="Làm mới danh sách backup">
+            <span aria-hidden="true">🔄</span> Làm mới
+        </button>
+    </div>
+    <div class="card-body">
+        <div class="table-container">
+            <table class="table" role="table" aria-label="Danh sách backup">
+                <thead>
+                    <tr>
+                        <th>Tên file</th>
+                        <th>Kích thước</th>
+                        <th>Ngày tạo</th>
+                        <th>Mô tả</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="backupTableBody">
+                    <tr>
+                        <td colspan="5" class="text-center">Đang tải...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Restore Confirmation Modal -->
+<div class="modal-overlay" id="restoreModal" role="dialog" aria-modal="true" aria-labelledby="restoreModalTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="restoreModalTitle"><span aria-hidden="true">⚠️</span> Xác nhận khôi phục</h3>
+            <button class="modal-close" onclick="Modal.close('restoreModal')" aria-label="Đóng">&times;</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="restoreFileName">
+            <div role="alert" style="padding: 16px; background-color: #FEF2F2; border-left: 4px solid var(--error); border-radius: var(--radius-md); margin-bottom: 16px;">
+                <p style="color: var(--error); font-weight: 600; margin-bottom: 8px;">CẢNH BÁO</p>
+                <p style="color: var(--text-primary);">
+                    Khôi phục cơ sở dữ liệu sẽ <strong>GHI ĐÈ</strong> toàn bộ dữ liệu hiện tại.
+                    Hành động này <strong>KHÔNG THỂ HOÀN TÁC</strong>.
+                </p>
+            </div>
+            <p>Bạn có chắc chắn muốn khôi phục từ file:</p>
+            <p style="font-weight: 600; color: var(--primary);" id="restoreFileNameDisplay"></p>
+            <div class="form-group mt-2">
+                <label class="form-label required" for="restoreConfirmText">Nhập "RESTORE" để xác nhận</label>
+                <input type="text" id="restoreConfirmText" class="form-control" placeholder="RESTORE" aria-required="true">
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="Modal.close('restoreModal')">Hủy</button>
+            <button class="btn btn-danger" onclick="confirmRestore()">Khôi phục</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Load backup list
+        async function loadBackupList() {
+            try {
+                const response = await API.get('/system/backups');
+
+                if (response.success && response.data) {
+                    renderBackupList(response.data);
+                }
+            } catch (error) {
+                console.error('Failed to load backup list:', error);
+                Toast.error('Không thể tải danh sách backup');
+            }
+        }
+
+        // Render backup list
+        function renderBackupList(backups) {
+            const tbody = document.getElementById('backupTableBody');
+
+            if (backups.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center">Chưa có backup nào</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = backups.map(backup => `
+                <tr>
+                    <td>
+                        <code style="font-size: 12px;">${backup.fileName}</code>
+                    </td>
+                    <td>${formatFileSize(backup.fileSizeBytes)}</td>
+                    <td>${formatDate(backup.createdAt)}</td>
+                    <td>${backup.description || '-'}</td>
+                    <td>
+                        <button class="btn btn-danger btn-sm" onclick="openRestoreModal('${backup.fileName}')" aria-label="Khôi phục từ ${backup.fileName}">
+                            <span aria-hidden="true">↻</span> Khôi phục
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Create backup
+        async function createBackup() {
+            const description = document.getElementById('backupDescription').value.trim();
+            const btn = document.getElementById('backupBtn');
+
+            const confirmed = await confirmAction('Bạn có chắc muốn tạo backup cơ sở dữ liệu?');
+            if (!confirmed) return;
+
+            try {
+                btn.disabled = true;
+                btn.textContent = '⏳ Đang tạo backup...';
+
+                const response = await API.post('/system/backup', {
+                    description: description || null
+                });
+
+                if (response.success && response.data) {
+                    Toast.success(`Backup thành công: ${response.data.backupFileName}`);
+                    document.getElementById('backupDescription').value = '';
+                    loadBackupList();
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Không thể tạo backup');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '💾 Tạo backup';
+            }
+        }
+
+        // Open restore modal
+        function openRestoreModal(fileName) {
+            document.getElementById('restoreFileName').value = fileName;
+            document.getElementById('restoreFileNameDisplay').textContent = fileName;
+            document.getElementById('restoreConfirmText').value = '';
+            Modal.open('restoreModal');
+        }
+
+        // Confirm restore
+        async function confirmRestore() {
+            const confirmText = document.getElementById('restoreConfirmText').value;
+
+            if (confirmText !== 'RESTORE') {
+                Toast.error('Vui lòng nhập "RESTORE" để xác nhận');
+                return;
+            }
+
+            const fileName = document.getElementById('restoreFileName').value;
+
+            try {
+                Modal.close('restoreModal');
+
+                Toast.info('Đang khôi phục cơ sở dữ liệu... Vui lòng đợi.', 10000);
+
+                const response = await API.post('/system/restore', {
+                    backupFileName: fileName
+                });
+
+                if (response.success) {
+                    Toast.success('Khôi phục cơ sở dữ liệu thành công. Hệ thống sẽ tải lại...');
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 2000);
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Không thể khôi phục cơ sở dữ liệu');
+            }
+        }
+
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+
+            return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
+        }
+
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', loadBackupList);
+    </script>
+}

@@ -1,0 +1,185 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Stats Grid -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon primary" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        </div>
+        <div class="stat-content">
+            <div class="stat-label">Tổng bệnh nhân</div>
+            <div class="stat-value" id="totalPatients" role="status" aria-live="polite" aria-label="Tổng số bệnh nhân">-</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon accent" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </div>
+        <div class="stat-content">
+            <div class="stat-label">Lịch hẹn hôm nay</div>
+            <div class="stat-value" id="totalAppointmentsToday" role="status" aria-live="polite" aria-label="Lịch hẹn hôm nay">-</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon warning" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="stat-content">
+            <div class="stat-label">Lịch hẹn chờ xử lý</div>
+            <div class="stat-value" id="pendingAppointments" role="status" aria-live="polite" aria-label="Lịch hẹn chờ xử lý">-</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon info" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <div class="stat-content">
+            <div class="stat-label">Đã hoàn thành hôm nay</div>
+            <div class="stat-value" id="completedAppointmentsToday" role="status" aria-live="polite" aria-label="Đã hoàn thành hôm nay">-</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon primary" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <div class="stat-content">
+            <div class="stat-label">Hồ sơ bệnh án hôm nay</div>
+            <div class="stat-value" id="totalMedicalRecordsToday" role="status" aria-live="polite" aria-label="Hồ sơ bệnh án hôm nay">-</div>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon accent" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </div>
+        <div class="stat-content">
+            <div class="stat-label">Người dùng hoạt động</div>
+            <div class="stat-value" id="totalActiveUsers" role="status" aria-live="polite" aria-label="Người dùng hoạt động">-</div>
+        </div>
+    </div>
+</div>
+
+<!-- System Health -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="card-title">Tình trạng hệ thống</h2>
+    </div>
+    <div class="card-body">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+            <div class="health-item">
+                <div class="flex-between">
+                    <span>Web Server</span>
+                    <span class="badge badge-success" id="webServerStatus" role="status" aria-label="Web Server online">Online</span>
+                </div>
+            </div>
+            <div class="health-item">
+                <div class="flex-between">
+                    <span>Database</span>
+                    <span class="badge" id="databaseStatus" role="status" aria-label="Database status">-</span>
+                </div>
+            </div>
+            <div class="health-item">
+                <div class="flex-between">
+                    <span>AI Service</span>
+                    <span class="badge" id="aiServiceStatus" role="status" aria-label="AI Service status">-</span>
+                </div>
+            </div>
+            <div class="health-item">
+                <div class="flex-between">
+                    <span>Database Version</span>
+                    <span id="databaseVersion" role="status" aria-label="Database version">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let refreshInterval;
+        let isUserActive = true;
+        let lastActivity = Date.now();
+
+        // Track user activity
+        document.addEventListener('mousemove', () => {
+            lastActivity = Date.now();
+            isUserActive = true;
+        });
+
+        document.addEventListener('keydown', () => {
+            lastActivity = Date.now();
+            isUserActive = true;
+        });
+
+        // Load dashboard stats
+        async function loadDashboardStats() {
+            try {
+                const response = await API.get('/dashboard/stats');
+
+                if (response.success && response.data) {
+                    const stats = response.data;
+
+                    // Update stats
+                    document.getElementById('totalPatients').textContent = stats.totalPatients || 0;
+                    document.getElementById('totalAppointmentsToday').textContent = stats.totalAppointmentsToday || 0;
+                    document.getElementById('pendingAppointments').textContent = stats.pendingAppointments || 0;
+                    document.getElementById('completedAppointmentsToday').textContent = stats.completedAppointmentsToday || 0;
+                    document.getElementById('totalMedicalRecordsToday').textContent = stats.totalMedicalRecordsToday || 0;
+                    document.getElementById('totalActiveUsers').textContent = stats.totalActiveUsers || 0;
+
+                    // Update system health
+                    updateHealthStatus('databaseStatus', stats.systemHealth.databaseOnline);
+                    updateHealthStatus('aiServiceStatus', stats.systemHealth.aiServiceOnline);
+                    document.getElementById('databaseVersion').textContent = stats.systemHealth.databaseVersion || 'N/A';
+                }
+            } catch (error) {
+                console.error('Failed to load dashboard stats:', error);
+                Toast.error('Không thể tải thống kê dashboard');
+            }
+        }
+
+        function updateHealthStatus(elementId, isOnline) {
+            const element = document.getElementById(elementId);
+            if (isOnline) {
+                element.textContent = 'Online';
+                element.className = 'badge badge-success';
+                element.setAttribute('aria-label', element.previousElementSibling.textContent + ' online');
+            } else {
+                element.textContent = 'Offline';
+                element.className = 'badge badge-danger';
+                element.setAttribute('aria-label', element.previousElementSibling.textContent + ' offline');
+            }
+        }
+
+        function startAutoRefresh() {
+            refreshInterval = setInterval(() => {
+                // Only refresh if user was active in last 5 minutes
+                if (Date.now() - lastActivity < 300000) {
+                    loadDashboardStats();
+                }
+            }, 30000);
+        }
+
+        function stopAutoRefresh() {
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+            }
+        }
+
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboardStats();
+            startAutoRefresh();
+        });
+
+        // Stop refresh when leaving page
+        window.addEventListener('beforeunload', stopAutoRefresh);
+    </script>
+}

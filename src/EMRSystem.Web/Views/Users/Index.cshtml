@@ -1,0 +1,376 @@
+@{
+    ViewData["Title"] = "Quản lý người dùng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Toolbar -->
+<div class="card">
+    <div class="card-body">
+        <div class="flex-between">
+            <div class="flex gap-2">
+                <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm theo tên, username..." style="width: 300px;">
+                <select id="roleFilter" class="form-control form-select" style="width: 150px;">
+                    <option value="">Tất cả vai trò</option>
+                    <option value="1">Admin</option>
+                    <option value="2">Doctor</option>
+                    <option value="3">Receptionist</option>
+                </select>
+                <select id="statusFilter" class="form-control form-select" style="width: 150px;">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="true">Hoạt động</option>
+                    <option value="false">Vô hiệu hóa</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="openCreateModal()">
+                <span>+</span> Thêm người dùng
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Users Table -->
+<div class="card">
+    <div class="card-body">
+        <div class="table-container">
+            <table class="table" role="table" aria-label="Danh sách người dùng">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Họ tên</th>
+                        <th>Email</th>
+                        <th>Vai trò</th>
+                        <th>Trạng thái</th>
+                        <th>Đăng nhập cuối</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <tr>
+                        <td colspan="8" class="text-center">Đang tải...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Create/Edit User Modal -->
+<div class="modal-overlay" id="userModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Thêm người dùng</h3>
+            <button class="modal-close" onclick="Modal.close('userModal')" aria-label="Đóng">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="userForm">
+                <input type="hidden" id="userId">
+
+                <div class="form-group">
+                    <label class="form-label required" for="username">Username</label>
+                    <input type="text" id="username" class="form-control" required aria-required="true">
+                </div>
+
+                <div class="form-group" id="passwordGroup">
+                    <label class="form-label required" for="password">Mật khẩu</label>
+                    <input type="password" id="password" class="form-control" required aria-required="true">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required" for="fullName">Họ tên</label>
+                    <input type="text" id="fullName" class="form-control" required aria-required="true">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required" for="email">Email</label>
+                    <input type="email" id="email" class="form-control" required aria-required="true">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required" for="roleId">Vai trò</label>
+                    <select id="roleId" class="form-control form-select" required aria-required="true">
+                        <option value="">Chọn vai trò</option>
+                        <option value="1">Admin</option>
+                        <option value="2">Doctor</option>
+                        <option value="3">Receptionist</option>
+                    </select>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="Modal.close('userModal')">Hủy</button>
+            <button class="btn btn-primary" onclick="saveUser()">Lưu</button>
+        </div>
+    </div>
+</div>
+
+<!-- Reset Password Modal -->
+<div class="modal-overlay" id="resetPasswordModal" role="dialog" aria-modal="true" aria-labelledby="resetPasswordTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="resetPasswordTitle">Đặt lại mật khẩu</h3>
+            <button class="modal-close" onclick="Modal.close('resetPasswordModal')" aria-label="Đóng">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="resetPasswordForm">
+                <input type="hidden" id="resetUserId">
+
+                <div class="form-group">
+                    <label class="form-label required" for="newPassword">Mật khẩu mới</label>
+                    <input type="password" id="newPassword" class="form-control" required minlength="6" aria-required="true" aria-describedby="passwordHelp">
+                    <small id="passwordHelp" class="text-secondary">Tối thiểu 6 ký tự</small>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required" for="confirmPassword">Xác nhận mật khẩu</label>
+                    <input type="password" id="confirmPassword" class="form-control" required aria-required="true">
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="Modal.close('resetPasswordModal')">Hủy</button>
+            <button class="btn btn-primary" onclick="resetPassword()">Đặt lại</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let allUsers = [];
+        let isEditMode = false;
+
+        // Load all users
+        async function loadUsers() {
+            try {
+                const response = await API.get('/users');
+
+                if (response.success && response.data) {
+                    allUsers = response.data;
+                    renderUsers(allUsers);
+                }
+            } catch (error) {
+                console.error('Failed to load users:', error);
+                Toast.error('Không thể tải danh sách người dùng');
+            }
+        }
+
+        // Render users table
+        function renderUsers(users) {
+            const tbody = document.getElementById('usersTableBody');
+
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center">Không có dữ liệu</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td>${user.userId}</td>
+                    <td>${user.username}</td>
+                    <td>${user.fullName}</td>
+                    <td>${user.email}</td>
+                    <td>${user.roleName}</td>
+                    <td>
+                        <span class="badge ${user.isActive ? 'badge-success' : 'badge-danger'}" role="status">
+                            ${user.isActive ? 'Hoạt động' : 'Vô hiệu hóa'}
+                        </span>
+                    </td>
+                    <td>${formatDate(user.lastLoginAt)}</td>
+                    <td>
+                        <div class="flex gap-1">
+                            <button class="btn btn-secondary btn-sm" onclick="openEditModal(${user.userId})" aria-label="Sửa người dùng ${user.fullName}">
+                                <span aria-hidden="true">✏️</span>
+                            </button>
+                            <button class="btn btn-secondary btn-sm" onclick="openResetPasswordModal(${user.userId})" aria-label="Đặt lại mật khẩu cho ${user.fullName}">
+                                <span aria-hidden="true">🔑</span>
+                            </button>
+                            <button class="btn ${user.isActive ? 'btn-danger' : 'btn-accent'} btn-sm"
+                                    onclick="toggleUserStatus(${user.userId}, ${!user.isActive})"
+                                    aria-label="${user.isActive ? 'Vô hiệu hóa' : 'Kích hoạt'} người dùng ${user.fullName}">
+                                <span aria-hidden="true">${user.isActive ? '🚫' : '✓'}</span>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Filter users
+        function filterUsers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const roleFilter = document.getElementById('roleFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            let filtered = allUsers;
+
+            if (searchTerm) {
+                filtered = filtered.filter(u =>
+                    u.username.toLowerCase().includes(searchTerm) ||
+                    u.fullName.toLowerCase().includes(searchTerm) ||
+                    u.email.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            if (roleFilter) {
+                filtered = filtered.filter(u => u.roleId == roleFilter);
+            }
+
+            if (statusFilter !== '') {
+                filtered = filtered.filter(u => u.isActive.toString() === statusFilter);
+            }
+
+            renderUsers(filtered);
+        }
+
+        // Open create modal
+        function openCreateModal() {
+            isEditMode = false;
+            document.getElementById('modalTitle').textContent = 'Thêm người dùng';
+            document.getElementById('userForm').reset();
+            document.getElementById('userId').value = '';
+            document.getElementById('passwordGroup').style.display = 'block';
+            document.getElementById('password').required = true;
+            document.getElementById('username').disabled = false;
+            Modal.open('userModal');
+        }
+
+        // Open edit modal
+        async function openEditModal(userId) {
+            try {
+                const response = await API.get(`/users/${userId}`);
+
+                if (response.success && response.data) {
+                    const user = response.data;
+                    isEditMode = true;
+                    document.getElementById('modalTitle').textContent = 'Sửa người dùng';
+                    document.getElementById('userId').value = user.userId;
+                    document.getElementById('username').value = user.username;
+                    document.getElementById('username').disabled = true;
+                    document.getElementById('fullName').value = user.fullName;
+                    document.getElementById('email').value = user.email;
+                    document.getElementById('roleId').value = user.roleId;
+                    document.getElementById('passwordGroup').style.display = 'none';
+                    document.getElementById('password').required = false;
+                    Modal.open('userModal');
+                }
+            } catch (error) {
+                Toast.error('Không thể tải thông tin người dùng');
+            }
+        }
+
+        // Save user (create or update)
+        async function saveUser() {
+            const form = document.getElementById('userForm');
+            const validation = FormValidator.validate(form);
+
+            if (!validation.isValid) {
+                Toast.error('Vui lòng điền đầy đủ thông tin');
+                return;
+            }
+
+            const userId = document.getElementById('userId').value;
+            const data = {
+                username: document.getElementById('username').value,
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                roleId: parseInt(document.getElementById('roleId').value)
+            };
+
+            if (!isEditMode) {
+                data.password = document.getElementById('password').value;
+            }
+
+            try {
+                let response;
+                if (isEditMode) {
+                    response = await API.patch(`/users/${userId}`, data);
+                } else {
+                    response = await API.post('/users', data);
+                }
+
+                if (response.success) {
+                    Toast.success(isEditMode ? 'Cập nhật người dùng thành công' : 'Thêm người dùng thành công');
+                    Modal.close('userModal');
+                    loadUsers();
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Có lỗi xảy ra');
+            }
+        }
+
+        // Open reset password modal
+        function openResetPasswordModal(userId) {
+            document.getElementById('resetUserId').value = userId;
+            document.getElementById('resetPasswordForm').reset();
+            Modal.open('resetPasswordModal');
+        }
+
+        // Reset password
+        async function resetPassword() {
+            const form = document.getElementById('resetPasswordForm');
+            const validation = FormValidator.validate(form);
+
+            if (!validation.isValid) {
+                Toast.error('Vui lòng điền đầy đủ thông tin');
+                return;
+            }
+
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (newPassword !== confirmPassword) {
+                Toast.error('Mật khẩu xác nhận không khớp');
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                Toast.error('Mật khẩu phải có ít nhất 6 ký tự');
+                return;
+            }
+
+            const userId = document.getElementById('resetUserId').value;
+
+            try {
+                const response = await API.patch(`/users/${userId}/password`, {
+                    newPassword: newPassword
+                });
+
+                if (response.success) {
+                    Toast.success('Đặt lại mật khẩu thành công');
+                    Modal.close('resetPasswordModal');
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Có lỗi xảy ra');
+            }
+        }
+
+        // Toggle user status
+        async function toggleUserStatus(userId, isActive) {
+            const action = isActive ? 'kích hoạt' : 'vô hiệu hóa';
+            const confirmed = await confirmAction(`Bạn có chắc muốn ${action} người dùng này?`);
+
+            if (!confirmed) return;
+
+            try {
+                const response = await API.patch(`/users/${userId}/status`, {
+                    isActive: isActive
+                });
+
+                if (response.success) {
+                    Toast.success(`${isActive ? 'Kích hoạt' : 'Vô hiệu hóa'} người dùng thành công`);
+                    loadUsers();
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Có lỗi xảy ra');
+            }
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', debounce(filterUsers, 300));
+        document.getElementById('roleFilter').addEventListener('change', filterUsers);
+        document.getElementById('statusFilter').addEventListener('change', filterUsers);
+
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', loadUsers);
+    </script>
+}

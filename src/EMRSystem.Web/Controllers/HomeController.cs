@@ -15,7 +15,12 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        return View();
+        // Redirect to dashboard if authenticated, otherwise to login
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            return Redirect("/dashboard");
+        }
+        return Redirect("/login");
     }
 
     public IActionResult Privacy()
