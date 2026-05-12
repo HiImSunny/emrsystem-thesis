@@ -304,19 +304,41 @@ public class ApplicationDbContext : DbContext
             new LogAction { ActionId = 6, ActionCode = "RESTORE", ActionName = "Khôi phục", Description = "Thực hiện khôi phục cơ sở dữ liệu", CreatedAt = DateTime.UtcNow }
         );
 
-        // Seed default Admin user (password: Password123)
+        // Seed default users (password: Password123 for all)
         // BCrypt hash for "Password123" with work factor 11
-        string adminPasswordHash = "$2a$11$nYjBDgieGW0kDmCo9meoEux6Cx7YYs4qbQ/aQM5VzblhrQrti19v.";
+        string passwordHash = "$2a$11$nYjBDgieGW0kDmCo9meoEux6Cx7YYs4qbQ/aQM5VzblhrQrti19v.";
 
         modelBuilder.Entity<User>().HasData(
             new User
             {
                 UserId = 1,
                 Username = "admin_khang",
-                PasswordHash = adminPasswordHash,
+                PasswordHash = passwordHash,
                 FullName = "Lương Duy Khang",
                 Email = "khang.admin@emr.vn",
                 RoleId = 1,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            },
+            new User
+            {
+                UserId = 2,
+                Username = "doctor_nguyen",
+                PasswordHash = passwordHash,
+                FullName = "BS. Nguyễn Văn An",
+                Email = "nguyen.doctor@emr.vn",
+                RoleId = 2,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            },
+            new User
+            {
+                UserId = 3,
+                Username = "receptionist_tran",
+                PasswordHash = passwordHash,
+                FullName = "Trần Thị Bình",
+                Email = "tran.receptionist@emr.vn",
+                RoleId = 3,
                 IsActive = true,
                 CreatedAt = DateTime.UtcNow
             }
@@ -329,6 +351,21 @@ public class ApplicationDbContext : DbContext
             new Department { DepartmentId = 3, DepartmentName = "Khoa Nhi", Description = "Khoa Nhi - Sơ sinh", Phone = "0283123458", Location = "Tầng 4", IsActive = true, CreatedAt = DateTime.UtcNow },
             new Department { DepartmentId = 4, DepartmentName = "Khoa Tim mạch", Description = "Khoa Tim mạch can thiệp", Phone = "0283123459", Location = "Tầng 5", IsActive = true, CreatedAt = DateTime.UtcNow },
             new Department { DepartmentId = 5, DepartmentName = "Khoa Thần kinh", Description = "Khoa Thần kinh - Tâm thần", Phone = "0283123460", Location = "Tầng 6", IsActive = true, CreatedAt = DateTime.UtcNow }
+        );
+
+        // Seed Doctors
+        modelBuilder.Entity<Doctor>().HasData(
+            new Doctor
+            {
+                DoctorId = 1,
+                UserId = 2,
+                DepartmentId = 1,
+                Specialization = "Nội khoa tổng quát",
+                LicenseNumber = "BS-12345",
+                Phone = "0901234567",
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            }
         );
 
         // Seed AppointmentStatuses
