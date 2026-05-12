@@ -176,6 +176,22 @@ public class UserService : IUserService
         return true;
     }
 
+    public async Task<bool> ChangePasswordAsync(int userId, string currentPassword, string newPassword)
+    {
+        var user = await _context.Users.FindAsync(userId);
+        if (user == null) return false;
+
+        if (!BCrypt.Net.BCrypt.Verify(currentPassword, user.PasswordHash))
+        {
+            throw new InvalidOperationException("Current password is incorrect");
+        }
+
+        user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword, workFactor: 11);
+        await _context.SaveChangesAsync();
+
+        return true;
+    }
+
     public async Task<bool> UpdateUserStatusAsync(int userId, bool isActive)
     {
         var user = await _context.Users.FindAsync(userId);
