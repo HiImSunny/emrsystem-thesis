@@ -193,7 +193,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         {
                             StatusId = 1,
                             ColorCode = "#FFA500",
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5193),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4555),
                             Description = "Lịch hẹn đang chờ xác nhận",
                             StatusCode = "PENDING",
                             StatusName = "Chờ xác nhận"
@@ -202,7 +202,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         {
                             StatusId = 2,
                             ColorCode = "#0000FF",
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5195),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4557),
                             Description = "Lịch hẹn đã được xác nhận",
                             StatusCode = "CONFIRMED",
                             StatusName = "Đã xác nhận"
@@ -211,7 +211,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         {
                             StatusId = 3,
                             ColorCode = "#008000",
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5196),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4558),
                             Description = "Đã khám xong",
                             StatusCode = "COMPLETED",
                             StatusName = "Hoàn thành"
@@ -220,7 +220,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         {
                             StatusId = 4,
                             ColorCode = "#FF0000",
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5198),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4560),
                             Description = "Lịch hẹn bị hủy",
                             StatusCode = "CANCELLED",
                             StatusName = "Đã hủy"
@@ -229,7 +229,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         {
                             StatusId = 5,
                             ColorCode = "#808080",
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5226),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4561),
                             Description = "Bệnh nhân không đến khám",
                             StatusCode = "NO_SHOW",
                             StatusName = "Không đến"
@@ -281,7 +281,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             DepartmentId = 1,
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5158),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4493),
                             DepartmentName = "Khoa Nội",
                             Description = "Khoa Nội tổng hợp",
                             IsActive = true,
@@ -291,7 +291,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             DepartmentId = 2,
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5160),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4495),
                             DepartmentName = "Khoa Ngoại",
                             Description = "Khoa Ngoại tổng hợp",
                             IsActive = true,
@@ -301,7 +301,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             DepartmentId = 3,
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5162),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4497),
                             DepartmentName = "Khoa Nhi",
                             Description = "Khoa Nhi - Sơ sinh",
                             IsActive = true,
@@ -311,7 +311,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             DepartmentId = 4,
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5163),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4499),
                             DepartmentName = "Khoa Tim mạch",
                             Description = "Khoa Tim mạch can thiệp",
                             IsActive = true,
@@ -321,7 +321,7 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             DepartmentId = 5,
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5165),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4501),
                             DepartmentName = "Khoa Thần kinh",
                             Description = "Khoa Thần kinh - Tâm thần",
                             IsActive = true,
@@ -429,6 +429,21 @@ namespace EMRSystem.Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Doctors");
+
+                    b.HasData(
+                        new
+                        {
+                            DoctorId = 1,
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4530),
+                            DepartmentId = 1,
+                            FullName = "",
+                            IsActive = true,
+                            LicenseNumber = "BS-12345",
+                            Phone = "0901234567",
+                            Specialization = "Nội khoa tổng quát",
+                            UserId = 2,
+                            YearsOfExperience = 0
+                        });
                 });
 
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.LogAction", b =>
@@ -469,7 +484,7 @@ namespace EMRSystem.Infrastructure.Migrations
                             ActionId = 1,
                             ActionCode = "LOGIN",
                             ActionName = "Đăng nhập",
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5098),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4411),
                             Description = "Người dùng đăng nhập vào hệ thống"
                         },
                         new
@@ -477,7 +492,7 @@ namespace EMRSystem.Infrastructure.Migrations
                             ActionId = 2,
                             ActionCode = "CREATE",
                             ActionName = "Tạo mới",
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5100),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4413),
                             Description = "Tạo mới bản ghi dữ liệu"
                         },
                         new
@@ -485,7 +500,7 @@ namespace EMRSystem.Infrastructure.Migrations
                             ActionId = 3,
                             ActionCode = "UPDATE",
                             ActionName = "Cập nhật",
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5101),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4414),
                             Description = "Chỉnh sửa bản ghi dữ liệu"
                         },
                         new
@@ -493,7 +508,7 @@ namespace EMRSystem.Infrastructure.Migrations
                             ActionId = 4,
                             ActionCode = "DELETE",
                             ActionName = "Xóa",
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5102),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4415),
                             Description = "Xóa bản ghi (thường là xóa mềm)"
                         },
                         new
@@ -501,7 +516,7 @@ namespace EMRSystem.Infrastructure.Migrations
                             ActionId = 5,
                             ActionCode = "BACKUP",
                             ActionName = "Sao lưu",
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5104),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4416),
                             Description = "Thực hiện sao lưu cơ sở dữ liệu"
                         },
                         new
@@ -509,7 +524,7 @@ namespace EMRSystem.Infrastructure.Migrations
                             ActionId = 6,
                             ActionCode = "RESTORE",
                             ActionName = "Khôi phục",
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5105),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4418),
                             Description = "Thực hiện khôi phục cơ sở dữ liệu"
                         });
                 });
@@ -942,21 +957,21 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             RoleId = 1,
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(4957),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4199),
                             Description = "Quản trị viên toàn quyền hệ thống",
                             RoleName = "Admin"
                         },
                         new
                         {
                             RoleId = 2,
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(4959),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4201),
                             Description = "Bác sĩ chuyên môn",
                             RoleName = "Doctor"
                         },
                         new
                         {
                             RoleId = 3,
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(4960),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4202),
                             Description = "Nhân viên tiếp nhận và hành chính",
                             RoleName = "Receptionist"
                         });
@@ -1094,13 +1109,35 @@ namespace EMRSystem.Infrastructure.Migrations
                         new
                         {
                             UserId = 1,
-                            CreatedAt = new DateTime(2026, 5, 11, 18, 49, 36, 197, DateTimeKind.Utc).AddTicks(5131),
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4446),
                             Email = "khang.admin@emr.vn",
                             FullName = "Lương Duy Khang",
                             IsActive = true,
                             PasswordHash = "$2a$11$nYjBDgieGW0kDmCo9meoEux6Cx7YYs4qbQ/aQM5VzblhrQrti19v.",
                             RoleId = 1,
                             Username = "admin_khang"
+                        },
+                        new
+                        {
+                            UserId = 2,
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4463),
+                            Email = "nguyen.doctor@emr.vn",
+                            FullName = "BS. Nguyễn Văn An",
+                            IsActive = true,
+                            PasswordHash = "$2a$11$nYjBDgieGW0kDmCo9meoEux6Cx7YYs4qbQ/aQM5VzblhrQrti19v.",
+                            RoleId = 2,
+                            Username = "doctor_nguyen"
+                        },
+                        new
+                        {
+                            UserId = 3,
+                            CreatedAt = new DateTime(2026, 5, 12, 8, 5, 57, 796, DateTimeKind.Utc).AddTicks(4465),
+                            Email = "tran.receptionist@emr.vn",
+                            FullName = "Trần Thị Bình",
+                            IsActive = true,
+                            PasswordHash = "$2a$11$nYjBDgieGW0kDmCo9meoEux6Cx7YYs4qbQ/aQM5VzblhrQrti19v.",
+                            RoleId = 3,
+                            Username = "receptionist_tran"
                         });
                 });
 
