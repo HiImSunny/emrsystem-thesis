@@ -8,7 +8,7 @@ start "Flask AI Service" cmd /k "cd src\EMRSystem.AI && venv\Scripts\python app.
 timeout /t 3 /nobreak >nul
 
 REM Start ASP.NET Core API
-echo [2/2] Starting ASP.NET Core API on port 5000...
+echo [2/2] Starting ASP.NET Core API on port 5173...
 start "ASP.NET Core API" cmd /k "dotnet run --project src\EMRSystem.Web"
 
 echo.

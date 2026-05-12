@@ -1,0 +1,699 @@
+@{
+    ViewData["Title"] = "Hồ sơ bệnh án";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Search Card -->
+<div class="card">
+    <div class="card-body">
+        <div class="flex-between">
+            <div class="flex gap-2" style="flex: 1;">
+                <input type="text" id="patientSearchInput" class="form-control" placeholder="Tìm kiếm bệnh nhân..." style="width: 300px;" autocomplete="off">
+                <div id="patientSuggestions" class="suggestions-list" style="display: none;"></div>
+            </div>
+            <button class="btn btn-primary" onclick="openCreateModal()" id="addRecordBtn">
+                <span>+</span> Tạo hồ sơ mới
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Patient Info Card (hidden until patient selected) -->
+<div class="card" id="patientInfoCard" style="display: none;">
+    <div class="card-body">
+        <h3 class="card-title">Thông tin bệnh nhân</h3>
+        <div id="patientInfoContent"></div>
+    </div>
+</div>
+
+<!-- Records List Card (hidden until patient selected) -->
+<div class="card" id="recordsListCard" style="display: none;">
+    <div class="card-body">
+        <h3 class="card-title">Danh sách hồ sơ khám bệnh</h3>
+        <div class="table-container">
+            <table class="table" role="table" aria-label="Danh sách hồ sơ bệnh án">
+                <thead>
+                    <tr>
+                        <th>Mã hồ sơ</th>
+                        <th>Ngày khám</th>
+                        <th>Bác sĩ</th>
+                        <th>Chẩn đoán</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="recordsTableBody">
+                    <tr>
+                        <td colspan="6" class="text-center">Chưa có hồ sơ</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Record Detail/Edit Card (hidden until record selected) -->
+<div class="card" id="recordDetailCard" style="display: none;">
+    <div class="card-body">
+        <div class="flex-between mb-2">
+            <h3 class="card-title" id="recordDetailTitle">Chi tiết hồ sơ</h3>
+            <button class="btn btn-secondary" onclick="closeRecordDetail()">Đóng</button>
+        </div>
+        <div id="recordDetailContent"></div>
+    </div>
+</div>
+
+<!-- Create Record Modal -->
+<div class="modal-overlay" id="createRecordModal" role="dialog" aria-modal="true" aria-labelledby="createModalTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="createModalTitle">Tạo hồ sơ khám bệnh</h3>
+            <button class="modal-close" onclick="Modal.close('createRecordModal')" aria-label="Đóng">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="createRecordForm">
+                <input type="hidden" id="createPatientId">
+
+                <div class="form-group">
+                    <label class="form-label">Bệnh nhân:</label>
+                    <p id="createPatientName"></p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required" for="chiefComplaint">Lý do khám</label>
+                    <textarea id="chiefComplaint" class="form-control" rows="2" required aria-required="true" maxlength="500"></textarea>
+                </div>
+
+                <h4 style="margin-top: 16px; margin-bottom: 12px;">Sinh hiệu</h4>
+
+                <div class="flex gap-2">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label" for="temperature">Nhiệt độ (°C)</label>
+                        <input type="number" id="temperature" class="form-control" step="0.1" min="35" max="42" placeholder="36.5">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label" for="bloodPressure">Huyết áp (mmHg)</label>
+                        <input type="text" id="bloodPressure" class="form-control" placeholder="120/80">
+                    </div>
+                </div>
+
+                <div class="flex gap-2">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label" for="heartRate">Nhịp tim (bpm)</label>
+                        <input type="number" id="heartRate" class="form-control" min="40" max="200" placeholder="72">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label" for="respiratoryRate">Nhịp thở (/phút)</label>
+                        <input type="number" id="respiratoryRate" class="form-control" min="10" max="40" placeholder="16">
+                    </div>
+                </div>
+
+                <div class="flex gap-2">
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label" for="weight">Cân nặng (kg)</label>
+                        <input type="number" id="weight" class="form-control" step="0.1" min="1" max="300" placeholder="65">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label" for="height">Chiều cao (cm)</label>
+                        <input type="number" id="height" class="form-control" step="0.1" min="50" max="250" placeholder="170">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label class="form-label" for="spO2">SpO2 (%)</label>
+                        <input type="number" id="spO2" class="form-control" min="70" max="100" placeholder="98">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="clinicalNotes">Ghi chú lâm sàng</label>
+                    <textarea id="clinicalNotes" class="form-control" rows="3" maxlength="1000"></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="Modal.close('createRecordModal')">Hủy</button>
+            <button class="btn btn-primary" onclick="createRecord()">Tạo hồ sơ</button>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .suggestions-list {
+            position: absolute;
+            z-index: 1000;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            max-height: 200px;
+            overflow-y: auto;
+            width: 300px;
+            box-shadow: var(--shadow-md);
+            margin-top: 4px;
+        }
+        .suggestion-item {
+            padding: 8px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--bg-gray);
+        }
+        .suggestion-item:hover {
+            background: var(--bg-gray);
+        }
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+        .record-section {
+            margin-bottom: 24px;
+            padding: 16px;
+            background: var(--bg-gray);
+            border-radius: var(--radius-md);
+        }
+        .record-section h4 {
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+        .ai-suggestion-box {
+            padding: 16px;
+            background: #E8FAFC;
+            border-left: 4px solid var(--accent);
+            border-radius: var(--radius-md);
+            margin-bottom: 16px;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        let currentUserRole = null;
+        let currentPatientId = null;
+        let currentRecordId = null;
+        let patientSearchTimeout = null;
+
+        // Check user role
+        function checkUserRole() {
+            const token = API.getToken();
+            if (token) {
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    currentUserRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
+                } catch (e) {
+                    console.error('Failed to parse token:', e);
+                }
+            }
+
+            if (currentUserRole !== 'Admin' && currentUserRole !== 'Doctor' && currentUserRole !== 'Receptionist') {
+                const addBtn = document.getElementById('addRecordBtn');
+                if (addBtn) addBtn.style.display = 'none';
+            }
+        }
+
+        // Search patients (autocomplete)
+        async function searchPatients(query) {
+            if (!query || query.length < 2) {
+                document.getElementById('patientSuggestions').style.display = 'none';
+                return;
+            }
+
+            try {
+                const response = await API.get(`/patients?page=1&pageSize=10&search=${encodeURIComponent(query)}`);
+                if (response.success && response.data) {
+                    const suggestions = document.getElementById('patientSuggestions');
+
+                    if (response.data.length === 0) {
+                        suggestions.innerHTML = '<div class="suggestion-item">Không tìm thấy bệnh nhân</div>';
+                    } else {
+                        suggestions.innerHTML = response.data.map(p => `
+                            <div class="suggestion-item" onclick="selectPatient(${p.patientId})">
+                                <strong>${p.fullName}</strong><br>
+                                <small>Ngày sinh: ${formatDateOnly(p.dateOfBirth)} | SĐT: ${p.phone}</small>
+                            </div>
+                        `).join('');
+                    }
+
+                    suggestions.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Failed to search patients:', error);
+            }
+        }
+
+        // Select patient
+        async function selectPatient(patientId) {
+            currentPatientId = patientId;
+            document.getElementById('patientSuggestions').style.display = 'none';
+
+            try {
+                const response = await API.get(`/patients/${patientId}`);
+                if (response.success && response.data) {
+                    const patient = response.data;
+                    document.getElementById('patientSearchInput').value = patient.fullName;
+
+                    // Show patient info
+                    const genderText = patient.gender === 'Male' ? 'Nam' : patient.gender === 'Female' ? 'Nữ' : 'Khác';
+                    document.getElementById('patientInfoContent').innerHTML = `
+                        <div class="flex gap-2">
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Mã BN:</label>
+                                <p>BN${String(patient.patientId).padStart(6, '0')}</p>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Họ tên:</label>
+                                <p>${patient.fullName}</p>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Ngày sinh:</label>
+                                <p>${formatDateOnly(patient.dateOfBirth)}</p>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Giới tính:</label>
+                                <p>${genderText}</p>
+                            </div>
+                            <div class="form-group" style="flex: 1;">
+                                <label class="form-label">Nhóm máu:</label>
+                                <p>${patient.bloodType || 'Chưa xác định'}</p>
+                            </div>
+                        </div>
+                        ${patient.allergies ? `
+                            <div class="form-group">
+                                <label class="form-label">Dị ứng:</label>
+                                <p style="color: var(--error); font-weight: 500;">${patient.allergies}</p>
+                            </div>
+                        ` : ''}
+                        ${patient.medicalHistory ? `
+                            <div class="form-group">
+                                <label class="form-label">Tiền sử bệnh:</label>
+                                <p>${patient.medicalHistory}</p>
+                            </div>
+                        ` : ''}
+                    `;
+
+                    document.getElementById('patientInfoCard').style.display = 'block';
+                    document.getElementById('recordsListCard').style.display = 'block';
+
+                    // Load records for this patient
+                    loadRecordsByPatient(patientId);
+                }
+            } catch (error) {
+                Toast.error('Không thể tải thông tin bệnh nhân');
+            }
+        }
+
+        // Load records by patient
+        async function loadRecordsByPatient(patientId) {
+            try {
+                const response = await API.get(`/patients/${patientId}/medical-records`);
+                if (response.success && response.data) {
+                    renderRecords(response.data);
+                }
+            } catch (error) {
+                console.error('Failed to load records:', error);
+                const tbody = document.getElementById('recordsTableBody');
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">Chưa có hồ sơ</td></tr>';
+            }
+        }
+
+        // Render records table
+        function renderRecords(records) {
+            const tbody = document.getElementById('recordsTableBody');
+
+            if (records.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">Chưa có hồ sơ</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = records.map(record => {
+                const statusBadge = record.statusCode === 'DRAFT' ? 'badge-warning' :
+                                   record.statusCode === 'COMPLETED' ? 'badge-success' : 'badge-info';
+
+                return `
+                    <tr>
+                        <td>${record.recordCode}</td>
+                        <td>${formatDate(record.visitDate)}</td>
+                        <td>${record.doctorName}</td>
+                        <td>${record.diagnosisText || '-'}</td>
+                        <td>
+                            <span class="badge ${statusBadge}" role="status">
+                                ${record.statusName}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="flex gap-1">
+                                <button class="btn btn-secondary btn-sm" onclick="loadRecordDetail(${record.recordId})" aria-label="Xem chi tiết hồ sơ">
+                                    <span aria-hidden="true">👁️</span>
+                                </button>
+                                ${currentUserRole === 'Doctor' ? `
+                                    <button class="btn btn-secondary btn-sm" onclick="loadRecordDetail(${record.recordId})" aria-label="Chỉnh sửa hồ sơ">
+                                        <span aria-hidden="true">✏️</span>
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Open create modal
+        function openCreateModal() {
+            if (!currentPatientId) {
+                Toast.error('Vui lòng chọn bệnh nhân trước');
+                return;
+            }
+
+            if (currentUserRole !== 'Admin' && currentUserRole !== 'Doctor' && currentUserRole !== 'Receptionist') {
+                Toast.error('Bạn không có quyền thực hiện thao tác này');
+                return;
+            }
+
+            document.getElementById('createRecordForm').reset();
+            document.getElementById('createPatientId').value = currentPatientId;
+            document.getElementById('createPatientName').textContent = document.getElementById('patientSearchInput').value;
+            Modal.open('createRecordModal');
+        }
+
+        // Create record
+        async function createRecord() {
+            const form = document.getElementById('createRecordForm');
+            const validation = FormValidator.validate(form);
+
+            if (!validation.isValid) {
+                Toast.error('Vui lòng điền đầy đủ thông tin bắt buộc');
+                return;
+            }
+
+            const data = {
+                patientId: parseInt(document.getElementById('createPatientId').value),
+                chiefComplaint: document.getElementById('chiefComplaint').value.trim(),
+                vitalSigns: {
+                    temperature: parseFloat(document.getElementById('temperature').value) || null,
+                    bloodPressure: document.getElementById('bloodPressure').value.trim() || null,
+                    heartRate: parseInt(document.getElementById('heartRate').value) || null,
+                    respiratoryRate: parseInt(document.getElementById('respiratoryRate').value) || null,
+                    weight: parseFloat(document.getElementById('weight').value) || null,
+                    height: parseFloat(document.getElementById('height').value) || null,
+                    spO2: parseInt(document.getElementById('spO2').value) || null
+                },
+                clinicalNotes: document.getElementById('clinicalNotes').value.trim() || null
+            };
+
+            try {
+                const response = await API.post('/medical-records', data);
+
+                if (response.success) {
+                    Toast.success('Tạo hồ sơ thành công');
+                    Modal.close('createRecordModal');
+                    loadRecordsByPatient(currentPatientId);
+
+                    // Auto-open detail view
+                    if (response.data && response.data.recordId) {
+                        setTimeout(() => loadRecordDetail(response.data.recordId), 500);
+                    }
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Có lỗi xảy ra');
+            }
+        }
+
+        // Load record detail
+        async function loadRecordDetail(recordId) {
+            currentRecordId = recordId;
+
+            try {
+                const response = await API.get(`/medical-records/${recordId}`);
+
+                if (response.success && response.data) {
+                    const record = response.data;
+                    const isDoctor = currentUserRole === 'Doctor';
+                    const isEditable = isDoctor && record.statusCode !== 'COMPLETED';
+
+                    document.getElementById('recordDetailTitle').textContent = `Hồ sơ ${record.recordCode}`;
+
+                    let html = `
+                        <!-- Section 1: Patient Info -->
+                        <div class="record-section">
+                            <h4>Thông tin bệnh nhân</h4>
+                            <div class="flex gap-2">
+                                <div class="form-group" style="flex: 1;">
+                                    <label class="form-label">Họ tên:</label>
+                                    <p>${record.patientName}</p>
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label class="form-label">Bác sĩ:</label>
+                                    <p>${record.doctorName}</p>
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label class="form-label">Ngày khám:</label>
+                                    <p>${formatDate(record.visitDate)}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Section 2: Vital Signs -->
+                        <div class="record-section">
+                            <h4>Sinh hiệu</h4>
+                            <div class="flex gap-2">
+                                <div class="form-group" style="flex: 1;">
+                                    <label class="form-label">Nhiệt độ:</label>
+                                    ${isEditable ? `<input type="number" id="edit_temperature" class="form-control" step="0.1" value="${record.vitalSigns?.temperature || ''}">` : `<p>${record.vitalSigns?.temperature || '-'} °C</p>`}
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label class="form-label">Huyết áp:</label>
+                                    ${isEditable ? `<input type="text" id="edit_bloodPressure" class="form-control" value="${record.vitalSigns?.bloodPressure || ''}">` : `<p>${record.vitalSigns?.bloodPressure || '-'} mmHg</p>`}
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label class="form-label">Nhịp tim:</label>
+                                    ${isEditable ? `<input type="number" id="edit_heartRate" class="form-control" value="${record.vitalSigns?.heartRate || ''}">` : `<p>${record.vitalSigns?.heartRate || '-'} bpm</p>`}
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <div class="form-group" style="flex: 1;">
+                                    <label class="form-label">Nhịp thở:</label>
+                                    ${isEditable ? `<input type="number" id="edit_respiratoryRate" class="form-control" value="${record.vitalSigns?.respiratoryRate || ''}">` : `<p>${record.vitalSigns?.respiratoryRate || '-'} /phút</p>`}
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label class="form-label">Cân nặng:</label>
+                                    ${isEditable ? `<input type="number" id="edit_weight" class="form-control" step="0.1" value="${record.vitalSigns?.weight || ''}">` : `<p>${record.vitalSigns?.weight || '-'} kg</p>`}
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label class="form-label">Chiều cao:</label>
+                                    ${isEditable ? `<input type="number" id="edit_height" class="form-control" step="0.1" value="${record.vitalSigns?.height || ''}">` : `<p>${record.vitalSigns?.height || '-'} cm</p>`}
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label class="form-label">SpO2:</label>
+                                    ${isEditable ? `<input type="number" id="edit_spO2" class="form-control" value="${record.vitalSigns?.spO2 || ''}">` : `<p>${record.vitalSigns?.spO2 || '-'} %</p>`}
+                                </div>
+                            </div>
+                            ${isEditable ? '<button class="btn btn-accent btn-sm" onclick="updateVitalSigns()">Lưu sinh hiệu</button>' : ''}
+                        </div>
+
+                        <!-- Section 3: Clinical Notes -->
+                        <div class="record-section">
+                            <h4>Lý do khám & Ghi chú lâm sàng</h4>
+                            <div class="form-group">
+                                <label class="form-label">Lý do khám:</label>
+                                <p>${record.chiefComplaint}</p>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Ghi chú lâm sàng:</label>
+                                ${isEditable ? `<textarea id="edit_clinicalNotes" class="form-control" rows="3">${record.clinicalNotes || ''}</textarea>` : `<p>${record.clinicalNotes || '-'}</p>`}
+                            </div>
+                        </div>
+
+                        <!-- Section 4: Diagnosis -->
+                        <div class="record-section">
+                            <h4>Chẩn đoán</h4>
+                            ${record.aiSuggestion ? `
+                                <div class="ai-suggestion-box">
+                                    <strong>🤖 Gợi ý từ AI:</strong>
+                                    <p>${record.aiSuggestion.suggestedDiagnosis}</p>
+                                    <small>Model: ${record.aiSuggestion.modelVersion} | ${formatDate(record.aiSuggestion.createdAt)}</small>
+                                </div>
+                            ` : ''}
+                            ${isDoctor && !record.aiSuggestion ? '<button class="btn btn-accent btn-sm mb-2" onclick="requestAIPrediction()">🤖 Gợi ý chẩn đoán AI</button>' : ''}
+                            <div class="form-group">
+                                <label class="form-label">Chẩn đoán:</label>
+                                ${isEditable ? `<textarea id="edit_diagnosisText" class="form-control" rows="3">${record.diagnosisText || ''}</textarea>` : `<p>${record.diagnosisText || '-'}</p>`}
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Phương án điều trị:</label>
+                                ${isEditable ? `<textarea id="edit_treatmentPlan" class="form-control" rows="3">${record.treatmentPlan || ''}</textarea>` : `<p>${record.treatmentPlan || '-'}</p>`}
+                            </div>
+                            ${isEditable ? '<button class="btn btn-primary" onclick="updateDiagnosis()">Lưu chẩn đoán</button>' : ''}
+                        </div>
+
+                        <!-- Section 5: AI Feedback (if AI suggestion exists and is Doctor) -->
+                        ${record.aiSuggestion && isDoctor && !record.aiSuggestion.feedback ? `
+                            <div class="record-section">
+                                <h4>Phản hồi về gợi ý AI</h4>
+                                <div class="form-group">
+                                    <label class="form-label">Đánh giá:</label>
+                                    <div>
+                                        <label><input type="radio" name="aiAccepted" value="true"> Chấp nhận</label>
+                                        <label style="margin-left: 16px;"><input type="radio" name="aiAccepted" value="false"> Không chấp nhận</label>
+                                    </div>
+                                </div>
+                                <div class="form-group" id="actualDiseaseGroup" style="display: none;">
+                                    <label class="form-label">Chẩn đoán thực tế:</label>
+                                    <input type="text" id="actualDisease" class="form-control" placeholder="Nhập chẩn đoán thực tế">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Nhận xét:</label>
+                                    <textarea id="aiComment" class="form-control" rows="2"></textarea>
+                                </div>
+                                <button class="btn btn-accent" onclick="submitAIFeedback()">Gửi phản hồi</button>
+                            </div>
+                        ` : ''}
+                    `;
+
+                    document.getElementById('recordDetailContent').innerHTML = html;
+                    document.getElementById('recordDetailCard').style.display = 'block';
+
+                    // AI feedback radio handler
+                    if (record.aiSuggestion && isDoctor && !record.aiSuggestion.feedback) {
+                        document.querySelectorAll('input[name="aiAccepted"]').forEach(radio => {
+                            radio.addEventListener('change', (e) => {
+                                document.getElementById('actualDiseaseGroup').style.display = e.target.value === 'false' ? 'block' : 'none';
+                            });
+                        });
+                    }
+
+                    // Scroll to detail card
+                    document.getElementById('recordDetailCard').scrollIntoView({ behavior: 'smooth' });
+                }
+            } catch (error) {
+                Toast.error('Không thể tải thông tin hồ sơ');
+            }
+        }
+
+        // Close record detail
+        function closeRecordDetail() {
+            document.getElementById('recordDetailCard').style.display = 'none';
+            currentRecordId = null;
+        }
+
+        // Update vital signs
+        async function updateVitalSigns() {
+            if (!currentRecordId) return;
+
+            const data = {
+                temperature: parseFloat(document.getElementById('edit_temperature').value) || null,
+                bloodPressure: document.getElementById('edit_bloodPressure').value.trim() || null,
+                heartRate: parseInt(document.getElementById('edit_heartRate').value) || null,
+                respiratoryRate: parseInt(document.getElementById('edit_respiratoryRate').value) || null,
+                weight: parseFloat(document.getElementById('edit_weight').value) || null,
+                height: parseFloat(document.getElementById('edit_height').value) || null,
+                spO2: parseInt(document.getElementById('edit_spO2').value) || null
+            };
+
+            try {
+                const response = await API.patch(`/medical-records/${currentRecordId}/vital-signs`, data);
+
+                if (response.success) {
+                    Toast.success('Cập nhật sinh hiệu thành công');
+                    loadRecordDetail(currentRecordId);
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Có lỗi xảy ra');
+            }
+        }
+
+        // Update diagnosis
+        async function updateDiagnosis() {
+            if (!currentRecordId) return;
+
+            const data = {
+                diagnosisText: document.getElementById('edit_diagnosisText').value.trim() || null,
+                treatmentPlan: document.getElementById('edit_treatmentPlan').value.trim() || null,
+                clinicalNotes: document.getElementById('edit_clinicalNotes').value.trim() || null
+            };
+
+            try {
+                const response = await API.patch(`/medical-records/${currentRecordId}/diagnosis`, data);
+
+                if (response.success) {
+                    Toast.success('Cập nhật chẩn đoán thành công');
+                    loadRecordDetail(currentRecordId);
+                    loadRecordsByPatient(currentPatientId);
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Có lỗi xảy ra');
+            }
+        }
+
+        // Request AI prediction
+        async function requestAIPrediction() {
+            if (!currentRecordId) return;
+
+            try {
+                // For now, send empty symptom list - in real implementation, would collect symptoms
+                const data = {
+                    symptomIds: [],
+                    age: 30, // Would calculate from patient DOB
+                    gender: 'Male' // Would get from patient data
+                };
+
+                const response = await API.post(`/medical-records/${currentRecordId}/ai-predict`, data);
+
+                if (response.success) {
+                    Toast.success('Đã nhận gợi ý từ AI');
+                    loadRecordDetail(currentRecordId);
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Không thể lấy gợi ý AI');
+            }
+        }
+
+        // Submit AI feedback
+        async function submitAIFeedback() {
+            if (!currentRecordId) return;
+
+            const isAccepted = document.querySelector('input[name="aiAccepted"]:checked');
+            if (!isAccepted) {
+                Toast.error('Vui lòng chọn đánh giá');
+                return;
+            }
+
+            const data = {
+                isAccepted: isAccepted.value === 'true',
+                actualDiseaseId: null, // Would need disease lookup
+                comment: document.getElementById('aiComment').value.trim() || null
+            };
+
+            if (!data.isAccepted) {
+                const actualDisease = document.getElementById('actualDisease').value.trim();
+                if (!actualDisease) {
+                    Toast.error('Vui lòng nhập chẩn đoán thực tế');
+                    return;
+                }
+            }
+
+            try {
+                const response = await API.post(`/medical-records/${currentRecordId}/ai-feedback`, data);
+
+                if (response.success) {
+                    Toast.success('Gửi phản hồi thành công');
+                    loadRecordDetail(currentRecordId);
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Có lỗi xảy ra');
+            }
+        }
+
+        // Event listeners
+        document.getElementById('patientSearchInput').addEventListener('input', (e) => {
+            clearTimeout(patientSearchTimeout);
+            patientSearchTimeout = setTimeout(() => searchPatients(e.target.value), 300);
+        });
+
+        // Close suggestions when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('#patientSearchInput') && !e.target.closest('#patientSuggestions')) {
+                document.getElementById('patientSuggestions').style.display = 'none';
+            }
+        });
+
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            checkUserRole();
+        });
+    </script>
+}

@@ -1,3 +1,6 @@
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using EMRSystem.Core.DTOs;
 using EMRSystem.Core.Interfaces;
@@ -44,6 +47,27 @@ public class AuthController : ControllerBase
                 }
             });
         }
+
+        // Create authentication cookie for MVC views
+        var claims = new List<Claim>
+        {
+            new Claim(ClaimTypes.NameIdentifier, result.User.UserId.ToString()),
+            new Claim(ClaimTypes.Name, result.User.Username),
+            new Claim(ClaimTypes.Role, result.User.Role),
+            new Claim("FullName", result.User.FullName ?? string.Empty)
+        };
+
+        var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+        var authProperties = new AuthenticationProperties
+        {
+            IsPersistent = true,
+            ExpiresUtc = result.ExpiresAt
+        };
+
+        await HttpContext.SignInAsync(
+            CookieAuthenticationDefaults.AuthenticationScheme,
+            new ClaimsPrincipal(claimsIdentity),
+            authProperties);
 
         return Ok(new ApiResponse<LoginResponseDto>
         {
@@ -118,6 +142,9 @@ public class AuthController : ControllerBase
                 }
             });
         }
+
+        // Sign out from cookie authentication
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
 
         return Ok(new ApiResponse<object>
         {

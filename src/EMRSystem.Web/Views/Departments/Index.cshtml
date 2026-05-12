@@ -1,0 +1,279 @@
+@{
+    ViewData["Title"] = "Quản lý khoa";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Toolbar -->
+<div class="card">
+    <div class="card-body">
+        <div class="flex-between">
+            <h2 class="card-title">Danh sách khoa</h2>
+            <button class="btn btn-primary" onclick="openCreateModal()" id="addDepartmentBtn">
+                <span>+</span> Thêm khoa
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Departments Table -->
+<div class="card">
+    <div class="card-body">
+        <div class="table-container">
+            <table class="table" role="table" aria-label="Danh sách khoa">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Tên khoa</th>
+                        <th>Mô tả</th>
+                        <th>Số điện thoại</th>
+                        <th>Vị trí</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="departmentsTableBody">
+                    <tr>
+                        <td colspan="7" class="text-center">Đang tải...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Create/Edit Department Modal -->
+<div class="modal-overlay" id="departmentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Thêm khoa</h3>
+            <button class="modal-close" onclick="Modal.close('departmentModal')" aria-label="Đóng">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="departmentForm">
+                <input type="hidden" id="departmentId">
+
+                <div class="form-group">
+                    <label class="form-label required" for="departmentName">Tên khoa</label>
+                    <input type="text" id="departmentName" class="form-control" required aria-required="true" maxlength="100">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="description">Mô tả</label>
+                    <textarea id="description" class="form-control" rows="3" maxlength="500"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="phone">Số điện thoại</label>
+                    <input type="tel" id="phone" class="form-control" maxlength="15" placeholder="0123456789">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="location">Vị trí</label>
+                    <input type="text" id="location" class="form-control" maxlength="200" placeholder="Tầng 2, Khu A">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <input type="checkbox" id="isActive" checked>
+                        Hoạt động
+                    </label>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="Modal.close('departmentModal')">Hủy</button>
+            <button class="btn btn-primary" onclick="saveDepartment()">Lưu</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentUserRole = null;
+        let isEditMode = false;
+
+        // Check user role on load
+        function checkUserRole() {
+            const token = API.getToken();
+            if (token) {
+                try {
+                    const payload = JSON.parse(atob(token.split('.')[1]));
+                    currentUserRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
+                } catch (e) {
+                    console.error('Failed to parse token:', e);
+                }
+            }
+
+            // Hide add button if not Admin
+            if (currentUserRole !== 'Admin') {
+                const addBtn = document.getElementById('addDepartmentBtn');
+                if (addBtn) addBtn.style.display = 'none';
+            }
+        }
+
+        // Load all departments
+        async function loadDepartments() {
+            try {
+                const response = await API.get('/departments');
+
+                if (response.success && response.data) {
+                    renderDepartments(response.data);
+                }
+            } catch (error) {
+                console.error('Failed to load departments:', error);
+                Toast.error('Không thể tải danh sách khoa');
+            }
+        }
+
+        // Render departments table
+        function renderDepartments(departments) {
+            const tbody = document.getElementById('departmentsTableBody');
+
+            if (departments.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center">Không có dữ liệu</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = departments.map((dept, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${dept.departmentName}</td>
+                    <td>${dept.description || '-'}</td>
+                    <td>${dept.phone || '-'}</td>
+                    <td>${dept.location || '-'}</td>
+                    <td>
+                        <span class="badge ${dept.isActive ? 'badge-success' : 'badge-danger'}" role="status">
+                            ${dept.isActive ? 'Hoạt động' : 'Ngừng hoạt động'}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="flex gap-1">
+                            ${currentUserRole === 'Admin' ? `
+                                <button class="btn btn-secondary btn-sm" onclick="openEditModal(${dept.departmentId})" aria-label="Sửa khoa ${dept.departmentName}">
+                                    <span aria-hidden="true">✏️</span>
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="deleteDepartment(${dept.departmentId})" aria-label="Xóa khoa ${dept.departmentName}">
+                                    <span aria-hidden="true">🗑️</span>
+                                </button>
+                            ` : '<span class="text-secondary">-</span>'}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Open create modal
+        function openCreateModal() {
+            if (currentUserRole !== 'Admin') {
+                Toast.error('Bạn không có quyền thực hiện thao tác này');
+                return;
+            }
+
+            isEditMode = false;
+            document.getElementById('modalTitle').textContent = 'Thêm khoa';
+            document.getElementById('departmentForm').reset();
+            document.getElementById('departmentId').value = '';
+            document.getElementById('isActive').checked = true;
+            Modal.open('departmentModal');
+        }
+
+        // Open edit modal
+        async function openEditModal(departmentId) {
+            if (currentUserRole !== 'Admin') {
+                Toast.error('Bạn không có quyền thực hiện thao tác này');
+                return;
+            }
+
+            try {
+                const response = await API.get(`/departments/${departmentId}`);
+
+                if (response.success && response.data) {
+                    const dept = response.data;
+                    isEditMode = true;
+                    document.getElementById('modalTitle').textContent = 'Sửa khoa';
+                    document.getElementById('departmentId').value = dept.departmentId;
+                    document.getElementById('departmentName').value = dept.departmentName;
+                    document.getElementById('description').value = dept.description || '';
+                    document.getElementById('phone').value = dept.phone || '';
+                    document.getElementById('location').value = dept.location || '';
+                    document.getElementById('isActive').checked = dept.isActive;
+                    Modal.open('departmentModal');
+                }
+            } catch (error) {
+                Toast.error('Không thể tải thông tin khoa');
+            }
+        }
+
+        // Save department (create or update)
+        async function saveDepartment() {
+            const form = document.getElementById('departmentForm');
+            const validation = FormValidator.validate(form);
+
+            if (!validation.isValid) {
+                Toast.error('Vui lòng điền đầy đủ thông tin bắt buộc');
+                return;
+            }
+
+            const departmentId = document.getElementById('departmentId').value;
+            const data = {
+                departmentName: document.getElementById('departmentName').value.trim(),
+                description: document.getElementById('description').value.trim() || null,
+                phone: document.getElementById('phone').value.trim() || null,
+                location: document.getElementById('location').value.trim() || null,
+                isActive: document.getElementById('isActive').checked
+            };
+
+            // Validate phone format if provided
+            if (data.phone && !/^[0-9]{10,15}$/.test(data.phone.replace(/[\s\-]/g, ''))) {
+                Toast.error('Số điện thoại không hợp lệ (10-15 chữ số)');
+                return;
+            }
+
+            try {
+                let response;
+                if (isEditMode) {
+                    response = await API.patch(`/departments/${departmentId}`, data);
+                } else {
+                    response = await API.post('/departments', data);
+                }
+
+                if (response.success) {
+                    Toast.success(isEditMode ? 'Cập nhật khoa thành công' : 'Thêm khoa thành công');
+                    Modal.close('departmentModal');
+                    loadDepartments();
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Có lỗi xảy ra');
+            }
+        }
+
+        // Delete department
+        async function deleteDepartment(departmentId) {
+            if (currentUserRole !== 'Admin') {
+                Toast.error('Bạn không có quyền thực hiện thao tác này');
+                return;
+            }
+
+            const confirmed = await confirmAction('Bạn có chắc muốn xóa khoa này? Thao tác này không thể hoàn tác.');
+
+            if (!confirmed) return;
+
+            try {
+                const response = await API.delete(`/departments/${departmentId}`);
+
+                if (response.success) {
+                    Toast.success('Xóa khoa thành công');
+                    loadDepartments();
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Không thể xóa khoa. Có thể khoa đang được sử dụng.');
+            }
+        }
+
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            checkUserRole();
+            loadDepartments();
+        });
+    </script>
+}
