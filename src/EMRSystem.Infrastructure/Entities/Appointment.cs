@@ -21,32 +21,16 @@ public class Appointment
     [Required]
     public DateTime AppointmentDate { get; set; }
 
-    [Required]
-    [MaxLength(10)]
-    public string TimeSlot { get; set; } = string.Empty; // e.g., "08:00", "14:30"
-
-    [MaxLength(1000)]
+    [MaxLength(500)]
     public string? Reason { get; set; }
 
-    [MaxLength(2000)]
-    public string? Notes { get; set; }
+    [MaxLength(500)]
+    public string? Note { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-    public DateTime? UpdatedAt { get; set; }
-
-    public int? CreatedBy { get; set; }
-
-    public int? UpdatedBy { get; set; }
 
     // Navigation properties
     public virtual Patient Patient { get; set; } = null!;
     public virtual Doctor Doctor { get; set; } = null!;
     public virtual AppointmentStatus Status { get; set; } = null!;
-
-    [ForeignKey("CreatedBy")]
-    public virtual User? CreatedByUser { get; set; }
-
-    [ForeignKey("UpdatedBy")]
-    public virtual User? UpdatedByUser { get; set; }
 }

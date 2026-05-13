@@ -18,6 +18,7 @@ public class PatientsController : ControllerBase
     }
 
     [HttpGet]
+    [Authorize(Roles = "Doctor,Receptionist")]
     public async Task<IActionResult> GetPatients([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] string? search = null)
     {
         if (page < 1 || pageSize < 1 || pageSize > 100)
@@ -53,6 +54,7 @@ public class PatientsController : ControllerBase
     }
 
     [HttpGet("{id}")]
+    [Authorize(Roles = "Doctor,Receptionist")]
     public async Task<IActionResult> GetPatient(int id)
     {
         var patient = await _patientService.GetPatientByIdAsync(id);
@@ -78,7 +80,7 @@ public class PatientsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Admin,Doctor,Receptionist")]
+    [Authorize(Roles = "Doctor,Receptionist")]
     public async Task<IActionResult> CreatePatient([FromBody] CreatePatientDto dto)
     {
         try
@@ -109,7 +111,7 @@ public class PatientsController : ControllerBase
     }
 
     [HttpPatch("{id}")]
-    [Authorize(Roles = "Admin,Doctor,Receptionist")]
+    [Authorize(Roles = "Doctor,Receptionist")]
     public async Task<IActionResult> UpdatePatient(int id, [FromBody] UpdatePatientDto dto)
     {
         var patient = await _patientService.UpdatePatientAsync(id, dto);

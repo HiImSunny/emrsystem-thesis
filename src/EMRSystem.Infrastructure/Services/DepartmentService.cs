@@ -25,11 +25,7 @@ public class DepartmentService : IDepartmentService
                 DepartmentId = d.DepartmentId,
                 DepartmentName = d.DepartmentName,
                 Description = d.Description,
-                Phone = d.Phone,
-                Location = d.Location,
-                IsActive = d.IsActive,
-                CreatedAt = d.CreatedAt,
-                UpdatedAt = d.UpdatedAt
+                IsActive = d.IsActive
             })
             .ToListAsync();
     }
@@ -40,18 +36,16 @@ public class DepartmentService : IDepartmentService
             .FirstOrDefaultAsync(d => d.DepartmentId == departmentId && d.IsActive);
 
         if (department == null)
+        {
             return null;
+        }
 
         return new DepartmentDto
         {
             DepartmentId = department.DepartmentId,
             DepartmentName = department.DepartmentName,
             Description = department.Description,
-            Phone = department.Phone,
-            Location = department.Location,
-            IsActive = department.IsActive,
-            CreatedAt = department.CreatedAt,
-            UpdatedAt = department.UpdatedAt
+            IsActive = department.IsActive
         };
     }
 
@@ -61,10 +55,7 @@ public class DepartmentService : IDepartmentService
         {
             DepartmentName = dto.DepartmentName,
             Description = dto.Description,
-            Phone = dto.Phone,
-            Location = dto.Location,
-            IsActive = true,
-            CreatedAt = DateTime.UtcNow
+            IsActive = true
         };
 
         _context.Departments.Add(department);
@@ -75,11 +66,7 @@ public class DepartmentService : IDepartmentService
             DepartmentId = department.DepartmentId,
             DepartmentName = department.DepartmentName,
             Description = department.Description,
-            Phone = department.Phone,
-            Location = department.Location,
-            IsActive = department.IsActive,
-            CreatedAt = department.CreatedAt,
-            UpdatedAt = department.UpdatedAt
+            IsActive = department.IsActive
         };
     }
 
@@ -89,21 +76,15 @@ public class DepartmentService : IDepartmentService
             .FirstOrDefaultAsync(d => d.DepartmentId == departmentId && d.IsActive);
 
         if (department == null)
+        {
             return null;
+        }
 
         if (!string.IsNullOrWhiteSpace(dto.DepartmentName))
             department.DepartmentName = dto.DepartmentName;
 
         if (dto.Description != null)
             department.Description = dto.Description;
-
-        if (dto.Phone != null)
-            department.Phone = dto.Phone;
-
-        if (dto.Location != null)
-            department.Location = dto.Location;
-
-        department.UpdatedAt = DateTime.UtcNow;
 
         await _context.SaveChangesAsync();
 
@@ -112,11 +93,7 @@ public class DepartmentService : IDepartmentService
             DepartmentId = department.DepartmentId,
             DepartmentName = department.DepartmentName,
             Description = department.Description,
-            Phone = department.Phone,
-            Location = department.Location,
-            IsActive = department.IsActive,
-            CreatedAt = department.CreatedAt,
-            UpdatedAt = department.UpdatedAt
+            IsActive = department.IsActive
         };
     }
 
@@ -126,11 +103,11 @@ public class DepartmentService : IDepartmentService
             .FirstOrDefaultAsync(d => d.DepartmentId == departmentId && d.IsActive);
 
         if (department == null)
+        {
             return false;
+        }
 
         department.IsActive = false;
-        department.UpdatedAt = DateTime.UtcNow;
-
         await _context.SaveChangesAsync();
         return true;
     }

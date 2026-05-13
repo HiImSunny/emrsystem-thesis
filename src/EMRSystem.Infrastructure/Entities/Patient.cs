@@ -10,6 +10,10 @@ public class Patient
     public int PatientId { get; set; }
 
     [Required]
+    [MaxLength(10)]
+    public string PatientCode { get; set; } = string.Empty;
+
+    [Required]
     [MaxLength(100)]
     public string FullName { get; set; } = string.Empty;
 
@@ -19,40 +23,22 @@ public class Patient
     [MaxLength(10)]
     public string Gender { get; set; } = string.Empty;
 
-    [Required]
-    [MaxLength(500)]
-    public string IdCard { get; set; } = string.Empty; // Encrypted
+    [MaxLength(255)]
+    public string? IdCard { get; set; } // Encrypted
 
-    [Required]
-    [MaxLength(500)]
-    public string Phone { get; set; } = string.Empty; // Encrypted
+    [MaxLength(255)]
+    public string? Phone { get; set; } // Encrypted
 
-    [MaxLength(200)]
-    public string? Email { get; set; }
-
-    [MaxLength(500)]
+    [MaxLength(255)]
     public string? Address { get; set; }
 
-    [MaxLength(100)]
-    public string? EmergencyContact { get; set; }
-
     [MaxLength(500)]
-    public string? EmergencyPhone { get; set; }
-
-    [MaxLength(100)]
-    public string? BloodType { get; set; }
-
-    [MaxLength(1000)]
     public string? Allergies { get; set; }
-
-    [MaxLength(1000)]
     public string? MedicalHistory { get; set; }
 
     public bool IsActive { get; set; } = true;
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-    public DateTime? UpdatedAt { get; set; }
 
     // Navigation properties
     public virtual ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();

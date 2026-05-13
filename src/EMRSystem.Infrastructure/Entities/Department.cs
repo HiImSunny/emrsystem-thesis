@@ -16,17 +16,7 @@ public class Department
     [MaxLength(500)]
     public string? Description { get; set; }
 
-    [MaxLength(20)]
-    public string? Phone { get; set; }
-
-    [MaxLength(200)]
-    public string? Location { get; set; }
-
     public bool IsActive { get; set; } = true;
-
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-    public DateTime? UpdatedAt { get; set; }
 
     // Navigation properties
     public virtual ICollection<Doctor> Doctors { get; set; } = new List<Doctor>();

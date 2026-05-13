@@ -8,10 +8,12 @@ namespace EMRSystem.Tests.Integration;
 
 public class PrescriptionsApiTests : IClassFixture<WebApplicationFactoryFixture>
 {
+    private readonly WebApplicationFactoryFixture _factory;
     private readonly HttpClient _client;
 
     public PrescriptionsApiTests(WebApplicationFactoryFixture factory)
     {
+        _factory = factory;
         _client = factory.CreateClient();
     }
 
@@ -38,7 +40,7 @@ public class PrescriptionsApiTests : IClassFixture<WebApplicationFactoryFixture>
         var createRequest = new CreatePrescriptionDto
         {
             RecordId = 1,
-            DoctorId = 2,
+            DoctorId = 1,
             Notes = "Rest and hydration",
             Details = new List<CreatePrescriptionDetailDto>
             {
@@ -56,9 +58,10 @@ public class PrescriptionsApiTests : IClassFixture<WebApplicationFactoryFixture>
 
         // Act
         var response = await _client.PostAsJsonAsync("/api/prescriptions", createRequest);
+        var responseBody = await response.Content.ReadAsStringAsync();
 
         // Assert
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.True(response.StatusCode == HttpStatusCode.Created, $"Unexpected status: {response.StatusCode}. Body: {responseBody}");
 
         var result = await response.Content.ReadFromJsonAsync<ApiResponse<PrescriptionDto>>();
         Assert.NotNull(result);
@@ -75,13 +78,15 @@ public class PrescriptionsApiTests : IClassFixture<WebApplicationFactoryFixture>
         // Arrange
         var createRequest = new CreatePrescriptionDto
         {
-            RecordId = 1,
-            DoctorId = 2,
+            RecordId = 2,
+            DoctorId = 1,
             Details = new List<CreatePrescriptionDetailDto>()
         };
 
+        using var client = _factory.CreateClient();
+
         // Act
-        var response = await _client.PostAsJsonAsync("/api/prescriptions", createRequest);
+        var response = await client.PostAsJsonAsync("/api/prescriptions", createRequest);
 
         // Assert
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
@@ -97,8 +102,8 @@ public class PrescriptionsApiTests : IClassFixture<WebApplicationFactoryFixture>
         // First create a prescription
         var createRequest = new CreatePrescriptionDto
         {
-            RecordId = 1,
-            DoctorId = 2,
+            RecordId = 3,
+            DoctorId = 1,
             Notes = "Test prescription",
             Details = new List<CreatePrescriptionDetailDto>
             {
@@ -114,6 +119,8 @@ public class PrescriptionsApiTests : IClassFixture<WebApplicationFactoryFixture>
         };
 
         var createResponse = await _client.PostAsJsonAsync("/api/prescriptions", createRequest);
+        var createBody = await createResponse.Content.ReadAsStringAsync();
+        Assert.True(createResponse.IsSuccessStatusCode, $"Prescription creation failed: {createResponse.StatusCode}. Body: {createBody}");
         var createResult = await createResponse.Content.ReadFromJsonAsync<ApiResponse<PrescriptionDto>>();
         var prescriptionId = createResult!.Data!.PrescriptionId;
 

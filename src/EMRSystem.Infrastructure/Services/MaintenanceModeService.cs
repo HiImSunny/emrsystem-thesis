@@ -7,6 +7,7 @@ public class MaintenanceModeService : IMaintenanceModeService
 {
     private readonly object _syncRoot = new();
     private MaintenanceStatusDto _status = new();
+    private MaintenanceScheduleDto _schedule = new();
 
     public MaintenanceStatusDto GetStatus()
     {
@@ -39,6 +40,40 @@ public class MaintenanceModeService : IMaintenanceModeService
         lock (_syncRoot)
         {
             _status = new MaintenanceStatusDto();
+        }
+    }
+
+    public void ScheduleEnable(DateTime scheduledAt, string reason)
+    {
+        lock (_syncRoot)
+        {
+            _schedule = new MaintenanceScheduleDto
+            {
+                IsScheduled = true,
+                ScheduledAt = scheduledAt,
+                Reason = reason
+            };
+        }
+    }
+
+    public void CancelSchedule()
+    {
+        lock (_syncRoot)
+        {
+            _schedule = new MaintenanceScheduleDto();
+        }
+    }
+
+    public MaintenanceScheduleDto GetSchedule()
+    {
+        lock (_syncRoot)
+        {
+            return new MaintenanceScheduleDto
+            {
+                IsScheduled = _schedule.IsScheduled,
+                ScheduledAt = _schedule.ScheduledAt,
+                Reason = _schedule.Reason
+            };
         }
     }
 }

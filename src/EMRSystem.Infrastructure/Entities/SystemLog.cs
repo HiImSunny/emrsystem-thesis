@@ -7,10 +7,9 @@ namespace EMRSystem.Infrastructure.Entities;
 public class SystemLog
 {
     [Key]
-    public int LogId { get; set; }
+    public long LogId { get; set; }
 
-    [Required]
-    public int UserId { get; set; }
+    public int? UserId { get; set; }
 
     [Required]
     public int ActionId { get; set; }
@@ -31,7 +30,7 @@ public class SystemLog
 
     // Navigation
     [ForeignKey(nameof(UserId))]
-    public virtual User User { get; set; } = null!;
+    public virtual User? User { get; set; }
 
     [ForeignKey(nameof(ActionId))]
     public virtual LogAction LogAction { get; set; } = null!;

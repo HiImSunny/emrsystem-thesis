@@ -32,3 +32,34 @@ public class MaintenanceStatusDto
     public string Reason { get; set; } = string.Empty;
     public DateTime? StartedAt { get; set; }
 }
+
+public class EnableMaintenanceRequestDto
+{
+    public string Reason { get; set; } = string.Empty;
+}
+
+public class ScheduleMaintenanceRequestDto
+{
+    public DateTime ScheduledAt { get; set; }
+    public string Reason { get; set; } = string.Empty;
+}
+
+public class MaintenanceScheduleDto
+{
+    public bool IsScheduled { get; set; }
+    public DateTime? ScheduledAt { get; set; }
+    public string? Reason { get; set; }
+}
+
+public class BackupScheduleConfigDto
+{
+    public bool Enabled { get; set; }
+    public int IntervalHours { get; set; }
+    public DateTime? NextBackupAt { get; set; }
+}
+
+public class SetBackupScheduleRequestDto
+{
+    public bool Enabled { get; set; }
+    public int IntervalHours { get; set; }
+}

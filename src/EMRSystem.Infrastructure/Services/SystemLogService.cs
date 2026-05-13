@@ -22,33 +22,20 @@ public class SystemLogService : ISystemLogService
             .Include(l => l.LogAction)
             .AsQueryable();
 
-        // Filter by user
         if (query.UserId.HasValue)
-        {
             logsQuery = logsQuery.Where(l => l.UserId == query.UserId.Value);
-        }
 
-        // Filter by action
         if (query.ActionId.HasValue)
-        {
             logsQuery = logsQuery.Where(l => l.ActionId == query.ActionId.Value);
-        }
 
-        // Filter by date range
         if (query.StartDate.HasValue)
-        {
             logsQuery = logsQuery.Where(l => l.CreatedAt >= query.StartDate.Value);
-        }
 
         if (query.EndDate.HasValue)
-        {
             logsQuery = logsQuery.Where(l => l.CreatedAt <= query.EndDate.Value);
-        }
 
-        // Get total count
         var totalCount = await logsQuery.CountAsync();
 
-        // Apply pagination
         var logs = await logsQuery
             .OrderByDescending(l => l.CreatedAt)
             .Skip((query.Page - 1) * query.PageSize)
@@ -57,13 +44,16 @@ public class SystemLogService : ISystemLogService
             {
                 LogId = l.LogId,
                 UserId = l.UserId,
-                Username = l.User.Username,
-                FullName = l.User.FullName,
+                Username = l.User != null ? l.User.Username : string.Empty,
+                FullName = l.User != null ? l.User.FullName : "System",
                 ActionId = l.ActionId,
                 ActionName = l.LogAction.ActionName,
-                Details = BuildDetails(l),
-                IpAddress = l.IpAddress ?? "Unknown",
-                Timestamp = l.CreatedAt
+                TableName = l.TableName,
+                RecordId = l.RecordId,
+                OldValue = l.OldValue,
+                NewValue = l.NewValue,
+                IpAddress = l.IpAddress,
+                CreatedAt = l.CreatedAt
             })
             .ToListAsync();
 
@@ -92,32 +82,5 @@ public class SystemLogService : ISystemLogService
 
         _context.SystemLogs.Add(log);
         await _context.SaveChangesAsync();
-    }
-
-    private static string BuildDetails(SystemLog log)
-    {
-        var parts = new List<string>();
-
-        if (!string.IsNullOrEmpty(log.TableName))
-        {
-            parts.Add($"Table: {log.TableName}");
-        }
-
-        if (log.RecordId.HasValue)
-        {
-            parts.Add($"RecordId: {log.RecordId}");
-        }
-
-        if (!string.IsNullOrEmpty(log.OldValue))
-        {
-            parts.Add($"Old: {log.OldValue}");
-        }
-
-        if (!string.IsNullOrEmpty(log.NewValue))
-        {
-            parts.Add($"New: {log.NewValue}");
-        }
-
-        return parts.Count > 0 ? string.Join(" | ", parts) : string.Empty;
     }
 }

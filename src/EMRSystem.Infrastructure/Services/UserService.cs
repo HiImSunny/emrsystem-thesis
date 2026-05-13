@@ -40,51 +40,32 @@ public class UserService : IUserService
             .Include(u => u.Role)
             .FirstOrDefaultAsync(u => u.UserId == userId);
 
-        if (user == null) return null;
-
-        return new UserDto
-        {
-            UserId = user.UserId,
-            Username = user.Username,
-            FullName = user.FullName,
-            Email = user.Email,
-            RoleId = user.RoleId,
-            RoleName = user.Role.RoleName,
-            IsActive = user.IsActive,
-            CreatedAt = user.CreatedAt,
-            LastLoginAt = user.LastLoginAt
-        };
+        return user == null ? null : MapUser(user);
     }
 
     public async Task<UserDto> CreateUserAsync(CreateUserDto dto)
     {
-        // Check username exists
         var existingUser = await _context.Users
             .FirstOrDefaultAsync(u => u.Username == dto.Username);
 
         if (existingUser != null)
-        {
             throw new InvalidOperationException("Username already exists");
-        }
 
-        // Check email exists
-        var existingEmail = await _context.Users
-            .FirstOrDefaultAsync(u => u.Email == dto.Email);
-
-        if (existingEmail != null)
+        if (!string.IsNullOrWhiteSpace(dto.Email))
         {
-            throw new InvalidOperationException("Email already exists");
-        }
+            var existingEmail = await _context.Users
+                .FirstOrDefaultAsync(u => u.Email == dto.Email);
 
-        // Hash password
-        var passwordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password, workFactor: 11);
+            if (existingEmail != null)
+                throw new InvalidOperationException("Email already exists");
+        }
 
         var user = new User
         {
             Username = dto.Username,
-            PasswordHash = passwordHash,
+            PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password, workFactor: 11),
             FullName = dto.FullName,
-            Email = dto.Email,
+            Email = string.IsNullOrWhiteSpace(dto.Email) ? null : dto.Email,
             RoleId = dto.RoleId,
             IsActive = true,
             CreatedAt = DateTime.UtcNow
@@ -92,22 +73,10 @@ public class UserService : IUserService
 
         _context.Users.Add(user);
         await _context.SaveChangesAsync();
-
-        // Reload with role
         await _context.Entry(user).Reference(u => u.Role).LoadAsync();
+        await SyncDoctorNameAsync(user.UserId, user.FullName);
 
-        return new UserDto
-        {
-            UserId = user.UserId,
-            Username = user.Username,
-            FullName = user.FullName,
-            Email = user.Email,
-            RoleId = user.RoleId,
-            RoleName = user.Role.RoleName,
-            IsActive = user.IsActive,
-            CreatedAt = user.CreatedAt,
-            LastLoginAt = user.LastLoginAt
-        };
+        return MapUser(user);
     }
 
     public async Task<UserDto?> UpdateUserAsync(int userId, UpdateUserDto dto)
@@ -116,41 +85,79 @@ public class UserService : IUserService
             .Include(u => u.Role)
             .FirstOrDefaultAsync(u => u.UserId == userId);
 
-        if (user == null) return null;
+        if (user == null)
+            return null;
 
-        // Update fields if provided
         if (!string.IsNullOrWhiteSpace(dto.FullName))
-        {
             user.FullName = dto.FullName;
-        }
 
-        if (!string.IsNullOrWhiteSpace(dto.Email))
+        if (dto.Email != null)
         {
-            // Check email not taken by another user
-            var existingEmail = await _context.Users
-                .FirstOrDefaultAsync(u => u.Email == dto.Email && u.UserId != userId);
-
-            if (existingEmail != null)
+            if (!string.IsNullOrWhiteSpace(dto.Email))
             {
-                throw new InvalidOperationException("Email already exists");
-            }
+                var existingEmail = await _context.Users
+                    .FirstOrDefaultAsync(u => u.Email == dto.Email && u.UserId != userId);
 
-            user.Email = dto.Email;
+                if (existingEmail != null)
+                    throw new InvalidOperationException("Email already exists");
+
+                user.Email = dto.Email;
+            }
+            else
+            {
+                user.Email = null;
+            }
         }
 
         if (dto.RoleId.HasValue)
-        {
             user.RoleId = dto.RoleId.Value;
-        }
 
         await _context.SaveChangesAsync();
 
-        // Reload role if changed
         if (dto.RoleId.HasValue)
-        {
             await _context.Entry(user).Reference(u => u.Role).LoadAsync();
-        }
 
+        await SyncDoctorNameAsync(user.UserId, user.FullName);
+        return MapUser(user);
+    }
+
+    public async Task<bool> ResetPasswordAsync(int userId, string newPassword)
+    {
+        var user = await _context.Users.FindAsync(userId);
+        if (user == null)
+            return false;
+
+        user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword, workFactor: 11);
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
+    public async Task<bool> ChangePasswordAsync(int userId, string currentPassword, string newPassword)
+    {
+        var user = await _context.Users.FindAsync(userId);
+        if (user == null)
+            return false;
+
+        if (!BCrypt.Net.BCrypt.Verify(currentPassword, user.PasswordHash))
+            throw new InvalidOperationException("Current password is incorrect");
+
+        user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword, workFactor: 11);
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
+    public async Task<bool> UpdateUserStatusAsync(int userId, bool isActive)
+    {
+        var user = await _context.Users.FindAsync(userId);
+        if (user == null)
+            return false;
+
+        user.IsActive = isActive;
+        await _context.SaveChangesAsync();
+        return true;
+    }
+    private static UserDto MapUser(User user)
+    {
         return new UserDto
         {
             UserId = user.UserId,
@@ -165,41 +172,20 @@ public class UserService : IUserService
         };
     }
 
-    public async Task<bool> ResetPasswordAsync(int userId, string newPassword)
+    private async Task SyncDoctorNameAsync(int userId, string fullName)
     {
-        var user = await _context.Users.FindAsync(userId);
-        if (user == null) return false;
+        var doctors = await _context.Doctors
+            .Where(d => d.UserId == userId)
+            .ToListAsync();
 
-        user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword, workFactor: 11);
-        await _context.SaveChangesAsync();
+        if (doctors.Count == 0)
+            return;
 
-        return true;
-    }
-
-    public async Task<bool> ChangePasswordAsync(int userId, string currentPassword, string newPassword)
-    {
-        var user = await _context.Users.FindAsync(userId);
-        if (user == null) return false;
-
-        if (!BCrypt.Net.BCrypt.Verify(currentPassword, user.PasswordHash))
+        foreach (var doctor in doctors)
         {
-            throw new InvalidOperationException("Current password is incorrect");
+            doctor.FullName = fullName;
         }
 
-        user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(newPassword, workFactor: 11);
         await _context.SaveChangesAsync();
-
-        return true;
-    }
-
-    public async Task<bool> UpdateUserStatusAsync(int userId, bool isActive)
-    {
-        var user = await _context.Users.FindAsync(userId);
-        if (user == null) return false;
-
-        user.IsActive = isActive;
-        await _context.SaveChangesAsync();
-
-        return true;
     }
 }

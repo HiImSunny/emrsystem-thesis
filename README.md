@@ -128,10 +128,12 @@ Tạo file `.env` hoặc set biến môi trường:
 # Windows (PowerShell)
 $env:CONNECTION_STRING="Server=localhost;Database=EMRSystem;User Id=sa;Password=YourPassword;TrustServerCertificate=True"
 $env:JWT_SECRET_KEY="your-secret-key-at-least-32-characters-long-for-security"
+$env:AES_ENCRYPTION_KEY="base64-encoded-32-byte-key"
 
 # Linux/Mac
 export CONNECTION_STRING="Server=localhost;Database=EMRSystem;User Id=sa;Password=YourPassword;TrustServerCertificate=True"
 export JWT_SECRET_KEY="your-secret-key-at-least-32-characters-long-for-security"
+export AES_ENCRYPTION_KEY="base64-encoded-32-byte-key"
 ```
 
 **Lưu ý:** Thay `YourPassword` bằng mật khẩu SQL Server của bạn.

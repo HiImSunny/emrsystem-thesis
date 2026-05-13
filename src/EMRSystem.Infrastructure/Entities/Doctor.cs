@@ -10,40 +10,29 @@ public class Doctor
     public int DoctorId { get; set; }
 
     [Required]
-    public int UserId { get; set; }
+    [MaxLength(10)]
+    public string DoctorCode { get; set; } = string.Empty;
+
+    [Required]
+    [MaxLength(100)]
+    public string FullName { get; set; } = string.Empty;
+
+    public int? UserId { get; set; }
 
     [Required]
     public int DepartmentId { get; set; }
 
     [Required]
     [MaxLength(100)]
-    public string FullName { get; set; } = string.Empty;
-
-    [MaxLength(100)]
-    public string? Specialization { get; set; }
+    public string Specialty { get; set; } = string.Empty;
 
     [MaxLength(50)]
     public string? LicenseNumber { get; set; }
 
-    [MaxLength(20)]
-    public string? Phone { get; set; }
-
-    [MaxLength(200)]
-    public string? Email { get; set; }
-
-    [MaxLength(1000)]
-    public string? Qualifications { get; set; }
-
-    public int YearsOfExperience { get; set; } = 0;
-
     public bool IsActive { get; set; } = true;
 
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
-    public DateTime? UpdatedAt { get; set; }
-
     // Navigation properties
-    public virtual User User { get; set; } = null!;
+    public virtual User? User { get; set; }
     public virtual Department Department { get; set; } = null!;
     public virtual ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();
     public virtual ICollection<MedicalRecord> MedicalRecords { get; set; } = new List<MedicalRecord>();

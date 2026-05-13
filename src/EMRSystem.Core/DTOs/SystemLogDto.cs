@@ -2,15 +2,18 @@ namespace EMRSystem.Core.DTOs;
 
 public class SystemLogDto
 {
-    public int LogId { get; set; }
-    public int UserId { get; set; }
+    public long LogId { get; set; }
+    public int? UserId { get; set; }
     public string Username { get; set; } = string.Empty;
     public string FullName { get; set; } = string.Empty;
     public int ActionId { get; set; }
     public string ActionName { get; set; } = string.Empty;
-    public string? Details { get; set; }
-    public string IpAddress { get; set; } = string.Empty;
-    public DateTime Timestamp { get; set; }
+    public string? TableName { get; set; }
+    public int? RecordId { get; set; }
+    public string? OldValue { get; set; }
+    public string? NewValue { get; set; }
+    public string? IpAddress { get; set; }
+    public DateTime CreatedAt { get; set; }
 }
 
 public class SystemLogQueryDto

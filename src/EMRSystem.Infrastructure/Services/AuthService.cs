@@ -28,9 +28,16 @@ public class AuthService : IAuthService
         if (user == null)
             return null;
 
-        // Verify password
-        if (!BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
+        // A corrupted seed hash should fail closed, not blow up the login endpoint.
+        try
+        {
+            if (!BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
+                return null;
+        }
+        catch (SaltParseException)
+        {
             return null;
+        }
 
         // Generate tokens
         var accessToken = _jwtService.GenerateAccessToken(user.UserId, user.Username, user.Role.RoleName);

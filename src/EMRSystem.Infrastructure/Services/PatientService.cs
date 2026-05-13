@@ -24,8 +24,8 @@ public class PatientService : IPatientService
         if (!string.IsNullOrWhiteSpace(search))
         {
             query = query.Where(p =>
-                p.FullName.Contains(search) ||
-                p.Email!.Contains(search));
+                p.PatientCode.Contains(search) ||
+                p.FullName.Contains(search));
         }
 
         var totalCount = await query.CountAsync();
@@ -37,24 +37,19 @@ public class PatientService : IPatientService
             .Select(p => new PatientListDto
             {
                 PatientId = p.PatientId,
+                PatientCode = p.PatientCode,
                 FullName = p.FullName,
                 DateOfBirth = p.DateOfBirth,
                 Gender = p.Gender,
-                Phone = p.Phone, // Encrypted, will decrypt below
-                Email = p.Email,
-                BloodType = p.BloodType,
-                LastVisit = p.Appointments
-                    .OrderByDescending(a => a.AppointmentDate)
-                    .Select(a => (DateTime?)a.AppointmentDate)
-                    .FirstOrDefault(),
-                IsActive = p.IsActive
+                Phone = p.Phone,
+                IsActive = p.IsActive,
+                CreatedAt = p.CreatedAt
             })
             .ToListAsync();
 
-        // Decrypt phone numbers
         foreach (var patient in patients)
         {
-            patient.Phone = _encryptionService.Decrypt(patient.Phone);
+            patient.Phone = DecryptNullable(patient.Phone);
         }
 
         return (patients, totalCount);
@@ -65,46 +60,22 @@ public class PatientService : IPatientService
         var patient = await _context.Patients
             .FirstOrDefaultAsync(p => p.PatientId == patientId && p.IsActive);
 
-        if (patient == null)
-            return null;
-
-        return new PatientDto
-        {
-            PatientId = patient.PatientId,
-            FullName = patient.FullName,
-            DateOfBirth = patient.DateOfBirth,
-            Gender = patient.Gender,
-            IdCard = _encryptionService.Decrypt(patient.IdCard),
-            Phone = _encryptionService.Decrypt(patient.Phone),
-            Email = patient.Email,
-            Address = patient.Address,
-            EmergencyContact = patient.EmergencyContact,
-            EmergencyPhone = patient.EmergencyPhone,
-            BloodType = patient.BloodType,
-            Allergies = patient.Allergies,
-            MedicalHistory = patient.MedicalHistory,
-            IsActive = patient.IsActive,
-            CreatedAt = patient.CreatedAt,
-            UpdatedAt = patient.UpdatedAt
-        };
+        return patient == null ? null : MapPatient(patient);
     }
 
     public async Task<PatientDto> CreatePatientAsync(CreatePatientDto dto)
     {
         var patient = new Patient
         {
+            PatientCode = await GeneratePatientCodeAsync(),
             FullName = dto.FullName,
             DateOfBirth = dto.DateOfBirth,
             Gender = dto.Gender,
-            IdCard = _encryptionService.Encrypt(dto.IdCard),
-            Phone = _encryptionService.Encrypt(dto.Phone),
-            Email = dto.Email,
+            IdCard = EncryptNullable(dto.IdCard),
+            Phone = EncryptNullable(dto.Phone),
             Address = dto.Address,
-            EmergencyContact = dto.EmergencyContact,
-            EmergencyPhone = dto.EmergencyPhone,
-            BloodType = dto.BloodType,
-            Allergies = dto.Allergies,
             MedicalHistory = dto.MedicalHistory,
+            Allergies = dto.Allergies,
             IsActive = true,
             CreatedAt = DateTime.UtcNow
         };
@@ -112,25 +83,7 @@ public class PatientService : IPatientService
         _context.Patients.Add(patient);
         await _context.SaveChangesAsync();
 
-        return new PatientDto
-        {
-            PatientId = patient.PatientId,
-            FullName = patient.FullName,
-            DateOfBirth = patient.DateOfBirth,
-            Gender = patient.Gender,
-            IdCard = dto.IdCard, // Return plain text
-            Phone = dto.Phone, // Return plain text
-            Email = patient.Email,
-            Address = patient.Address,
-            EmergencyContact = patient.EmergencyContact,
-            EmergencyPhone = patient.EmergencyPhone,
-            BloodType = patient.BloodType,
-            Allergies = patient.Allergies,
-            MedicalHistory = patient.MedicalHistory,
-            IsActive = patient.IsActive,
-            CreatedAt = patient.CreatedAt,
-            UpdatedAt = patient.UpdatedAt
-        };
+        return MapPatient(patient);
     }
 
     public async Task<PatientDto?> UpdatePatientAsync(int patientId, UpdatePatientDto dto)
@@ -139,7 +92,9 @@ public class PatientService : IPatientService
             .FirstOrDefaultAsync(p => p.PatientId == patientId && p.IsActive);
 
         if (patient == null)
+        {
             return null;
+        }
 
         if (!string.IsNullOrWhiteSpace(dto.FullName))
             patient.FullName = dto.FullName;
@@ -150,53 +105,23 @@ public class PatientService : IPatientService
         if (!string.IsNullOrWhiteSpace(dto.Gender))
             patient.Gender = dto.Gender;
 
-        if (!string.IsNullOrWhiteSpace(dto.Phone))
-            patient.Phone = _encryptionService.Encrypt(dto.Phone);
+        if (dto.IdCard != null)
+            patient.IdCard = EncryptNullable(dto.IdCard);
 
-        if (dto.Email != null)
-            patient.Email = dto.Email;
+        if (dto.Phone != null)
+            patient.Phone = EncryptNullable(dto.Phone);
 
         if (dto.Address != null)
             patient.Address = dto.Address;
 
-        if (dto.EmergencyContact != null)
-            patient.EmergencyContact = dto.EmergencyContact;
-
-        if (dto.EmergencyPhone != null)
-            patient.EmergencyPhone = dto.EmergencyPhone;
-
-        if (dto.BloodType != null)
-            patient.BloodType = dto.BloodType;
+        if (dto.MedicalHistory != null)
+            patient.MedicalHistory = dto.MedicalHistory;
 
         if (dto.Allergies != null)
             patient.Allergies = dto.Allergies;
 
-        if (dto.MedicalHistory != null)
-            patient.MedicalHistory = dto.MedicalHistory;
-
-        patient.UpdatedAt = DateTime.UtcNow;
-
         await _context.SaveChangesAsync();
-
-        return new PatientDto
-        {
-            PatientId = patient.PatientId,
-            FullName = patient.FullName,
-            DateOfBirth = patient.DateOfBirth,
-            Gender = patient.Gender,
-            IdCard = _encryptionService.Decrypt(patient.IdCard),
-            Phone = _encryptionService.Decrypt(patient.Phone),
-            Email = patient.Email,
-            Address = patient.Address,
-            EmergencyContact = patient.EmergencyContact,
-            EmergencyPhone = patient.EmergencyPhone,
-            BloodType = patient.BloodType,
-            Allergies = patient.Allergies,
-            MedicalHistory = patient.MedicalHistory,
-            IsActive = patient.IsActive,
-            CreatedAt = patient.CreatedAt,
-            UpdatedAt = patient.UpdatedAt
-        };
+        return MapPatient(patient);
     }
 
     public async Task<bool> DeletePatientAsync(int patientId)
@@ -205,12 +130,58 @@ public class PatientService : IPatientService
             .FirstOrDefaultAsync(p => p.PatientId == patientId && p.IsActive);
 
         if (patient == null)
+        {
             return false;
+        }
 
         patient.IsActive = false;
-        patient.UpdatedAt = DateTime.UtcNow;
-
         await _context.SaveChangesAsync();
         return true;
+    }
+
+    private PatientDto MapPatient(Patient patient)
+    {
+        return new PatientDto
+        {
+            PatientId = patient.PatientId,
+            PatientCode = patient.PatientCode,
+            FullName = patient.FullName,
+            DateOfBirth = patient.DateOfBirth,
+            Gender = patient.Gender,
+            IdCard = DecryptNullable(patient.IdCard),
+            Phone = DecryptNullable(patient.Phone),
+            Address = patient.Address,
+            MedicalHistory = patient.MedicalHistory,
+            Allergies = patient.Allergies,
+            IsActive = patient.IsActive,
+            CreatedAt = patient.CreatedAt
+        };
+    }
+
+    private async Task<string> GeneratePatientCodeAsync()
+    {
+        var prefix = $"BN{DateTime.UtcNow.Year}";
+        var lastPatient = await _context.Patients
+            .Where(p => p.PatientCode.StartsWith(prefix))
+            .OrderByDescending(p => p.PatientCode)
+            .FirstOrDefaultAsync();
+
+        if (lastPatient == null)
+        {
+            return $"{prefix}0001";
+        }
+
+        var lastNumber = int.Parse(lastPatient.PatientCode[prefix.Length..]);
+        return $"{prefix}{(lastNumber + 1):D4}";
+    }
+
+    private string? EncryptNullable(string? value)
+    {
+        return string.IsNullOrWhiteSpace(value) ? null : _encryptionService.Encrypt(value);
+    }
+
+    private string? DecryptNullable(string? value)
+    {
+        return string.IsNullOrWhiteSpace(value) ? null : _encryptionService.Decrypt(value);
     }
 }

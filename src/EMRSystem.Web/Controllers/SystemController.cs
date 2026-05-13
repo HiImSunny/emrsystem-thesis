@@ -28,6 +28,20 @@ public class SystemController : ControllerBase
     [HttpPost("backup")]
     public async Task<IActionResult> BackupDatabase([FromBody] BackupRequestDto? request)
     {
+        // Check if maintenance mode is enabled
+        var maintenanceStatus = _maintenanceModeService.GetStatus();
+        if (!maintenanceStatus.IsEnabled)
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "MAINTENANCE_REQUIRED",
+                    Details = "Backup requires maintenance mode to be enabled"
+                }
+            });
+        }
+
         try
         {
             var result = await _systemService.BackupDatabaseAsync(request?.Description);
@@ -130,6 +144,119 @@ public class SystemController : ControllerBase
         {
             Success = true,
             Data = _maintenanceModeService.GetStatus()
+        });
+    }
+
+    [HttpPost("maintenance/enable")]
+    public IActionResult EnableMaintenance([FromBody] EnableMaintenanceRequestDto request)
+    {
+        _maintenanceModeService.Enable(request.Reason);
+
+        return Ok(new ApiResponse<MaintenanceStatusDto>
+        {
+            Success = true,
+            Data = _maintenanceModeService.GetStatus(),
+            Message = "Maintenance mode enabled"
+        });
+    }
+
+    [HttpPost("maintenance/disable")]
+    public IActionResult DisableMaintenance()
+    {
+        _maintenanceModeService.Disable();
+
+        return Ok(new ApiResponse<MaintenanceStatusDto>
+        {
+            Success = true,
+            Data = _maintenanceModeService.GetStatus(),
+            Message = "Maintenance mode disabled"
+        });
+    }
+
+    [HttpPost("maintenance/schedule")]
+    public IActionResult ScheduleMaintenance([FromBody] ScheduleMaintenanceRequestDto request)
+    {
+        if (request.ScheduledAt <= DateTime.UtcNow)
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "INVALID_SCHEDULE_TIME",
+                    Details = "Scheduled time must be in the future"
+                }
+            });
+        }
+
+        _maintenanceModeService.ScheduleEnable(request.ScheduledAt, request.Reason);
+
+        return Ok(new ApiResponse<MaintenanceScheduleDto>
+        {
+            Success = true,
+            Data = _maintenanceModeService.GetSchedule(),
+            Message = "Maintenance scheduled successfully"
+        });
+    }
+
+    [HttpDelete("maintenance/schedule")]
+    public IActionResult CancelScheduledMaintenance()
+    {
+        _maintenanceModeService.CancelSchedule();
+
+        return Ok(new ApiResponse<MaintenanceScheduleDto>
+        {
+            Success = true,
+            Data = _maintenanceModeService.GetSchedule(),
+            Message = "Scheduled maintenance cancelled"
+        });
+    }
+
+    [HttpGet("maintenance/schedule")]
+    public IActionResult GetMaintenanceSchedule()
+    {
+        return Ok(new ApiResponse<MaintenanceScheduleDto>
+        {
+            Success = true,
+            Data = _maintenanceModeService.GetSchedule()
+        });
+    }
+
+    [HttpGet("backup/schedule")]
+    public async Task<IActionResult> GetBackupSchedule()
+    {
+        var schedule = await _systemService.GetBackupScheduleAsync();
+
+        return Ok(new ApiResponse<BackupScheduleConfigDto>
+        {
+            Success = true,
+            Data = schedule
+        });
+    }
+
+    [HttpPost("backup/schedule")]
+    public async Task<IActionResult> SetBackupSchedule([FromBody] SetBackupScheduleRequestDto request)
+    {
+        if (request.Enabled && request.IntervalHours < 1)
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "INVALID_INTERVAL",
+                    Details = "Interval must be at least 1 hour"
+                }
+            });
+        }
+
+        await _systemService.SetBackupScheduleAsync(request.Enabled, request.IntervalHours);
+
+        var schedule = await _systemService.GetBackupScheduleAsync();
+
+        return Ok(new ApiResponse<BackupScheduleConfigDto>
+        {
+            Success = true,
+            Data = schedule,
+            Message = request.Enabled ? "Auto-backup enabled" : "Auto-backup disabled"
         });
     }
 

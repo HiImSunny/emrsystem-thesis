@@ -8,10 +8,12 @@ namespace EMRSystem.Tests.Integration;
 
 public class LogsApiTests : IClassFixture<WebApplicationFactoryFixture>
 {
+    private readonly WebApplicationFactoryFixture _factory;
     private readonly HttpClient _client;
 
     public LogsApiTests(WebApplicationFactoryFixture factory)
     {
+        _factory = factory;
         _client = factory.CreateClient();
     }
 
@@ -51,8 +53,10 @@ public class LogsApiTests : IClassFixture<WebApplicationFactoryFixture>
     [Fact]
     public async Task GetLogs_WithoutToken_ReturnsUnauthorized()
     {
+        using var client = _factory.CreateClient();
+
         // Act
-        var response = await _client.GetAsync("/api/logs");
+        var response = await client.GetAsync("/api/logs");
 
         // Assert
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);

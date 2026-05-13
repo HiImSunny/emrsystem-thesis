@@ -21,8 +21,6 @@ public class AppointmentService : IAppointmentService
         var query = _context.Appointments
             .Include(a => a.Patient)
             .Include(a => a.Doctor)
-                .ThenInclude(d => d.User)
-            .Include(a => a.Doctor)
                 .ThenInclude(d => d.Department)
             .Include(a => a.Status)
             .AsQueryable();
@@ -43,17 +41,17 @@ public class AppointmentService : IAppointmentService
 
         var appointments = await query
             .OrderByDescending(a => a.AppointmentDate)
-            .ThenBy(a => a.TimeSlot)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(a => new AppointmentListDto
             {
                 AppointmentId = a.AppointmentId,
+                PatientCode = a.Patient.PatientCode,
                 PatientName = a.Patient.FullName,
-                DoctorName = a.Doctor.User.FullName,
+                DoctorCode = a.Doctor.DoctorCode,
+                DoctorName = a.Doctor.FullName,
                 DepartmentName = a.Doctor.Department.DepartmentName,
                 AppointmentDate = a.AppointmentDate,
-                TimeSlot = a.TimeSlot,
                 StatusName = a.Status.StatusName,
                 StatusCode = a.Status.StatusCode
             })
@@ -67,53 +65,23 @@ public class AppointmentService : IAppointmentService
         var appointment = await _context.Appointments
             .Include(a => a.Patient)
             .Include(a => a.Doctor)
-                .ThenInclude(d => d.User)
-            .Include(a => a.Doctor)
                 .ThenInclude(d => d.Department)
             .Include(a => a.Status)
-            .Include(a => a.CreatedByUser)
-            .Include(a => a.UpdatedByUser)
             .FirstOrDefaultAsync(a => a.AppointmentId == appointmentId);
 
-        if (appointment == null)
-            return null;
-
-        return new AppointmentDto
-        {
-            AppointmentId = appointment.AppointmentId,
-            PatientId = appointment.PatientId,
-            PatientName = appointment.Patient.FullName,
-            DoctorId = appointment.DoctorId,
-            DoctorName = appointment.Doctor.User.FullName,
-            DepartmentName = appointment.Doctor.Department.DepartmentName,
-            AppointmentDate = appointment.AppointmentDate,
-            TimeSlot = appointment.TimeSlot,
-            StatusId = appointment.StatusId,
-            StatusName = appointment.Status.StatusName,
-            StatusCode = appointment.Status.StatusCode,
-            Reason = appointment.Reason,
-            Notes = appointment.Notes,
-            CreatedBy = appointment.CreatedBy,
-            CreatedByName = appointment.CreatedByUser?.FullName,
-            CreatedAt = appointment.CreatedAt,
-            UpdatedBy = appointment.UpdatedBy,
-            UpdatedByName = appointment.UpdatedByUser?.FullName,
-            UpdatedAt = appointment.UpdatedAt
-        };
+        return appointment == null ? null : MapAppointment(appointment);
     }
 
-    public async Task<AppointmentDto> CreateAppointmentAsync(CreateAppointmentDto dto, int createdBy)
+    public async Task<AppointmentDto> CreateAppointmentAsync(CreateAppointmentDto dto)
     {
         var appointment = new Appointment
         {
             PatientId = dto.PatientId,
             DoctorId = dto.DoctorId,
             AppointmentDate = dto.AppointmentDate,
-            TimeSlot = dto.TimeSlot,
-            StatusId = 1, // PENDING
+            StatusId = 1,
             Reason = dto.Reason,
-            Notes = dto.Notes,
-            CreatedBy = createdBy,
+            Note = dto.Note,
             CreatedAt = DateTime.UtcNow
         };
 
@@ -123,51 +91,26 @@ public class AppointmentService : IAppointmentService
         var createdAppointment = await _context.Appointments
             .Include(a => a.Patient)
             .Include(a => a.Doctor)
-                .ThenInclude(d => d.User)
-            .Include(a => a.Doctor)
                 .ThenInclude(d => d.Department)
             .Include(a => a.Status)
-            .Include(a => a.CreatedByUser)
             .FirstAsync(a => a.AppointmentId == appointment.AppointmentId);
 
-        return new AppointmentDto
-        {
-            AppointmentId = createdAppointment.AppointmentId,
-            PatientId = createdAppointment.PatientId,
-            PatientName = createdAppointment.Patient.FullName,
-            DoctorId = createdAppointment.DoctorId,
-            DoctorName = createdAppointment.Doctor.User.FullName,
-            DepartmentName = createdAppointment.Doctor.Department.DepartmentName,
-            AppointmentDate = createdAppointment.AppointmentDate,
-            TimeSlot = createdAppointment.TimeSlot,
-            StatusId = createdAppointment.StatusId,
-            StatusName = createdAppointment.Status.StatusName,
-            StatusCode = createdAppointment.Status.StatusCode,
-            Reason = createdAppointment.Reason,
-            Notes = createdAppointment.Notes,
-            CreatedBy = createdAppointment.CreatedBy,
-            CreatedByName = createdAppointment.CreatedByUser?.FullName,
-            CreatedAt = createdAppointment.CreatedAt,
-            UpdatedBy = createdAppointment.UpdatedBy,
-            UpdatedByName = createdAppointment.UpdatedByUser?.FullName,
-            UpdatedAt = createdAppointment.UpdatedAt
-        };
+        return MapAppointment(createdAppointment);
     }
 
-    public async Task<AppointmentDto?> UpdateAppointmentAsync(int appointmentId, UpdateAppointmentDto dto, int updatedBy)
+    public async Task<AppointmentDto?> UpdateAppointmentAsync(int appointmentId, UpdateAppointmentDto dto)
     {
         var appointment = await _context.Appointments
             .Include(a => a.Patient)
             .Include(a => a.Doctor)
-                .ThenInclude(d => d.User)
-            .Include(a => a.Doctor)
                 .ThenInclude(d => d.Department)
             .Include(a => a.Status)
-            .Include(a => a.UpdatedByUser)
             .FirstOrDefaultAsync(a => a.AppointmentId == appointmentId);
 
         if (appointment == null)
+        {
             return null;
+        }
 
         if (dto.DoctorId.HasValue)
             appointment.DoctorId = dto.DoctorId.Value;
@@ -175,45 +118,25 @@ public class AppointmentService : IAppointmentService
         if (dto.AppointmentDate.HasValue)
             appointment.AppointmentDate = dto.AppointmentDate.Value;
 
-        if (!string.IsNullOrWhiteSpace(dto.TimeSlot))
-            appointment.TimeSlot = dto.TimeSlot;
-
         if (dto.StatusId.HasValue)
             appointment.StatusId = dto.StatusId.Value;
 
         if (dto.Reason != null)
             appointment.Reason = dto.Reason;
 
-        if (dto.Notes != null)
-            appointment.Notes = dto.Notes;
-
-        appointment.UpdatedBy = updatedBy;
-        appointment.UpdatedAt = DateTime.UtcNow;
+        if (dto.Note != null)
+            appointment.Note = dto.Note;
 
         await _context.SaveChangesAsync();
 
-        return new AppointmentDto
-        {
-            AppointmentId = appointment.AppointmentId,
-            PatientId = appointment.PatientId,
-            PatientName = appointment.Patient.FullName,
-            DoctorId = appointment.DoctorId,
-            DoctorName = appointment.Doctor.User.FullName,
-            DepartmentName = appointment.Doctor.Department.DepartmentName,
-            AppointmentDate = appointment.AppointmentDate,
-            TimeSlot = appointment.TimeSlot,
-            StatusId = appointment.StatusId,
-            StatusName = appointment.Status.StatusName,
-            StatusCode = appointment.Status.StatusCode,
-            Reason = appointment.Reason,
-            Notes = appointment.Notes,
-            CreatedBy = appointment.CreatedBy,
-            CreatedByName = appointment.CreatedByUser?.FullName,
-            CreatedAt = appointment.CreatedAt,
-            UpdatedBy = appointment.UpdatedBy,
-            UpdatedByName = appointment.UpdatedByUser?.FullName,
-            UpdatedAt = appointment.UpdatedAt
-        };
+        var updatedAppointment = await _context.Appointments
+            .Include(a => a.Patient)
+            .Include(a => a.Doctor)
+                .ThenInclude(d => d.Department)
+            .Include(a => a.Status)
+            .FirstAsync(a => a.AppointmentId == appointmentId);
+
+        return MapAppointment(updatedAppointment);
     }
 
     public async Task<bool> DeleteAppointmentAsync(int appointmentId)
@@ -222,10 +145,34 @@ public class AppointmentService : IAppointmentService
             .FirstOrDefaultAsync(a => a.AppointmentId == appointmentId);
 
         if (appointment == null)
+        {
             return false;
+        }
 
         _context.Appointments.Remove(appointment);
         await _context.SaveChangesAsync();
         return true;
+    }
+
+    private static AppointmentDto MapAppointment(Appointment appointment)
+    {
+        return new AppointmentDto
+        {
+            AppointmentId = appointment.AppointmentId,
+            PatientId = appointment.PatientId,
+            PatientCode = appointment.Patient.PatientCode,
+            PatientName = appointment.Patient.FullName,
+            DoctorId = appointment.DoctorId,
+            DoctorCode = appointment.Doctor.DoctorCode,
+            DoctorName = appointment.Doctor.FullName,
+            DepartmentName = appointment.Doctor.Department.DepartmentName,
+            AppointmentDate = appointment.AppointmentDate,
+            StatusId = appointment.StatusId,
+            StatusName = appointment.Status.StatusName,
+            StatusCode = appointment.Status.StatusCode,
+            Reason = appointment.Reason,
+            Note = appointment.Note,
+            CreatedAt = appointment.CreatedAt
+        };
     }
 }

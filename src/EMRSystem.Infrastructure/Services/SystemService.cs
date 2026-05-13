@@ -11,12 +11,16 @@ public class SystemService : ISystemService
 {
     private readonly ApplicationDbContext _context;
     private readonly IConfiguration _configuration;
+    private readonly FileEncryptionService _fileEncryption;
     private readonly string _backupDirectory;
+    private readonly object _scheduleLock = new();
+    private BackupScheduleConfigDto _backupSchedule = new();
 
-    public SystemService(ApplicationDbContext context, IConfiguration configuration)
+    public SystemService(ApplicationDbContext context, IConfiguration configuration, FileEncryptionService fileEncryption)
     {
         _context = context;
         _configuration = configuration;
+        _fileEncryption = fileEncryption;
 
         // Default backup directory
         _backupDirectory = configuration["Backup:Directory"]
@@ -32,8 +36,10 @@ public class SystemService : ISystemService
     public async Task<BackupResponseDto> BackupDatabaseAsync(string? description)
     {
         var timestamp = DateTime.UtcNow.ToString("yyyyMMdd_HHmmss");
-        var fileName = $"EMRSystem_Backup_{timestamp}.bak";
-        var backupPath = Path.Combine(_backupDirectory, fileName);
+        var tempFileName = $"EMRSystem_Backup_{timestamp}.bak";
+        var tempBackupPath = Path.Combine(_backupDirectory, tempFileName);
+        var encryptedFileName = $"EMRSystem_Backup_{timestamp}.bak.enc";
+        var encryptedPath = Path.Combine(_backupDirectory, encryptedFileName);
 
         // Get database name from connection string
         var connectionString = _configuration.GetConnectionString("DefaultConnection");
@@ -55,27 +61,43 @@ public class SystemService : ISystemService
 
         try
         {
+            // Step 1: Create SQL backup
             await _context.Database.ExecuteSqlRawAsync(sql,
-                new Microsoft.Data.SqlClient.SqlParameter("@backupPath", backupPath));
+                new Microsoft.Data.SqlClient.SqlParameter("@backupPath", tempBackupPath));
 
-            var fileInfo = new FileInfo(backupPath);
+            // Step 2: Encrypt backup file
+            await _fileEncryption.EncryptFileAsync(tempBackupPath, encryptedPath);
+
+            // Step 3: Delete unencrypted temp file
+            File.Delete(tempBackupPath);
+
+            var fileInfo = new FileInfo(encryptedPath);
 
             return new BackupResponseDto
             {
-                BackupFileName = fileName,
-                BackupPath = backupPath,
+                BackupFileName = encryptedFileName,
+                BackupPath = encryptedPath,
                 FileSizeBytes = fileInfo.Length,
                 CreatedAt = DateTime.UtcNow
             };
         }
         catch (Exception ex)
         {
+            // Cleanup temp files on error
+            if (File.Exists(tempBackupPath))
+                File.Delete(tempBackupPath);
+            if (File.Exists(encryptedPath))
+                File.Delete(encryptedPath);
+
             throw new InvalidOperationException($"Backup failed: {ex.Message}", ex);
         }
     }
 
     public async Task<bool> RestoreDatabaseAsync(string backupFileName)
     {
+        // Step 0: Create pre-restore safety backup
+        await BackupDatabaseAsync("Pre-restore safety backup");
+
         var backupPath = Path.Combine(_backupDirectory, backupFileName);
 
         if (!File.Exists(backupPath))
@@ -91,24 +113,48 @@ public class SystemService : ISystemService
             throw new InvalidOperationException("Could not extract database name from connection string");
         }
 
-        // Set database to single user mode, restore, then back to multi-user
-        var sql = $@"
-            USE master;
-            ALTER DATABASE [{dbName}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-            RESTORE DATABASE [{dbName}] FROM DISK = @backupPath WITH REPLACE;
-            ALTER DATABASE [{dbName}] SET MULTI_USER;
-        ";
+        string? tempDecryptedPath = null;
 
         try
         {
+            // Step 1: Decrypt if encrypted (.bak.enc)
+            string restorePath;
+            if (backupPath.EndsWith(".bak.enc", StringComparison.OrdinalIgnoreCase))
+            {
+                tempDecryptedPath = Path.Combine(_backupDirectory, $"temp_restore_{Guid.NewGuid()}.bak");
+                await _fileEncryption.DecryptFileAsync(backupPath, tempDecryptedPath);
+                restorePath = tempDecryptedPath;
+            }
+            else
+            {
+                // Plain .bak file (legacy backups)
+                restorePath = backupPath;
+            }
+
+            // Step 2: Restore database
+            var sql = $@"
+                USE master;
+                ALTER DATABASE [{dbName}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+                RESTORE DATABASE [{dbName}] FROM DISK = @backupPath WITH REPLACE;
+                ALTER DATABASE [{dbName}] SET MULTI_USER;
+            ";
+
             await _context.Database.ExecuteSqlRawAsync(sql,
-                new Microsoft.Data.SqlClient.SqlParameter("@backupPath", backupPath));
+                new Microsoft.Data.SqlClient.SqlParameter("@backupPath", restorePath));
 
             return true;
         }
         catch (Exception ex)
         {
             throw new InvalidOperationException($"Restore failed: {ex.Message}", ex);
+        }
+        finally
+        {
+            // Step 3: Cleanup temp decrypted file
+            if (tempDecryptedPath != null && File.Exists(tempDecryptedPath))
+            {
+                File.Delete(tempDecryptedPath);
+            }
         }
     }
 
@@ -119,7 +165,8 @@ public class SystemService : ISystemService
             return Task.FromResult(Enumerable.Empty<BackupListDto>());
         }
 
-        var backupFiles = Directory.GetFiles(_backupDirectory, "*.bak")
+        var backupFiles = Directory.GetFiles(_backupDirectory, "*.bak.enc")
+            .Concat(Directory.GetFiles(_backupDirectory, "*.bak"))
             .Select(filePath =>
             {
                 var fileInfo = new FileInfo(filePath);
@@ -158,5 +205,33 @@ public class SystemService : ISystemService
         }
 
         return null;
+    }
+
+    public Task<BackupScheduleConfigDto> GetBackupScheduleAsync()
+    {
+        lock (_scheduleLock)
+        {
+            return Task.FromResult(new BackupScheduleConfigDto
+            {
+                Enabled = _backupSchedule.Enabled,
+                IntervalHours = _backupSchedule.IntervalHours,
+                NextBackupAt = _backupSchedule.NextBackupAt
+            });
+        }
+    }
+
+    public Task SetBackupScheduleAsync(bool enabled, int intervalHours)
+    {
+        lock (_scheduleLock)
+        {
+            _backupSchedule = new BackupScheduleConfigDto
+            {
+                Enabled = enabled,
+                IntervalHours = intervalHours,
+                NextBackupAt = enabled ? DateTime.UtcNow.AddHours(intervalHours) : null
+            };
+        }
+
+        return Task.CompletedTask;
     }
 }

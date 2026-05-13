@@ -30,16 +30,17 @@ public class DoctorService : IDoctorService
         var totalCount = await query.CountAsync();
 
         var doctors = await query
-            .OrderBy(d => d.User.FullName)
+            .OrderBy(d => d.FullName)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(d => new DoctorListDto
             {
                 DoctorId = d.DoctorId,
-                FullName = d.User.FullName,
+                DoctorCode = d.DoctorCode,
+                FullName = d.FullName,
                 DepartmentName = d.Department.DepartmentName,
-                Specialization = d.Specialization,
-                Phone = d.Phone,
+                Specialty = d.Specialty,
+                LicenseNumber = d.LicenseNumber,
                 IsActive = d.IsActive
             })
             .ToListAsync();
@@ -54,41 +55,24 @@ public class DoctorService : IDoctorService
             .Include(d => d.Department)
             .FirstOrDefaultAsync(d => d.DoctorId == doctorId && d.IsActive);
 
-        if (doctor == null)
-            return null;
-
-        return new DoctorDto
-        {
-            DoctorId = doctor.DoctorId,
-            UserId = doctor.UserId,
-            Username = doctor.User.Username,
-            FullName = doctor.User.FullName,
-            DepartmentId = doctor.DepartmentId,
-            DepartmentName = doctor.Department.DepartmentName,
-            LicenseNumber = doctor.LicenseNumber,
-            Specialization = doctor.Specialization,
-            Qualifications = doctor.Qualifications,
-            Phone = doctor.Phone,
-            Email = doctor.Email,
-            IsActive = doctor.IsActive,
-            CreatedAt = doctor.CreatedAt,
-            UpdatedAt = doctor.UpdatedAt
-        };
+        return doctor == null ? null : MapDoctor(doctor);
     }
 
     public async Task<DoctorDto> CreateDoctorAsync(CreateDoctorDto dto)
     {
+        var user = dto.UserId.HasValue
+            ? await _context.Users.FirstOrDefaultAsync(u => u.UserId == dto.UserId.Value)
+            : null;
+
         var doctor = new Doctor
         {
+            DoctorCode = await GenerateDoctorCodeAsync(),
+            FullName = user?.FullName ?? string.Empty,
             UserId = dto.UserId,
             DepartmentId = dto.DepartmentId,
+            Specialty = dto.Specialty,
             LicenseNumber = dto.LicenseNumber,
-            Specialization = dto.Specialization,
-            Qualifications = dto.Qualifications,
-            Phone = dto.Phone,
-            Email = dto.Email,
-            IsActive = true,
-            CreatedAt = DateTime.UtcNow
+            IsActive = true
         };
 
         _context.Doctors.Add(doctor);
@@ -99,23 +83,7 @@ public class DoctorService : IDoctorService
             .Include(d => d.Department)
             .FirstAsync(d => d.DoctorId == doctor.DoctorId);
 
-        return new DoctorDto
-        {
-            DoctorId = createdDoctor.DoctorId,
-            UserId = createdDoctor.UserId,
-            Username = createdDoctor.User.Username,
-            FullName = createdDoctor.User.FullName,
-            DepartmentId = createdDoctor.DepartmentId,
-            DepartmentName = createdDoctor.Department.DepartmentName,
-            LicenseNumber = createdDoctor.LicenseNumber,
-            Specialization = createdDoctor.Specialization,
-            Qualifications = createdDoctor.Qualifications,
-            Phone = createdDoctor.Phone,
-            Email = createdDoctor.Email,
-            IsActive = createdDoctor.IsActive,
-            CreatedAt = createdDoctor.CreatedAt,
-            UpdatedAt = createdDoctor.UpdatedAt
-        };
+        return MapDoctor(createdDoctor);
     }
 
     public async Task<DoctorDto?> UpdateDoctorAsync(int doctorId, UpdateDoctorDto dto)
@@ -126,44 +94,32 @@ public class DoctorService : IDoctorService
             .FirstOrDefaultAsync(d => d.DoctorId == doctorId && d.IsActive);
 
         if (doctor == null)
+        {
             return null;
+        }
+
+        if (dto.UserId != doctor.UserId)
+        {
+            doctor.UserId = dto.UserId;
+
+            if (dto.UserId.HasValue)
+            {
+                var user = await _context.Users.FirstOrDefaultAsync(u => u.UserId == dto.UserId.Value);
+                doctor.FullName = user?.FullName ?? doctor.FullName;
+            }
+        }
 
         if (dto.DepartmentId.HasValue)
             doctor.DepartmentId = dto.DepartmentId.Value;
 
-        if (!string.IsNullOrWhiteSpace(dto.Specialization))
-            doctor.Specialization = dto.Specialization;
+        if (!string.IsNullOrWhiteSpace(dto.Specialty))
+            doctor.Specialty = dto.Specialty;
 
-        if (dto.Qualifications != null)
-            doctor.Qualifications = dto.Qualifications;
-
-        if (dto.Phone != null)
-            doctor.Phone = dto.Phone;
-
-        if (dto.Email != null)
-            doctor.Email = dto.Email;
-
-        doctor.UpdatedAt = DateTime.UtcNow;
+        if (dto.LicenseNumber != null)
+            doctor.LicenseNumber = dto.LicenseNumber;
 
         await _context.SaveChangesAsync();
-
-        return new DoctorDto
-        {
-            DoctorId = doctor.DoctorId,
-            UserId = doctor.UserId,
-            Username = doctor.User.Username,
-            FullName = doctor.User.FullName,
-            DepartmentId = doctor.DepartmentId,
-            DepartmentName = doctor.Department.DepartmentName,
-            LicenseNumber = doctor.LicenseNumber,
-            Specialization = doctor.Specialization,
-            Qualifications = doctor.Qualifications,
-            Phone = doctor.Phone,
-            Email = doctor.Email,
-            IsActive = doctor.IsActive,
-            CreatedAt = doctor.CreatedAt,
-            UpdatedAt = doctor.UpdatedAt
-        };
+        return MapDoctor(doctor);
     }
 
     public async Task<bool> DeleteDoctorAsync(int doctorId)
@@ -172,12 +128,46 @@ public class DoctorService : IDoctorService
             .FirstOrDefaultAsync(d => d.DoctorId == doctorId && d.IsActive);
 
         if (doctor == null)
+        {
             return false;
+        }
 
         doctor.IsActive = false;
-        doctor.UpdatedAt = DateTime.UtcNow;
-
         await _context.SaveChangesAsync();
         return true;
+    }
+
+    private DoctorDto MapDoctor(Doctor doctor)
+    {
+        return new DoctorDto
+        {
+            DoctorId = doctor.DoctorId,
+            DoctorCode = doctor.DoctorCode,
+            UserId = doctor.UserId,
+            Username = doctor.User?.Username ?? string.Empty,
+            FullName = doctor.FullName,
+            DepartmentId = doctor.DepartmentId,
+            DepartmentName = doctor.Department.DepartmentName,
+            Specialty = doctor.Specialty,
+            LicenseNumber = doctor.LicenseNumber,
+            IsActive = doctor.IsActive
+        };
+    }
+
+    private async Task<string> GenerateDoctorCodeAsync()
+    {
+        const string prefix = "BS";
+        var lastDoctor = await _context.Doctors
+            .Where(d => d.DoctorCode.StartsWith(prefix))
+            .OrderByDescending(d => d.DoctorCode)
+            .FirstOrDefaultAsync();
+
+        if (lastDoctor == null)
+        {
+            return $"{prefix}000001";
+        }
+
+        var lastNumber = int.Parse(lastDoctor.DoctorCode[prefix.Length..]);
+        return $"{prefix}{(lastNumber + 1):D6}";
     }
 }

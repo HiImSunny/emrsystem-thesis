@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Security.Claims;
 using EMRSystem.Core.DTOs;
 using EMRSystem.Core.Interfaces;
 
@@ -91,20 +90,7 @@ public class AppointmentsController : ControllerBase
     {
         try
         {
-            var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-            if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
-            {
-                return Unauthorized(new ApiErrorResponse
-                {
-                    Error = new ErrorDetail
-                    {
-                        Code = "INVALID_USER",
-                        Details = "Invalid user credentials"
-                    }
-                });
-            }
-
-            var appointment = await _appointmentService.CreateAppointmentAsync(dto, userId);
+            var appointment = await _appointmentService.CreateAppointmentAsync(dto);
 
             return CreatedAtAction(
                 nameof(GetAppointment),
@@ -133,20 +119,7 @@ public class AppointmentsController : ControllerBase
     [Authorize(Roles = "Receptionist,Doctor")]
     public async Task<IActionResult> UpdateAppointment(int id, [FromBody] UpdateAppointmentDto dto)
     {
-        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userId))
-        {
-            return Unauthorized(new ApiErrorResponse
-            {
-                Error = new ErrorDetail
-                {
-                    Code = "INVALID_USER",
-                    Details = "Invalid user credentials"
-                }
-            });
-        }
-
-        var appointment = await _appointmentService.UpdateAppointmentAsync(id, dto, userId);
+        var appointment = await _appointmentService.UpdateAppointmentAsync(id, dto);
 
         if (appointment == null)
         {
