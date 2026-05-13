@@ -1,0 +1,232 @@
+@{
+    ViewData["Title"] = "Quản lý vai trò";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<!-- Toolbar -->
+<div class="card">
+    <div class="card-body">
+        <div class="flex-between">
+            <div class="flex gap-2">
+                <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm vai trò..." style="width: 300px;">
+            </div>
+            <button class="btn btn-primary" onclick="openCreateModal()">
+                <span>+</span> Thêm vai trò
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Roles Table -->
+<div class="card">
+    <div class="card-body">
+        <div class="table-container">
+            <table class="table" role="table" aria-label="Danh sách vai trò">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên vai trò</th>
+                        <th>Mô tả</th>
+                        <th>Số người dùng</th>
+                        <th>Ngày tạo</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="rolesTableBody">
+                    <tr>
+                        <td colspan="6" class="text-center">Đang tải...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Create/Edit Role Modal -->
+<div class="modal-overlay" id="roleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="modalTitle">Thêm vai trò</h3>
+            <button class="modal-close" onclick="Modal.close('roleModal')" aria-label="Đóng">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="roleForm">
+                <input type="hidden" id="roleId">
+
+                <div class="form-group">
+                    <label class="form-label required" for="roleName">Tên vai trò</label>
+                    <input type="text" id="roleName" class="form-control" required aria-required="true">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="description">Mô tả</label>
+                    <textarea id="description" class="form-control" rows="3"></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="Modal.close('roleModal')">Hủy</button>
+            <button class="btn btn-primary" onclick="saveRole()">Lưu</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let allRoles = [];
+        let isEditMode = false;
+
+        // Load all roles
+        async function loadRoles() {
+            try {
+                const response = await API.get('/roles');
+
+                if (response.success && response.data) {
+                    allRoles = response.data;
+                    renderRoles(allRoles);
+                }
+            } catch (error) {
+                console.error('Failed to load roles:', error);
+                Toast.error('Không thể tải danh sách vai trò');
+            }
+        }
+
+        // Render roles table
+        function renderRoles(roles) {
+            const tbody = document.getElementById('rolesTableBody');
+
+            if (roles.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">Không có dữ liệu</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = roles.map(role => `
+                <tr>
+                    <td>${role.roleId}</td>
+                    <td><strong>${role.roleName}</strong></td>
+                    <td>${role.description || '-'}</td>
+                    <td>
+                        <span class="badge badge-info">${role.userCount} người dùng</span>
+                    </td>
+                    <td>${formatDateOnly(role.createdAt)}</td>
+                    <td>
+                        <div class="flex gap-1">
+                            <button class="btn btn-secondary btn-sm" onclick="openEditModal(${role.roleId})" aria-label="Sửa vai trò ${role.roleName}">
+                                <span aria-hidden="true">✏️</span>
+                            </button>
+                            <button class="btn btn-danger btn-sm"
+                                    onclick="deleteRole(${role.roleId})"
+                                    aria-label="Xóa vai trò ${role.roleName}"
+                                    ${role.userCount > 0 ? 'disabled title="Không thể xóa vai trò đang có người dùng"' : ''}>
+                                <span aria-hidden="true">🗑️</span>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Filter roles
+        function filterRoles() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+            let filtered = allRoles;
+
+            if (searchTerm) {
+                filtered = filtered.filter(r =>
+                    r.roleName.toLowerCase().includes(searchTerm) ||
+                    (r.description || '').toLowerCase().includes(searchTerm)
+                );
+            }
+
+            renderRoles(filtered);
+        }
+
+        // Open create modal
+        function openCreateModal() {
+            isEditMode = false;
+            document.getElementById('modalTitle').textContent = 'Thêm vai trò';
+            document.getElementById('roleForm').reset();
+            document.getElementById('roleId').value = '';
+            document.getElementById('roleName').disabled = false;
+            Modal.open('roleModal');
+        }
+
+        // Open edit modal
+        async function openEditModal(roleId) {
+            try {
+                const response = await API.get(`/roles/${roleId}`);
+
+                if (response.success && response.data) {
+                    const role = response.data;
+                    isEditMode = true;
+                    document.getElementById('modalTitle').textContent = 'Sửa vai trò';
+                    document.getElementById('roleId').value = role.roleId;
+                    document.getElementById('roleName').value = role.roleName;
+                    document.getElementById('description').value = role.description || '';
+                    Modal.open('roleModal');
+                }
+            } catch (error) {
+                Toast.error('Không thể tải thông tin vai trò');
+            }
+        }
+
+        // Save role (create or update)
+        async function saveRole() {
+            const form = document.getElementById('roleForm');
+            const validation = FormValidator.validate(form);
+
+            if (!validation.isValid) {
+                Toast.error('Vui lòng điền đầy đủ thông tin');
+                return;
+            }
+
+            const roleId = document.getElementById('roleId').value;
+            const data = {
+                roleName: document.getElementById('roleName').value,
+                description: document.getElementById('description').value || null
+            };
+
+            try {
+                let response;
+                if (isEditMode) {
+                    response = await API.patch(`/roles/${roleId}`, data);
+                } else {
+                    response = await API.post('/roles', data);
+                }
+
+                if (response.success) {
+                    Toast.success(isEditMode ? 'Cập nhật vai trò thành công' : 'Thêm vai trò thành công');
+                    Modal.close('roleModal');
+                    loadRoles();
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Có lỗi xảy ra');
+            }
+        }
+
+        // Delete role
+        async function deleteRole(roleId) {
+            const confirmed = await confirmAction('Bạn có chắc muốn xóa vai trò này? Hành động này không thể hoàn tác.');
+
+            if (!confirmed) return;
+
+            try {
+                const response = await API.delete(`/roles/${roleId}`);
+
+                if (response.success) {
+                    Toast.success('Xóa vai trò thành công');
+                    loadRoles();
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Có lỗi xảy ra');
+            }
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', debounce(filterRoles, 300));
+
+        // Load on page load
+        document.addEventListener('DOMContentLoaded', loadRoles);
+    </script>
+}

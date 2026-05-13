@@ -11,18 +11,14 @@
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body>
+    <div class="emr-sidebar-hover-rail" id="sidebarHoverRail" aria-hidden="true"></div>
     <div class="emr-shell">
         <!-- Sidebar -->
         <aside class="emr-sidebar" id="sidebar">
             <div class="emr-sidebar-header">
                 <a href="/dashboard" class="emr-sidebar-logo">EMRSystem</a>
                 <button class="emr-sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" aria-label="Thu gọn sidebar">
-                    <svg class="emr-sidebar-toggle-icon emr-sidebar-toggle-icon-collapse" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h5M4 12h5M4 19h5M13 6l4 6-4 6M20 4v16"/>
-                    </svg>
-                    <svg class="emr-sidebar-toggle-icon emr-sidebar-toggle-icon-expand" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 5h-5M20 12h-5M20 19h-5M11 6l-4 6 4 6M4 4v16"/>
-                    </svg>
+                    <img src="~/logo/favicon-32x32.png" asp-append-version="true" alt="EMRSystem logo" class="emr-sidebar-toggle-logo" />
                 </button>
             </div>
 
@@ -46,7 +42,7 @@
                 <div class="emr-nav-section">
                     <div class="emr-nav-section-label">LÂM SÀNG</div>
                     <ul>
-                        <li class="emr-nav-item" data-roles="Admin,Doctor,Receptionist">
+                        <li class="emr-nav-item" data-roles="Doctor,Receptionist">
                             <a href="/patients" class="emr-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "PatientsView" ? "active" : "")" data-tooltip="Bệnh nhân">
                                 <svg class="emr-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
@@ -110,6 +106,14 @@
                             </a>
                         </li>
                         <li class="emr-nav-item" data-roles="Admin">
+                            <a href="/roles" class="emr-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "RolesView" ? "active" : "")" data-tooltip="Vai trò">
+                                <svg class="emr-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                                <span class="emr-nav-label">Vai trò</span>
+                            </a>
+                        </li>
+                        <li class="emr-nav-item" data-roles="Admin">
                             <a href="/logs" class="emr-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "LogsView" ? "active" : "")" data-tooltip="Nhật ký">
                                 <svg class="emr-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
@@ -159,7 +163,7 @@
 
                 <div class="emr-header-actions">
                     <button type="button" class="emr-user-menu" onclick="openProfileModal()">
-                        <div class="emr-user-avatar" id="userAvatar">A</div>
+                        <span class="emr-badge emr-badge-info" id="userRoleBadge">Role</span>
                         <span class="emr-user-name" id="userName">Admin</span>
                     </button>
                 </div>
@@ -202,7 +206,7 @@
                         </div>
                         <div class="emr-form-group">
                             <label class="emr-form-label">Email</label>
-                            <input type="email" class="emr-form-input" id="profileEmail" required>
+                            <input type="email" class="emr-form-input" id="profileEmail">
                         </div>
                     </div>
                 </form>
@@ -233,12 +237,89 @@
     <script src="~/js/api.js" asp-append-version="true"></script>
     <script>
         let currentUserProfile = null;
+        let sidebarAutoCollapseTimer = null;
+        let sidebarHoverEnabled = false;
 
         // Sidebar toggle
         function toggleSidebar() {
             const sidebar = document.getElementById('sidebar');
             sidebar.classList.toggle('collapsed');
+            clearSidebarAutoCollapseTimer();
+            sidebarHoverEnabled = sidebar.classList.contains('collapsed');
             updateSidebarToggleState();
+        }
+
+        function clearSidebarAutoCollapseTimer() {
+            if (sidebarAutoCollapseTimer) {
+                clearTimeout(sidebarAutoCollapseTimer);
+                sidebarAutoCollapseTimer = null;
+            }
+        }
+
+        function collapseSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar || sidebar.classList.contains('collapsed')) {
+                return;
+            }
+
+            sidebar.classList.add('collapsed');
+            sidebarHoverEnabled = true;
+            updateSidebarToggleState();
+        }
+
+        function expandSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar || !sidebar.classList.contains('collapsed')) {
+                return;
+            }
+
+            sidebar.classList.remove('collapsed');
+            updateSidebarToggleState();
+        }
+
+        function scheduleSidebarAutoCollapse() {
+            clearSidebarAutoCollapseTimer();
+            sidebarHoverEnabled = false;
+            sidebarAutoCollapseTimer = setTimeout(() => {
+                collapseSidebar();
+            }, 5000);
+        }
+
+        function initializeSidebarBehavior() {
+            const sidebar = document.getElementById('sidebar');
+            const hoverRail = document.getElementById('sidebarHoverRail');
+
+            if (!sidebar || !hoverRail) {
+                return;
+            }
+
+            sidebar.classList.remove('collapsed');
+            updateSidebarToggleState();
+            scheduleSidebarAutoCollapse();
+
+            sidebar.addEventListener('mouseenter', () => {
+                if (!sidebarHoverEnabled) {
+                    return;
+                }
+
+                expandSidebar();
+            });
+
+            sidebar.addEventListener('mouseleave', () => {
+                if (!sidebarHoverEnabled) {
+                    return;
+                }
+
+                collapseSidebar();
+            });
+
+            hoverRail.addEventListener('mouseenter', () => {
+                if (!sidebarHoverEnabled) {
+                    return;
+                }
+
+                expandSidebar();
+            });
         }
 
         function updateSidebarToggleState() {
@@ -263,16 +344,34 @@
                 currentUserProfile = user;
 
                 const displayName = user.fullName || user.username || 'User';
+                const roleName = user.roleName || '';
                 document.getElementById('userName').textContent = displayName;
-                document.getElementById('userAvatar').textContent = displayName[0].toUpperCase();
-                window.currentUserRole = user.roleName || '';
+                updateUserRoleBadge(roleName);
+                window.currentUserRole = roleName;
                 window.currentUserProfile = user;
 
-                filterMenuByRole(user.roleName);
+                filterMenuByRole(roleName);
             } catch (error) {
                 console.error('Failed to load user info:', error);
                 window.location.href = '/login';
             }
+        }
+
+        function updateUserRoleBadge(roleName) {
+            const badge = document.getElementById('userRoleBadge');
+            if (!badge) {
+                return;
+            }
+
+            const normalizedRole = (roleName || '').trim();
+            const badgeClass =
+                normalizedRole === 'Admin' ? 'emr-badge-info' :
+                normalizedRole === 'Doctor' ? 'emr-badge-success' :
+                normalizedRole === 'Receptionist' ? 'emr-badge-warning' :
+                'emr-badge-neutral';
+
+            badge.className = `emr-badge ${badgeClass}`;
+            badge.textContent = normalizedRole || 'User';
         }
 
         // Filter menu by role
@@ -354,8 +453,8 @@
             const newPassword = document.getElementById('profileNewPassword').value;
             const saveBtn = document.getElementById('profileSaveBtn');
 
-            if (!fullName || !email) {
-                Toast.error('Họ tên, email bắt buộc');
+            if (!fullName) {
+                Toast.error('Họ tên bắt buộc');
                 return;
             }
 
@@ -418,6 +517,7 @@
         // Initialize
         document.addEventListener('DOMContentLoaded', () => {
             updateSidebarToggleState();
+            initializeSidebarBehavior();
             loadCurrentUser();
             if (!window.location.pathname.startsWith('/dashboard')) {
                 checkAIStatus();
