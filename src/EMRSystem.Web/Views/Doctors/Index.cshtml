@@ -1,74 +1,45 @@
 @{
-    ViewData["Title"] = "Quản lý bác sĩ";
+    ViewData["Title"] = "Bác sĩ";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<!-- Toolbar -->
 <div class="emr-card mb-lg">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-        <div style="display: flex; gap: 12px; align-items: center;">
-            <select id="departmentFilter" class="emr-form-input" style="width: 200px;">
-                <option value="">Tất cả khoa</option>
-            </select>
-        </div>
-        <button class="emr-btn emr-btn-primary" onclick="openCreateModal()" id="addDoctorBtn">
-            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-            </svg>
-            Thêm bác sĩ
-        </button>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <select id="departmentFilter" class="emr-form-input" style="width: 220px;">
+            <option value="">Tất cả khoa</option>
+        </select>
+        <button class="emr-btn emr-btn-primary" onclick="openCreateModal()" id="addDoctorBtn">Thêm bác sĩ</button>
     </div>
 </div>
 
-<!-- Doctors Table -->
 <div class="emr-card">
     <div class="emr-table-container">
         <table class="emr-table">
             <thead>
                 <tr>
-                    <th>STT</th>
+                    <th>Mã bác sĩ</th>
                     <th>Họ tên</th>
                     <th>Khoa</th>
                     <th>Chuyên khoa</th>
                     <th>Số giấy phép</th>
-                    <th>Số điện thoại</th>
-                    <th>Email</th>
                     <th>Trạng thái</th>
                     <th>Thao tác</th>
                 </tr>
             </thead>
-            <tbody id="doctorsTableBody">
-                <tr>
-                    <td colspan="9" style="text-align: center; padding: 40px;">
-                        <div class="emr-skeleton" style="height: 20px; margin-bottom: 8px;"></div>
-                        <div class="emr-skeleton" style="height: 20px; margin-bottom: 8px;"></div>
-                        <div class="emr-skeleton" style="height: 20px;"></div>
-                    </td>
-                </tr>
+            <tbody id="doctorsBody">
+                <tr><td colspan="7" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
             </tbody>
         </table>
     </div>
 
     <div id="emptyDoctors" class="emr-empty-state" style="display: none;">
-        <svg class="emr-empty-state-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-        </svg>
         <h3 class="emr-empty-state-title">Chưa có bác sĩ</h3>
-        <p class="emr-empty-state-text">Thêm bác sĩ mới để bắt đầu</p>
-    </div>
-
-    <div id="pagination" style="display: flex; justify-content: space-between; align-items: center; padding: 16px; border-top: 1px solid var(--color-border); display: none;">
-        <div class="text-muted text-sm" id="pageInfo">Trang 1</div>
-        <div style="display: flex; gap: 8px;">
-            <button class="emr-btn emr-btn-secondary emr-btn-sm" id="prevBtn" onclick="prevPage()">Trước</button>
-            <button class="emr-btn emr-btn-secondary emr-btn-sm" id="nextBtn" onclick="nextPage()">Sau</button>
-        </div>
+        <p class="emr-empty-state-text">Thêm bác sĩ mới để bắt đầu.</p>
     </div>
 </div>
 
-<!-- Create/Edit Modal -->
 <div class="emr-modal-overlay hidden" id="doctorModal">
-    <div class="emr-modal" style="max-width: 600px;">
+    <div class="emr-modal" style="max-width: 640px;">
         <div class="emr-modal-header">
             <h3 class="emr-modal-title" id="modalTitle">Thêm bác sĩ</h3>
             <button class="emr-modal-close" onclick="closeModal()">
@@ -80,14 +51,12 @@
         <div class="emr-modal-body">
             <form id="doctorForm">
                 <input type="hidden" id="doctorId">
-                <div class="emr-form-group" id="userIdGroup">
-                    <label class="emr-form-label">Tài khoản người dùng *</label>
-                    <select id="userId" class="emr-form-input" required>
+                <div class="emr-form-group">
+                    <label class="emr-form-label">Tài khoản bác sĩ</label>
+                    <select id="userId" class="emr-form-input">
                         <option value="">Chọn tài khoản</option>
                     </select>
-                    <small class="text-muted text-sm">Chỉ hiển thị tài khoản có vai trò Doctor</small>
                 </div>
-
                 <div class="emr-form-group">
                     <label class="emr-form-label">Khoa *</label>
                     <select id="departmentId" class="emr-form-input" required>
@@ -95,38 +64,18 @@
                     </select>
                 </div>
                 <div class="emr-form-group">
-                    <label class="emr-form-label">Số giấy phép hành nghề *</label>
-                    <input type="text" id="licenseNumber" class="emr-form-input" required maxlength="50">
-                </div>
-                <div class="emr-form-group">
                     <label class="emr-form-label">Chuyên khoa *</label>
-                    <input type="text" id="specialization" class="emr-form-input" required maxlength="100" placeholder="Nội khoa, Ngoại khoa, Tim mạch...">
+                    <input type="text" id="specialty" class="emr-form-input" required maxlength="100">
                 </div>
                 <div class="emr-form-group">
-                    <label class="emr-form-label">Trình độ / Bằng cấp</label>
-                    <textarea id="qualifications" class="emr-form-input" rows="2" maxlength="500" placeholder="Bác sĩ, Thạc sĩ, Tiến sĩ..."></textarea>
-                </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Số điện thoại *</label>
-                        <input type="tel" id="doctorPhone" class="emr-form-input" required maxlength="15" placeholder="0123456789">
-                    </div>
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Email *</label>
-                        <input type="email" id="doctorEmail" class="emr-form-input" required maxlength="100">
-                    </div>
-                </div>
-                <div class="emr-form-group">
-                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                        <input type="checkbox" id="isActive" checked>
-                        <span>Hoạt động</span>
-                    </label>
+                    <label class="emr-form-label">Số giấy phép</label>
+                    <input type="text" id="licenseNumber" class="emr-form-input" maxlength="50">
                 </div>
             </form>
         </div>
         <div class="emr-modal-footer">
             <button class="emr-btn emr-btn-secondary" onclick="closeModal()">Hủy</button>
-            <button class="emr-btn emr-btn-primary" onclick="saveDoctor()" id="saveBtn">Lưu</button>
+            <button class="emr-btn emr-btn-primary" onclick="saveDoctor()" id="saveDoctorBtn">Lưu</button>
         </div>
     </div>
 </div>
@@ -134,134 +83,85 @@
 @section Scripts {
     <script>
         let currentUserRole = null;
-        let currentPage = 1;
-        let pageSize = 10;
         let currentDepartmentFilter = '';
-        let isEditMode = false;
 
-        // Check role
-        function checkRole() {
+        function resolveRole() {
             const token = API.getToken();
-            if (token) {
-                const payload = JSON.parse(atob(token.split('.')[1]));
-                currentUserRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
-            }
+            if (!token) return;
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            currentUserRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
             if (currentUserRole !== 'Admin') {
                 document.getElementById('addDoctorBtn').style.display = 'none';
             }
         }
 
-        // Load departments
         async function loadDepartments() {
-            try {
-                const response = await API.get('/departments');
-                if (response.success && response.data) {
-                    const filterSelect = document.getElementById('departmentFilter');
-                    const formSelect = document.getElementById('departmentId');
-                    const options = response.data.filter(d => d.isActive).map(d => `<option value="${d.departmentId}">${d.departmentName}</option>`).join('');
-                    filterSelect.innerHTML += options;
-                    formSelect.innerHTML += options;
-                }
-            } catch (error) {
-                console.error('Load departments failed:', error);
-            }
+            const response = await API.get('/departments');
+            if (!response.success || !response.data) return;
+
+            const options = response.data
+                .filter(department => department.isActive)
+                .map(department => `<option value="${department.departmentId}">${department.departmentName}</option>`)
+                .join('');
+
+            document.getElementById('departmentFilter').innerHTML = '<option value="">Tất cả khoa</option>' + options;
+            document.getElementById('departmentId').innerHTML = '<option value="">Chọn khoa</option>' + options;
         }
 
-        // Load doctor users
         async function loadDoctorUsers() {
-            try {
-                const response = await API.get('/users');
-                if (response.success && response.data) {
-                    const userSelect = document.getElementById('userId');
-                    const doctorUsers = response.data.filter(u => u.roleName === 'Doctor' && u.isActive);
-                    const options = doctorUsers.map(u => `<option value="${u.userId}">${u.fullName} (${u.username})</option>`).join('');
-                    userSelect.innerHTML = '<option value="">Chọn tài khoản</option>' + options;
-                }
-            } catch (error) {
-                console.error('Load users failed:', error);
-            }
+            const response = await API.get('/users');
+            if (!response.success || !response.data) return;
+
+            const options = response.data
+                .filter(user => user.roleName === 'Doctor' && user.isActive)
+                .map(user => `<option value="${user.userId}">${user.fullName} (${user.username})</option>`)
+                .join('');
+
+            document.getElementById('userId').innerHTML = '<option value="">Chọn tài khoản</option>' + options;
         }
 
-        // Load doctors
-        async function loadDoctors(page = 1, departmentId = '') {
-            try {
-                let url = `/doctors?page=${page}&pageSize=${pageSize}`;
-                if (departmentId) url += `&departmentId=${departmentId}`;
-                const response = await API.get(url);
-                const tbody = document.getElementById('doctorsTableBody');
-                const emptyState = document.getElementById('emptyDoctors');
-                const pagination = document.getElementById('pagination');
+        async function loadDoctors() {
+            const params = new URLSearchParams({ page: 1, pageSize: 100 });
+            if (currentDepartmentFilter) params.append('departmentId', currentDepartmentFilter);
 
-                if (response.success && response.data?.length > 0) {
-                    const startIndex = (currentPage - 1) * pageSize;
-                    tbody.innerHTML = response.data.map((doctor, index) => `
-                        <tr>
-                            <td>${startIndex + index + 1}</td>
-                            <td><strong>${doctor.fullName}</strong></td>
-                            <td>${doctor.departmentName}</td>
-                            <td>${doctor.specialization}</td>
-                            <td>${doctor.licenseNumber}</td>
-                            <td>${doctor.phone}</td>
-                            <td>${doctor.email}</td>
-                            <td><span class="emr-badge ${doctor.isActive ? 'emr-badge-success' : 'emr-badge-error'}">${doctor.isActive ? 'Hoạt động' : 'Ngừng hoạt động'}</span></td>
-                            <td>
-                                <div class="emr-table-actions">
-                                    ${currentUserRole === 'Admin' ? `
-                                        <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="openEditModal(${doctor.doctorId})">Sửa</button>
-                                        <button class="emr-btn emr-btn-danger emr-btn-sm" onclick="deleteDoctor(${doctor.doctorId})">Xóa</button>
-                                    ` : '<span class="text-muted">-</span>'}
-                                </div>
-                            </td>
-                        </tr>
-                    `).join('');
-                    emptyState.style.display = 'none';
-                    pagination.style.display = 'flex';
-                    document.getElementById('pageInfo').textContent = `Trang ${currentPage}`;
-                    document.getElementById('prevBtn').disabled = currentPage === 1;
-                    document.getElementById('nextBtn').disabled = response.data.length < pageSize;
-                } else {
+            try {
+                const response = await API.get(`/doctors?${params.toString()}`);
+                const doctors = response.data?.doctors || [];
+                const tbody = document.getElementById('doctorsBody');
+
+                if (!response.success || !doctors.length) {
                     tbody.innerHTML = '';
-                    emptyState.style.display = 'block';
-                    pagination.style.display = 'none';
+                    document.getElementById('emptyDoctors').style.display = 'block';
+                    return;
                 }
+
+                tbody.innerHTML = doctors.map(doctor => `
+                    <tr>
+                        <td><strong>${doctor.doctorCode}</strong></td>
+                        <td>${doctor.fullName}</td>
+                        <td>${doctor.departmentName}</td>
+                        <td>${doctor.specialty}</td>
+                        <td>${doctor.licenseNumber || '-'}</td>
+                        <td><span class="emr-badge ${doctor.isActive ? 'emr-badge-success' : 'emr-badge-error'}">${doctor.isActive ? 'Hoạt động' : 'Ngừng hoạt động'}</span></td>
+                        <td>
+                            <div class="emr-table-actions">
+                                <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editDoctor(${doctor.doctorId})">Sửa</button>
+                                <button class="emr-btn emr-btn-danger emr-btn-sm" onclick="deleteDoctor(${doctor.doctorId})">Xóa</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+
+                document.getElementById('emptyDoctors').style.display = 'none';
             } catch (error) {
                 console.error('Load doctors failed:', error);
             }
         }
 
-        // Pagination
-        function prevPage() {
-            if (currentPage > 1) {
-                currentPage--;
-                loadDoctors(currentPage, currentDepartmentFilter);
-            }
-        }
-
-        function nextPage() {
-            currentPage++;
-            loadDoctors(currentPage, currentDepartmentFilter);
-        }
-
-        // Filter change
-        function handleFilterChange() {
-            currentDepartmentFilter = document.getElementById('departmentFilter').value;
-            currentPage = 1;
-            loadDoctors(currentPage, currentDepartmentFilter);
-        }
-
-        // Open create modal
         function openCreateModal() {
-            if (currentUserRole !== 'Admin') {
-                alert('Không có quyền');
-                return;
-            }
-            isEditMode = false;
             document.getElementById('modalTitle').textContent = 'Thêm bác sĩ';
             document.getElementById('doctorForm').reset();
             document.getElementById('doctorId').value = '';
-            document.getElementById('isActive').checked = true;
-            document.getElementById('userIdGroup').style.display = 'block';
-            document.getElementById('userId').disabled = false;
             document.getElementById('doctorModal').classList.remove('hidden');
         }
 
@@ -269,126 +169,75 @@
             document.getElementById('doctorModal').classList.add('hidden');
         }
 
-        // Open edit modal
-        async function openEditModal(doctorId) {
-            if (currentUserRole !== 'Admin') {
-                alert('Không có quyền');
-                return;
-            }
+        async function editDoctor(id) {
             try {
-                const response = await API.get(`/doctors/${doctorId}`);
-                if (response.success && response.data) {
-                    const doctor = response.data;
-                    isEditMode = true;
-                    document.getElementById('modalTitle').textContent = 'Sửa bác sĩ';
-                    document.getElementById('doctorId').value = doctor.doctorId;
-                    document.getElementById('userId').value = doctor.userId;
-                    document.getElementById('userId').disabled = true;
-                    document.getElementById('userIdGroup').style.display = 'none';
-                    document.getElementById('departmentId').value = doctor.departmentId;
-                    document.getElementById('licenseNumber').value = doctor.licenseNumber;
-                    document.getElementById('specialization').value = doctor.specialization;
-                    document.getElementById('qualifications').value = doctor.qualifications || '';
-                    document.getElementById('doctorPhone').value = doctor.phone;
-                    document.getElementById('doctorEmail').value = doctor.email;
-                    document.getElementById('isActive').checked = doctor.isActive;
-                    document.getElementById('doctorModal').classList.remove('hidden');
-                }
+                const response = await API.get(`/doctors/${id}`);
+                if (!response.success || !response.data) return;
+
+                const doctor = response.data;
+                document.getElementById('modalTitle').textContent = `Sửa ${doctor.doctorCode}`;
+                document.getElementById('doctorId').value = doctor.doctorId;
+                document.getElementById('userId').value = doctor.userId || '';
+                document.getElementById('departmentId').value = doctor.departmentId;
+                document.getElementById('specialty').value = doctor.specialty;
+                document.getElementById('licenseNumber').value = doctor.licenseNumber || '';
+                document.getElementById('doctorModal').classList.remove('hidden');
             } catch (error) {
-                alert('Không thể tải thông tin bác sĩ');
+                console.error('Load doctor failed:', error);
             }
         }
 
-        // Save doctor
         async function saveDoctor() {
-            const licenseNumber = document.getElementById('licenseNumber').value.trim();
-            const specialization = document.getElementById('specialization').value.trim();
-            const phone = document.getElementById('doctorPhone').value.trim();
-            const email = document.getElementById('doctorEmail').value.trim();
-            const departmentId = document.getElementById('departmentId').value;
-
-            if (!licenseNumber || !specialization || !phone || !email || !departmentId) {
-                alert('Vui lòng điền đầy đủ thông tin bắt buộc');
-                return;
-            }
-
-            if (!/^[0-9]{10,15}$/.test(phone.replace(/[\s\-]/g, ''))) {
-                alert('Số điện thoại không hợp lệ (10-15 chữ số)');
-                return;
-            }
-
-            if (!/^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(email)) {
-                alert('Email không hợp lệ');
-                return;
-            }
-
-            const doctorId = document.getElementById('doctorId').value;
-            const data = {
-                departmentId: parseInt(departmentId),
-                licenseNumber: licenseNumber,
-                specialization: specialization,
-                qualifications: document.getElementById('qualifications').value.trim() || null,
-                phone: phone,
-                email: email,
-                isActive: document.getElementById('isActive').checked
+            const id = document.getElementById('doctorId').value;
+            const payload = {
+                userId: document.getElementById('userId').value ? parseInt(document.getElementById('userId').value, 10) : null,
+                departmentId: parseInt(document.getElementById('departmentId').value, 10),
+                specialty: document.getElementById('specialty').value.trim(),
+                licenseNumber: document.getElementById('licenseNumber').value.trim() || null
             };
 
-            if (!isEditMode) {
-                const userId = document.getElementById('userId').value;
-                if (!userId) {
-                    alert('Vui lòng chọn tài khoản người dùng');
-                    return;
-                }
-                data.userId = parseInt(userId);
-            }
-
             try {
-                document.getElementById('saveBtn').disabled = true;
-                const response = isEditMode
-                    ? await API.patch(`/doctors/${doctorId}`, data)
-                    : await API.post('/doctors', data);
+                document.getElementById('saveDoctorBtn').disabled = true;
+                const response = id
+                    ? await API.patch(`/doctors/${id}`, payload)
+                    : await API.post('/doctors', payload);
 
                 if (response.success) {
-                    alert(isEditMode ? 'Cập nhật bác sĩ thành công' : 'Thêm bác sĩ thành công');
                     closeModal();
-                    loadDoctors(currentPage, currentDepartmentFilter);
+                    await loadDoctors();
                 }
             } catch (error) {
-                alert(error.message || 'Có lỗi xảy ra');
+                console.error('Save doctor failed:', error);
+                alert(error.message || 'Không thể lưu bác sĩ.');
             } finally {
-                document.getElementById('saveBtn').disabled = false;
+                document.getElementById('saveDoctorBtn').disabled = false;
             }
         }
 
-        // Delete doctor
-        async function deleteDoctor(doctorId) {
-            if (currentUserRole !== 'Admin') {
-                alert('Không có quyền');
-                return;
-            }
-            if (!confirm('Bạn có chắc muốn xóa bác sĩ này? Thao tác này không thể hoàn tác.')) {
-                return;
-            }
+        async function deleteDoctor(id) {
+            if (!confirm('Xóa bác sĩ này?')) return;
+
             try {
-                const response = await API.delete(`/doctors/${doctorId}`);
+                const response = await API.delete(`/doctors/${id}`);
                 if (response.success) {
-                    alert('Xóa bác sĩ thành công');
-                    loadDoctors(currentPage, currentDepartmentFilter);
+                    await loadDoctors();
                 }
             } catch (error) {
-                alert(error.message || 'Không thể xóa bác sĩ. Có thể bác sĩ đang có lịch hẹn hoặc hồ sơ bệnh án.');
+                console.error('Delete doctor failed:', error);
+                alert(error.message || 'Không thể xóa bác sĩ.');
             }
         }
 
-        // Event listeners
-        document.getElementById('departmentFilter').addEventListener('change', handleFilterChange);
-
-        // Init
-        document.addEventListener('DOMContentLoaded', () => {
-            checkRole();
-            loadDepartments();
-            loadDoctorUsers();
+        document.getElementById('departmentFilter').addEventListener('change', (event) => {
+            currentDepartmentFilter = event.target.value;
             loadDoctors();
+        });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            resolveRole();
+            await loadDepartments();
+            await loadDoctorUsers();
+            await loadDoctors();
         });
     </script>
 }

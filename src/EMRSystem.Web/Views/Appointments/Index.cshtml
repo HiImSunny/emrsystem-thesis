@@ -4,18 +4,13 @@
 }
 
 <style>
-.filter-chip.active {
-    background: var(--color-primary);
-    color: white;
-    border-color: var(--color-primary);
-}
 .suggestions-list {
     position: absolute;
     z-index: 1000;
     background: white;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    max-height: 200px;
+    max-height: 220px;
     overflow-y: auto;
     width: calc(100% - 24px);
     box-shadow: var(--shadow-md);
@@ -29,35 +24,26 @@
 .suggestion-item:hover {
     background: var(--color-surface-2);
 }
-.suggestion-item:last-child {
-    border-bottom: none;
-}
 </style>
 
-<!-- Filters -->
 <div class="emr-card mb-lg">
     <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-        <div class="emr-search" style="flex: 1; min-width: 250px;">
-            <svg class="emr-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-            <input type="text" class="emr-search-input" placeholder="Tìm bệnh nhân..." id="patientSearch">
-        </div>
-        <select class="emr-form-input" id="doctorFilter" style="width: 180px;">
+        <select class="emr-form-input" id="doctorFilter" style="width: 220px;">
             <option value="">Tất cả bác sĩ</option>
         </select>
-        <select class="emr-form-input" id="statusFilter" style="width: 150px;">
+        <select class="emr-form-input" id="statusFilter" style="width: 180px;">
             <option value="">Tất cả trạng thái</option>
             <option value="1">Chờ xác nhận</option>
             <option value="2">Đã xác nhận</option>
             <option value="3">Hoàn thành</option>
             <option value="4">Đã hủy</option>
+            <option value="5">Không đến</option>
         </select>
-        <input type="date" class="emr-form-input" id="dateFilter" style="width: 160px;">
+        <input type="date" class="emr-form-input" id="dateFilter" style="width: 180px;">
+        <button class="emr-btn emr-btn-primary" onclick="openCreateModal()" id="createAppointmentBtn">Tạo lịch hẹn</button>
     </div>
 </div>
 
-<!-- Appointments Table -->
 <div class="emr-card">
     <div class="emr-table-container">
         <table class="emr-table">
@@ -66,51 +52,34 @@
                     <th>Bệnh nhân</th>
                     <th>Bác sĩ</th>
                     <th>Khoa</th>
-                    <th>Ngày hẹn</th>
-                    <th>Giờ</th>
+                    <th>Thời gian hẹn</th>
                     <th>Trạng thái</th>
+                    <th>Ghi chú</th>
                     <th>Thao tác</th>
                 </tr>
             </thead>
             <tbody id="appointmentsBody">
-                <tr>
-                    <td colspan="7" style="text-align: center; padding: 40px;">
-                        <div class="emr-skeleton" style="height: 20px; margin-bottom: 8px;"></div>
-                        <div class="emr-skeleton" style="height: 20px; margin-bottom: 8px;"></div>
-                        <div class="emr-skeleton" style="height: 20px;"></div>
-                    </td>
-                </tr>
+                <tr><td colspan="7" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
             </tbody>
         </table>
     </div>
 
     <div id="emptyAppointments" class="emr-empty-state" style="display: none;">
-        <svg class="emr-empty-state-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-        </svg>
         <h3 class="emr-empty-state-title">Chưa có lịch hẹn</h3>
-        <p class="emr-empty-state-text">Tạo lịch hẹn mới để bắt đầu</p>
+        <p class="emr-empty-state-text">Tạo lịch hẹn mới để bắt đầu.</p>
     </div>
 
-    <div id="pagination" style="display: flex; justify-content: space-between; align-items: center; padding: 16px; border-top: 1px solid var(--color-border); display: none;">
-        <div class="text-muted text-sm" id="pageInfo">Hiển thị 1-10 của 50</div>
+    <div id="pagination" style="display: none; justify-content: space-between; align-items: center; padding: 16px; border-top: 1px solid var(--color-border);">
+        <div class="text-muted text-sm" id="pageInfo">-</div>
         <div style="display: flex; gap: 8px;">
-            <button class="emr-btn emr-btn-secondary emr-btn-sm" id="prevBtn" onclick="prevPage()">Trước</button>
-            <button class="emr-btn emr-btn-secondary emr-btn-sm" id="nextBtn" onclick="nextPage()">Sau</button>
+            <button class="emr-btn emr-btn-secondary emr-btn-sm" id="prevBtn" onclick="changePage(-1)">Trước</button>
+            <button class="emr-btn emr-btn-secondary emr-btn-sm" id="nextBtn" onclick="changePage(1)">Sau</button>
         </div>
     </div>
 </div>
 
-<!-- FAB -->
-<button class="emr-fab" onclick="openCreateModal()" title="Tạo lịch hẹn" id="fabBtn">
-    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-    </svg>
-</button>
-
-<!-- Create/Edit Modal -->
 <div class="emr-modal-overlay hidden" id="appointmentModal">
-    <div class="emr-modal">
+    <div class="emr-modal" style="max-width: 680px;">
         <div class="emr-modal-header">
             <h3 class="emr-modal-title" id="modalTitle">Tạo lịch hẹn</h3>
             <button class="emr-modal-close" onclick="closeModal()">
@@ -122,11 +91,11 @@
         <div class="emr-modal-body">
             <form id="appointmentForm">
                 <input type="hidden" id="appointmentId">
+                <input type="hidden" id="patientId">
                 <div class="emr-form-group">
                     <label class="emr-form-label">Bệnh nhân *</label>
                     <div style="position: relative;">
-                        <input type="text" class="emr-form-input" id="patientSearchInput" placeholder="Nhập tên bệnh nhân..." autocomplete="off">
-                        <input type="hidden" id="patientId" required>
+                        <input type="text" class="emr-form-input" id="patientSearchInput" placeholder="Nhập tên hoặc mã bệnh nhân..." autocomplete="off">
                         <div id="patientSuggestions" class="suggestions-list" style="display: none;"></div>
                     </div>
                 </div>
@@ -136,46 +105,23 @@
                         <option value="">Chọn bác sĩ</option>
                     </select>
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Ngày hẹn *</label>
-                        <input type="date" class="emr-form-input" id="appointmentDate" required>
-                    </div>
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Giờ hẹn *</label>
-                        <select class="emr-form-input" id="timeSlot" required>
-                            <option value="">Chọn giờ</option>
-                            <option value="08:00">08:00</option>
-                            <option value="08:30">08:30</option>
-                            <option value="09:00">09:00</option>
-                            <option value="09:30">09:30</option>
-                            <option value="10:00">10:00</option>
-                            <option value="10:30">10:30</option>
-                            <option value="11:00">11:00</option>
-                            <option value="13:00">13:00</option>
-                            <option value="13:30">13:30</option>
-                            <option value="14:00">14:00</option>
-                            <option value="14:30">14:30</option>
-                            <option value="15:00">15:00</option>
-                            <option value="15:30">15:30</option>
-                            <option value="16:00">16:00</option>
-                            <option value="16:30">16:30</option>
-                        </select>
-                    </div>
+                <div class="emr-form-group">
+                    <label class="emr-form-label">Thời gian hẹn *</label>
+                    <input type="datetime-local" class="emr-form-input" id="appointmentDate" required>
                 </div>
                 <div class="emr-form-group">
-                    <label class="emr-form-label">Lý do khám *</label>
-                    <textarea class="emr-form-input" id="reason" rows="2" required></textarea>
+                    <label class="emr-form-label">Lý do khám</label>
+                    <textarea class="emr-form-input" id="reason" rows="2"></textarea>
                 </div>
                 <div class="emr-form-group">
                     <label class="emr-form-label">Ghi chú</label>
-                    <textarea class="emr-form-input" id="notes" rows="2"></textarea>
+                    <textarea class="emr-form-input" id="note" rows="2"></textarea>
                 </div>
             </form>
         </div>
         <div class="emr-modal-footer">
             <button class="emr-btn emr-btn-secondary" onclick="closeModal()">Hủy</button>
-            <button class="emr-btn emr-btn-primary" onclick="saveAppointment()" id="saveBtn">Lưu</button>
+            <button class="emr-btn emr-btn-primary" onclick="saveAppointment()" id="saveAppointmentBtn">Lưu</button>
         </div>
     </div>
 </div>
@@ -183,34 +129,38 @@
 @section Scripts {
     <script>
         let currentPage = 1;
+        let totalPages = 1;
         let userRole = null;
-        let searchTimeout;
+        let patientSearchTimer = null;
 
-        function checkRole() {
+        function resolveRole() {
             const token = API.getToken();
-            if (token) {
-                const payload = JSON.parse(atob(token.split('.')[1]));
-                userRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
-            }
-            if (userRole !== 'Admin' && userRole !== 'Receptionist' && userRole !== 'Doctor') {
-                document.getElementById('fabBtn').style.display = 'none';
+            if (!token) return;
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            userRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
+            if (userRole !== 'Doctor' && userRole !== 'Receptionist') {
+                document.getElementById('createAppointmentBtn').style.display = 'none';
             }
         }
 
+        function toDateTimeLocalString(value) {
+            const date = new Date(value);
+            const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+            return local.toISOString().slice(0, 16);
+        }
+
         async function loadDoctors() {
-            try {
-                const response = await API.get('/doctors?page=1&pageSize=100');
-                if (response.success && response.data) {
-                    const options = response.data
-                        .filter(d => d.isActive)
-                        .map(d => `<option value="${d.doctorId}">${d.fullName} - ${d.departmentName}</option>`)
-                        .join('');
-                    document.getElementById('doctorFilter').innerHTML += options;
-                    document.getElementById('doctorId').innerHTML += options;
-                }
-            } catch (error) {
-                console.error('Load doctors failed:', error);
-            }
+            const response = await API.get('/doctors?page=1&pageSize=100');
+            const doctors = response.data?.doctors || [];
+            if (!response.success || !doctors.length) return;
+
+            const options = doctors
+                .filter(doctor => doctor.isActive)
+                .map(doctor => `<option value="${doctor.doctorId}">${doctor.doctorCode} - ${doctor.fullName}</option>`)
+                .join('');
+
+            document.getElementById('doctorFilter').innerHTML = '<option value="">Tất cả bác sĩ</option>' + options;
+            document.getElementById('doctorId').innerHTML = '<option value="">Chọn bác sĩ</option>' + options;
         }
 
         async function searchPatients(query) {
@@ -218,116 +168,103 @@
                 document.getElementById('patientSuggestions').style.display = 'none';
                 return;
             }
+
             try {
                 const response = await API.get(`/patients?page=1&pageSize=10&search=${encodeURIComponent(query)}`);
-                if (response.success && response.data?.items) {
-                    const suggestions = document.getElementById('patientSuggestions');
-                    if (response.data.items.length === 0) {
-                        suggestions.innerHTML = '<div class="suggestion-item">Không tìm thấy</div>';
-                    } else {
-                        suggestions.innerHTML = response.data.items.map(p => `
-                            <div class="suggestion-item" onclick="selectPatient(${p.patientId}, '${p.fullName}')">
-                                <strong>${p.fullName}</strong><br>
-                                <small>Ngày sinh: ${new Date(p.dateOfBirth).toLocaleDateString('vi-VN')} | SĐT: ${p.phone}</small>
-                            </div>
-                        `).join('');
-                    }
-                    suggestions.style.display = 'block';
-                }
+                const patients = response.data?.patients || [];
+                const suggestions = document.getElementById('patientSuggestions');
+
+                suggestions.innerHTML = patients.length
+                    ? patients.map(patient => `
+                        <div class="suggestion-item" onclick="selectPatient(${patient.patientId}, '${patient.patientCode}', '${patient.fullName.replace(/'/g, "\\'")}')">
+                            <strong>${patient.patientCode}</strong> - ${patient.fullName}<br>
+                            <small>${formatDateOnly(patient.dateOfBirth)}${patient.phone ? ` | ${patient.phone}` : ''}</small>
+                        </div>
+                    `).join('')
+                    : '<div class="suggestion-item">Không tìm thấy bệnh nhân</div>';
+
+                suggestions.style.display = 'block';
             } catch (error) {
                 console.error('Search patients failed:', error);
             }
         }
 
-        function selectPatient(id, name) {
+        function selectPatient(id, code, name) {
             document.getElementById('patientId').value = id;
-            document.getElementById('patientSearchInput').value = name;
+            document.getElementById('patientSearchInput').value = `${code} - ${name}`;
             document.getElementById('patientSuggestions').style.display = 'none';
         }
 
         async function loadAppointments() {
+            const params = new URLSearchParams({
+                page: currentPage,
+                pageSize: 10
+            });
+
+            const doctorId = document.getElementById('doctorFilter').value;
+            const statusId = document.getElementById('statusFilter').value;
+            const date = document.getElementById('dateFilter').value;
+
+            if (doctorId) params.append('doctorId', doctorId);
+            if (statusId) params.append('statusId', statusId);
+            if (date) params.append('date', date);
+
             try {
-                const params = new URLSearchParams({
-                    page: currentPage,
-                    pageSize: 10
-                });
-
-                const doctorId = document.getElementById('doctorFilter').value;
-                const statusId = document.getElementById('statusFilter').value;
-                const date = document.getElementById('dateFilter').value;
-
-                if (doctorId) params.append('doctorId', doctorId);
-                if (statusId) params.append('statusId', statusId);
-                if (date) params.append('date', date);
-
-                const response = await API.get(`/appointments?${params}`);
+                const response = await API.get(`/appointments?${params.toString()}`);
+                const appointments = response.data?.appointments || [];
+                const pagination = response.data?.pagination;
                 const tbody = document.getElementById('appointmentsBody');
-                const emptyState = document.getElementById('emptyAppointments');
-                const pagination = document.getElementById('pagination');
 
-                if (response.success && response.data?.length > 0) {
-                    tbody.innerHTML = response.data.map(a => {
-                        const statusClass = a.statusCode === 'PENDING' ? 'warning' :
-                                          a.statusCode === 'CONFIRMED' ? 'info' :
-                                          a.statusCode === 'COMPLETED' ? 'success' : 'error';
-                        return `
-                            <tr>
-                                <td>
-                                    <div style="font-weight: 500;">${a.patientName}</div>
-                                    <div class="text-muted text-sm">MLH-${a.appointmentId.toString().padStart(5, '0')}</div>
-                                </td>
-                                <td>${a.doctorName}</td>
-                                <td>${a.departmentName}</td>
-                                <td>${new Date(a.appointmentDate).toLocaleDateString('vi-VN')}</td>
-                                <td>${a.timeSlot}</td>
-                                <td><span class="emr-badge emr-badge-${statusClass}">${a.statusName}</span></td>
-                                <td>
-                                    <div class="emr-table-actions">
-                                        <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="viewAppointment(${a.appointmentId})">Xem</button>
-                                        ${userRole === 'Admin' || userRole === 'Receptionist' || userRole === 'Doctor' ? `<button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editAppointment(${a.appointmentId})">Sửa</button>` : ''}
-                                    </div>
-                                </td>
-                            </tr>
-                        `;
-                    }).join('');
-
-                    emptyState.style.display = 'none';
-                    pagination.style.display = 'flex';
-                    document.getElementById('pageInfo').textContent = `Hiển thị ${(currentPage-1)*10+1}-${Math.min(currentPage*10, response.data.length)} của ${response.data.length}`;
-                    document.getElementById('prevBtn').disabled = currentPage === 1;
-                    document.getElementById('nextBtn').disabled = response.data.length < 10;
-                } else {
+                if (!response.success || !appointments.length || !pagination) {
                     tbody.innerHTML = '';
-                    emptyState.style.display = 'block';
-                    pagination.style.display = 'none';
+                    document.getElementById('emptyAppointments').style.display = 'block';
+                    document.getElementById('pagination').style.display = 'none';
+                    return;
                 }
+
+                tbody.innerHTML = appointments.map(appointment => `
+                    <tr>
+                        <td><strong>${appointment.patientCode}</strong><div class="text-muted text-sm">${appointment.patientName}</div></td>
+                        <td><strong>${appointment.doctorCode}</strong><div class="text-muted text-sm">${appointment.doctorName}</div></td>
+                        <td>${appointment.departmentName}</td>
+                        <td>${formatDate(appointment.appointmentDate)}</td>
+                        <td><span class="emr-badge emr-badge-${resolveStatusClass(appointment.statusCode)}">${appointment.statusName}</span></td>
+                        <td>${appointment.note || '-'}</td>
+                        <td><button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editAppointment(${appointment.appointmentId})">Sửa</button></td>
+                    </tr>
+                `).join('');
+
+                totalPages = pagination.totalPages;
+                document.getElementById('emptyAppointments').style.display = 'none';
+                document.getElementById('pagination').style.display = 'flex';
+                document.getElementById('pageInfo').textContent = `Hiển thị ${(pagination.page - 1) * pagination.pageSize + 1}-${Math.min(pagination.page * pagination.pageSize, pagination.totalCount)} của ${pagination.totalCount}`;
+                document.getElementById('prevBtn').disabled = currentPage <= 1;
+                document.getElementById('nextBtn').disabled = currentPage >= totalPages;
             } catch (error) {
                 console.error('Load appointments failed:', error);
             }
         }
 
-        function prevPage() {
-            if (currentPage > 1) {
-                currentPage--;
-                loadAppointments();
-            }
+        function resolveStatusClass(statusCode) {
+            if (statusCode === 'COMPLETED') return 'success';
+            if (statusCode === 'CONFIRMED') return 'info';
+            if (statusCode === 'PENDING') return 'warning';
+            return 'error';
         }
 
-        function nextPage() {
-            currentPage++;
+        function changePage(delta) {
+            const next = currentPage + delta;
+            if (next < 1 || next > totalPages) return;
+            currentPage = next;
             loadAppointments();
         }
 
         function openCreateModal() {
-            if (userRole !== 'Admin' && userRole !== 'Receptionist' && userRole !== 'Doctor') {
-                alert('Không có quyền');
-                return;
-            }
             document.getElementById('modalTitle').textContent = 'Tạo lịch hẹn';
             document.getElementById('appointmentForm').reset();
             document.getElementById('appointmentId').value = '';
             document.getElementById('patientId').value = '';
-            document.getElementById('appointmentDate').min = new Date().toISOString().split('T')[0];
+            document.getElementById('appointmentDate').value = '';
             document.getElementById('appointmentModal').classList.remove('hidden');
         }
 
@@ -338,19 +275,18 @@
         async function editAppointment(id) {
             try {
                 const response = await API.get(`/appointments/${id}`);
-                if (response.success) {
-                    const a = response.data;
-                    document.getElementById('modalTitle').textContent = 'Sửa lịch hẹn';
-                    document.getElementById('appointmentId').value = a.appointmentId;
-                    document.getElementById('patientId').value = a.patientId;
-                    document.getElementById('patientSearchInput').value = a.patientName;
-                    document.getElementById('doctorId').value = a.doctorId;
-                    document.getElementById('appointmentDate').value = a.appointmentDate.split('T')[0];
-                    document.getElementById('timeSlot').value = a.timeSlot;
-                    document.getElementById('reason').value = a.reason;
-                    document.getElementById('notes').value = a.notes || '';
-                    document.getElementById('appointmentModal').classList.remove('hidden');
-                }
+                if (!response.success || !response.data) return;
+
+                const appointment = response.data;
+                document.getElementById('modalTitle').textContent = `Sửa lịch hẹn #${appointment.appointmentId}`;
+                document.getElementById('appointmentId').value = appointment.appointmentId;
+                document.getElementById('patientId').value = appointment.patientId;
+                document.getElementById('patientSearchInput').value = `${appointment.patientCode} - ${appointment.patientName}`;
+                document.getElementById('doctorId').value = appointment.doctorId;
+                document.getElementById('appointmentDate').value = toDateTimeLocalString(appointment.appointmentDate);
+                document.getElementById('reason').value = appointment.reason || '';
+                document.getElementById('note').value = appointment.note || '';
+                document.getElementById('appointmentModal').classList.remove('hidden');
             } catch (error) {
                 console.error('Load appointment failed:', error);
             }
@@ -361,46 +297,39 @@
             const patientId = document.getElementById('patientId').value;
 
             if (!patientId) {
-                alert('Vui lòng chọn bệnh nhân');
+                alert('Vui lòng chọn bệnh nhân.');
                 return;
             }
 
-            const data = {
-                patientId: parseInt(patientId),
-                doctorId: parseInt(document.getElementById('doctorId').value),
+            const payload = {
+                patientId: parseInt(patientId, 10),
+                doctorId: parseInt(document.getElementById('doctorId').value, 10),
                 appointmentDate: document.getElementById('appointmentDate').value,
-                timeSlot: document.getElementById('timeSlot').value,
-                reason: document.getElementById('reason').value,
-                notes: document.getElementById('notes').value
+                reason: document.getElementById('reason').value.trim() || null,
+                note: document.getElementById('note').value.trim() || null
             };
 
             try {
-                document.getElementById('saveBtn').disabled = true;
+                document.getElementById('saveAppointmentBtn').disabled = true;
                 const response = id
-                    ? await API.patch(`/appointments/${id}`, data)
-                    : await API.post('/appointments', data);
+                    ? await API.patch(`/appointments/${id}`, payload)
+                    : await API.post('/appointments', payload);
 
                 if (response.success) {
                     closeModal();
-                    loadAppointments();
-                    alert(id ? 'Cập nhật thành công' : 'Tạo thành công');
+                    await loadAppointments();
                 }
             } catch (error) {
                 console.error('Save appointment failed:', error);
-                alert('Có lỗi xảy ra');
+                alert(error.message || 'Không thể lưu lịch hẹn.');
             } finally {
-                document.getElementById('saveBtn').disabled = false;
+                document.getElementById('saveAppointmentBtn').disabled = false;
             }
         }
 
-        function viewAppointment(id) {
-            window.location.href = `/appointments/${id}`;
-        }
-
-        // Event listeners
-        document.getElementById('patientSearchInput').addEventListener('input', (e) => {
-            clearTimeout(searchTimeout);
-            searchTimeout = setTimeout(() => searchPatients(e.target.value), 300);
+        document.getElementById('patientSearchInput').addEventListener('input', (event) => {
+            clearTimeout(patientSearchTimer);
+            patientSearchTimer = setTimeout(() => searchPatients(event.target.value.trim()), 300);
         });
 
         document.getElementById('doctorFilter').addEventListener('change', () => {
@@ -418,17 +347,16 @@
             loadAppointments();
         });
 
-        document.addEventListener('click', (e) => {
-            if (!e.target.closest('#patientSearchInput') && !e.target.closest('#patientSuggestions')) {
+        document.addEventListener('click', (event) => {
+            if (!event.target.closest('#patientSearchInput') && !event.target.closest('#patientSuggestions')) {
                 document.getElementById('patientSuggestions').style.display = 'none';
             }
         });
 
-        // Init
-        document.addEventListener('DOMContentLoaded', () => {
-            checkRole();
-            loadDoctors();
-            loadAppointments();
+        document.addEventListener('DOMContentLoaded', async () => {
+            resolveRole();
+            await loadDoctors();
+            await loadAppointments();
         });
     </script>
 }

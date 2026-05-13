@@ -82,8 +82,8 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label required" for="email">Email</label>
-                    <input type="email" id="email" class="form-control" required aria-required="true">
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" id="email" class="form-control">
                 </div>
 
                 <div class="form-group">
@@ -168,7 +168,7 @@
                     <td>${user.userId}</td>
                     <td>${user.username}</td>
                     <td>${user.fullName}</td>
-                    <td>${user.email}</td>
+                    <td>${user.email || '-'}</td>
                     <td>${user.roleName}</td>
                     <td>
                         <span class="badge ${user.isActive ? 'badge-success' : 'badge-danger'}" role="status">
@@ -207,7 +207,7 @@
                 filtered = filtered.filter(u =>
                     u.username.toLowerCase().includes(searchTerm) ||
                     u.fullName.toLowerCase().includes(searchTerm) ||
-                    u.email.toLowerCase().includes(searchTerm)
+                    (u.email || '').toLowerCase().includes(searchTerm)
                 );
             }
 
@@ -247,7 +247,7 @@
                     document.getElementById('username').value = user.username;
                     document.getElementById('username').disabled = true;
                     document.getElementById('fullName').value = user.fullName;
-                    document.getElementById('email').value = user.email;
+                    document.getElementById('email').value = user.email || '';
                     document.getElementById('roleId').value = user.roleId;
                     document.getElementById('passwordGroup').style.display = 'none';
                     document.getElementById('password').required = false;

@@ -3,40 +3,750 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<div class="card" style="margin-bottom: 24px;">
-    <div class="card-header">
-        <h2 class="card-title">Maintenance Mode</h2>
-    </div>
-    <div class="card-body">
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
-            <div>
-                <div class="text-muted text-sm">Tráº¡ng thÃ¡i hiá»‡n táº¡i</div>
-                <div id="maintenanceStatusText" style="font-weight: 700;">Äang táº£i...</div>
-                <div id="maintenanceReasonText" class="text-muted text-sm" style="margin-top: 6px;">
-                    KhÃ´i phá»¥c CSDL sáº½ tá»± báº­t maintenance mode trong lÃºc thá»±c thi.
-                </div>
+<style>
+    /* System Management Custom Styles */
+    .system-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-bottom: 24px;
+    }
+
+    .system-status-card {
+        background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+        color: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 4px 16px rgba(29, 78, 216, 0.15);
+    }
+
+    .status-badge-large {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 24px;
+        font-size: 14px;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .status-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        animation: pulse 2s ease-in-out infinite;
+    }
+
+    .status-dot.green {
+        background: #10d981;
+        box-shadow: 0 0 8px rgba(16, 217, 129, 0.6);
+    }
+
+    .status-dot.yellow {
+        background: #fbbf24;
+        box-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+    }
+
+    @@keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.7; transform: scale(1.1); }
+    }
+
+    .section-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        overflow: hidden;
+        transition: box-shadow 0.2s ease;
+    }
+
+    .section-card:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,.12);
+    }
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 20px 24px;
+        border-bottom: 1px solid #e2e8f0;
+        background: #f8fafc;
+    }
+
+    .section-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .section-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .section-icon.primary {
+        background: rgba(29, 78, 216, 0.1);
+        color: #1d4ed8;
+    }
+
+    .section-icon.warning {
+        background: rgba(217, 119, 6, 0.1);
+        color: #d97706;
+    }
+
+    .section-icon.success {
+        background: rgba(22, 163, 74, 0.1);
+        color: #16a34a;
+    }
+
+    .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #1a202c;
+        margin: 0;
+    }
+
+    .section-body {
+        padding: 24px;
+    }
+
+    .alert-banner {
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: start;
+        gap: 12px;
+        border-left: 4px solid;
+    }
+
+    .alert-banner.warning {
+        background: #fef3c7;
+        border-color: #f59e0b;
+        color: #92400e;
+    }
+
+    .alert-banner.danger {
+        background: #fef2f2;
+        border-color: #ef4444;
+        color: #991b1b;
+    }
+
+    .alert-banner.info {
+        background: #dbeafe;
+        border-color: #3b82f6;
+        color: #1e40af;
+    }
+
+    .alert-icon {
+        flex-shrink: 0;
+        font-size: 20px;
+    }
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 48px;
+        height: 24px;
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #cbd5e1;
+        transition: 0.3s;
+        border-radius: 24px;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: 0.3s;
+        border-radius: 50%;
+    }
+
+    input:checked + .slider {
+        background-color: #16a34a;
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(24px);
+    }
+
+    .form-row {
+        display: flex;
+        gap: 16px;
+        align-items: end;
+        flex-wrap: wrap;
+    }
+
+    .form-group {
+        margin-bottom: 0;
+    }
+
+    .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: #1a202c;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        padding: 10px 16px;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 8px;
+        background: #f8fafc;
+        font-size: 14px;
+        transition: all 0.15s ease;
+        font-family: inherit;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #1d4ed8;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .btn-primary {
+        background: #1d4ed8;
+        color: white;
+        box-shadow: 0 1px 3px rgba(0,0,0,.08);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+        background: #1e40af;
+        box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+        transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+        background: #f8fafc;
+        color: #1a202c;
+        border: 1px solid #e2e8f0;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+        background: #e2e8f0;
+    }
+
+    .btn-warning {
+        background: #d97706;
+        color: white;
+    }
+
+    .btn-warning:hover:not(:disabled) {
+        background: #b45309;
+    }
+
+    .btn-success {
+        background: #16a34a;
+        color: white;
+    }
+
+    .btn-success:hover:not(:disabled) {
+        background: #15803d;
+    }
+
+    .btn-danger {
+        background: #dc2626;
+        color: white;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+        background: #b91c1c;
+    }
+
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 10px;
+        border-radius: 24px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .badge-success {
+        background: rgba(22, 163, 74, 0.1);
+        color: #16a34a;
+    }
+
+    .badge-warning {
+        background: rgba(217, 119, 6, 0.1);
+        color: #d97706;
+    }
+
+    .text-muted {
+        color: #64748b;
+    }
+
+    .text-sm {
+        font-size: 13px;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .table thead {
+        background: #f8fafc;
+    }
+
+    .table th {
+        padding: 12px 16px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table td {
+        padding: 16px;
+        border-top: 1px solid #e2e8f0;
+        font-size: 14px;
+    }
+
+    .table tbody tr {
+        transition: background 0.15s ease;
+    }
+
+    .table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(0,0,0,.08);
+        margin-bottom: 24px;
+    }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #1a202c;
+        margin: 0;
+    }
+
+    .card-body {
+        padding: 24px;
+    }
+
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 24px;
+    }
+
+    .modal {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgba(0,0,0,.15);
+        max-width: 600px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-header {
+        padding: 24px;
+        border-bottom: 1px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .modal-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .modal-close {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 4px;
+        color: #64748b;
+        font-size: 24px;
+        line-height: 1;
+        transition: all 0.15s ease;
+    }
+
+    .modal-close:hover {
+        background: #f8fafc;
+        color: #1a202c;
+    }
+
+    .modal-body {
+        padding: 24px;
+    }
+
+    .modal-footer {
+        padding: 24px;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+    }
+
+    .mt-2 {
+        margin-top: 16px;
+    }
+
+    .required::after {
+        content: " *";
+        color: #dc2626;
+    }
+
+    /* Toast styles for api.js Toast helper */
+    .toast-container {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 2000;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .toast {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 16px rgba(0,0,0,.15);
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 300px;
+        animation: slideIn 0.3s ease-out;
+    }
+
+    .toast.success {
+        border-left: 4px solid #16a34a;
+    }
+
+    .toast.error {
+        border-left: 4px solid #dc2626;
+    }
+
+    .toast.warning {
+        border-left: 4px solid #d97706;
+    }
+
+    .toast.info {
+        border-left: 4px solid #0284c7;
+    }
+
+    .toast-icon {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .toast.success .toast-icon {
+        color: #16a34a;
+    }
+
+    .toast.error .toast-icon {
+        color: #dc2626;
+    }
+
+    .toast.warning .toast-icon {
+        color: #d97706;
+    }
+
+    .toast.info .toast-icon {
+        color: #0284c7;
+    }
+
+    .toast-content {
+        flex: 1;
+    }
+
+    .toast-title {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 2px;
+    }
+
+    .toast-message {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    @@keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @@media (max-width: 1024px) {
+        .system-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- System Status Overview -->
+<div class="system-grid">
+    <!-- Left Column: Status Overview -->
+    <div class="system-status-card">
+        <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 8px;">Trạng thái hệ thống</h1>
+        <p style="opacity: 0.9; margin-bottom: 24px;">Giám sát và quản lý trạng thái hoạt động</p>
+
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 16px;">
+            <div class="status-badge-large" id="maintenanceStatusBadge">
+                <span class="status-dot green" id="statusDot"></span>
+                <span id="maintenanceStatusText">Đang tải...</span>
             </div>
-            <span class="badge badge-success" id="maintenanceBadge">Normal</span>
+        </div>
+
+        <div style="opacity: 0.85; font-size: 14px;" id="maintenanceReasonText">
+            Hệ thống đang hoạt động bình thường
+        </div>
+    </div>
+
+    <!-- Right Column: Quick Actions -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-icon warning">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+            </div>
+            <h2 class="section-title">Chế độ bảo trì</h2>
+        </div>
+        <div class="section-body">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <div>
+                    <div class="text-muted text-sm">Trạng thái</div>
+                    <div style="font-weight: 600; margin-top: 4px;" id="maintenanceToggleLabel">Tắt</div>
+                </div>
+                <button class="btn btn-warning btn-sm" id="toggleMaintenanceBtn" onclick="toggleMaintenance()" style="display: none;">
+                    Bật Maintenance
+                </button>
+            </div>
+            <div class="text-muted text-sm">
+                Bật chế độ bảo trì để khóa truy cập người dùng trong lúc nâng cấp hệ thống
+            </div>
         </div>
     </div>
 </div>
 
-<!-- Backup Section -->
-<div class="card">
-    <div class="card-header">
-        <h2 class="card-title">Sao lưu cơ sở dữ liệu</h2>
-    </div>
-    <div class="card-body">
-        <p style="color: var(--text-secondary); margin-bottom: 16px;">
-            Tạo bản sao lưu đầy đủ cơ sở dữ liệu. File backup sẽ được mã hóa AES-256.
-        </p>
-        <div class="form-group">
-            <label class="form-label" for="backupDescription">Mô tả (tùy chọn)</label>
-            <input type="text" id="backupDescription" class="form-control" placeholder="VD: Backup trước khi nâng cấp..." style="max-width: 500px;">
+<!-- Maintenance Schedule -->
+<div class="section-card" style="margin-bottom: 24px;">
+    <div class="section-header">
+        <div class="section-icon primary">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
         </div>
-        <button class="btn btn-primary" onclick="createBackup()" id="backupBtn" aria-label="Tạo backup cơ sở dữ liệu">
-            <span aria-hidden="true">💾</span> Tạo backup
-        </button>
+        <h2 class="section-title">Hẹn giờ bảo trì</h2>
+    </div>
+    <div class="section-body">
+        <div id="scheduleInfo" style="display: none;" class="alert-banner warning">
+            <span class="alert-icon">⏰</span>
+            <div style="flex: 1;">
+                <div style="font-weight: 600;">Đã hẹn lịch bảo trì</div>
+                <div id="scheduleTimeText" style="margin-top: 4px;"></div>
+                <div id="countdownText" style="margin-top: 4px; font-weight: 600;"></div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group" style="flex: 0 0 250px;">
+                <label class="form-label" for="scheduledTime">Thời gian bật</label>
+                <input type="datetime-local" id="scheduledTime" class="form-control">
+            </div>
+            <div class="form-group" style="flex: 1; min-width: 250px;">
+                <label class="form-label" for="scheduleReason">Lý do</label>
+                <input type="text" id="scheduleReason" class="form-control" placeholder="VD: Nâng cấp hệ thống...">
+            </div>
+            <button class="btn btn-primary" onclick="scheduleMaintenance()">Hẹn giờ</button>
+            <button class="btn btn-secondary" id="cancelScheduleBtn" onclick="cancelSchedule()" style="display: none;">Hủy hẹn</button>
+        </div>
+    </div>
+</div>
+
+<!-- Auto Backup -->
+<div class="section-card" style="margin-bottom: 24px;">
+    <div class="section-header">
+        <div class="section-icon success">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+        </div>
+        <h2 class="section-title">Tự động sao lưu</h2>
+    </div>
+    <div class="section-body">
+        <div class="alert-banner danger">
+            <span class="alert-icon">⚠️</span>
+            <div>
+                <strong>Lưu ý:</strong> Auto-backup chỉ chạy khi maintenance mode đang BẬT
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Trạng thái</label>
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <label class="switch">
+                        <input type="checkbox" id="autoBackupToggle" onchange="toggleAutoBackup()">
+                        <span class="slider"></span>
+                    </label>
+                    <span id="autoBackupStatusText" style="font-weight: 600;">Tắt</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="backupInterval">Chu kỳ (giờ)</label>
+                <input type="number" id="backupInterval" class="form-control" min="1" max="168" value="24" style="width: 120px;">
+            </div>
+            <button class="btn btn-primary" onclick="saveBackupSchedule()">Lưu cấu hình</button>
+        </div>
+
+        <div id="nextBackupInfo" style="margin-top: 16px; display: none;">
+            <div class="text-muted text-sm">Backup tiếp theo</div>
+            <div id="nextBackupTime" style="font-weight: 600; color: #1d4ed8; margin-top: 4px;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Database Backup & Restore Grid -->
+<div class="system-grid">
+    <!-- Backup Section -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-icon primary">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                </svg>
+            </div>
+            <h2 class="section-title">Sao lưu CSDL</h2>
+        </div>
+        <div class="section-body">
+            <p class="text-muted" style="margin-bottom: 16px;">
+                Tạo bản sao lưu đầy đủ cơ sở dữ liệu. File backup sẽ được mã hóa AES-256.
+            </p>
+            <div class="form-group">
+                <label class="form-label" for="backupDescription">Mô tả (tùy chọn)</label>
+                <input type="text" id="backupDescription" class="form-control" placeholder="VD: Backup trước khi nâng cấp...">
+            </div>
+            <button class="btn btn-primary" id="backupBtn">
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                </svg>
+                Tạo backup
+            </button>
+        </div>
+    </div>
+
+    <!-- System Info -->
+    <div class="section-card">
+        <div class="section-header">
+            <div class="section-icon primary">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+            </div>
+            <h2 class="section-title">Thông tin hệ thống</h2>
+        </div>
+        <div class="section-body">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div>
+                    <div class="text-muted text-sm">Phiên bản</div>
+                    <div style="font-weight: 600; margin-top: 4px;">EMRSystem v1.0</div>
+                </div>
+                <div>
+                    <div class="text-muted text-sm">Database</div>
+                    <div style="font-weight: 600; margin-top: 4px;">SQL Server</div>
+                </div>
+                <div>
+                    <div class="text-muted text-sm">Mã hóa</div>
+                    <div style="font-weight: 600; margin-top: 4px;">AES-256</div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -44,13 +754,16 @@
 <div class="card">
     <div class="card-header">
         <h2 class="card-title">Danh sách backup</h2>
-        <button class="btn btn-secondary btn-sm" onclick="loadBackupList()" aria-label="Làm mới danh sách backup">
-            <span aria-hidden="true">🔄</span> Làm mới
+        <button class="btn btn-secondary btn-sm" onclick="loadBackupList()">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+            Làm mới
         </button>
     </div>
-    <div class="card-body">
-        <div class="table-container">
-            <table class="table" role="table" aria-label="Danh sách backup">
+    <div class="card-body" style="padding: 0;">
+        <div class="table-container" style="border: none; border-radius: 0;">
+            <table class="table">
                 <thead>
                     <tr>
                         <th>Tên file</th>
@@ -71,23 +784,28 @@
 </div>
 
 <!-- Restore Confirmation Modal -->
-<div class="modal-overlay" id="restoreModal" role="dialog" aria-modal="true" aria-labelledby="restoreModalTitle">
+<div class="modal-overlay" id="restoreModal" role="dialog" aria-modal="true" aria-labelledby="restoreModalTitle" style="display: none;">
     <div class="modal">
         <div class="modal-header">
-            <h3 class="modal-title" id="restoreModalTitle"><span aria-hidden="true">⚠️</span> Xác nhận khôi phục</h3>
+            <h3 class="modal-title" id="restoreModalTitle">
+                <span style="color: #ef4444;">⚠️</span> Xác nhận khôi phục
+            </h3>
             <button class="modal-close" onclick="Modal.close('restoreModal')" aria-label="Đóng">&times;</button>
         </div>
         <div class="modal-body">
             <input type="hidden" id="restoreFileName">
-            <div role="alert" style="padding: 16px; background-color: #FEF2F2; border-left: 4px solid var(--error); border-radius: var(--radius-md); margin-bottom: 16px;">
-                <p style="color: var(--error); font-weight: 600; margin-bottom: 8px;">CẢNH BÁO</p>
-                <p style="color: var(--text-primary);">
-                    Khôi phục cơ sở dữ liệu sẽ <strong>GHI ĐÈ</strong> toàn bộ dữ liệu hiện tại.
-                    Hành động này <strong>KHÔNG THỂ HOÀN TÁC</strong>.
-                </p>
+            <div class="alert-banner danger">
+                <span class="alert-icon">⚠️</span>
+                <div>
+                    <p style="font-weight: 600; margin-bottom: 8px;">CẢNH BÁO</p>
+                    <p style="margin: 0;">
+                        Khôi phục cơ sở dữ liệu sẽ <strong>GHI ĐÈ</strong> toàn bộ dữ liệu hiện tại.
+                        Hành động này <strong>KHÔNG THỂ HOÀN TÁC</strong>.
+                    </p>
+                </div>
             </div>
-            <p>Bạn có chắc chắn muốn khôi phục từ file:</p>
-            <p style="font-weight: 600; color: var(--primary);" id="restoreFileNameDisplay"></p>
+            <p style="margin-top: 16px;">Bạn có chắc chắn muốn khôi phục từ file:</p>
+            <p style="font-weight: 600; color: #1d4ed8; margin-top: 8px;" id="restoreFileNameDisplay"></p>
             <div class="form-group mt-2">
                 <label class="form-label required" for="restoreConfirmText">Nhập "RESTORE" để xác nhận</label>
                 <input type="text" id="restoreConfirmText" class="form-control" placeholder="RESTORE" aria-required="true">
@@ -100,8 +818,67 @@
     </div>
 </div>
 
+<!-- Maintenance Warning Modal -->
+<div class="modal-overlay" id="maintenanceWarningModal" role="dialog" aria-modal="true" style="display: none;">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title">⚠️ Yêu cầu Maintenance Mode</h3>
+            <button class="modal-close" onclick="Modal.close('maintenanceWarningModal')" aria-label="Đóng">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="alert-banner warning">
+                <span class="alert-icon">⚠️</span>
+                <div>
+                    <p style="font-weight: 600; margin-bottom: 8px;">CẢNH BÁO</p>
+                    <p style="margin: 0;">
+                        Backup cần maintenance mode để đảm bảo tính toàn vẹn dữ liệu.
+                        <strong>Nếu có bác sĩ đang làm việc, việc bật maintenance sẽ gây gián đoạn.</strong>
+                    </p>
+                </div>
+            </div>
+            <p style="margin-top: 16px;">Bạn có muốn bật maintenance mode ngay và tiếp tục backup?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" onclick="Modal.close('maintenanceWarningModal')">Hủy</button>
+            <button class="btn btn-warning" onclick="enableMaintenanceAndBackup()">Bật Maintenance & Backup</button>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
     <script>
+        // Modal helper (override for this page - uses display instead of .active class)
+        const Modal = {
+            open: (id) => {
+                const modal = document.getElementById(id);
+                if (modal) {
+                    modal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                }
+            },
+            close: (id) => {
+                const modal = document.getElementById(id);
+                if (modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = '';
+                }
+            }
+        };
+
+        let countdownInterval = null;
+
+        // Modal helper
+        const Modal = {
+            open: (id) => {
+                const modal = document.getElementById(id);
+                if (modal) modal.style.display = 'flex';
+            },
+            close: (id) => {
+                const modal = document.getElementById(id);
+                if (modal) modal.style.display = 'none';
+            }
+        };
+
         // Load backup list
         async function loadBackupList() {
             try {
@@ -121,21 +898,219 @@
                 const response = await fetch('/api/system/maintenance-status');
                 const payload = await response.json();
                 const status = payload.data;
-                const badge = document.getElementById('maintenanceBadge');
-
-                if (status.isEnabled) {
-                    badge.className = 'badge badge-warning';
-                    badge.textContent = 'Maintenance';
-                    document.getElementById('maintenanceStatusText').textContent = 'Äang báº£o trÃ¬';
-                    document.getElementById('maintenanceReasonText').textContent = status.reason || 'Há»‡ thá»‘ng Ä‘ang khÃ³a truy cáº­p táº¡m thá»i.';
-                } else {
-                    badge.className = 'badge badge-success';
-                    badge.textContent = 'Normal';
-                    document.getElementById('maintenanceStatusText').textContent = 'Hoáº¡t Ä‘á»™ng bÃ¬nh thÆ°á»ng';
-                    document.getElementById('maintenanceReasonText').textContent = 'KhÃ´i phá»¥c CSDL sáº½ tá»± báº­t maintenance mode trong lÃºc thá»±c thi.';
-                }
+                updateMaintenanceUI(status);
             } catch (error) {
                 console.error('Failed to load maintenance status:', error);
+            }
+        }
+
+        function updateMaintenanceUI(status) {
+            const badge = document.getElementById('maintenanceStatusBadge');
+            const statusText = document.getElementById('maintenanceStatusText');
+            const statusDot = document.getElementById('statusDot');
+            const reasonText = document.getElementById('maintenanceReasonText');
+            const toggleLabel = document.getElementById('maintenanceToggleLabel');
+            const btn = document.getElementById('toggleMaintenanceBtn');
+
+            if (status.isEnabled) {
+                statusText.textContent = 'Đang bảo trì';
+                statusDot.className = 'status-dot yellow';
+                reasonText.textContent = status.reason || 'Hệ thống đang khóa truy cập tạm thời.';
+                toggleLabel.textContent = 'Bật';
+                btn.textContent = 'Tắt Maintenance';
+                btn.className = 'btn btn-success btn-sm';
+            } else {
+                statusText.textContent = 'Hoạt động bình thường';
+                statusDot.className = 'status-dot green';
+                reasonText.textContent = 'Hệ thống đang hoạt động bình thường';
+                toggleLabel.textContent = 'Tắt';
+                btn.textContent = 'Bật Maintenance';
+                btn.className = 'btn btn-warning btn-sm';
+            }
+            btn.style.display = 'inline-flex';
+        }
+
+        async function toggleMaintenance() {
+            try {
+                const statusResp = await fetch('/api/system/maintenance-status');
+                const statusPayload = await statusResp.json();
+                const isEnabled = statusPayload.data.isEnabled;
+
+                if (isEnabled) {
+                    const response = await API.post('/system/maintenance/disable', {});
+                    if (response.success) {
+                        Toast.success('Đã tắt maintenance mode');
+                        loadMaintenanceStatus();
+                    }
+                } else {
+                    const reason = prompt('Nhập lý do bật maintenance mode:');
+                    if (!reason) return;
+
+                    const response = await API.post('/system/maintenance/enable', { reason });
+                    if (response.success) {
+                        Toast.success('Đã bật maintenance mode');
+                        loadMaintenanceStatus();
+                    }
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Không thể thay đổi maintenance mode');
+            }
+        }
+
+        async function scheduleMaintenance() {
+            const scheduledTime = document.getElementById('scheduledTime').value;
+            const reason = document.getElementById('scheduleReason').value.trim();
+
+            if (!scheduledTime) {
+                Toast.error('Vui lòng chọn thời gian');
+                return;
+            }
+
+            if (!reason) {
+                Toast.error('Vui lòng nhập lý do');
+                return;
+            }
+
+            try {
+                const scheduledAt = new Date(scheduledTime).toISOString();
+                const response = await API.post('/system/maintenance/schedule', {
+                    scheduledAt,
+                    reason
+                });
+
+                if (response.success) {
+                    Toast.success('Đã hẹn lịch maintenance');
+                    loadMaintenanceSchedule();
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Không thể hẹn lịch maintenance');
+            }
+        }
+
+        async function cancelSchedule() {
+            try {
+                const response = await API.delete('/system/maintenance/schedule');
+                if (response.success) {
+                    Toast.success('Đã hủy hẹn lịch');
+                    loadMaintenanceSchedule();
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Không thể hủy hẹn lịch');
+            }
+        }
+
+        async function loadMaintenanceSchedule() {
+            try {
+                const response = await API.get('/system/maintenance/schedule');
+                if (response.success && response.data) {
+                    const schedule = response.data;
+                    const scheduleInfo = document.getElementById('scheduleInfo');
+                    const cancelBtn = document.getElementById('cancelScheduleBtn');
+
+                    if (schedule.isScheduled && schedule.scheduledAt) {
+                        scheduleInfo.style.display = 'flex';
+                        cancelBtn.style.display = 'inline-flex';
+
+                        const scheduledDate = new Date(schedule.scheduledAt);
+                        document.getElementById('scheduleTimeText').textContent =
+                            `Thời gian: ${scheduledDate.toLocaleString('vi-VN')} - ${schedule.reason}`;
+
+                        startCountdown(scheduledDate);
+                    } else {
+                        scheduleInfo.style.display = 'none';
+                        cancelBtn.style.display = 'none';
+                        stopCountdown();
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load maintenance schedule:', error);
+            }
+        }
+
+        function startCountdown(targetDate) {
+            stopCountdown();
+            updateCountdown(targetDate);
+            countdownInterval = setInterval(() => updateCountdown(targetDate), 1000);
+        }
+
+        function stopCountdown() {
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+                countdownInterval = null;
+            }
+        }
+
+        function updateCountdown(targetDate) {
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdownText').textContent = 'Đang bật maintenance...';
+                stopCountdown();
+                setTimeout(() => {
+                    loadMaintenanceStatus();
+                    loadMaintenanceSchedule();
+                }, 2000);
+                return;
+            }
+
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('countdownText').textContent =
+                `Còn lại: ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        async function loadBackupSchedule() {
+            try {
+                const response = await API.get('/system/backup/schedule');
+                if (response.success && response.data) {
+                    const schedule = response.data;
+                    document.getElementById('autoBackupToggle').checked = schedule.enabled;
+                    document.getElementById('backupInterval').value = schedule.intervalHours;
+                    document.getElementById('autoBackupStatusText').textContent = schedule.enabled ? 'Bật' : 'Tắt';
+
+                    const nextBackupInfo = document.getElementById('nextBackupInfo');
+                    if (schedule.enabled && schedule.nextBackupAt) {
+                        nextBackupInfo.style.display = 'block';
+                        const nextDate = new Date(schedule.nextBackupAt);
+                        document.getElementById('nextBackupTime').textContent = nextDate.toLocaleString('vi-VN');
+                    } else {
+                        nextBackupInfo.style.display = 'none';
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load backup schedule:', error);
+            }
+        }
+
+        function toggleAutoBackup() {
+            const isEnabled = document.getElementById('autoBackupToggle').checked;
+            document.getElementById('autoBackupStatusText').textContent = isEnabled ? 'Bật' : 'Tắt';
+        }
+
+        async function saveBackupSchedule() {
+            const enabled = document.getElementById('autoBackupToggle').checked;
+            const intervalHours = parseInt(document.getElementById('backupInterval').value);
+
+            if (enabled && (intervalHours < 1 || intervalHours > 168)) {
+                Toast.error('Chu kỳ phải từ 1 đến 168 giờ');
+                return;
+            }
+
+            try {
+                const response = await API.post('/system/backup/schedule', {
+                    enabled,
+                    intervalHours
+                });
+
+                if (response.success) {
+                    Toast.success(response.message || 'Đã lưu cấu hình');
+                    loadBackupSchedule();
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Không thể lưu cấu hình');
             }
         }
 
@@ -151,14 +1126,17 @@
             tbody.innerHTML = backups.map(backup => `
                 <tr>
                     <td>
-                        <code style="font-size: 12px;">${backup.fileName}</code>
+                        <code style="font-size: 12px; background: #f8fafc; padding: 4px 8px; border-radius: 4px;">${backup.fileName}</code>
                     </td>
                     <td>${formatFileSize(backup.fileSizeBytes)}</td>
                     <td>${formatDate(backup.createdAt)}</td>
                     <td>${backup.description || '-'}</td>
                     <td>
                         <button class="btn btn-danger btn-sm" onclick="openRestoreModal('${backup.fileName}')" aria-label="Khôi phục từ ${backup.fileName}">
-                            <span aria-hidden="true">↻</span> Khôi phục
+                            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            Khôi phục
                         </button>
                     </td>
                 </tr>
@@ -167,6 +1145,42 @@
 
         // Create backup
         async function createBackup() {
+            // Check maintenance status first
+            try {
+                const statusResp = await fetch('/api/system/maintenance-status');
+                const statusPayload = await statusResp.json();
+                const isEnabled = statusPayload.data.isEnabled;
+
+                if (!isEnabled) {
+                    Modal.open('maintenanceWarningModal');
+                    return;
+                }
+
+                await performBackup();
+            } catch (error) {
+                Toast.error('Không thể kiểm tra trạng thái maintenance');
+            }
+        }
+
+        async function enableMaintenanceAndBackup() {
+            try {
+                Modal.close('maintenanceWarningModal');
+
+                const response = await API.post('/system/maintenance/enable', {
+                    reason: 'Backup cơ sở dữ liệu'
+                });
+
+                if (response.success) {
+                    Toast.success('Đã bật maintenance mode');
+                    loadMaintenanceStatus();
+                    await performBackup();
+                }
+            } catch (error) {
+                Toast.error(error.message || 'Không thể bật maintenance mode');
+            }
+        }
+
+        async function performBackup() {
             const description = document.getElementById('backupDescription').value.trim();
             const btn = document.getElementById('backupBtn');
 
@@ -175,7 +1189,7 @@
 
             try {
                 btn.disabled = true;
-                btn.textContent = '⏳ Đang tạo backup...';
+                btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg> Đang tạo backup...';
 
                 const response = await API.post('/system/backup', {
                     description: description || null
@@ -190,7 +1204,7 @@
                 Toast.error(error.message || 'Không thể tạo backup');
             } finally {
                 btn.disabled = false;
-                btn.textContent = '💾 Tạo backup';
+                btn.innerHTML = '<svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg> Tạo backup';
             }
         }
 
@@ -244,10 +1258,33 @@
             return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
         }
 
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleString('vi-VN');
+        }
+
+        // Confirm action helper
+        function confirmAction(message) {
+            return new Promise((resolve) => {
+                resolve(confirm(message));
+            });
+        }
+
         // Load on page load
         document.addEventListener('DOMContentLoaded', () => {
             loadMaintenanceStatus();
+            loadMaintenanceSchedule();
+            loadBackupSchedule();
             loadBackupList();
+
+            // Attach event listeners
+            document.getElementById('backupBtn')?.addEventListener('click', createBackup);
+            document.getElementById('toggleMaintenanceBtn')?.addEventListener('click', toggleMaintenance);
+
+            // Refresh maintenance schedule every 30 seconds
+            setInterval(loadMaintenanceSchedule, 30000);
         });
     </script>
 }
+

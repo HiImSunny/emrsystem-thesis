@@ -1,58 +1,38 @@
 @{
-    ViewData["Title"] = "Quản lý khoa";
+    ViewData["Title"] = "Khoa";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<!-- Toolbar -->
 <div class="emr-card mb-lg">
     <div style="display: flex; justify-content: space-between; align-items: center;">
         <h2 class="emr-card-title" style="margin: 0;">Danh sách khoa</h2>
-        <button class="emr-btn emr-btn-primary" onclick="openCreateModal()" id="addDepartmentBtn">
-            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-            </svg>
-            Thêm khoa
-        </button>
+        <button class="emr-btn emr-btn-primary" onclick="openCreateModal()" id="addDepartmentBtn">Thêm khoa</button>
     </div>
 </div>
 
-<!-- Departments Table -->
 <div class="emr-card">
     <div class="emr-table-container">
         <table class="emr-table">
             <thead>
                 <tr>
-                    <th>STT</th>
                     <th>Tên khoa</th>
                     <th>Mô tả</th>
-                    <th>Số điện thoại</th>
-                    <th>Vị trí</th>
                     <th>Trạng thái</th>
                     <th>Thao tác</th>
                 </tr>
             </thead>
-            <tbody id="departmentsTableBody">
-                <tr>
-                    <td colspan="7" style="text-align: center; padding: 40px;">
-                        <div class="emr-skeleton" style="height: 20px; margin-bottom: 8px;"></div>
-                        <div class="emr-skeleton" style="height: 20px; margin-bottom: 8px;"></div>
-                        <div class="emr-skeleton" style="height: 20px;"></div>
-                    </td>
-                </tr>
+            <tbody id="departmentsBody">
+                <tr><td colspan="4" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
             </tbody>
         </table>
     </div>
 
     <div id="emptyDepartments" class="emr-empty-state" style="display: none;">
-        <svg class="emr-empty-state-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
-        </svg>
         <h3 class="emr-empty-state-title">Chưa có khoa</h3>
-        <p class="emr-empty-state-text">Thêm khoa mới để bắt đầu</p>
+        <p class="emr-empty-state-text">Thêm khoa mới để bắt đầu.</p>
     </div>
 </div>
 
-<!-- Create/Edit Modal -->
 <div class="emr-modal-overlay hidden" id="departmentModal">
     <div class="emr-modal">
         <div class="emr-modal-header">
@@ -74,25 +54,11 @@
                     <label class="emr-form-label">Mô tả</label>
                     <textarea id="description" class="emr-form-input" rows="3" maxlength="500"></textarea>
                 </div>
-                <div class="emr-form-group">
-                    <label class="emr-form-label">Số điện thoại</label>
-                    <input type="tel" id="phone" class="emr-form-input" maxlength="15" placeholder="0123456789">
-                </div>
-                <div class="emr-form-group">
-                    <label class="emr-form-label">Vị trí</label>
-                    <input type="text" id="location" class="emr-form-input" maxlength="200" placeholder="Tầng 2, Khu A">
-                </div>
-                <div class="emr-form-group">
-                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-                        <input type="checkbox" id="isActive" checked>
-                        <span>Hoạt động</span>
-                    </label>
-                </div>
             </form>
         </div>
         <div class="emr-modal-footer">
             <button class="emr-btn emr-btn-secondary" onclick="closeModal()">Hủy</button>
-            <button class="emr-btn emr-btn-primary" onclick="saveDepartment()" id="saveBtn">Lưu</button>
+            <button class="emr-btn emr-btn-primary" onclick="saveDepartment()" id="saveDepartmentBtn">Lưu</button>
         </div>
     </div>
 </div>
@@ -100,67 +66,53 @@
 @section Scripts {
     <script>
         let currentUserRole = null;
-        let isEditMode = false;
 
-        // Check role
-        function checkRole() {
+        function resolveRole() {
             const token = API.getToken();
-            if (token) {
-                const payload = JSON.parse(atob(token.split('.')[1]));
-                currentUserRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
-            }
+            if (!token) return;
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            currentUserRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
             if (currentUserRole !== 'Admin') {
                 document.getElementById('addDepartmentBtn').style.display = 'none';
             }
         }
 
-        // Load departments
         async function loadDepartments() {
             try {
                 const response = await API.get('/departments');
-                const tbody = document.getElementById('departmentsTableBody');
-                const emptyState = document.getElementById('emptyDepartments');
+                const departments = response.data || [];
+                const tbody = document.getElementById('departmentsBody');
 
-                if (response.success && response.data?.length > 0) {
-                    tbody.innerHTML = response.data.map((dept, index) => `
-                        <tr>
-                            <td>${index + 1}</td>
-                            <td><strong>${dept.departmentName}</strong></td>
-                            <td>${dept.description || '-'}</td>
-                            <td>${dept.phone || '-'}</td>
-                            <td>${dept.location || '-'}</td>
-                            <td><span class="emr-badge ${dept.isActive ? 'emr-badge-success' : 'emr-badge-error'}">${dept.isActive ? 'Hoạt động' : 'Ngừng hoạt động'}</span></td>
-                            <td>
-                                <div class="emr-table-actions">
-                                    ${currentUserRole === 'Admin' ? `
-                                        <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="openEditModal(${dept.departmentId})">Sửa</button>
-                                        <button class="emr-btn emr-btn-danger emr-btn-sm" onclick="deleteDepartment(${dept.departmentId})">Xóa</button>
-                                    ` : '<span class="text-muted">-</span>'}
-                                </div>
-                            </td>
-                        </tr>
-                    `).join('');
-                    emptyState.style.display = 'none';
-                } else {
+                if (!response.success || !departments.length) {
                     tbody.innerHTML = '';
-                    emptyState.style.display = 'block';
+                    document.getElementById('emptyDepartments').style.display = 'block';
+                    return;
                 }
+
+                tbody.innerHTML = departments.map(department => `
+                    <tr>
+                        <td><strong>${department.departmentName}</strong></td>
+                        <td>${department.description || '-'}</td>
+                        <td><span class="emr-badge ${department.isActive ? 'emr-badge-success' : 'emr-badge-error'}">${department.isActive ? 'Hoạt động' : 'Ngừng hoạt động'}</span></td>
+                        <td>
+                            <div class="emr-table-actions">
+                                <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editDepartment(${department.departmentId})">Sửa</button>
+                                <button class="emr-btn emr-btn-danger emr-btn-sm" onclick="deleteDepartment(${department.departmentId})">Xóa</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+
+                document.getElementById('emptyDepartments').style.display = 'none';
             } catch (error) {
                 console.error('Load departments failed:', error);
             }
         }
 
-        // Open create modal
         function openCreateModal() {
-            if (currentUserRole !== 'Admin') {
-                alert('Không có quyền');
-                return;
-            }
-            isEditMode = false;
             document.getElementById('modalTitle').textContent = 'Thêm khoa';
             document.getElementById('departmentForm').reset();
             document.getElementById('departmentId').value = '';
-            document.getElementById('isActive').checked = true;
             document.getElementById('departmentModal').classList.remove('hidden');
         }
 
@@ -168,94 +120,63 @@
             document.getElementById('departmentModal').classList.add('hidden');
         }
 
-        // Open edit modal
-        async function openEditModal(departmentId) {
-            if (currentUserRole !== 'Admin') {
-                alert('Không có quyền');
-                return;
-            }
+        async function editDepartment(id) {
             try {
-                const response = await API.get(`/departments/${departmentId}`);
-                if (response.success && response.data) {
-                    const dept = response.data;
-                    isEditMode = true;
-                    document.getElementById('modalTitle').textContent = 'Sửa khoa';
-                    document.getElementById('departmentId').value = dept.departmentId;
-                    document.getElementById('departmentName').value = dept.departmentName;
-                    document.getElementById('description').value = dept.description || '';
-                    document.getElementById('phone').value = dept.phone || '';
-                    document.getElementById('location').value = dept.location || '';
-                    document.getElementById('isActive').checked = dept.isActive;
-                    document.getElementById('departmentModal').classList.remove('hidden');
-                }
+                const response = await API.get(`/departments/${id}`);
+                if (!response.success || !response.data) return;
+
+                const department = response.data;
+                document.getElementById('modalTitle').textContent = `Sửa ${department.departmentName}`;
+                document.getElementById('departmentId').value = department.departmentId;
+                document.getElementById('departmentName').value = department.departmentName;
+                document.getElementById('description').value = department.description || '';
+                document.getElementById('departmentModal').classList.remove('hidden');
             } catch (error) {
-                alert('Không thể tải thông tin khoa');
+                console.error('Load department failed:', error);
             }
         }
 
-        // Save department
         async function saveDepartment() {
-            const departmentName = document.getElementById('departmentName').value.trim();
-            if (!departmentName) {
-                alert('Vui lòng nhập tên khoa');
-                return;
-            }
-
-            const departmentId = document.getElementById('departmentId').value;
-            const data = {
-                departmentName: departmentName,
-                description: document.getElementById('description').value.trim() || null,
-                phone: document.getElementById('phone').value.trim() || null,
-                location: document.getElementById('location').value.trim() || null,
-                isActive: document.getElementById('isActive').checked
+            const id = document.getElementById('departmentId').value;
+            const payload = {
+                departmentName: document.getElementById('departmentName').value.trim(),
+                description: document.getElementById('description').value.trim() || null
             };
 
-            if (data.phone && !/^[0-9]{10,15}$/.test(data.phone.replace(/[\s\-]/g, ''))) {
-                alert('Số điện thoại không hợp lệ (10-15 chữ số)');
-                return;
-            }
-
             try {
-                document.getElementById('saveBtn').disabled = true;
-                const response = isEditMode
-                    ? await API.patch(`/departments/${departmentId}`, data)
-                    : await API.post('/departments', data);
+                document.getElementById('saveDepartmentBtn').disabled = true;
+                const response = id
+                    ? await API.patch(`/departments/${id}`, payload)
+                    : await API.post('/departments', payload);
 
                 if (response.success) {
-                    alert(isEditMode ? 'Cập nhật khoa thành công' : 'Thêm khoa thành công');
                     closeModal();
-                    loadDepartments();
+                    await loadDepartments();
                 }
             } catch (error) {
-                alert(error.message || 'Có lỗi xảy ra');
+                console.error('Save department failed:', error);
+                alert(error.message || 'Không thể lưu khoa.');
             } finally {
-                document.getElementById('saveBtn').disabled = false;
+                document.getElementById('saveDepartmentBtn').disabled = false;
             }
         }
 
-        // Delete department
-        async function deleteDepartment(departmentId) {
-            if (currentUserRole !== 'Admin') {
-                alert('Không có quyền');
-                return;
-            }
-            if (!confirm('Bạn có chắc muốn xóa khoa này? Thao tác này không thể hoàn tác.')) {
-                return;
-            }
+        async function deleteDepartment(id) {
+            if (!confirm('Xóa khoa này?')) return;
+
             try {
-                const response = await API.delete(`/departments/${departmentId}`);
+                const response = await API.delete(`/departments/${id}`);
                 if (response.success) {
-                    alert('Xóa khoa thành công');
-                    loadDepartments();
+                    await loadDepartments();
                 }
             } catch (error) {
-                alert(error.message || 'Không thể xóa khoa. Có thể khoa đang được sử dụng.');
+                console.error('Delete department failed:', error);
+                alert(error.message || 'Không thể xóa khoa.');
             }
         }
 
-        // Init
         document.addEventListener('DOMContentLoaded', () => {
-            checkRole();
+            resolveRole();
             loadDepartments();
         });
     </script>

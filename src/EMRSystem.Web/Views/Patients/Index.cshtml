@@ -3,88 +3,55 @@
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
 
-<style>
-.filter-chip.active {
-    background: var(--color-primary);
-    color: white;
-    border-color: var(--color-primary);
-}
-</style>
-
-<!-- Search & Filters -->
 <div class="emr-card mb-lg">
-    <div style="display: flex; flex-direction: column; gap: 16px;">
-        <div class="emr-search" style="max-width: 100%;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <div class="emr-search" style="flex: 1; min-width: 260px;">
             <svg class="emr-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
-            <input type="text" class="emr-search-input" placeholder="Tìm theo tên, CCCD, số điện thoại..." id="searchInput">
+            <input type="text" class="emr-search-input" placeholder="Tìm theo mã hoặc tên bệnh nhân..." id="searchInput">
         </div>
-
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="emr-btn emr-btn-secondary emr-btn-sm filter-chip active" data-filter="all">Tất cả</button>
-            <button class="emr-btn emr-btn-secondary emr-btn-sm filter-chip" data-filter="male">Nam</button>
-            <button class="emr-btn emr-btn-secondary emr-btn-sm filter-chip" data-filter="female">Nữ</button>
-            <button class="emr-btn emr-btn-secondary emr-btn-sm filter-chip" data-filter="new">Mới nhập viện</button>
-        </div>
+        <button class="emr-btn emr-btn-primary" onclick="openCreateModal()" id="createPatientBtn">Thêm bệnh nhân</button>
     </div>
 </div>
 
-<!-- Patients Table -->
 <div class="emr-card">
     <div class="emr-table-container">
         <table class="emr-table">
             <thead>
                 <tr>
-                    <th>Bệnh nhân</th>
+                    <th>Mã bệnh nhân</th>
+                    <th>Họ tên</th>
                     <th>Ngày sinh</th>
                     <th>Giới tính</th>
                     <th>Điện thoại</th>
-                    <th>Nhóm máu</th>
-                    <th>Lần khám cuối</th>
+                    <th>Ngày tạo</th>
                     <th>Trạng thái</th>
                     <th>Thao tác</th>
                 </tr>
             </thead>
             <tbody id="patientsBody">
-                <tr>
-                    <td colspan="8" style="text-align: center; padding: 40px;">
-                        <div class="emr-skeleton" style="height: 20px; margin-bottom: 8px;"></div>
-                        <div class="emr-skeleton" style="height: 20px; margin-bottom: 8px;"></div>
-                        <div class="emr-skeleton" style="height: 20px;"></div>
-                    </td>
-                </tr>
+                <tr><td colspan="8" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
             </tbody>
         </table>
     </div>
 
     <div id="emptyPatients" class="emr-empty-state" style="display: none;">
-        <svg class="emr-empty-state-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-        </svg>
         <h3 class="emr-empty-state-title">Chưa có bệnh nhân</h3>
-        <p class="emr-empty-state-text">Thêm bệnh nhân mới để bắt đầu</p>
+        <p class="emr-empty-state-text">Thêm bệnh nhân mới để bắt đầu.</p>
     </div>
 
-    <div id="pagination" style="display: flex; justify-content: space-between; align-items: center; padding: 16px; border-top: 1px solid var(--color-border); display: none;">
-        <div class="text-muted text-sm" id="pageInfo">Hiển thị 1-10 của 50</div>
+    <div id="pagination" style="display: none; justify-content: space-between; align-items: center; padding: 16px; border-top: 1px solid var(--color-border);">
+        <div class="text-muted text-sm" id="pageInfo">-</div>
         <div style="display: flex; gap: 8px;">
-            <button class="emr-btn emr-btn-secondary emr-btn-sm" id="prevBtn" onclick="prevPage()">Trước</button>
-            <button class="emr-btn emr-btn-secondary emr-btn-sm" id="nextBtn" onclick="nextPage()">Sau</button>
+            <button class="emr-btn emr-btn-secondary emr-btn-sm" id="prevBtn" onclick="changePage(-1)">Trước</button>
+            <button class="emr-btn emr-btn-secondary emr-btn-sm" id="nextBtn" onclick="changePage(1)">Sau</button>
         </div>
     </div>
 </div>
 
-<!-- FAB -->
-<button class="emr-fab" onclick="openCreateModal()" title="Thêm bệnh nhân" id="fabBtn">
-    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
-    </svg>
-</button>
-
-<!-- Create/Edit Modal -->
 <div class="emr-modal-overlay hidden" id="patientModal">
-    <div class="emr-modal" style="max-width: 700px;">
+    <div class="emr-modal" style="max-width: 720px;">
         <div class="emr-modal-header">
             <h3 class="emr-modal-title" id="modalTitle">Thêm bệnh nhân</h3>
             <button class="emr-modal-close" onclick="closeModal()">
@@ -115,42 +82,16 @@
                         </select>
                     </div>
                     <div class="emr-form-group">
-                        <label class="emr-form-label">CCCD *</label>
-                        <input type="text" class="emr-form-input" id="idCard" required maxlength="12">
+                        <label class="emr-form-label">CCCD</label>
+                        <input type="text" class="emr-form-input" id="idCard" maxlength="12">
                     </div>
                     <div class="emr-form-group">
-                        <label class="emr-form-label">Điện thoại *</label>
-                        <input type="tel" class="emr-form-input" id="phone" required>
-                    </div>
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Email</label>
-                        <input type="email" class="emr-form-input" id="email">
-                    </div>
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Nhóm máu</label>
-                        <select class="emr-form-input" id="bloodType">
-                            <option value="">Chọn nhóm máu</option>
-                            <option value="A+">A+</option>
-                            <option value="A-">A-</option>
-                            <option value="B+">B+</option>
-                            <option value="B-">B-</option>
-                            <option value="AB+">AB+</option>
-                            <option value="AB-">AB-</option>
-                            <option value="O+">O+</option>
-                            <option value="O-">O-</option>
-                        </select>
+                        <label class="emr-form-label">Điện thoại</label>
+                        <input type="tel" class="emr-form-input" id="phone" maxlength="15">
                     </div>
                     <div class="emr-form-group" style="grid-column: 1 / -1;">
                         <label class="emr-form-label">Địa chỉ</label>
                         <input type="text" class="emr-form-input" id="address">
-                    </div>
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Liên hệ khẩn cấp</label>
-                        <input type="text" class="emr-form-input" id="emergencyContact">
-                    </div>
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">SĐT khẩn cấp</label>
-                        <input type="tel" class="emr-form-input" id="emergencyPhone">
                     </div>
                     <div class="emr-form-group" style="grid-column: 1 / -1;">
                         <label class="emr-form-label">Dị ứng</label>
@@ -158,7 +99,7 @@
                     </div>
                     <div class="emr-form-group" style="grid-column: 1 / -1;">
                         <label class="emr-form-label">Tiền sử bệnh</label>
-                        <textarea class="emr-form-input" id="medicalHistory" rows="2"></textarea>
+                        <textarea class="emr-form-input" id="medicalHistory" rows="3"></textarea>
                     </div>
                 </div>
             </form>
@@ -173,130 +114,85 @@
 @section Scripts {
     <script>
         let currentPage = 1;
-        let currentFilter = 'all';
+        let totalPages = 1;
         let searchQuery = '';
-        let debounceTimer;
         let userRole = null;
+        let searchTimer = null;
 
-        // Check role
-        function checkRole() {
+        function resolveRole() {
             const token = API.getToken();
-            if (token) {
-                const payload = JSON.parse(atob(token.split('.')[1]));
-                userRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
-            }
-
-            if (userRole !== 'Admin' && userRole !== 'Doctor' && userRole !== 'Receptionist') {
-                document.getElementById('fabBtn').style.display = 'none';
+            if (!token) return;
+            const payload = JSON.parse(atob(token.split('.')[1]));
+            userRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
+            if (userRole !== 'Doctor' && userRole !== 'Receptionist') {
+                document.getElementById('createPatientBtn').style.display = 'none';
             }
         }
 
-        // Load patients
+        function formatGender(value) {
+            return value === 'Male' ? 'Nam' : value === 'Female' ? 'Nữ' : 'Khác';
+        }
+
         async function loadPatients() {
+            const params = new URLSearchParams({
+                page: currentPage,
+                pageSize: 10
+            });
+
+            if (searchQuery) {
+                params.append('search', searchQuery);
+            }
+
             try {
-                const params = new URLSearchParams({
-                    page: currentPage,
-                    pageSize: 10,
-                    search: searchQuery
-                });
-
-                const response = await API.get(`/patients?${params}`);
-                const tbody = document.getElementById('patientsBody');
-                const emptyState = document.getElementById('emptyPatients');
-                const pagination = document.getElementById('pagination');
+                const response = await API.get(`/patients?${params.toString()}`);
                 const patients = response.data?.patients || [];
-                const pageInfo = response.data?.pagination;
+                const pagination = response.data?.pagination;
+                const tbody = document.getElementById('patientsBody');
 
-                if (response.success && patients.length > 0 && pageInfo) {
-                    tbody.innerHTML = patients.map(p => `
-                        <tr>
-                            <td>
-                                <div style="display: flex; align-items: center; gap: 12px;">
-                                    <div class="emr-user-avatar" style="width: 40px; height: 40px;">
-                                        ${p.fullName[0].toUpperCase()}
-                                    </div>
-                                    <div>
-                                        <div style="font-weight: 500;">${p.fullName}</div>
-                                        <div class="text-muted text-sm">MBN-${p.patientId.toString().padStart(5, '0')}</div>
-                                    </div>
-                                </div>
-                            </td>
-                            <td>${new Date(p.dateOfBirth).toLocaleDateString('vi-VN')}</td>
-                            <td>${p.gender === 'Male' ? 'Nam' : p.gender === 'Female' ? 'Nữ' : 'Khác'}</td>
-                            <td>${p.phone || '-'}</td>
-                            <td>${p.bloodType || '-'}</td>
-                            <td>${p.lastVisit ? new Date(p.lastVisit).toLocaleDateString('vi-VN') : 'Chưa khám'}</td>
-                            <td><span class="emr-badge emr-badge-success">Hoạt động</span></td>
-                            <td>
-                                <div class="emr-table-actions">
-                                    <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="viewPatient(${p.patientId})">Xem</button>
-                                    ${userRole === 'Admin' || userRole === 'Doctor' || userRole === 'Receptionist' ? `<button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editPatient(${p.patientId})">Sửa</button>` : ''}
-                                </div>
-                            </td>
-                        </tr>
-                    `).join('');
-
-                    emptyState.style.display = 'none';
-                    pagination.style.display = 'flex';
-
-                    document.getElementById('pageInfo').textContent =
-                        `Hiển thị ${(pageInfo.page - 1) * pageInfo.pageSize + 1}-${Math.min(pageInfo.page * pageInfo.pageSize, pageInfo.totalCount)} của ${pageInfo.totalCount}`;
-
-                    document.getElementById('prevBtn').disabled = currentPage === 1;
-                    document.getElementById('nextBtn').disabled = currentPage >= pageInfo.totalPages;
-                } else {
+                if (!response.success || !patients.length || !pagination) {
                     tbody.innerHTML = '';
-                    emptyState.style.display = 'block';
-                    pagination.style.display = 'none';
+                    document.getElementById('emptyPatients').style.display = 'block';
+                    document.getElementById('pagination').style.display = 'none';
+                    return;
                 }
+
+                tbody.innerHTML = patients.map(patient => `
+                    <tr>
+                        <td><strong>${patient.patientCode}</strong></td>
+                        <td>${patient.fullName}</td>
+                        <td>${formatDateOnly(patient.dateOfBirth)}</td>
+                        <td>${formatGender(patient.gender)}</td>
+                        <td>${patient.phone || '-'}</td>
+                        <td>${formatDate(patient.createdAt)}</td>
+                        <td><span class="emr-badge ${patient.isActive ? 'emr-badge-success' : 'emr-badge-error'}">${patient.isActive ? 'Hoạt động' : 'Ngừng hoạt động'}</span></td>
+                        <td>
+                            <div class="emr-table-actions">
+                                <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="viewPatient(${patient.patientId})">Xem</button>
+                                <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editPatient(${patient.patientId})">Sửa</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+
+                totalPages = pagination.totalPages;
+                document.getElementById('emptyPatients').style.display = 'none';
+                document.getElementById('pagination').style.display = 'flex';
+                document.getElementById('pageInfo').textContent = `Hiển thị ${(pagination.page - 1) * pagination.pageSize + 1}-${Math.min(pagination.page * pagination.pageSize, pagination.totalCount)} của ${pagination.totalCount}`;
+                document.getElementById('prevBtn').disabled = currentPage <= 1;
+                document.getElementById('nextBtn').disabled = currentPage >= totalPages;
             } catch (error) {
                 console.error('Load patients failed:', error);
-                document.getElementById('patientsBody').innerHTML = '';
-                document.getElementById('emptyPatients').style.display = 'block';
-                document.getElementById('pagination').style.display = 'none';
             }
         }
 
-        // Search
-        document.getElementById('searchInput').addEventListener('input', (e) => {
-            clearTimeout(debounceTimer);
-            debounceTimer = setTimeout(() => {
-                searchQuery = e.target.value;
-                currentPage = 1;
-                loadPatients();
-            }, 300);
-        });
-
-        // Filter chips
-        document.querySelectorAll('.filter-chip').forEach(chip => {
-            chip.addEventListener('click', () => {
-                document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-                chip.classList.add('active');
-                currentFilter = chip.dataset.filter;
-                currentPage = 1;
-                loadPatients();
-            });
-        });
-
-        // Pagination
-        function prevPage() {
-            if (currentPage > 1) {
-                currentPage--;
-                loadPatients();
-            }
-        }
-
-        function nextPage() {
-            currentPage++;
+        function changePage(delta) {
+            const next = currentPage + delta;
+            if (next < 1 || next > totalPages) return;
+            currentPage = next;
             loadPatients();
         }
 
-        // Modal
         function openCreateModal() {
-            if (userRole !== 'Admin' && userRole !== 'Doctor' && userRole !== 'Receptionist') {
-                alert('Không có quyền');
-                return;
-            }
             document.getElementById('modalTitle').textContent = 'Thêm bệnh nhân';
             document.getElementById('patientForm').reset();
             document.getElementById('patientId').value = '';
@@ -310,24 +206,20 @@
         async function editPatient(id) {
             try {
                 const response = await API.get(`/patients/${id}`);
-                if (response.success) {
-                    const p = response.data;
-                    document.getElementById('modalTitle').textContent = 'Sửa bệnh nhân';
-                    document.getElementById('patientId').value = p.patientId;
-                    document.getElementById('fullName').value = p.fullName;
-                    document.getElementById('dateOfBirth').value = p.dateOfBirth.split('T')[0];
-                    document.getElementById('gender').value = p.gender;
-                    document.getElementById('idCard').value = p.idCard;
-                    document.getElementById('phone').value = p.phone;
-                    document.getElementById('email').value = p.email || '';
-                    document.getElementById('bloodType').value = p.bloodType || '';
-                    document.getElementById('address').value = p.address || '';
-                    document.getElementById('emergencyContact').value = p.emergencyContact || '';
-                    document.getElementById('emergencyPhone').value = p.emergencyPhone || '';
-                    document.getElementById('allergies').value = p.allergies || '';
-                    document.getElementById('medicalHistory').value = p.medicalHistory || '';
-                    document.getElementById('patientModal').classList.remove('hidden');
-                }
+                if (!response.success || !response.data) return;
+
+                const patient = response.data;
+                document.getElementById('modalTitle').textContent = `Sửa ${patient.patientCode}`;
+                document.getElementById('patientId').value = patient.patientId;
+                document.getElementById('fullName').value = patient.fullName;
+                document.getElementById('dateOfBirth').value = patient.dateOfBirth.split('T')[0];
+                document.getElementById('gender').value = patient.gender;
+                document.getElementById('idCard').value = patient.idCard || '';
+                document.getElementById('phone').value = patient.phone || '';
+                document.getElementById('address').value = patient.address || '';
+                document.getElementById('allergies').value = patient.allergies || '';
+                document.getElementById('medicalHistory').value = patient.medicalHistory || '';
+                document.getElementById('patientModal').classList.remove('hidden');
             } catch (error) {
                 console.error('Load patient failed:', error);
             }
@@ -335,35 +227,30 @@
 
         async function savePatient() {
             const id = document.getElementById('patientId').value;
-            const data = {
-                fullName: document.getElementById('fullName').value,
+            const payload = {
+                fullName: document.getElementById('fullName').value.trim(),
                 dateOfBirth: document.getElementById('dateOfBirth').value,
                 gender: document.getElementById('gender').value,
-                idCard: document.getElementById('idCard').value,
-                phone: document.getElementById('phone').value,
-                email: document.getElementById('email').value,
-                bloodType: document.getElementById('bloodType').value,
-                address: document.getElementById('address').value,
-                emergencyContact: document.getElementById('emergencyContact').value,
-                emergencyPhone: document.getElementById('emergencyPhone').value,
-                allergies: document.getElementById('allergies').value,
-                medicalHistory: document.getElementById('medicalHistory').value
+                idCard: document.getElementById('idCard').value.trim() || null,
+                phone: document.getElementById('phone').value.trim() || null,
+                address: document.getElementById('address').value.trim() || null,
+                allergies: document.getElementById('allergies').value.trim() || null,
+                medicalHistory: document.getElementById('medicalHistory').value.trim() || null
             };
 
             try {
                 document.getElementById('saveBtn').disabled = true;
                 const response = id
-                    ? await API.patch(`/patients/${id}`, data)
-                    : await API.post('/patients', data);
+                    ? await API.patch(`/patients/${id}`, payload)
+                    : await API.post('/patients', payload);
 
                 if (response.success) {
                     closeModal();
-                    loadPatients();
-                    alert(id ? 'Cập nhật thành công' : 'Thêm thành công');
+                    await loadPatients();
                 }
             } catch (error) {
                 console.error('Save patient failed:', error);
-                alert('Có lỗi xảy ra');
+                alert(error.message || 'Không thể lưu bệnh nhân.');
             } finally {
                 document.getElementById('saveBtn').disabled = false;
             }
@@ -373,9 +260,17 @@
             window.location.href = `/patients/${id}`;
         }
 
-        // Init
+        document.getElementById('searchInput').addEventListener('input', (event) => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                searchQuery = event.target.value.trim();
+                currentPage = 1;
+                loadPatients();
+            }, 300);
+        });
+
         document.addEventListener('DOMContentLoaded', () => {
-            checkRole();
+            resolveRole();
             loadPatients();
         });
     </script>
