@@ -27,6 +27,10 @@ public class UserService : IUserService
                 Email = u.Email,
                 RoleId = u.RoleId,
                 RoleName = u.Role.RoleName,
+                DoctorId = _context.Doctors
+                    .Where(d => d.UserId == u.UserId && d.IsActive)
+                    .Select(d => (int?)d.DoctorId)
+                    .FirstOrDefault(),
                 IsActive = u.IsActive,
                 CreatedAt = u.CreatedAt,
                 LastLoginAt = u.LastLoginAt
@@ -156,7 +160,7 @@ public class UserService : IUserService
         await _context.SaveChangesAsync();
         return true;
     }
-    private static UserDto MapUser(User user)
+    private UserDto MapUser(User user)
     {
         return new UserDto
         {
@@ -166,6 +170,10 @@ public class UserService : IUserService
             Email = user.Email,
             RoleId = user.RoleId,
             RoleName = user.Role.RoleName,
+            DoctorId = _context.Doctors
+                .Where(d => d.UserId == user.UserId && d.IsActive)
+                .Select(d => (int?)d.DoctorId)
+                .FirstOrDefault(),
             IsActive = user.IsActive,
             CreatedAt = user.CreatedAt,
             LastLoginAt = user.LastLoginAt

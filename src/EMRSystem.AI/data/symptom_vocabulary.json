@@ -1,78 +1,31 @@
 {
-  "catalog_version": "emrsystem-symptom-vocab-2026.05",
+  "catalog_version": "emrsystem-symptom-vocab-2026.06",
   "generated_from": "EMRSystem.Infrastructure.Data.ApplicationDbContext.BuildSeedSymptoms",
   "symptoms": [
-    {
-      "symptom_id": 1,
-      "symptom_code": "SYM001",
-      "symptom_name": "Sot",
-      "description": "Than nhiet tang, co the kem met moi va on lanh"
-    },
-    {
-      "symptom_id": 2,
-      "symptom_code": "SYM002",
-      "symptom_name": "Ho",
-      "description": "Ho khan hoac ho co dom keo dai"
-    },
-    {
-      "symptom_id": 3,
-      "symptom_code": "SYM003",
-      "symptom_name": "Kho tho",
-      "description": "Cam giac thieu hoi, tho nhanh hoac tho gac"
-    },
-    {
-      "symptom_id": 4,
-      "symptom_code": "SYM004",
-      "symptom_name": "Dau nguc",
-      "description": "Dau tuc nguc, co the lan vai trai hoac lung"
-    },
-    {
-      "symptom_id": 5,
-      "symptom_code": "SYM005",
-      "symptom_name": "Dau dau",
-      "description": "Dau am i hoac giat tung con vung dau"
-    },
-    {
-      "symptom_id": 6,
-      "symptom_code": "SYM006",
-      "symptom_name": "Chong mat",
-      "description": "Hoa mat, quay cuong, de mat thang bang"
-    },
-    {
-      "symptom_id": 7,
-      "symptom_code": "SYM007",
-      "symptom_name": "Dau bung",
-      "description": "Dau vung thuong vi, quanh ron hoac ha vi"
-    },
-    {
-      "symptom_id": 8,
-      "symptom_code": "SYM008",
-      "symptom_name": "Buon non",
-      "description": "Co cam giac non nao hoac non thuc su"
-    },
-    {
-      "symptom_id": 9,
-      "symptom_code": "SYM009",
-      "symptom_name": "Tieu chay",
-      "description": "Di ngoai phan long nhieu lan trong ngay"
-    },
-    {
-      "symptom_id": 10,
-      "symptom_code": "SYM010",
-      "symptom_name": "Dau khop",
-      "description": "Dau khi van dong, cung khop vao buoi sang"
-    },
-    {
-      "symptom_id": 11,
-      "symptom_code": "SYM011",
-      "symptom_name": "Phat ban",
-      "description": "Noi san do, ngua hoac kich ung tren da"
-    },
-    {
-      "symptom_id": 12,
-      "symptom_code": "SYM012",
-      "symptom_name": "Kho ngu",
-      "description": "Ngu khong sau, thuc giac nhieu lan trong dem"
-    }
+    { "symptom_id": 1, "symptom_code": "SYM001", "symptom_name": "Sốt", "description": "Thân nhiệt tăng, có thể kèm mệt mỏi và ớn lạnh." },
+    { "symptom_id": 2, "symptom_code": "SYM002", "symptom_name": "Ho", "description": "Ho khan hoặc ho có đờm kéo dài." },
+    { "symptom_id": 3, "symptom_code": "SYM003", "symptom_name": "Khó thở", "description": "Cảm giác thiếu hơi, thở nhanh hoặc thở gắng sức." },
+    { "symptom_id": 4, "symptom_code": "SYM004", "symptom_name": "Đau ngực", "description": "Đau tức ngực, có thể lan vai trái hoặc lưng." },
+    { "symptom_id": 5, "symptom_code": "SYM005", "symptom_name": "Đau đầu", "description": "Đau âm ỉ hoặc giật từng cơn vùng đầu." },
+    { "symptom_id": 6, "symptom_code": "SYM006", "symptom_name": "Chóng mặt", "description": "Hoa mắt, quay cuồng, dễ mất thăng bằng." },
+    { "symptom_id": 7, "symptom_code": "SYM007", "symptom_name": "Đau bụng", "description": "Đau vùng thượng vị, quanh rốn hoặc hạ vị." },
+    { "symptom_id": 8, "symptom_code": "SYM008", "symptom_name": "Buồn nôn", "description": "Có cảm giác nôn nao hoặc nôn thực sự." },
+    { "symptom_id": 9, "symptom_code": "SYM009", "symptom_name": "Tiêu chảy", "description": "Đi ngoài phân lỏng nhiều lần trong ngày." },
+    { "symptom_id": 10, "symptom_code": "SYM010", "symptom_name": "Đau khớp", "description": "Đau khi vận động, cứng khớp vào buổi sáng." },
+    { "symptom_id": 11, "symptom_code": "SYM011", "symptom_name": "Phát ban", "description": "Nổi sẩn đỏ, ngứa hoặc kích ứng trên da." },
+    { "symptom_id": 12, "symptom_code": "SYM012", "symptom_name": "Khó ngủ", "description": "Ngủ không sâu, thức giấc nhiều lần trong đêm." },
+    { "symptom_id": 13, "symptom_code": "SYM013", "symptom_name": "Đau họng", "description": "Rát họng, đau tăng khi nuốt hoặc nói." },
+    { "symptom_id": 14, "symptom_code": "SYM014", "symptom_name": "Sổ mũi", "description": "Chảy nước mũi hoặc nghẹt mũi kéo dài." },
+    { "symptom_id": 15, "symptom_code": "SYM015", "symptom_name": "Mệt mỏi", "description": "Cảm giác uể oải, giảm sức làm việc và sinh hoạt." },
+    { "symptom_id": 16, "symptom_code": "SYM016", "symptom_name": "Khát nước", "description": "Khát nhiều hơn bình thường, phải uống nước liên tục." },
+    { "symptom_id": 17, "symptom_code": "SYM017", "symptom_name": "Tiểu nhiều lần", "description": "Đi tiểu nhiều lần trong ngày hoặc về đêm." },
+    { "symptom_id": 18, "symptom_code": "SYM018", "symptom_name": "Tiểu buốt", "description": "Đau rát hoặc khó chịu khi đi tiểu." },
+    { "symptom_id": 19, "symptom_code": "SYM019", "symptom_name": "Phù chân", "description": "Sưng nề vùng cẳng chân hoặc cổ chân." },
+    { "symptom_id": 20, "symptom_code": "SYM020", "symptom_name": "Ợ nóng", "description": "Nóng rát sau xương ức, tăng sau ăn hoặc khi nằm." },
+    { "symptom_id": 21, "symptom_code": "SYM021", "symptom_name": "Ngứa da", "description": "Ngứa dai dẳng hoặc từng cơn trên da." },
+    { "symptom_id": 22, "symptom_code": "SYM022", "symptom_name": "Đau mỏi cơ", "description": "Đau nhức cơ toàn thân hoặc khu trú." },
+    { "symptom_id": 23, "symptom_code": "SYM023", "symptom_name": "Chán ăn", "description": "Ăn kém, không thấy ngon miệng." },
+    { "symptom_id": 24, "symptom_code": "SYM024", "symptom_name": "Ớn lạnh", "description": "Cảm giác lạnh run, rét dù nhiệt độ môi trường bình thường." },
+    { "symptom_id": 25, "symptom_code": "SYM025", "symptom_name": "Khò khè", "description": "Thở ra có tiếng rít hoặc ran ngáy." }
   ]
 }

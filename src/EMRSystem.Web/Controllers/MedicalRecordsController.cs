@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 using System.Security.Claims;
 using EMRSystem.Core.DTOs;
 using EMRSystem.Core.Interfaces;
@@ -12,10 +13,12 @@ namespace EMRSystem.Web.Controllers;
 public class MedicalRecordsController : ControllerBase
 {
     private readonly IMedicalRecordService _medicalRecordService;
+    private readonly ILogger<MedicalRecordsController> _logger;
 
-    public MedicalRecordsController(IMedicalRecordService medicalRecordService)
+    public MedicalRecordsController(IMedicalRecordService medicalRecordService, ILogger<MedicalRecordsController> logger)
     {
         _medicalRecordService = medicalRecordService;
+        _logger = logger;
     }
 
     [HttpPost]
@@ -47,7 +50,7 @@ public class MedicalRecordsController : ControllerBase
             });
         }
 
-        var result = await _medicalRecordService.CreateAsync(dto, userId);
+        var result = await _medicalRecordService.CreateAsync(dto, userId, GetCurrentRoleName());
         if (result == null)
         {
             return BadRequest(new ApiErrorResponse
@@ -69,10 +72,15 @@ public class MedicalRecordsController : ControllerBase
     }
 
     [HttpGet("by-patient/{patientId}")]
-    [Authorize(Roles = "Doctor,Receptionist")]
+    [Authorize(Roles = "Doctor,Receptionist,Admin")]
     public async Task<IActionResult> GetByPatient(int patientId)
     {
-        var result = await _medicalRecordService.GetByPatientAsync(patientId);
+        var (userId, roleName) = GetCurrentUserContext();
+        _logger.LogInformation("GET /api/medical-records/by-patient/{PatientId} role={Role}, userId={UserId}",
+            patientId, roleName, userId);
+        var result = await _medicalRecordService.GetByPatientAsync(patientId, userId, roleName);
+        _logger.LogInformation("GET /api/medical-records/by-patient/{PatientId} returned {Count} records",
+            patientId, result.Count);
 
         return Ok(new ApiResponse<IReadOnlyList<MedicalRecordListDto>>
         {
@@ -82,10 +90,11 @@ public class MedicalRecordsController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    [Authorize(Roles = "Doctor,Receptionist")]
+    [Authorize(Roles = "Doctor,Receptionist,Admin")]
     public async Task<IActionResult> GetById(int id)
     {
-        var result = await _medicalRecordService.GetByIdAsync(id);
+        var (userId, roleName) = GetCurrentUserContext();
+        var result = await _medicalRecordService.GetByIdAsync(id, userId, roleName);
         if (result == null)
         {
             return NotFound(new ApiErrorResponse
@@ -106,7 +115,7 @@ public class MedicalRecordsController : ControllerBase
     }
 
     [HttpPatch("{id}/vital-signs")]
-    [Authorize(Roles = "Doctor")]
+    [Authorize(Roles = "Doctor,Admin")]
     public async Task<IActionResult> UpdateVitalSigns(int id, [FromBody] UpdateVitalSignsDto dto)
     {
         if (!ModelState.IsValid)
@@ -121,7 +130,8 @@ public class MedicalRecordsController : ControllerBase
             });
         }
 
-        var success = await _medicalRecordService.UpdateVitalSignsAsync(id, dto);
+        var (userId, roleName) = GetCurrentUserContext(required: true);
+        var success = await _medicalRecordService.UpdateVitalSignsAsync(id, dto, userId.Value, roleName!);
         if (!success)
         {
             return NotFound(new ApiErrorResponse
@@ -142,10 +152,11 @@ public class MedicalRecordsController : ControllerBase
     }
 
     [HttpPatch("{id}/symptoms")]
-    [Authorize(Roles = "Doctor")]
+    [Authorize(Roles = "Doctor,Admin")]
     public async Task<IActionResult> UpdateSymptoms(int id, [FromBody] UpdateSymptomsDto dto)
     {
-        var success = await _medicalRecordService.UpdateSymptomsAsync(id, dto);
+        var (userId, roleName) = GetCurrentUserContext(required: true);
+        var success = await _medicalRecordService.UpdateSymptomsAsync(id, dto, userId.Value, roleName!);
         if (!success)
         {
             return NotFound(new ApiErrorResponse
@@ -166,7 +177,7 @@ public class MedicalRecordsController : ControllerBase
     }
 
     [HttpPatch("{id}/diagnosis")]
-    [Authorize(Roles = "Doctor")]
+    [Authorize(Roles = "Doctor,Admin")]
     public async Task<IActionResult> UpdateDiagnosis(int id, [FromBody] UpdateDiagnosisDto dto)
     {
         if (!ModelState.IsValid)
@@ -181,7 +192,8 @@ public class MedicalRecordsController : ControllerBase
             });
         }
 
-        var success = await _medicalRecordService.UpdateDiagnosisAsync(id, dto);
+        var (userId, roleName) = GetCurrentUserContext(required: true);
+        var success = await _medicalRecordService.UpdateDiagnosisAsync(id, dto, userId.Value, roleName!);
         if (!success)
         {
             return NotFound(new ApiErrorResponse
@@ -201,6 +213,56 @@ public class MedicalRecordsController : ControllerBase
         });
     }
 
+    [HttpPatch("{id}/status")]
+    [Authorize(Roles = "Doctor,Admin")]
+    public async Task<IActionResult> UpdateStatus(int id, [FromBody] UpdateMedicalRecordStatusDto dto)
+    {
+        var (userId, roleName) = GetCurrentUserContext(required: true);
+        var success = await _medicalRecordService.UpdateStatusAsync(id, dto, userId.Value, roleName!);
+        if (!success)
+        {
+            return NotFound(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "NOT_FOUND_OR_FORBIDDEN",
+                    Details = "Medical record not found or status transition is not allowed"
+                }
+            });
+        }
+
+        return Ok(new ApiResponse<object>
+        {
+            Success = true,
+            Message = "Medical record status updated successfully"
+        });
+    }
+
+    [HttpGet("{id}/print")]
+    [Authorize(Roles = "Doctor,Receptionist,Admin")]
+    public async Task<IActionResult> GetPrintData(int id)
+    {
+        var (userId, roleName) = GetCurrentUserContext(required: true);
+        var result = await _medicalRecordService.GetPrintDataAsync(id, userId.Value, roleName!);
+        if (result == null)
+        {
+            return NotFound(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "NOT_FOUND",
+                    Details = "Medical record not found"
+                }
+            });
+        }
+
+        return Ok(new ApiResponse<MedicalRecordPrintDto>
+        {
+            Success = true,
+            Data = result
+        });
+    }
+
     [HttpPost("{id}/ai-predict")]
     [Authorize(Roles = "Doctor")]
     public async Task<IActionResult> RequestAIPrediction(int id, [FromBody] AIPredictRequestDto dto)
@@ -217,7 +279,8 @@ public class MedicalRecordsController : ControllerBase
             });
         }
 
-        var result = await _medicalRecordService.RequestAIPredictionAsync(id, dto);
+        var (userId, roleName) = GetCurrentUserContext(required: true);
+        var result = await _medicalRecordService.RequestAIPredictionAsync(id, dto, userId.Value, roleName!);
         if (result == null)
         {
             return NotFound(new ApiErrorResponse
@@ -256,8 +319,8 @@ public class MedicalRecordsController : ControllerBase
             });
         }
 
-        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        if (userIdClaim == null || !int.TryParse(userIdClaim, out int userId))
+        var (userId, roleName) = GetCurrentUserContext(required: true);
+        if (!userId.HasValue)
         {
             return Unauthorized(new ApiErrorResponse
             {
@@ -269,8 +332,8 @@ public class MedicalRecordsController : ControllerBase
             });
         }
 
-        var doctor = await _medicalRecordService.GetByIdAsync(id);
-        if (doctor == null)
+        var record = await _medicalRecordService.GetByIdAsync(id, userId, roleName);
+        if (record == null)
         {
             return NotFound(new ApiErrorResponse
             {
@@ -282,7 +345,7 @@ public class MedicalRecordsController : ControllerBase
             });
         }
 
-        var success = await _medicalRecordService.SubmitAIFeedbackAsync(id, doctor.DoctorId, dto);
+        var success = await _medicalRecordService.SubmitAIFeedbackAsync(id, record.DoctorId, dto);
         if (!success)
         {
             return BadRequest(new ApiErrorResponse
@@ -300,5 +363,24 @@ public class MedicalRecordsController : ControllerBase
             Success = true,
             Message = "AI feedback submitted successfully"
         });
+    }
+
+    private (int? UserId, string? RoleName) GetCurrentUserContext(bool required = false)
+    {
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        int? userId = int.TryParse(userIdClaim, out var parsedUserId) ? parsedUserId : null;
+        var roleName = GetCurrentRoleName();
+
+        if (required && (!userId.HasValue || string.IsNullOrWhiteSpace(roleName)))
+        {
+            return (null, null);
+        }
+
+        return (userId, roleName);
+    }
+
+    private string? GetCurrentRoleName()
+    {
+        return User.FindFirst(ClaimTypes.Role)?.Value;
     }
 }

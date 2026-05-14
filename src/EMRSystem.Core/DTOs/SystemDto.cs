@@ -63,3 +63,25 @@ public class SetBackupScheduleRequestDto
     public bool Enabled { get; set; }
     public int IntervalHours { get; set; }
 }
+
+public class SystemSettingsDto
+{
+    public string FacilityName { get; set; } = string.Empty;
+    public string FacilityAddress { get; set; } = string.Empty;
+    public string FacilityCode { get; set; } = string.Empty;
+    public string SigningProviderMode { get; set; } = string.Empty;
+    public string? SigningCertificateName { get; set; }
+    public string? NationalPrescriptionApiBaseUrl { get; set; }
+    public string? PrescriptionPrintFooter { get; set; }
+}
+
+public class UpdateSystemSettingsDto
+{
+    public string FacilityName { get; set; } = string.Empty;
+    public string FacilityAddress { get; set; } = string.Empty;
+    public string FacilityCode { get; set; } = string.Empty;
+    public string SigningProviderMode { get; set; } = string.Empty;
+    public string? SigningCertificateName { get; set; }
+    public string? NationalPrescriptionApiBaseUrl { get; set; }
+    public string? PrescriptionPrintFooter { get; set; }
+}

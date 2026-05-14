@@ -260,6 +260,55 @@ public class SystemController : ControllerBase
         });
     }
 
+    [HttpGet("settings")]
+    public async Task<IActionResult> GetSystemSettings()
+    {
+        var settings = await _systemService.GetSystemSettingsAsync();
+
+        return Ok(new ApiResponse<SystemSettingsDto>
+        {
+            Success = true,
+            Data = settings
+        });
+    }
+
+    [HttpPut("settings")]
+    public async Task<IActionResult> UpdateSystemSettings([FromBody] UpdateSystemSettingsDto request)
+    {
+        if (string.IsNullOrWhiteSpace(request.FacilityName) || string.IsNullOrWhiteSpace(request.FacilityAddress))
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "INVALID_SETTINGS",
+                    Details = "Facility name and address are required"
+                }
+            });
+        }
+
+        if (string.IsNullOrWhiteSpace(request.SigningProviderMode))
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "INVALID_SETTINGS",
+                    Details = "Signing provider mode is required"
+                }
+            });
+        }
+
+        var settings = await _systemService.UpdateSystemSettingsAsync(request);
+
+        return Ok(new ApiResponse<SystemSettingsDto>
+        {
+            Success = true,
+            Data = settings,
+            Message = "System settings updated successfully"
+        });
+    }
+
     private async Task LogSystemActionAsync(int actionId, string? tableName, int? recordId, string? oldValue, string? newValue)
     {
         var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;

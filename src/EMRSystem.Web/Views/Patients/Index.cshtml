@@ -31,7 +31,7 @@
                 </tr>
             </thead>
             <tbody id="patientsBody">
-                <tr><td colspan="8" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
+                <tr><td colspan="8"><div class="emr-loading-inline"><span class="emr-loading-spinner" aria-hidden="true"></span>Đang tải danh sách bệnh nhân...</div></td></tr>
             </tbody>
         </table>
     </div>
@@ -119,12 +119,17 @@
         let userRole = null;
         let searchTimer = null;
 
+        function canManagePatients() {
+            return userRole === 'Receptionist' || userRole === 'Admin';
+        }
+
         function resolveRole() {
             const token = API.getToken();
             if (!token) return;
+
             const payload = JSON.parse(atob(token.split('.')[1]));
             userRole = payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'];
-            if (userRole !== 'Doctor' && userRole !== 'Receptionist') {
+            if (!canManagePatients()) {
                 document.getElementById('createPatientBtn').style.display = 'none';
             }
         }
@@ -143,11 +148,13 @@
                 params.append('search', searchQuery);
             }
 
+            const tbody = document.getElementById('patientsBody');
+            tbody.innerHTML = '<tr><td colspan="8"><div class="emr-loading-inline"><span class="emr-loading-spinner" aria-hidden="true"></span>Đang tải danh sách bệnh nhân...</div></td></tr>';
+
             try {
                 const response = await API.get(`/patients?${params.toString()}`);
                 const patients = response.data?.patients || [];
                 const pagination = response.data?.pagination;
-                const tbody = document.getElementById('patientsBody');
 
                 if (!response.success || !patients.length || !pagination) {
                     tbody.innerHTML = '';
@@ -156,7 +163,7 @@
                     return;
                 }
 
-                tbody.innerHTML = patients.map(patient => `
+                tbody.innerHTML = patients.map((patient) => `
                     <tr>
                         <td><strong>${patient.patientCode}</strong></td>
                         <td>${patient.fullName}</td>
@@ -168,7 +175,7 @@
                         <td>
                             <div class="emr-table-actions">
                                 <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="viewPatient(${patient.patientId})">Xem</button>
-                                <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editPatient(${patient.patientId})">Sửa</button>
+                                ${canManagePatients() ? `<button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editPatient(${patient.patientId})">Sửa</button>` : ''}
                             </div>
                         </td>
                     </tr>
@@ -182,6 +189,7 @@
                 document.getElementById('nextBtn').disabled = currentPage >= totalPages;
             } catch (error) {
                 console.error('Load patients failed:', error);
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center">Không thể tải danh sách bệnh nhân.</td></tr>';
             }
         }
 
@@ -239,25 +247,47 @@
             };
 
             try {
-                document.getElementById('saveBtn').disabled = true;
-                const response = id
-                    ? await API.patch(`/patients/${id}`, payload)
-                    : await API.post('/patients', payload);
+                const button = document.getElementById('saveBtn');
+                const response = await Loading.run(async () => (
+                    id
+                        ? await API.patch(`/patients/${id}`, payload)
+                        : await API.post('/patients', payload)
+                ), {
+                    button,
+                    buttonText: id ? 'Đang lưu...' : 'Đang tạo...'
+                });
 
-                if (response.success) {
-                    closeModal();
-                    await loadPatients();
+                if (!response.success) {
+                    return;
                 }
+
+                const returnUrl = new URLSearchParams(window.location.search).get('returnUrl');
+                if (!id && returnUrl && response.data?.patientId) {
+                    const redirectTarget = new URL(returnUrl, window.location.origin);
+                    redirectTarget.searchParams.set('resumeCreate', '1');
+                    redirectTarget.searchParams.set('patientId', response.data.patientId);
+                    window.location.href = redirectTarget.pathname + redirectTarget.search;
+                    return;
+                }
+
+                closeModal();
+                Toast.success(id ? 'Đã cập nhật bệnh nhân' : 'Đã thêm bệnh nhân');
+                await loadPatients();
             } catch (error) {
                 console.error('Save patient failed:', error);
-                alert(error.message || 'Không thể lưu bệnh nhân.');
-            } finally {
-                document.getElementById('saveBtn').disabled = false;
+                Toast.error(error.message || 'Không thể lưu bệnh nhân.');
             }
         }
 
         function viewPatient(id) {
             window.location.href = `/patients/${id}`;
+        }
+
+        function handleQueryActions() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('openCreate') === '1' && canManagePatients()) {
+                openCreateModal();
+            }
         }
 
         document.getElementById('searchInput').addEventListener('input', (event) => {
@@ -271,6 +301,7 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             resolveRole();
+            handleQueryActions();
             loadPatients();
         });
     </script>

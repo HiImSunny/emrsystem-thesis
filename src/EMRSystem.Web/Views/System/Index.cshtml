@@ -614,6 +614,61 @@
     </div>
 </div>
 
+<div class="section-card" style="margin-bottom: 24px;">
+    <div class="section-header">
+        <div class="section-icon primary">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </div>
+        <h2 class="section-title">Cấu hình cơ sở y tế và đơn thuốc điện tử</h2>
+    </div>
+    <div class="section-body">
+        <div class="form-row" style="margin-bottom: 16px;">
+            <div class="form-group" style="flex: 1; min-width: 280px;">
+                <label class="form-label" for="facilityName">Tên cơ sở y tế</label>
+                <input type="text" id="facilityName" class="form-control" placeholder="VD: Phòng khám Đa khoa EMR System">
+            </div>
+            <div class="form-group" style="flex: 1; min-width: 220px;">
+                <label class="form-label" for="facilityCode">Mã cơ sở</label>
+                <input type="text" id="facilityCode" class="form-control" placeholder="VD: PKEMR001">
+            </div>
+        </div>
+        <div class="form-row" style="margin-bottom: 16px;">
+            <div class="form-group" style="flex: 1; min-width: 320px;">
+                <label class="form-label" for="facilityAddress">Địa chỉ cơ sở</label>
+                <input type="text" id="facilityAddress" class="form-control" placeholder="Địa chỉ hiển thị trên hồ sơ khám và đơn thuốc">
+            </div>
+        </div>
+        <div class="form-row" style="margin-bottom: 16px;">
+            <div class="form-group" style="flex: 0 0 240px;">
+                <label class="form-label" for="signingProviderMode">Chế độ ký đơn</label>
+                <select id="signingProviderMode" class="form-control">
+                    <option value="INTERNAL">Nội bộ (demo)</option>
+                    <option value="DIGITAL">Ký số thật</option>
+                </select>
+            </div>
+            <div class="form-group" style="flex: 1; min-width: 260px;">
+                <label class="form-label" for="signingCertificateName">Tên chứng thư / profile ký</label>
+                <input type="text" id="signingCertificateName" class="form-control" placeholder="Để trống nếu chưa tích hợp">
+            </div>
+        </div>
+        <div class="form-row" style="margin-bottom: 16px;">
+            <div class="form-group" style="flex: 1; min-width: 280px;">
+                <label class="form-label" for="nationalPrescriptionApiBaseUrl">API đơn thuốc quốc gia</label>
+                <input type="text" id="nationalPrescriptionApiBaseUrl" class="form-control" placeholder="https://...">
+            </div>
+            <div class="form-group" style="flex: 1; min-width: 280px;">
+                <label class="form-label" for="prescriptionPrintFooter">Chân trang in đơn thuốc</label>
+                <input type="text" id="prescriptionPrintFooter" class="form-control" placeholder="VD: Vui lòng tái khám nếu triệu chứng kéo dài">
+            </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end;">
+            <button class="btn btn-primary" id="saveSettingsBtn" onclick="saveSystemSettings()">Lưu cấu hình</button>
+        </div>
+    </div>
+</div>
+
 <!-- Maintenance Schedule -->
 <div class="section-card" style="margin-bottom: 24px;">
     <div class="section-header">
@@ -847,7 +902,9 @@
 
 @section Scripts {
     <script>
-        // Modal helper (override for this page - uses display instead of .active class)
+        let countdownInterval = null;
+
+        // Modal helper
         const Modal = {
             open: (id) => {
                 const modal = document.getElementById(id);
@@ -865,20 +922,6 @@
             }
         };
 
-        let countdownInterval = null;
-
-        // Modal helper
-        const Modal = {
-            open: (id) => {
-                const modal = document.getElementById(id);
-                if (modal) modal.style.display = 'flex';
-            },
-            close: (id) => {
-                const modal = document.getElementById(id);
-                if (modal) modal.style.display = 'none';
-            }
-        };
-
         // Load backup list
         async function loadBackupList() {
             try {
@@ -890,6 +933,51 @@
             } catch (error) {
                 console.error('Failed to load backup list:', error);
                 Toast.error('Không thể tải danh sách backup');
+            }
+        }
+
+        async function loadSystemSettings() {
+            try {
+                const response = await API.get('/system/settings');
+                if (!response.success || !response.data) {
+                    return;
+                }
+
+                const settings = response.data;
+                document.getElementById('facilityName').value = settings.facilityName || '';
+                document.getElementById('facilityAddress').value = settings.facilityAddress || '';
+                document.getElementById('facilityCode').value = settings.facilityCode || '';
+                document.getElementById('signingProviderMode').value = settings.signingProviderMode || 'INTERNAL';
+                document.getElementById('signingCertificateName').value = settings.signingCertificateName || '';
+                document.getElementById('nationalPrescriptionApiBaseUrl').value = settings.nationalPrescriptionApiBaseUrl || '';
+                document.getElementById('prescriptionPrintFooter').value = settings.prescriptionPrintFooter || '';
+            } catch (error) {
+                console.error('Failed to load system settings:', error);
+                Toast.error('Không thể tải cấu hình hệ thống');
+            }
+        }
+
+        async function saveSystemSettings() {
+            const button = document.getElementById('saveSettingsBtn');
+            const payload = {
+                facilityName: document.getElementById('facilityName').value.trim(),
+                facilityAddress: document.getElementById('facilityAddress').value.trim(),
+                facilityCode: document.getElementById('facilityCode').value.trim() || null,
+                signingProviderMode: document.getElementById('signingProviderMode').value,
+                signingCertificateName: document.getElementById('signingCertificateName').value.trim() || null,
+                nationalPrescriptionApiBaseUrl: document.getElementById('nationalPrescriptionApiBaseUrl').value.trim() || null,
+                prescriptionPrintFooter: document.getElementById('prescriptionPrintFooter').value.trim() || null
+            };
+
+            try {
+                await Loading.run(() => API.put('/system/settings', payload), {
+                    button,
+                    buttonText: 'Đang lưu...'
+                });
+                Toast.success('Đã lưu cấu hình hệ thống');
+                await loadSystemSettings();
+            } catch (error) {
+                Toast.error(error.message || 'Không thể lưu cấu hình hệ thống');
             }
         }
 
@@ -1273,6 +1361,7 @@
 
         // Load on page load
         document.addEventListener('DOMContentLoaded', () => {
+            loadSystemSettings();
             loadMaintenanceStatus();
             loadMaintenanceSchedule();
             loadBackupSchedule();

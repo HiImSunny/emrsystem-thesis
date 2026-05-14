@@ -14,13 +14,13 @@ public class Disease
     public string Icd10Code { get; set; } = string.Empty;
 
     [Required]
-    [MaxLength(200)]
+    [MaxLength(300)]
     public string DiseaseName { get; set; } = string.Empty;
 
-    [MaxLength(200)]
+    [MaxLength(250)]
     public string? DiseaseNameEn { get; set; }
 
-    [MaxLength(100)]
+    [MaxLength(250)]
     public string? Category { get; set; }
 
     public string? Description { get; set; }

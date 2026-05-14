@@ -100,7 +100,9 @@ public class ReferenceDataController : ControllerBase
                 MedicineCode = m.MedicineCode,
                 MedicineName = m.MedicineName,
                 Unit = m.Unit,
-                ActiveIngredient = m.ActiveIngredient
+                ActiveIngredient = m.ActiveIngredient,
+                Strength = m.Strength,
+                DosageForm = m.DosageForm
             })
             .ToListAsync();
 

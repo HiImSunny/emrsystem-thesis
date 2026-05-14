@@ -39,6 +39,8 @@ public class MedicinesController : ControllerBase
                 MedicineCode = m.MedicineCode,
                 MedicineName = m.MedicineName,
                 ActiveIngredient = m.ActiveIngredient,
+                Strength = m.Strength,
+                DosageForm = m.DosageForm,
                 Unit = m.Unit,
                 Manufacturer = m.Manufacturer,
                 IsActive = m.IsActive
@@ -64,6 +66,8 @@ public class MedicinesController : ControllerBase
                 MedicineCode = m.MedicineCode,
                 MedicineName = m.MedicineName,
                 ActiveIngredient = m.ActiveIngredient,
+                Strength = m.Strength,
+                DosageForm = m.DosageForm,
                 Unit = m.Unit,
                 Manufacturer = m.Manufacturer,
                 IsActive = m.IsActive
@@ -111,6 +115,8 @@ public class MedicinesController : ControllerBase
             MedicineCode = code,
             MedicineName = name,
             ActiveIngredient = string.IsNullOrWhiteSpace(dto.ActiveIngredient) ? null : dto.ActiveIngredient.Trim(),
+            Strength = string.IsNullOrWhiteSpace(dto.Strength) ? null : dto.Strength.Trim(),
+            DosageForm = string.IsNullOrWhiteSpace(dto.DosageForm) ? null : dto.DosageForm.Trim(),
             Unit = dto.Unit.Trim(),
             Manufacturer = string.IsNullOrWhiteSpace(dto.Manufacturer) ? null : dto.Manufacturer.Trim(),
             IsActive = dto.IsActive
@@ -159,6 +165,8 @@ public class MedicinesController : ControllerBase
         medicine.MedicineCode = code;
         medicine.MedicineName = name;
         medicine.ActiveIngredient = string.IsNullOrWhiteSpace(dto.ActiveIngredient) ? null : dto.ActiveIngredient.Trim();
+        medicine.Strength = string.IsNullOrWhiteSpace(dto.Strength) ? null : dto.Strength.Trim();
+        medicine.DosageForm = string.IsNullOrWhiteSpace(dto.DosageForm) ? null : dto.DosageForm.Trim();
         medicine.Unit = dto.Unit.Trim();
         medicine.Manufacturer = string.IsNullOrWhiteSpace(dto.Manufacturer) ? null : dto.Manufacturer.Trim();
         medicine.IsActive = dto.IsActive;
@@ -206,6 +214,8 @@ public class MedicinesController : ControllerBase
             MedicineCode = medicine.MedicineCode,
             MedicineName = medicine.MedicineName,
             ActiveIngredient = medicine.ActiveIngredient,
+            Strength = medicine.Strength,
+            DosageForm = medicine.DosageForm,
             Unit = medicine.Unit,
             Manufacturer = medicine.Manufacturer,
             IsActive = medicine.IsActive

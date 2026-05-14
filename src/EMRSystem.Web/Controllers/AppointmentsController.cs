@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using EMRSystem.Core.DTOs;
 using EMRSystem.Core.Interfaces;
 
@@ -21,6 +22,7 @@ public class AppointmentsController : ControllerBase
     public async Task<IActionResult> GetAppointments(
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10,
+        [FromQuery] string? search = null,
         [FromQuery] int? patientId = null,
         [FromQuery] int? doctorId = null,
         [FromQuery] int? statusId = null,
@@ -38,8 +40,9 @@ public class AppointmentsController : ControllerBase
             });
         }
 
+        var (userId, roleName) = GetCurrentUserContext();
         var (appointments, totalCount) = await _appointmentService.GetAppointmentsAsync(
-            page, pageSize, patientId, doctorId, statusId, date);
+            page, pageSize, userId, roleName, search, patientId, doctorId, statusId, date);
 
         return Ok(new ApiResponse<object>
         {
@@ -62,7 +65,8 @@ public class AppointmentsController : ControllerBase
     [HttpGet("{id}")]
     public async Task<IActionResult> GetAppointment(int id)
     {
-        var appointment = await _appointmentService.GetAppointmentByIdAsync(id);
+        var (userId, roleName) = GetCurrentUserContext();
+        var appointment = await _appointmentService.GetAppointmentByIdAsync(id, userId, roleName);
 
         if (appointment == null)
         {
@@ -85,7 +89,7 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Receptionist,Doctor")]
+    [Authorize(Roles = "Receptionist,Admin")]
     public async Task<IActionResult> CreateAppointment([FromBody] CreateAppointmentDto dto)
     {
         try
@@ -116,10 +120,25 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpPatch("{id}")]
-    [Authorize(Roles = "Receptionist,Doctor")]
+    [Authorize(Roles = "Receptionist,Admin")]
     public async Task<IActionResult> UpdateAppointment(int id, [FromBody] UpdateAppointmentDto dto)
     {
-        var appointment = await _appointmentService.UpdateAppointmentAsync(id, dto);
+        AppointmentDto? appointment;
+        try
+        {
+            appointment = await _appointmentService.UpdateAppointmentAsync(id, dto);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "INVALID_APPOINTMENT_STATUS",
+                    Details = ex.Message
+                }
+            });
+        }
 
         if (appointment == null)
         {
@@ -142,7 +161,7 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Receptionist,Doctor")]
+    [Authorize(Roles = "Receptionist,Admin")]
     public async Task<IActionResult> DeleteAppointment(int id)
     {
         var result = await _appointmentService.DeleteAppointmentAsync(id);
@@ -165,5 +184,13 @@ public class AppointmentsController : ControllerBase
             Data = null,
             Message = "Appointment deleted successfully"
         });
+    }
+
+    private (int? UserId, string? RoleName) GetCurrentUserContext()
+    {
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        int? userId = int.TryParse(userIdClaim, out var parsedUserId) ? parsedUserId : null;
+        var roleName = User.FindFirst(ClaimTypes.Role)?.Value;
+        return (userId, roleName);
     }
 }

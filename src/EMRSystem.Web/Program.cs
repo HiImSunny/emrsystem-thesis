@@ -109,12 +109,14 @@ builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IEncryptionService, EncryptionService>();
 builder.Services.AddScoped<FileEncryptionService>();
+builder.Services.AddScoped<IPrescriptionSigningProvider, InternalPrescriptionSigningProvider>();
 builder.Services.AddScoped<IPatientService, PatientService>();
 builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 builder.Services.AddScoped<IDoctorService, DoctorService>();
 builder.Services.AddScoped<IAppointmentService, AppointmentService>();
 builder.Services.AddScoped<IMedicalRecordService, MedicalRecordService>();
 builder.Services.AddScoped<DiseaseCatalogSyncService>();
+builder.Services.AddScoped<SymptomCatalogSyncService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IRoleService, RoleService>();
 builder.Services.AddScoped<ISystemLogService, SystemLogService>();
@@ -169,6 +171,9 @@ using (var scope = app.Services.CreateScope())
 {
     var catalogSyncService = scope.ServiceProvider.GetRequiredService<DiseaseCatalogSyncService>();
     await catalogSyncService.SyncAsync();
+
+    var symptomSyncService = scope.ServiceProvider.GetRequiredService<SymptomCatalogSyncService>();
+    await symptomSyncService.SyncAsync();
 }
 
 // Configure the HTTP request pipeline.

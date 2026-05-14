@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 using EMRSystem.Core.DTOs;
 using EMRSystem.Core.Interfaces;
 
@@ -18,7 +20,7 @@ public class PrescriptionsController : ControllerBase
     }
 
     [HttpGet]
-    [Authorize(Roles = "Doctor")]
+    [Authorize(Roles = "Doctor,Admin")]
     public async Task<IActionResult> GetPrescriptions([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] string? search = null)
     {
         if (page < 1 || pageSize < 1 || pageSize > 100)
@@ -33,7 +35,8 @@ public class PrescriptionsController : ControllerBase
             });
         }
 
-        var (prescriptions, totalCount) = await _prescriptionService.GetPrescriptionsAsync(page, pageSize, search);
+        var (userId, roleName) = GetCurrentUserContext();
+        var (prescriptions, totalCount) = await _prescriptionService.GetPrescriptionsAsync(page, pageSize, search, userId, roleName);
 
         return Ok(new ApiResponse<object>
         {
@@ -70,7 +73,8 @@ public class PrescriptionsController : ControllerBase
 
         try
         {
-            var prescription = await _prescriptionService.CreatePrescriptionAsync(dto);
+            var (userId, roleName) = GetCurrentUserContext(required: true);
+            var prescription = await _prescriptionService.CreatePrescriptionAsync(dto, userId!.Value, roleName!);
 
             return CreatedAtAction(
                 nameof(GetPrescriptionById),
@@ -93,13 +97,25 @@ public class PrescriptionsController : ControllerBase
                 }
             });
         }
+        catch (UnauthorizedAccessException ex)
+        {
+            return StatusCode(StatusCodes.Status403Forbidden, new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "FORBIDDEN",
+                    Details = ex.Message
+                }
+            });
+        }
     }
 
     [HttpGet("by-record/{recordId}")]
-    [Authorize(Roles = "Doctor")]
+    [Authorize(Roles = "Doctor,Admin")]
     public async Task<IActionResult> GetPrescriptionByRecordId(int recordId)
     {
-        var prescription = await _prescriptionService.GetPrescriptionByRecordIdAsync(recordId);
+        var (userId, roleName) = GetCurrentUserContext();
+        var prescription = await _prescriptionService.GetPrescriptionByRecordIdAsync(recordId, userId, roleName);
 
         if (prescription == null)
         {
@@ -122,10 +138,11 @@ public class PrescriptionsController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    [Authorize(Roles = "Doctor")]
+    [Authorize(Roles = "Doctor,Admin")]
     public async Task<IActionResult> GetPrescriptionById(int id)
     {
-        var prescription = await _prescriptionService.GetPrescriptionByIdAsync(id);
+        var (userId, roleName) = GetCurrentUserContext();
+        var prescription = await _prescriptionService.GetPrescriptionByIdAsync(id, userId, roleName);
 
         if (prescription == null)
         {
@@ -148,10 +165,11 @@ public class PrescriptionsController : ControllerBase
     }
 
     [HttpGet("{id}/print")]
-    [Authorize(Roles = "Doctor")]
+    [Authorize(Roles = "Doctor,Admin")]
     public async Task<IActionResult> GetPrescriptionForPrint(int id)
     {
-        var prescription = await _prescriptionService.GetPrescriptionForPrintAsync(id);
+        var (userId, roleName) = GetCurrentUserContext();
+        var prescription = await _prescriptionService.GetPrescriptionForPrintAsync(id, userId, roleName);
 
         if (prescription == null)
         {
@@ -171,5 +189,70 @@ public class PrescriptionsController : ControllerBase
             Data = prescription,
             Message = "Prescription print data retrieved successfully"
         });
+    }
+
+    [HttpPost("{id}/sign")]
+    [Authorize(Roles = "Doctor")]
+    public async Task<IActionResult> SignPrescription(int id)
+    {
+        try
+        {
+            var (userId, roleName) = GetCurrentUserContext(required: true);
+            var result = await _prescriptionService.SignPrescriptionAsync(id, userId!.Value, roleName!);
+            if (result == null)
+            {
+                return NotFound(new ApiErrorResponse
+                {
+                    Error = new ErrorDetail
+                    {
+                        Code = "PRESCRIPTION_NOT_FOUND",
+                        Details = $"Prescription with ID {id} not found"
+                    }
+                });
+            }
+
+            return Ok(new ApiResponse<SignPrescriptionResultDto>
+            {
+                Success = result.Success,
+                Data = result,
+                Message = result.Message ?? "Prescription signing completed"
+            });
+        }
+        catch (UnauthorizedAccessException ex)
+        {
+            return StatusCode(StatusCodes.Status403Forbidden, new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "FORBIDDEN",
+                    Details = ex.Message
+                }
+            });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "PRESCRIPTION_SIGN_FAILED",
+                    Details = ex.Message
+                }
+            });
+        }
+    }
+
+    private (int? UserId, string? RoleName) GetCurrentUserContext(bool required = false)
+    {
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        int? userId = int.TryParse(userIdClaim, out var parsedUserId) ? parsedUserId : null;
+        var roleName = User.FindFirst(ClaimTypes.Role)?.Value;
+
+        if (required && (!userId.HasValue || string.IsNullOrWhiteSpace(roleName)))
+        {
+            throw new UnauthorizedAccessException("User not authenticated");
+        }
+
+        return (userId, roleName);
     }
 }

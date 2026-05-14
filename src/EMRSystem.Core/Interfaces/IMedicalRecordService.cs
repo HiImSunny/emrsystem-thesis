@@ -4,12 +4,14 @@ namespace EMRSystem.Core.Interfaces;
 
 public interface IMedicalRecordService
 {
-    Task<MedicalRecordDto?> CreateAsync(CreateMedicalRecordDto dto, int userId);
-    Task<MedicalRecordDto?> GetByIdAsync(int recordId);
-    Task<IReadOnlyList<MedicalRecordListDto>> GetByPatientAsync(int patientId);
-    Task<bool> UpdateVitalSignsAsync(int recordId, UpdateVitalSignsDto dto);
-    Task<bool> UpdateSymptomsAsync(int recordId, UpdateSymptomsDto dto);
-    Task<bool> UpdateDiagnosisAsync(int recordId, UpdateDiagnosisDto dto);
-    Task<AISuggestionDto?> RequestAIPredictionAsync(int recordId, AIPredictRequestDto dto);
+    Task<MedicalRecordDto?> CreateAsync(CreateMedicalRecordDto dto, int userId, string requesterRole);
+    Task<MedicalRecordDto?> GetByIdAsync(int recordId, int? requesterUserId = null, string? requesterRole = null);
+    Task<IReadOnlyList<MedicalRecordListDto>> GetByPatientAsync(int patientId, int? requesterUserId = null, string? requesterRole = null);
+    Task<bool> UpdateVitalSignsAsync(int recordId, UpdateVitalSignsDto dto, int requesterUserId, string requesterRole);
+    Task<bool> UpdateSymptomsAsync(int recordId, UpdateSymptomsDto dto, int requesterUserId, string requesterRole);
+    Task<bool> UpdateDiagnosisAsync(int recordId, UpdateDiagnosisDto dto, int requesterUserId, string requesterRole);
+    Task<bool> UpdateStatusAsync(int recordId, UpdateMedicalRecordStatusDto dto, int requesterUserId, string requesterRole);
+    Task<MedicalRecordPrintDto?> GetPrintDataAsync(int recordId, int requesterUserId, string requesterRole);
+    Task<AISuggestionDto?> RequestAIPredictionAsync(int recordId, AIPredictRequestDto dto, int requesterUserId, string requesterRole);
     Task<bool> SubmitAIFeedbackAsync(int recordId, int doctorId, AIFeedbackRequestDto dto);
 }

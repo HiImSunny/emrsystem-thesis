@@ -153,7 +153,7 @@
                 <h2 class="emr-card-title" id="recordTitle">Chi tiết hồ sơ</h2>
                 <div class="text-muted text-sm" id="recordSubtitle">Chưa chọn hồ sơ</div>
             </div>
-            <button class="emr-btn emr-btn-secondary" id="printRecordBtn" onclick="window.print()" style="display: none;">In hồ sơ</button>
+            <button class="emr-btn emr-btn-secondary" id="printRecordBtn" onclick="printCurrentRecord()" style="display: none;">In hồ sơ</button>
         </div>
         <div class="emr-card-body" id="recordDetail">
             <div class="text-muted">Chọn hồ sơ để xem chi tiết.</div>
@@ -270,6 +270,10 @@
             return getCurrentRole() === 'Doctor';
         }
 
+        function isAdmin() {
+            return getCurrentRole() === 'Admin';
+        }
+
         function isReceptionist() {
             return getCurrentRole() === 'Receptionist';
         }
@@ -305,19 +309,24 @@
         }
 
         async function loadDoctors() {
-            const response = await API.get('/doctors?page=1&pageSize=100');
-            doctorsCache = response.data?.doctors || [];
-            const select = document.getElementById('createDoctorId');
-            if (!select) {
-                return;
-            }
-            select.innerHTML = doctorsCache.map((doctor) => `<option value="${doctor.doctorId}">${doctor.fullName} - ${doctor.departmentName}</option>`).join('');
-
-            if (window.currentUserProfile?.fullName) {
-                const match = doctorsCache.find((doctor) => doctor.fullName === window.currentUserProfile.fullName);
-                if (match) {
-                    select.value = match.doctorId;
+            try {
+                const response = await API.get('/doctors?page=1&pageSize=100');
+                doctorsCache = response.data?.doctors || [];
+                const select = document.getElementById('createDoctorId');
+                if (!select) {
+                    return;
                 }
+                select.innerHTML = doctorsCache.map((doctor) => `<option value="${doctor.doctorId}">${doctor.fullName} - ${doctor.departmentName}</option>`).join('');
+
+                if (window.currentUserProfile?.doctorId) {
+                    const match = doctorsCache.find((doctor) => doctor.doctorId === window.currentUserProfile.doctorId);
+                    if (match) {
+                        select.value = match.doctorId;
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load doctors:', error);
+                doctorsCache = [];
             }
         }
 
@@ -351,10 +360,11 @@
 
         async function selectPatient(patientId) {
             document.getElementById('patientSuggestions').style.display = 'none';
+            document.getElementById('recordsList').innerHTML = '<div class="emr-loading-inline"><span class="emr-loading-spinner" aria-hidden="true"></span>Đang tải hồ sơ bệnh nhân...</div>';
             try {
                 const response = await API.get(`/patients/${patientId}`);
                 if (!response.success || !response.data) {
-                    return;
+                    throw new Error('Khong tim thay thong tin benh nhan');
                 }
 
                 currentPatient = response.data;
@@ -407,6 +417,7 @@
         async function loadRecordDetail(recordId) {
             currentPrescription = null;
             selectedMedicines = [];
+            document.getElementById('recordDetail').innerHTML = '<div class="emr-loading-inline"><span class="emr-loading-spinner" aria-hidden="true"></span>Đang tải chi tiết hồ sơ...</div>';
             try {
                 const response = await API.get(`/medical-records/${recordId}`);
                 if (!response.success || !response.data) {
@@ -466,6 +477,7 @@
 
         function renderRecordDetail() {
             const editable = isDoctor() && currentRecord.statusCode !== 'COMPLETED';
+            const canManageStatus = isDoctor() || isAdmin();
             const aiSuggestion = currentRecord.aiSuggestion;
             const aiAvailable = aiSuggestion?.isAvailable !== false;
             const diseaseDisplay = selectedDisease
@@ -485,6 +497,21 @@
                         <div><div class="text-muted text-sm">Bệnh nhân</div><div style="font-weight: 700;">${currentRecord.patientName}</div></div>
                         <div><div class="text-muted text-sm">Bác sĩ</div><div style="font-weight: 700;">${currentRecord.doctorName}</div></div>
                         <div><div class="text-muted text-sm">Ngày khám</div><div style="font-weight: 700;">${formatDateOnly(currentRecord.visitDate)}</div></div>
+                    </div>
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Trạng thái hồ sơ</label>
+                        ${canManageStatus ? `
+                            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                                <select class="emr-form-input" id="recordStatusSelect" style="max-width: 220px;">
+                                    ${getRecordStatusOptionsMarkup(currentRecord.statusId)}
+                                </select>
+                                <button class="emr-btn emr-btn-secondary" onclick="updateRecordStatus()">Cập nhật trạng thái</button>
+                            </div>
+                        ` : `
+                            <div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">
+                                <span class="emr-badge emr-badge-${currentRecord.statusCode === 'COMPLETED' ? 'success' : 'warning'}">${currentRecord.statusName}</span>
+                            </div>
+                        `}
                     </div>
                     <div class="emr-form-group">
                         <label class="emr-form-label">Lý do khám</label>
@@ -933,14 +960,54 @@
         }
 
         function renderExistingPrescription(prescription) {
+            const canSign = isDoctor()
+                && prescription.signatureStatus === 'UNSIGNED'
+                && prescription.prescriptionStatus === 'READY_FOR_SIGN';
+
             return `
                 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
                     <div>
                         <div style="font-weight: 700;">${prescription.prescriptionCode}</div>
                         <div class="text-muted text-sm">${formatDate(prescription.createdAt)}</div>
                     </div>
-                    <button class="emr-btn emr-btn-accent" onclick="openPrintForCurrentPrescription()">In đơn thuốc</button>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        ${canSign ? '<button class="emr-btn emr-btn-secondary" onclick="signCurrentPrescription()">Ký phát hành</button>' : ''}
+                        <button class="emr-btn emr-btn-accent" onclick="openPrintForCurrentPrescription()">In đơn thuốc</button>
+                    </div>
                 </div>
+                <div class="prescription-grid" style="margin-bottom: 20px;">
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Cơ sở y tế</label>
+                        <div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">
+                            <div style="font-weight: 600;">${escapeHtml(prescription.facilityName || '-')}</div>
+                            <div class="text-muted text-sm">${escapeHtml(prescription.facilityAddress || '-')}</div>
+                        </div>
+                    </div>
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Bác sĩ kê đơn</label>
+                        <div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">
+                            <div style="font-weight: 600;">${escapeHtml(prescription.prescriberName || prescription.doctorName || '-')}</div>
+                            <div class="text-muted text-sm">Số CCHN: ${escapeHtml(prescription.prescriberLicenseNumber || '-')}</div>
+                        </div>
+                    </div>
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Bệnh nhân</label>
+                        <div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">
+                            <div style="font-weight: 600;">${escapeHtml(prescription.patientName || '-')}</div>
+                            <div class="text-muted text-sm">${formatDateOnly(prescription.patientDateOfBirth)} • ${escapeHtml(prescription.patientGender || '-')}</div>
+                            <div class="text-muted text-sm">${escapeHtml(prescription.patientAddress || '-')}</div>
+                        </div>
+                    </div>
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Trạng thái đơn</label>
+                        <div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">
+                            ${getPrescriptionSignatureBadge(prescription.signatureStatus)}
+                            <div style="margin-top: 8px;">${escapeHtml(prescription.prescriptionStatus || 'READY_FOR_SIGN')}</div>
+                            <div class="text-muted text-sm" style="margin-top: 8px;">${prescription.signedAt ? formatDate(prescription.signedAt) : 'Chưa ký'}</div>
+                        </div>
+                    </div>
+                </div>
+                ${prescription.signatureStatus === 'UNSIGNED' ? '<div class="emr-alert emr-alert-warning" style="margin-bottom: 16px;">Đơn thuốc này chưa được ký số thật. Có thể xem và in nội bộ, nhưng chưa đạt trạng thái ký số pháp lý đầy đủ.</div>' : ''}
                 <div class="emr-form-group">
                     <label class="emr-form-label">Ghi chú</label>
                     <div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(prescription.notes || 'Không có ghi chú')}</div>
@@ -950,6 +1017,7 @@
                         <thead>
                             <tr>
                                 <th>Thuốc</th>
+                                <th>Số lượng</th>
                                 <th>Liều</th>
                                 <th>Tần suất</th>
                                 <th>Số ngày</th>
@@ -959,7 +1027,11 @@
                         <tbody>
                             ${prescription.details.map((detail) => `
                                 <tr>
-                                    <td>${escapeHtml(detail.medicineName)}</td>
+                                    <td>
+                                        <div style="font-weight: 600;">${escapeHtml(detail.medicineName)}</div>
+                                        <div class="text-muted text-sm">${escapeHtml(buildPrescriptionMedicineMeta(detail) || detail.unit || '-')}</div>
+                                    </td>
+                                    <td>${detail.quantity || 1}</td>
                                     <td>${escapeHtml(detail.dosage)}</td>
                                     <td>${escapeHtml(detail.frequency)}</td>
                                     <td>${detail.duration}</td>
@@ -991,6 +1063,7 @@
                         <thead>
                             <tr>
                                 <th>Thuốc</th>
+                                <th>Số lượng</th>
                                 <th>Liều</th>
                                 <th>Tần suất</th>
                                 <th>Số ngày</th>
@@ -999,7 +1072,7 @@
                             </tr>
                         </thead>
                         <tbody id="selectedMedicinesBody">
-                            <tr><td colspan="6" class="text-muted">Chưa thêm thuốc.</td></tr>
+                            <tr><td colspan="7" class="text-muted">Chưa thêm thuốc.</td></tr>
                         </tbody>
                     </table>
                 </div>
@@ -1028,7 +1101,11 @@
             selectedMedicines.push({
                 medicineId: item.medicineId,
                 medicineName: item.medicineName,
+                activeIngredient: item.activeIngredient || '',
+                strength: item.strength || '',
+                dosageForm: item.dosageForm || '',
                 unit: item.unit,
+                quantity: '1',
                 dosage: '',
                 frequency: '',
                 duration: '',
@@ -1043,7 +1120,7 @@
         function renderSelectedMedicines() {
             const tbody = document.getElementById('selectedMedicinesBody');
             if (!selectedMedicines.length) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-muted">Chưa thêm thuốc.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" class="text-muted">Chưa thêm thuốc.</td></tr>';
                 return;
             }
 
@@ -1051,8 +1128,9 @@
                 <tr>
                     <td>
                         <div style="font-weight: 600;">${escapeHtml(medicine.medicineName)}</div>
-                        <div class="text-muted text-sm">${escapeHtml(medicine.unit)}</div>
+                        <div class="text-muted text-sm">${escapeHtml(buildPrescriptionMedicineMeta(medicine) || medicine.unit || '-')}</div>
                     </td>
+                    <td><input type="number" min="1" class="emr-form-input" value="${escapeHtml(medicine.quantity)}" oninput="updateMedicineField(${index}, 'quantity', this.value)" /></td>
                     <td><input class="emr-form-input" value="${escapeHtml(medicine.dosage)}" oninput="updateMedicineField(${index}, 'dosage', this.value)" /></td>
                     <td><input class="emr-form-input" value="${escapeHtml(medicine.frequency)}" oninput="updateMedicineField(${index}, 'frequency', this.value)" /></td>
                     <td><input type="number" min="1" class="emr-form-input" value="${escapeHtml(medicine.duration)}" oninput="updateMedicineField(${index}, 'duration', this.value)" /></td>
@@ -1071,6 +1149,38 @@
             renderSelectedMedicines();
         }
 
+        function buildPrescriptionMedicineMeta(item) {
+            return [item.activeIngredient, item.strength, item.dosageForm, item.unit ? `Đơn vị: ${item.unit}` : null]
+                .filter(Boolean)
+                .join(' • ');
+        }
+
+        function getPrescriptionSignatureBadge(status) {
+            const normalized = status || 'UNSIGNED';
+            const badgeClass = normalized === 'SIGNED_DIGITAL'
+                ? 'emr-badge-success'
+                : normalized === 'SIGNED_INTERNAL'
+                    ? 'emr-badge-info'
+                    : 'emr-badge-warning';
+            return `<span class="emr-badge ${badgeClass}">${escapeHtml(normalized)}</span>`;
+        }
+
+        function getRecordStatusOptionsMarkup(currentStatusId) {
+            const options = [
+                { id: 1, label: 'Nháp' },
+                { id: 2, label: 'Đang khám' },
+                { id: 3, label: 'Hoàn thành' }
+            ];
+
+            if (isAdmin()) {
+                options.push({ id: 4, label: 'Lưu trữ' });
+            }
+
+            return options
+                .map((option) => `<option value="${option.id}" ${option.id === currentStatusId ? 'selected' : ''}>${option.label}</option>`)
+                .join('');
+        }
+
         async function createPrescription() {
             if (!currentRecord) {
                 return;
@@ -1081,30 +1191,140 @@
                 return;
             }
 
-            const doctor = doctorsCache.find((item) => item.fullName === currentRecord.doctorName);
+            const doctor = doctorsCache.find((item) => item.doctorId === currentRecord.doctorId);
             if (!doctor) {
                 Toast.error('Không tìm thấy bác sĩ phụ trách để kê đơn');
                 return;
             }
 
             try {
-                await API.post('/prescriptions', {
+                await Loading.run(() => API.post('/prescriptions', {
                     recordId: currentRecord.recordId,
                     doctorId: doctor.doctorId,
                     notes: document.getElementById('prescriptionNotes').value.trim() || null,
                     details: selectedMedicines.map((medicine) => ({
                         medicineId: medicine.medicineId,
-                        quantity: parseInt(medicine.duration, 10) || 1,
+                        quantity: parseInt(medicine.quantity, 10) || 1,
                         dosage: medicine.dosage,
                         frequency: medicine.frequency,
                         duration: parseInt(medicine.duration, 10) || 1,
                         instructions: medicine.instructions || null
                     }))
+                }), {
+                    message: 'Đang tạo đơn thuốc...'
                 });
                 Toast.success('Đã tạo đơn thuốc');
                 await loadRecordDetail(currentRecord.recordId);
             } catch (error) {
                 Toast.error(error.message || 'Không thể tạo đơn thuốc');
+            }
+        }
+
+        async function updateRecordStatus() {
+            if (!currentRecord) {
+                return;
+            }
+
+            try {
+                await Loading.run(() => API.patch(`/medical-records/${currentRecord.recordId}/status`, {
+                    statusId: parseInt(document.getElementById('recordStatusSelect').value, 10)
+                }), {
+                    message: 'Đang cập nhật trạng thái hồ sơ...'
+                });
+                Toast.success('Đã cập nhật trạng thái hồ sơ');
+                await loadRecordDetail(currentRecord.recordId);
+            } catch (error) {
+                Toast.error(error.message || 'Không thể cập nhật trạng thái hồ sơ');
+            }
+        }
+
+        async function signCurrentPrescription() {
+            if (!currentPrescription?.prescriptionId) {
+                return;
+            }
+
+            try {
+                await Loading.run(() => API.post(`/prescriptions/${currentPrescription.prescriptionId}/sign`, {}), {
+                    message: 'Đang ký phát hành đơn thuốc...'
+                });
+                Toast.success('Đã ký phát hành đơn thuốc');
+                await loadRecordDetail(currentRecord.recordId);
+            } catch (error) {
+                Toast.error(error.message || 'Không thể ký phát hành đơn thuốc');
+            }
+        }
+
+        async function printCurrentRecord() {
+            if (!currentRecord) {
+                return;
+            }
+
+            try {
+                const response = await API.get(`/medical-records/${currentRecord.recordId}/print`);
+                if (!response.success || !response.data) {
+                    return;
+                }
+
+                const printData = response.data;
+                const popup = window.open('', '_blank', 'width=1024,height=860');
+                popup.document.write(`
+                    <html>
+                    <head>
+                        <title>${printData.recordCode}</title>
+                        <style>
+                            body { font-family: Arial, sans-serif; padding: 28px; color: #111827; }
+                            .meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0 22px; }
+                            .card { margin-bottom: 18px; padding: 14px; border: 1px solid #e5e7eb; border-radius: 10px; }
+                            table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+                            th, td { border: 1px solid #d1d5db; padding: 10px; text-align: left; vertical-align: top; }
+                        </style>
+                    </head>
+                    <body>
+                        <h2>HỒ SƠ KHÁM BỆNH</h2>
+                        <div><strong>Cơ sở y tế:</strong> ${escapeHtml(printData.facilityName || '-')}</div>
+                        <div><strong>Địa chỉ:</strong> ${escapeHtml(printData.facilityAddress || '-')}</div>
+                        <div class="meta">
+                            <div><strong>Mã hồ sơ:</strong> ${escapeHtml(printData.recordCode)}</div>
+                            <div><strong>Ngày khám:</strong> ${formatDate(printData.visitDate)}</div>
+                            <div><strong>Bệnh nhân:</strong> ${escapeHtml(printData.patientName)}</div>
+                            <div><strong>Bác sĩ:</strong> ${escapeHtml(printData.doctorName)}</div>
+                            <div><strong>Chẩn đoán:</strong> ${escapeHtml(printData.diagnosis || '-')}</div>
+                            <div><strong>Mã ICD-10:</strong> ${escapeHtml(printData.diseaseIcd10Code || '-')}</div>
+                        </div>
+                        <div class="card"><strong>Lý do khám:</strong><br>${escapeHtml(printData.chiefComplaint || '-')}</div>
+                        <div class="card"><strong>Triệu chứng:</strong><br>${(printData.symptoms || []).map((item) => escapeHtml(item.symptomName)).join(', ') || '-'}</div>
+                        <div class="card"><strong>Ghi chú lâm sàng:</strong><br>${escapeHtml(printData.clinicalNotes || '-')}</div>
+                        <div class="card"><strong>Gợi ý AI:</strong><br>${escapeHtml(printData.aiSuggestedDiagnosis || 'Không có')}</div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Nhiệt độ</th>
+                                    <th>Huyết áp</th>
+                                    <th>Nhịp tim</th>
+                                    <th>Nhịp thở</th>
+                                    <th>Cân nặng</th>
+                                    <th>Chiều cao</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>${printData.vitalSigns?.temperature ?? '-'}</td>
+                                    <td>${escapeHtml(printData.vitalSigns?.bloodPressure || '-')}</td>
+                                    <td>${printData.vitalSigns?.heartRate ?? '-'}</td>
+                                    <td>${printData.vitalSigns?.respiratoryRate ?? '-'}</td>
+                                    <td>${printData.vitalSigns?.weight ?? '-'}</td>
+                                    <td>${printData.vitalSigns?.height ?? '-'}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </body>
+                    </html>
+                `);
+                popup.document.close();
+                popup.focus();
+                popup.print();
+            } catch (error) {
+                Toast.error(error.message || 'Không thể in hồ sơ khám');
             }
         }
 
@@ -1128,15 +1348,26 @@
                         </style>
                     </head>
                     <body>
-                        <h2>ĐƠN THUỐC</h2>
+                        <h2>ĐƠN THUỐC ĐIỆN TỬ</h2>
+                        <p><strong>Cơ sở y tế:</strong> ${printData.facilityName || '-'}</p>
+                        <p><strong>Địa chỉ:</strong> ${printData.facilityAddress || '-'}</p>
                         <p><strong>Mã đơn:</strong> ${printData.prescriptionCode}</p>
                         <p><strong>Bệnh nhân:</strong> ${printData.patientName}</p>
-                        <p><strong>Bác sĩ:</strong> ${printData.doctorName}</p>
+                        <p><strong>Ngày sinh:</strong> ${formatDateOnly(printData.patientDateOfBirth)} | <strong>Giới tính:</strong> ${printData.patientGender || '-'}</p>
+                        <p><strong>Địa chỉ bệnh nhân:</strong> ${printData.patientAddress || '-'}</p>
+                        <p><strong>Bác sĩ kê đơn:</strong> ${printData.doctorName}</p>
+                        <p><strong>Số CCHN:</strong> ${printData.doctorLicenseNumber || '-'}</p>
                         <p><strong>Chẩn đoán:</strong> ${printData.diagnosis || '-'}</p>
+                        <p><strong>Gợi ý AI tham chiếu:</strong> ${printData.aiSuggestedDiagnosis || '-'}</p>
+                        <p><strong>Trạng thái ký:</strong> ${printData.signatureStatus || '-'}</p>
+                        <p><strong>Thuật toán ký:</strong> ${printData.signatureAlgorithm || '-'}</p>
+                        <p><strong>Thời điểm ký:</strong> ${printData.signedAt ? formatDate(printData.signedAt) : '-'}</p>
+                        <p><strong>Chữ ký điện tử:</strong> ${printData.digitalSignature || '-'}</p>
                         <table>
                             <thead>
                                 <tr>
                                     <th>Thuốc</th>
+                                    <th>Số lượng</th>
                                     <th>Liều</th>
                                     <th>Tần suất</th>
                                     <th>Số ngày</th>
@@ -1146,7 +1377,11 @@
                             <tbody>
                                 ${printData.details.map((detail) => `
                                     <tr>
-                                        <td>${detail.medicineName}</td>
+                                        <td>
+                                            <div>${detail.medicineName}</div>
+                                            <div style="color: #6b7280; font-size: 12px;">${buildPrescriptionMedicineMeta(detail) || detail.unit || '-'}</div>
+                                        </td>
+                                        <td>${detail.quantity || 1}</td>
                                         <td>${detail.dosage}</td>
                                         <td>${detail.frequency}</td>
                                         <td>${detail.duration}</td>
@@ -1252,14 +1487,95 @@
             }
         }
 
-        document.getElementById('patientSearchInput').addEventListener('input', (event) => {
-            clearTimeout(searchTimer);
-            searchTimer = setTimeout(() => searchPatients(event.target.value), 250);
-        });
+        async function selectPatient(patientId) {
+            document.getElementById('patientSuggestions').style.display = 'none';
+            document.getElementById('recordsList').innerHTML = '<div class="emr-loading-inline"><span class="emr-loading-spinner" aria-hidden="true"></span>Dang tai ho so benh nhan...</div>';
 
-        document.getElementById('createSymptomSearch').addEventListener('input', debounce(async (event) => {
-            await showLookupSuggestions('/reference/symptoms', event.target.value, 'createSymptomSuggestions', (item) => selectCreateSymptom(item));
-        }, 250));
+            try {
+                const response = await API.get(`/patients/${patientId}`);
+                if (!response.success || !response.data) {
+                    throw new Error('Khong tim thay thong tin benh nhan');
+                }
+
+                currentPatient = response.data;
+                document.getElementById('patientSearchInput').value = currentPatient.fullName;
+                await loadRecordsByPatient(patientId);
+            } catch (error) {
+                currentPatient = null;
+                currentRecord = null;
+                preferredRecordId = null;
+                document.getElementById('recordsList').innerHTML = '<div style="padding: 32px;" class="text-muted">Khong the tai thong tin benh nhan hoac ban khong co quyen xem benh nhan nay.</div>';
+                document.getElementById('recordDetail').innerHTML = '<div class="text-muted">Chon benh nhan khac de tiep tuc.</div>';
+                document.getElementById('recordTitle').textContent = 'Chi tiet ho so';
+                document.getElementById('recordSubtitle').textContent = 'Chua chon ho so';
+                document.getElementById('printRecordBtn').style.display = 'none';
+                Toast.error(error.message || 'Khong the tai thong tin benh nhan');
+            }
+        }
+
+        async function loadRecordsByPatient(patientId) {
+            const container = document.getElementById('recordsList');
+
+            try {
+                const response = await API.get(`/medical-records/by-patient/${patientId}`);
+                const records = response.data || [];
+
+                if (!records.length) {
+                    container.innerHTML = '<div style="padding: 32px;" class="text-muted">Benh nhan chua co ho so kham.</div>';
+                    document.getElementById('recordDetail').innerHTML = '<div class="text-muted">Tao ho so moi de bat dau.</div>';
+                    document.getElementById('recordTitle').textContent = 'Chi tiet ho so';
+                    document.getElementById('recordSubtitle').textContent = currentPatient?.fullName || 'Chua chon ho so';
+                    document.getElementById('printRecordBtn').style.display = 'none';
+                    preferredRecordId = null;
+                    return;
+                }
+
+                container.innerHTML = records.map((record) => `
+                    <div class="record-list-item" id="record-${record.recordId}" onclick="loadRecordDetail(${record.recordId})">
+                        <div style="display: flex; justify-content: space-between; gap: 12px;">
+                            <div>
+                                <div style="font-weight: 700;">${record.recordCode}</div>
+                                <div class="text-muted text-sm">${formatDateOnly(record.visitDate)}</div>
+                            </div>
+                            <span class="emr-badge emr-badge-${record.statusCode === 'COMPLETED' ? 'success' : 'warning'}">${record.statusName}</span>
+                        </div>
+                        <div style="margin-top: 8px;">${record.chiefComplaint || 'Khong co ly do kham'}</div>
+                        <div class="text-muted text-sm" style="margin-top: 4px;">${record.doctorName}</div>
+                    </div>
+                `).join('');
+
+                const targetRecordId = preferredRecordId && records.some((record) => record.recordId === preferredRecordId)
+                    ? preferredRecordId
+                    : records[0].recordId;
+                preferredRecordId = null;
+                await loadRecordDetail(targetRecordId);
+            } catch (error) {
+                console.error('Failed to load records:', error);
+                currentRecord = null;
+                preferredRecordId = null;
+                container.innerHTML = '<div style="padding: 32px;" class="text-muted">Khong the tai danh sach ho so kham cho benh nhan nay.</div>';
+                document.getElementById('recordDetail').innerHTML = '<div class="text-muted">Thu tai lai sau it phut.</div>';
+                document.getElementById('recordTitle').textContent = 'Chi tiet ho so';
+                document.getElementById('recordSubtitle').textContent = currentPatient?.fullName || 'Chua chon ho so';
+                document.getElementById('printRecordBtn').style.display = 'none';
+                Toast.error(error.message || 'Khong the tai danh sach ho so');
+            }
+        }
+
+        const patientSearchInput = document.getElementById('patientSearchInput');
+        if (patientSearchInput) {
+            patientSearchInput.addEventListener('input', (event) => {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(() => searchPatients(event.target.value), 250);
+            });
+        }
+
+        const createSymptomSearchInput = document.getElementById('createSymptomSearch');
+        if (createSymptomSearchInput) {
+            createSymptomSearchInput.addEventListener('input', debounce(async (event) => {
+                await showLookupSuggestions('/reference/symptoms', event.target.value, 'createSymptomSuggestions', (item) => selectCreateSymptom(item));
+            }, 250));
+        }
 
         document.addEventListener('click', (event) => {
             if (!event.target.closest('.lookup-dropdown') && !event.target.closest('.emr-search') && !event.target.closest('.emr-form-group')) {
@@ -1272,7 +1588,12 @@
         document.addEventListener('DOMContentLoaded', async () => {
             initializeRoleUi();
             await loadDoctors();
-            await bootstrapFromQuery();
+            try {
+                await bootstrapFromQuery();
+            } catch (error) {
+                console.error('Failed to bootstrap medical records page:', error);
+                Toast.error(error.message || 'Không thể mở hồ sơ bệnh án từ liên kết');
+            }
         });
     </script>
 }

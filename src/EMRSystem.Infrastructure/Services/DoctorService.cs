@@ -98,17 +98,6 @@ public class DoctorService : IDoctorService
             return null;
         }
 
-        if (dto.UserId != doctor.UserId)
-        {
-            doctor.UserId = dto.UserId;
-
-            if (dto.UserId.HasValue)
-            {
-                var user = await _context.Users.FirstOrDefaultAsync(u => u.UserId == dto.UserId.Value);
-                doctor.FullName = user?.FullName ?? doctor.FullName;
-            }
-        }
-
         if (dto.DepartmentId.HasValue)
             doctor.DepartmentId = dto.DepartmentId.Value;
 

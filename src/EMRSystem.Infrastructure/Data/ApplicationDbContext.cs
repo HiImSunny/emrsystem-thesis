@@ -25,6 +25,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<RefreshToken> RefreshTokens { get; set; }
     public DbSet<LogAction> LogActions { get; set; }
     public DbSet<SystemLog> SystemLogs { get; set; }
+    public DbSet<SystemSetting> SystemSettings { get; set; }
 
     // Clinical
     public DbSet<Department> Departments { get; set; }
@@ -111,6 +112,13 @@ public class ApplicationDbContext : DbContext
                 .WithMany(a => a.SystemLogs)
                 .HasForeignKey(e => e.ActionId)
                 .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<SystemSetting>(entity =>
+        {
+            entity.Property(e => e.SettingKey).HasColumnType("varchar(100)");
+            entity.Property(e => e.SettingValue).HasColumnType("nvarchar(max)");
+            entity.Property(e => e.UpdatedAt).HasColumnType("datetime");
         });
 
         modelBuilder.Entity<Department>(entity =>
@@ -299,6 +307,8 @@ public class ApplicationDbContext : DbContext
         {
             entity.HasIndex(e => e.PrescriptionCode).IsUnique();
             entity.HasIndex(e => e.RecordId).IsUnique();
+            entity.HasIndex(e => e.PrescriptionStatus);
+            entity.HasIndex(e => e.SignatureStatus);
 
             entity.HasOne(e => e.MedicalRecord)
                 .WithOne(m => m.Prescription)
@@ -452,18 +462,31 @@ public class ApplicationDbContext : DbContext
     {
         return
         [
-            new Symptom { SymptomId = 1, SymptomCode = "SYM001", SymptomName = "Sot", Description = "Than nhiet tang, co the kem met moi va on lanh" },
-            new Symptom { SymptomId = 2, SymptomCode = "SYM002", SymptomName = "Ho", Description = "Ho khan hoac ho co dom keo dai" },
-            new Symptom { SymptomId = 3, SymptomCode = "SYM003", SymptomName = "Kho tho", Description = "Cam giac thieu hoi, tho nhanh hoac tho gac" },
-            new Symptom { SymptomId = 4, SymptomCode = "SYM004", SymptomName = "Dau nguc", Description = "Dau tuc nguc, co the lan vai trai hoac lưng" },
-            new Symptom { SymptomId = 5, SymptomCode = "SYM005", SymptomName = "Dau dau", Description = "Dau am i hoac giat tung con vung dau" },
-            new Symptom { SymptomId = 6, SymptomCode = "SYM006", SymptomName = "Chong mat", Description = "Hoa mat, quay cuong, de mat thang bang" },
-            new Symptom { SymptomId = 7, SymptomCode = "SYM007", SymptomName = "Dau bung", Description = "Dau vung thuong vi, quanh ron hoac ha vi" },
-            new Symptom { SymptomId = 8, SymptomCode = "SYM008", SymptomName = "Buon non", Description = "Co cam giac non nao hoac non thuc su" },
-            new Symptom { SymptomId = 9, SymptomCode = "SYM009", SymptomName = "Tieu chay", Description = "Di ngoai phan long nhieu lan trong ngay" },
-            new Symptom { SymptomId = 10, SymptomCode = "SYM010", SymptomName = "Dau khop", Description = "Dau khi van dong, cung khop vao buoi sang" },
-            new Symptom { SymptomId = 11, SymptomCode = "SYM011", SymptomName = "Phat ban", Description = "Noi san do, ngua hoac kich ung tren da" },
-            new Symptom { SymptomId = 12, SymptomCode = "SYM012", SymptomName = "Kho ngu", Description = "Ngu khong sau, thuc giac nhieu lan trong dem" }
+            new Symptom { SymptomId = 1, SymptomCode = "SYM001", SymptomName = "Sot", Description = "Than nhiet tang, co the kem met moi va on lanh." },
+            new Symptom { SymptomId = 2, SymptomCode = "SYM002", SymptomName = "Ho", Description = "Ho khan hoac ho co dom keo dai." },
+            new Symptom { SymptomId = 3, SymptomCode = "SYM003", SymptomName = "Kho tho", Description = "Cam giac thieu hoi, tho nhanh hoac tho gang suc." },
+            new Symptom { SymptomId = 4, SymptomCode = "SYM004", SymptomName = "Dau nguc", Description = "Dau tuc nguc, co the lan vai trai hoac lung." },
+            new Symptom { SymptomId = 5, SymptomCode = "SYM005", SymptomName = "Dau dau", Description = "Dau am i hoac giat tung con vung dau." },
+            new Symptom { SymptomId = 6, SymptomCode = "SYM006", SymptomName = "Chong mat", Description = "Hoa mat, quay cuong, de mat thang bang." },
+            new Symptom { SymptomId = 7, SymptomCode = "SYM007", SymptomName = "Dau bung", Description = "Dau vung thuong vi, quanh ron hoac ha vi." },
+            new Symptom { SymptomId = 8, SymptomCode = "SYM008", SymptomName = "Buon non", Description = "Co cam giac non nao hoac non thuc su." },
+            new Symptom { SymptomId = 9, SymptomCode = "SYM009", SymptomName = "Tieu chay", Description = "Di ngoai phan long nhieu lan trong ngay." },
+            new Symptom { SymptomId = 10, SymptomCode = "SYM010", SymptomName = "Dau khop", Description = "Dau khi van dong, cung khop vao buoi sang." },
+            new Symptom { SymptomId = 11, SymptomCode = "SYM011", SymptomName = "Phat ban", Description = "Noi san do, ngua hoac kich ung tren da." },
+            new Symptom { SymptomId = 12, SymptomCode = "SYM012", SymptomName = "Kho ngu", Description = "Ngu khong sau, thuc giac nhieu lan trong dem." },
+            new Symptom { SymptomId = 13, SymptomCode = "SYM013", SymptomName = "Dau hong", Description = "Rat hong, dau tang khi nuot hoac noi." },
+            new Symptom { SymptomId = 14, SymptomCode = "SYM014", SymptomName = "So mui", Description = "Chay nuoc mui hoac nghet mui keo dai." },
+            new Symptom { SymptomId = 15, SymptomCode = "SYM015", SymptomName = "Met moi", Description = "Cam giac ue oai, giam suc lam viec va sinh hoat." },
+            new Symptom { SymptomId = 16, SymptomCode = "SYM016", SymptomName = "Khat nuoc", Description = "Khat nhieu hon binh thuong, phai uong nuoc lien tuc." },
+            new Symptom { SymptomId = 17, SymptomCode = "SYM017", SymptomName = "Tieu nhieu lan", Description = "Di tieu nhieu lan trong ngay hoac ve dem." },
+            new Symptom { SymptomId = 18, SymptomCode = "SYM018", SymptomName = "Tieu buot", Description = "Dau rat hoac kho chiu khi di tieu." },
+            new Symptom { SymptomId = 19, SymptomCode = "SYM019", SymptomName = "Phu chan", Description = "Sung ne vung cang chan hoac co chan." },
+            new Symptom { SymptomId = 20, SymptomCode = "SYM020", SymptomName = "O nong", Description = "Nong rat sau xuong uc, tang sau an hoac khi nam." },
+            new Symptom { SymptomId = 21, SymptomCode = "SYM021", SymptomName = "Ngua da", Description = "Ngua dai dang hoac tung con tren da." },
+            new Symptom { SymptomId = 22, SymptomCode = "SYM022", SymptomName = "Dau moi co", Description = "Dau nhuc co toan than hoac khu tru." },
+            new Symptom { SymptomId = 23, SymptomCode = "SYM023", SymptomName = "Chan an", Description = "An kem, khong thay ngon mieng." },
+            new Symptom { SymptomId = 24, SymptomCode = "SYM024", SymptomName = "On lanh", Description = "Cam giac lanh run, ret du nhiet do moi truong binh thuong." },
+            new Symptom { SymptomId = 25, SymptomCode = "SYM025", SymptomName = "Kho khe", Description = "Tho ra co tieng rit hoac ran ngay." }
         ];
     }
 
@@ -488,18 +511,56 @@ public class ApplicationDbContext : DbContext
     {
         return
         [
-            new Medicine { MedicineId = 1, MedicineCode = "MED001", MedicineName = "Paracetamol 500mg", ActiveIngredient = "Paracetamol", Unit = "Vien", Manufacturer = "DHG Pharma", IsActive = true },
-            new Medicine { MedicineId = 2, MedicineCode = "MED002", MedicineName = "Amoxicillin 500mg", ActiveIngredient = "Amoxicillin", Unit = "Vien", Manufacturer = "Imexpharm", IsActive = true },
-            new Medicine { MedicineId = 3, MedicineCode = "MED003", MedicineName = "Losartan 50mg", ActiveIngredient = "Losartan potassium", Unit = "Vien", Manufacturer = "Pymepharco", IsActive = true },
-            new Medicine { MedicineId = 4, MedicineCode = "MED004", MedicineName = "Metformin 500mg", ActiveIngredient = "Metformin hydrochloride", Unit = "Vien", Manufacturer = "Domesco", IsActive = true },
-            new Medicine { MedicineId = 5, MedicineCode = "MED005", MedicineName = "Omeprazole 20mg", ActiveIngredient = "Omeprazole", Unit = "Vien", Manufacturer = "Traphaco", IsActive = true },
-            new Medicine { MedicineId = 6, MedicineCode = "MED006", MedicineName = "Salbutamol xit", ActiveIngredient = "Salbutamol", Unit = "Binh", Manufacturer = "GSK", IsActive = true },
-            new Medicine { MedicineId = 7, MedicineCode = "MED007", MedicineName = "Cefuroxime 500mg", ActiveIngredient = "Cefuroxime", Unit = "Vien", Manufacturer = "SaviPharm", IsActive = true },
-            new Medicine { MedicineId = 8, MedicineCode = "MED008", MedicineName = "Loratadine 10mg", ActiveIngredient = "Loratadine", Unit = "Vien", Manufacturer = "STADA", IsActive = true },
-            new Medicine { MedicineId = 9, MedicineCode = "MED009", MedicineName = "ORS", ActiveIngredient = "Dien giai oresol", Unit = "Goi", Manufacturer = "OPV", IsActive = true },
-            new Medicine { MedicineId = 10, MedicineCode = "MED010", MedicineName = "Meloxicam 7.5mg", ActiveIngredient = "Meloxicam", Unit = "Vien", Manufacturer = "Mekophar", IsActive = true },
-            new Medicine { MedicineId = 11, MedicineCode = "MED011", MedicineName = "Atorvastatin 20mg", ActiveIngredient = "Atorvastatin", Unit = "Vien", Manufacturer = "Boston Pharma", IsActive = true },
-            new Medicine { MedicineId = 12, MedicineCode = "MED012", MedicineName = "Nitrofurantoin 100mg", ActiveIngredient = "Nitrofurantoin", Unit = "Vien", Manufacturer = "Vidipha", IsActive = true }
+            new Medicine { MedicineId = 1, MedicineCode = "MED001", MedicineName = "Paracetamol", ActiveIngredient = "Paracetamol", Strength = "500 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "DHG Pharma", IsActive = true },
+            new Medicine { MedicineId = 2, MedicineCode = "MED002", MedicineName = "Amoxicillin", ActiveIngredient = "Amoxicillin", Strength = "500 mg", DosageForm = "Vien nang cung", Unit = "viên", Manufacturer = "Imexpharm", IsActive = true },
+            new Medicine { MedicineId = 3, MedicineCode = "MED003", MedicineName = "Losartan", ActiveIngredient = "Losartan potassium", Strength = "50 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Pymepharco", IsActive = true },
+            new Medicine { MedicineId = 4, MedicineCode = "MED004", MedicineName = "Metformin", ActiveIngredient = "Metformin hydrochloride", Strength = "500 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Domesco", IsActive = true },
+            new Medicine { MedicineId = 5, MedicineCode = "MED005", MedicineName = "Omeprazole", ActiveIngredient = "Omeprazole", Strength = "20 mg", DosageForm = "Vien nang", Unit = "viên", Manufacturer = "Traphaco", IsActive = true },
+            new Medicine { MedicineId = 6, MedicineCode = "MED006", MedicineName = "Salbutamol", ActiveIngredient = "Salbutamol", Strength = "100 mcg/lieu", DosageForm = "Thuoc hit khi dung", Unit = "bình", Manufacturer = "GSK", IsActive = true },
+            new Medicine { MedicineId = 7, MedicineCode = "MED007", MedicineName = "Cefuroxime", ActiveIngredient = "Cefuroxime", Strength = "500 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "SaviPharm", IsActive = true },
+            new Medicine { MedicineId = 8, MedicineCode = "MED008", MedicineName = "Loratadine", ActiveIngredient = "Loratadine", Strength = "10 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "STADA", IsActive = true },
+            new Medicine { MedicineId = 9, MedicineCode = "MED009", MedicineName = "Oresol", ActiveIngredient = "Dien giai oresol", Strength = "27.9 g", DosageForm = "Bot pha uong", Unit = "gói", Manufacturer = "OPV", IsActive = true },
+            new Medicine { MedicineId = 10, MedicineCode = "MED010", MedicineName = "Meloxicam", ActiveIngredient = "Meloxicam", Strength = "7.5 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Mekophar", IsActive = true },
+            new Medicine { MedicineId = 11, MedicineCode = "MED011", MedicineName = "Atorvastatin", ActiveIngredient = "Atorvastatin", Strength = "20 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Boston Pharma", IsActive = true },
+            new Medicine { MedicineId = 12, MedicineCode = "MED012", MedicineName = "Nitrofurantoin", ActiveIngredient = "Nitrofurantoin", Strength = "100 mg", DosageForm = "Vien nang", Unit = "viên", Manufacturer = "Vidipha", IsActive = true },
+            new Medicine { MedicineId = 13, MedicineCode = "MED013", MedicineName = "Amlodipine", ActiveIngredient = "Amlodipine", Strength = "5 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Hataphar", IsActive = true },
+            new Medicine { MedicineId = 14, MedicineCode = "MED014", MedicineName = "Perindopril", ActiveIngredient = "Perindopril arginine", Strength = "5 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Servier", IsActive = true },
+            new Medicine { MedicineId = 15, MedicineCode = "MED015", MedicineName = "Bisoprolol", ActiveIngredient = "Bisoprolol fumarate", Strength = "5 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Hasan", IsActive = true },
+            new Medicine { MedicineId = 16, MedicineCode = "MED016", MedicineName = "Clopidogrel", ActiveIngredient = "Clopidogrel", Strength = "75 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Stellapharm", IsActive = true },
+            new Medicine { MedicineId = 17, MedicineCode = "MED017", MedicineName = "Aspirin", ActiveIngredient = "Acetylsalicylic acid", Strength = "81 mg", DosageForm = "Vien nen bao tan ruot", Unit = "viên", Manufacturer = "Bayer", IsActive = true },
+            new Medicine { MedicineId = 18, MedicineCode = "MED018", MedicineName = "Furosemide", ActiveIngredient = "Furosemide", Strength = "40 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Mekophar", IsActive = true },
+            new Medicine { MedicineId = 19, MedicineCode = "MED019", MedicineName = "Spironolactone", ActiveIngredient = "Spironolactone", Strength = "25 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Sanofi", IsActive = true },
+            new Medicine { MedicineId = 20, MedicineCode = "MED020", MedicineName = "Insulin glargine", ActiveIngredient = "Insulin glargine", Strength = "100 IU/ml", DosageForm = "But tiem", Unit = "bút", Manufacturer = "Sanofi", IsActive = true },
+            new Medicine { MedicineId = 21, MedicineCode = "MED021", MedicineName = "Gliclazide MR", ActiveIngredient = "Gliclazide", Strength = "30 mg", DosageForm = "Vien phong thich keo dai", Unit = "viên", Manufacturer = "Servier", IsActive = true },
+            new Medicine { MedicineId = 22, MedicineCode = "MED022", MedicineName = "Pantoprazole", ActiveIngredient = "Pantoprazole", Strength = "40 mg", DosageForm = "Vien nen bao tan ruot", Unit = "viên", Manufacturer = "Meyer-BPC", IsActive = true },
+            new Medicine { MedicineId = 23, MedicineCode = "MED023", MedicineName = "Sucralfate", ActiveIngredient = "Sucralfate", Strength = "1 g", DosageForm = "Hon dich uong", Unit = "gói", Manufacturer = "United Pharma", IsActive = true },
+            new Medicine { MedicineId = 24, MedicineCode = "MED024", MedicineName = "Domperidone", ActiveIngredient = "Domperidone", Strength = "10 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "OPV", IsActive = true },
+            new Medicine { MedicineId = 25, MedicineCode = "MED025", MedicineName = "Zinc sulfate", ActiveIngredient = "Zinc sulfate", Strength = "20 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Nam Ha Pharma", IsActive = true },
+            new Medicine { MedicineId = 26, MedicineCode = "MED026", MedicineName = "Azithromycin", ActiveIngredient = "Azithromycin", Strength = "500 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Domesco", IsActive = true },
+            new Medicine { MedicineId = 27, MedicineCode = "MED027", MedicineName = "Levofloxacin", ActiveIngredient = "Levofloxacin", Strength = "500 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "CPC1", IsActive = true },
+            new Medicine { MedicineId = 28, MedicineCode = "MED028", MedicineName = "Cefixime", ActiveIngredient = "Cefixime", Strength = "200 mg", DosageForm = "Vien nang", Unit = "viên", Manufacturer = "TV Pharm", IsActive = true },
+            new Medicine { MedicineId = 29, MedicineCode = "MED029", MedicineName = "Acetylcysteine", ActiveIngredient = "Acetylcysteine", Strength = "200 mg", DosageForm = "Bot pha uong", Unit = "gói", Manufacturer = "DHG Pharma", IsActive = true },
+            new Medicine { MedicineId = 30, MedicineCode = "MED030", MedicineName = "Dextromethorphan", ActiveIngredient = "Dextromethorphan hydrobromide", Strength = "15 mg/5 ml", DosageForm = "Siro", Unit = "chai", Manufacturer = "OPV", IsActive = true },
+            new Medicine { MedicineId = 31, MedicineCode = "MED031", MedicineName = "Cetirizine", ActiveIngredient = "Cetirizine", Strength = "10 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "US Pharma USA", IsActive = true },
+            new Medicine { MedicineId = 32, MedicineCode = "MED032", MedicineName = "Chlorpheniramine", ActiveIngredient = "Chlorpheniramine maleate", Strength = "4 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Mekophar", IsActive = true },
+            new Medicine { MedicineId = 33, MedicineCode = "MED033", MedicineName = "Methylprednisolone", ActiveIngredient = "Methylprednisolone", Strength = "16 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Pfizer", IsActive = true },
+            new Medicine { MedicineId = 34, MedicineCode = "MED034", MedicineName = "Hydrocortisone", ActiveIngredient = "Hydrocortisone", Strength = "1%", DosageForm = "Kem boi da", Unit = "tuýp", Manufacturer = "Mekophar", IsActive = true },
+            new Medicine { MedicineId = 35, MedicineCode = "MED035", MedicineName = "Clotrimazole", ActiveIngredient = "Clotrimazole", Strength = "1%", DosageForm = "Kem boi da", Unit = "tuýp", Manufacturer = "Bayer", IsActive = true },
+            new Medicine { MedicineId = 36, MedicineCode = "MED036", MedicineName = "Calamine lotion", ActiveIngredient = "Calamine", Strength = "100 ml", DosageForm = "Dung dich boi da", Unit = "chai", Manufacturer = "Rohto", IsActive = true },
+            new Medicine { MedicineId = 37, MedicineCode = "MED037", MedicineName = "Diclofenac gel", ActiveIngredient = "Diclofenac diethylamine", Strength = "1%", DosageForm = "Gel boi ngoai da", Unit = "tuýp", Manufacturer = "Novartis", IsActive = true },
+            new Medicine { MedicineId = 38, MedicineCode = "MED038", MedicineName = "Eperisone", ActiveIngredient = "Eperisone hydrochloride", Strength = "50 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Abbott", IsActive = true },
+            new Medicine { MedicineId = 39, MedicineCode = "MED039", MedicineName = "Calcium D3", ActiveIngredient = "Calcium carbonate + Vitamin D3", Strength = "500 mg + 200 IU", DosageForm = "Vien nhai", Unit = "viên", Manufacturer = "Sanofi", IsActive = true },
+            new Medicine { MedicineId = 40, MedicineCode = "MED040", MedicineName = "Sat + Acid folic", ActiveIngredient = "Ferrous fumarate + Folic acid", Strength = "305 mg + 1 mg", DosageForm = "Vien nang", Unit = "viên", Manufacturer = "Phil Inter Pharma", IsActive = true },
+            new Medicine { MedicineId = 41, MedicineCode = "MED041", MedicineName = "Vitamin B complex", ActiveIngredient = "Vitamin B1 + B6 + B12", Strength = "100 mg + 200 mg + 200 mcg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Mekophar", IsActive = true },
+            new Medicine { MedicineId = 42, MedicineCode = "MED042", MedicineName = "Natri clorid", ActiveIngredient = "Sodium chloride", Strength = "0.9%", DosageForm = "Dung dich tiem truyen", Unit = "chai", Manufacturer = "B.Braun", IsActive = true },
+            new Medicine { MedicineId = 43, MedicineCode = "MED043", MedicineName = "Ceftriaxone", ActiveIngredient = "Ceftriaxone", Strength = "1 g", DosageForm = "Bot pha tiem", Unit = "lọ", Manufacturer = "Bidiphar", IsActive = true },
+            new Medicine { MedicineId = 44, MedicineCode = "MED044", MedicineName = "Gentamicin", ActiveIngredient = "Gentamicin", Strength = "80 mg/2 ml", DosageForm = "Dung dich tiem", Unit = "ống", Manufacturer = "Mekophar", IsActive = true },
+            new Medicine { MedicineId = 45, MedicineCode = "MED045", MedicineName = "Metronidazole", ActiveIngredient = "Metronidazole", Strength = "250 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Imexpharm", IsActive = true },
+            new Medicine { MedicineId = 46, MedicineCode = "MED046", MedicineName = "Mebendazole", ActiveIngredient = "Mebendazole", Strength = "500 mg", DosageForm = "Vien nhai", Unit = "viên", Manufacturer = "Mebiphar", IsActive = true },
+            new Medicine { MedicineId = 47, MedicineCode = "MED047", MedicineName = "Loperamide", ActiveIngredient = "Loperamide hydrochloride", Strength = "2 mg", DosageForm = "Vien nang", Unit = "viên", Manufacturer = "Boston Pharma", IsActive = true },
+            new Medicine { MedicineId = 48, MedicineCode = "MED048", MedicineName = "Lactulose", ActiveIngredient = "Lactulose", Strength = "10 g/15 ml", DosageForm = "Siro", Unit = "chai", Manufacturer = "Fresenius Kabi", IsActive = true },
+            new Medicine { MedicineId = 49, MedicineCode = "MED049", MedicineName = "Budesonide", ActiveIngredient = "Budesonide", Strength = "200 mcg/lieu", DosageForm = "Thuoc hit", Unit = "bình", Manufacturer = "AstraZeneca", IsActive = true },
+            new Medicine { MedicineId = 50, MedicineCode = "MED050", MedicineName = "Nuoc muoi sinh ly", ActiveIngredient = "Sodium chloride", Strength = "0.9%", DosageForm = "Dung dich nho mui", Unit = "chai", Manufacturer = "Vinh Phuc Pharma", IsActive = true }
         ];
     }
 
@@ -736,6 +797,9 @@ public class ApplicationDbContext : DbContext
 
     private static Prescription[] BuildSeedPrescriptions()
     {
+        var doctors = BuildSeedDoctors().ToDictionary(doctor => doctor.DoctorId);
+        var patients = BuildSeedPatients().ToDictionary(patient => patient.PatientId);
+        var records = BuildSeedMedicalRecords().ToDictionary(record => record.RecordId);
         var rows = new List<Prescription>();
         var prescribedRecordIds = new[] { 2, 4, 5, 8, 9, 10, 12, 14, 18, 20 };
         var createdAt = new DateTime(2026, 3, 12, 2, 0, 0, DateTimeKind.Utc);
@@ -743,6 +807,9 @@ public class ApplicationDbContext : DbContext
         for (var i = 0; i < prescribedRecordIds.Length; i++)
         {
             var recordId = prescribedRecordIds[i];
+            var record = records[recordId];
+            var doctor = doctors[record.DoctorId];
+            var patient = patients[record.PatientId];
             var doctorId = ((recordId - 1) % 10) switch
             {
                 0 => 1,
@@ -763,8 +830,20 @@ public class ApplicationDbContext : DbContext
                 PrescriptionCode = $"RX{createdAt.AddDays(i):yyyyMMdd}{i + 1:D3}",
                 RecordId = recordId,
                 DoctorId = doctorId,
+                FacilityName = "Phong kham Da khoa EMR System",
+                FacilityAddress = "12 Nguyen Huu Canh, Phuong 22, Binh Thanh, TP. Ho Chi Minh",
+                PrescriberName = doctor.FullName,
+                PrescriberLicenseNumber = doctor.LicenseNumber,
+                PatientName = patient.FullName,
+                PatientDateOfBirth = patient.DateOfBirth,
+                PatientGender = patient.Gender,
+                PatientAddress = patient.Address,
                 Notes = i % 2 == 0 ? "Dan benh nhan dung du lieu trinh, quay lai neu sot cao hon hoac khong giam sau 48h." :
                     "Giai thich ky cach dung thuoc va tac dung phu can theo doi.",
+                SignatureStatus = "SIGNED_INTERNAL",
+                SignatureAlgorithm = "HMACSHA256",
+                DigitalSignature = $"LEGACY-SIGN-{i + 1:D3}",
+                SignedAt = createdAt.AddDays(i),
                 CreatedAt = createdAt.AddDays(i)
             });
         }
@@ -774,28 +853,51 @@ public class ApplicationDbContext : DbContext
 
     private static PrescriptionDetail[] BuildSeedPrescriptionDetails()
     {
+        var medicines = BuildSeedMedicines().ToDictionary(medicine => medicine.MedicineId);
+
+        PrescriptionDetail CreateDetail(int detailId, int prescriptionId, int medicineId, string dosage, string frequency, string duration, string note)
+        {
+            var medicine = medicines[medicineId];
+            return new PrescriptionDetail
+            {
+                DetailId = detailId,
+                PrescriptionId = prescriptionId,
+                MedicineId = medicineId,
+                Quantity = int.TryParse(duration, out var quantity) ? quantity : 1,
+                MedicineNameSnapshot = medicine.MedicineName,
+                ActiveIngredientSnapshot = medicine.ActiveIngredient,
+                StrengthSnapshot = medicine.Strength,
+                DosageFormSnapshot = medicine.DosageForm,
+                UnitSnapshot = medicine.Unit,
+                Dosage = dosage,
+                Frequency = frequency,
+                Duration = duration,
+                Note = note
+            };
+        }
+
         return
         [
-            new PrescriptionDetail { DetailId = 1, PrescriptionId = 1, MedicineId = 3, Dosage = "1 vien", Frequency = "Sang", Duration = "30", Note = "Uong sau an sang va do HA tai nha." },
-            new PrescriptionDetail { DetailId = 2, PrescriptionId = 1, MedicineId = 11, Dosage = "1 vien", Frequency = "Toi", Duration = "30", Note = "Uong buoi toi sau an." },
-            new PrescriptionDetail { DetailId = 3, PrescriptionId = 2, MedicineId = 5, Dosage = "1 vien", Frequency = "Truoc bua sang", Duration = "14", Note = "Tranh bo bua va giam ca phe." },
-            new PrescriptionDetail { DetailId = 4, PrescriptionId = 2, MedicineId = 1, Dosage = "1 vien", Frequency = "Khi dau", Duration = "5", Note = "Khong qua 4 vien moi ngay." },
-            new PrescriptionDetail { DetailId = 5, PrescriptionId = 3, MedicineId = 7, Dosage = "1 vien", Frequency = "Sang - toi", Duration = "7", Note = "Uong du lieu trinh." },
-            new PrescriptionDetail { DetailId = 6, PrescriptionId = 3, MedicineId = 1, Dosage = "1 vien", Frequency = "Sot tren 38.5C", Duration = "3", Note = "Can nhac lau nguoi cho tre." },
-            new PrescriptionDetail { DetailId = 7, PrescriptionId = 4, MedicineId = 10, Dosage = "1 vien", Frequency = "Sau an toi", Duration = "10", Note = "Dung khi dau khop tang." },
-            new PrescriptionDetail { DetailId = 8, PrescriptionId = 4, MedicineId = 5, Dosage = "1 vien", Frequency = "Sau bua sang", Duration = "10", Note = "Bao ve da day khi dung NSAID." },
-            new PrescriptionDetail { DetailId = 9, PrescriptionId = 5, MedicineId = 9, Dosage = "1 goi", Frequency = "Sau moi lan di ngoai", Duration = "3", Note = "Pha dung huong dan, uong thanh tung ngum." },
-            new PrescriptionDetail { DetailId = 10, PrescriptionId = 5, MedicineId = 1, Dosage = "1 vien", Frequency = "Khi sot", Duration = "3", Note = "Khong dung neu het sot." },
-            new PrescriptionDetail { DetailId = 11, PrescriptionId = 6, MedicineId = 12, Dosage = "1 vien", Frequency = "Sang - toi", Duration = "5", Note = "Uong nhieu nuoc trong ngay." },
-            new PrescriptionDetail { DetailId = 12, PrescriptionId = 6, MedicineId = 1, Dosage = "1 vien", Frequency = "Khi dau", Duration = "3", Note = "Dung khi khong kho chiu bung duoi." },
-            new PrescriptionDetail { DetailId = 13, PrescriptionId = 7, MedicineId = 4, Dosage = "1 vien", Frequency = "Sau bua sang va toi", Duration = "30", Note = "Khong bo bua, theo doi duong huyet tai nha." },
-            new PrescriptionDetail { DetailId = 14, PrescriptionId = 7, MedicineId = 11, Dosage = "1 vien", Frequency = "Buoi toi", Duration = "30", Note = "Tai kham sau 1 thang." },
-            new PrescriptionDetail { DetailId = 15, PrescriptionId = 8, MedicineId = 3, Dosage = "1 vien", Frequency = "Sang", Duration = "30", Note = "Ghi nhat ky huyet ap 2 lan moi ngay." },
-            new PrescriptionDetail { DetailId = 16, PrescriptionId = 8, MedicineId = 11, Dosage = "1 vien", Frequency = "Toi", Duration = "30", Note = "Ket hop an giam muoi." },
-            new PrescriptionDetail { DetailId = 17, PrescriptionId = 9, MedicineId = 5, Dosage = "1 vien", Frequency = "Truoc bua sang", Duration = "14", Note = "Tranh ruou bia va thuc an cay." },
-            new PrescriptionDetail { DetailId = 18, PrescriptionId = 9, MedicineId = 8, Dosage = "1 vien", Frequency = "Buoi toi", Duration = "7", Note = "Giam ngua va kho chiu ve dem." },
-            new PrescriptionDetail { DetailId = 19, PrescriptionId = 10, MedicineId = 7, Dosage = "1 vien", Frequency = "Sang - toi", Duration = "7", Note = "Theo doi nhiet do 2 lan moi ngay." },
-            new PrescriptionDetail { DetailId = 20, PrescriptionId = 10, MedicineId = 6, Dosage = "2 nhat", Frequency = "Khi kho tho", Duration = "5", Note = "Huong dan ky thuat xit cho nguoi nha." }
+            CreateDetail(1, 1, 3, "1 vien", "Sang", "30", "Uong sau an sang va do HA tai nha."),
+            CreateDetail(2, 1, 11, "1 vien", "Toi", "30", "Uong buoi toi sau an."),
+            CreateDetail(3, 2, 5, "1 vien", "Truoc bua sang", "14", "Tranh bo bua va giam ca phe."),
+            CreateDetail(4, 2, 1, "1 vien", "Khi dau", "5", "Khong qua 4 vien moi ngay."),
+            CreateDetail(5, 3, 7, "1 vien", "Sang - toi", "7", "Uong du lieu trinh."),
+            CreateDetail(6, 3, 1, "1 vien", "Sot tren 38.5C", "3", "Can nhac lau nguoi cho tre."),
+            CreateDetail(7, 4, 10, "1 vien", "Sau an toi", "10", "Dung khi dau khop tang."),
+            CreateDetail(8, 4, 5, "1 vien", "Sau bua sang", "10", "Bao ve da day khi dung NSAID."),
+            CreateDetail(9, 5, 9, "1 goi", "Sau moi lan di ngoai", "3", "Pha dung huong dan, uong thanh tung ngum."),
+            CreateDetail(10, 5, 1, "1 vien", "Khi sot", "3", "Khong dung neu het sot."),
+            CreateDetail(11, 6, 12, "1 vien", "Sang - toi", "5", "Uong nhieu nuoc trong ngay."),
+            CreateDetail(12, 6, 1, "1 vien", "Khi dau", "3", "Dung khi khong kho chiu bung duoi."),
+            CreateDetail(13, 7, 4, "1 vien", "Sau bua sang va toi", "30", "Khong bo bua, theo doi duong huyet tai nha."),
+            CreateDetail(14, 7, 11, "1 vien", "Buoi toi", "30", "Tai kham sau 1 thang."),
+            CreateDetail(15, 8, 3, "1 vien", "Sang", "30", "Ghi nhat ky huyet ap 2 lan moi ngay."),
+            CreateDetail(16, 8, 11, "1 vien", "Toi", "30", "Ket hop an giam muoi."),
+            CreateDetail(17, 9, 5, "1 vien", "Truoc bua sang", "14", "Tranh ruou bia va thuc an cay."),
+            CreateDetail(18, 9, 8, "1 vien", "Buoi toi", "7", "Giam ngua va kho chiu ve dem."),
+            CreateDetail(19, 10, 7, "1 vien", "Sang - toi", "7", "Theo doi nhiet do 2 lan moi ngay."),
+            CreateDetail(20, 10, 6, "2 nhat", "Khi kho tho", "5", "Huong dan ky thuat xit cho nguoi nha.")
         ];
     }
 

@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using System.Security.Claims;
 using EMRSystem.Core.DTOs;
 using EMRSystem.Core.Interfaces;
 
@@ -11,14 +13,16 @@ namespace EMRSystem.Web.Controllers;
 public class PatientsController : ControllerBase
 {
     private readonly IPatientService _patientService;
+    private readonly ILogger<PatientsController> _logger;
 
-    public PatientsController(IPatientService patientService)
+    public PatientsController(IPatientService patientService, ILogger<PatientsController> logger)
     {
         _patientService = patientService;
+        _logger = logger;
     }
 
     [HttpGet]
-    [Authorize(Roles = "Doctor,Receptionist")]
+    [Authorize(Roles = "Doctor,Receptionist,Admin")]
     public async Task<IActionResult> GetPatients([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] string? search = null)
     {
         if (page < 1 || pageSize < 1 || pageSize > 100)
@@ -33,7 +37,10 @@ public class PatientsController : ControllerBase
             });
         }
 
-        var (patients, totalCount) = await _patientService.GetPatientsAsync(page, pageSize, search);
+        var (userId, roleName) = GetCurrentUserContext();
+        _logger.LogInformation("GET /api/patients role={Role}, userId={UserId}, search={Search}, page={Page}, pageSize={PageSize}",
+            roleName, userId, search, page, pageSize);
+        var (patients, totalCount) = await _patientService.GetPatientsAsync(page, pageSize, search, userId, roleName);
 
         return Ok(new ApiResponse<object>
         {
@@ -54,10 +61,12 @@ public class PatientsController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    [Authorize(Roles = "Doctor,Receptionist")]
+    [Authorize(Roles = "Doctor,Receptionist,Admin")]
     public async Task<IActionResult> GetPatient(int id)
     {
-        var patient = await _patientService.GetPatientByIdAsync(id);
+        var (userId, roleName) = GetCurrentUserContext();
+        _logger.LogInformation("GET /api/patients/{PatientId} role={Role}, userId={UserId}", id, roleName, userId);
+        var patient = await _patientService.GetPatientByIdAsync(id, userId, roleName);
 
         if (patient == null)
         {
@@ -80,7 +89,7 @@ public class PatientsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Doctor,Receptionist")]
+    [Authorize(Roles = "Receptionist,Admin")]
     public async Task<IActionResult> CreatePatient([FromBody] CreatePatientDto dto)
     {
         try
@@ -111,10 +120,11 @@ public class PatientsController : ControllerBase
     }
 
     [HttpPatch("{id}")]
-    [Authorize(Roles = "Doctor,Receptionist")]
+    [Authorize(Roles = "Doctor,Receptionist,Admin")]
     public async Task<IActionResult> UpdatePatient(int id, [FromBody] UpdatePatientDto dto)
     {
-        var patient = await _patientService.UpdatePatientAsync(id, dto);
+        var (userId, roleName) = GetCurrentUserContext();
+        var patient = await _patientService.UpdatePatientAsync(id, dto, userId, roleName);
 
         if (patient == null)
         {
@@ -160,5 +170,13 @@ public class PatientsController : ControllerBase
             Data = null,
             Message = "Patient deleted successfully"
         });
+    }
+
+    private (int? UserId, string? RoleName) GetCurrentUserContext()
+    {
+        var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        int? userId = int.TryParse(userIdClaim, out var parsedUserId) ? parsedUserId : null;
+        var roleName = User.FindFirst(ClaimTypes.Role)?.Value;
+        return (userId, roleName);
     }
 }

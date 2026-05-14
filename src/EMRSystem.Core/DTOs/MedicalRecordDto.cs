@@ -30,6 +30,7 @@ public class MedicalRecordDto
     public string? DiseaseIcd10Code { get; set; }
     public string? DiagnosisText { get; set; }
     public string? TreatmentPlan { get; set; }
+    public int StatusId { get; set; }
     public string StatusCode { get; set; } = string.Empty;
     public string StatusName { get; set; } = string.Empty;
     public List<SymptomDto> Symptoms { get; set; } = new();
@@ -75,6 +76,11 @@ public class UpdateDiagnosisDto
     public string? DiagnosisText { get; set; }
     public string? TreatmentPlan { get; set; }
     public string? ClinicalNotes { get; set; }
+}
+
+public class UpdateMedicalRecordStatusDto
+{
+    public string StatusCode { get; set; } = string.Empty;
 }
 
 public class SymptomDto
@@ -151,4 +157,28 @@ public class PrescriptionSummaryDto
     public int PrescriptionId { get; set; }
     public string PrescriptionCode { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
+}
+
+public class MedicalRecordPrintDto
+{
+    public string RecordCode { get; set; } = string.Empty;
+    public DateTime VisitDate { get; set; }
+    public string FacilityName { get; set; } = string.Empty;
+    public string FacilityAddress { get; set; } = string.Empty;
+    public string FacilityCode { get; set; } = string.Empty;
+    public string PatientName { get; set; } = string.Empty;
+    public DateTime PatientDateOfBirth { get; set; }
+    public string PatientGender { get; set; } = string.Empty;
+    public string DoctorName { get; set; } = string.Empty;
+    public string? DoctorLicenseNumber { get; set; }
+    public string ChiefComplaint { get; set; } = string.Empty;
+    public VitalSignsDto? VitalSigns { get; set; }
+    public List<SymptomDto> Symptoms { get; set; } = new();
+    public string? ClinicalNotes { get; set; }
+    public string? DiagnosisText { get; set; }
+    public string? DiseaseName { get; set; }
+    public string? DiseaseIcd10Code { get; set; }
+    public string? TreatmentPlan { get; set; }
+    public string StatusName { get; set; } = string.Empty;
+    public AISuggestionDto? AISuggestion { get; set; }
 }

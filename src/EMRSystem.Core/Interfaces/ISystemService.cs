@@ -9,4 +9,6 @@ public interface ISystemService
     Task<IEnumerable<BackupListDto>> GetBackupListAsync();
     Task<BackupScheduleConfigDto> GetBackupScheduleAsync();
     Task SetBackupScheduleAsync(bool enabled, int intervalHours);
+    Task<SystemSettingsDto> GetSystemSettingsAsync();
+    Task<SystemSettingsDto> UpdateSystemSettingsAsync(UpdateSystemSettingsDto dto);
 }

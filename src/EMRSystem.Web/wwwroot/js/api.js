@@ -155,11 +155,105 @@ const API = {
     });
   },
 
+  // PUT request
+  async put(endpoint, body) {
+    return this.request(endpoint, {
+      method: 'PUT',
+      body: JSON.stringify(body)
+    });
+  },
+
   // DELETE request
   async delete(endpoint) {
     return this.request(endpoint, {
       method: 'DELETE'
     });
+  }
+};
+
+const Loading = {
+  overlay: null,
+  activeCount: 0,
+
+  ensureOverlay() {
+    if (this.overlay) {
+      return this.overlay;
+    }
+
+    const overlay = document.createElement('div');
+    overlay.className = 'emr-loading-overlay hidden';
+    overlay.innerHTML = `
+      <div class="emr-loading-card" role="status" aria-live="polite">
+        <div class="emr-loading-spinner" aria-hidden="true"></div>
+        <div class="emr-loading-text">Đang tải dữ liệu...</div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+    this.overlay = overlay;
+    return overlay;
+  },
+
+  show(message = 'Đang tải dữ liệu...') {
+    const overlay = this.ensureOverlay();
+    this.activeCount += 1;
+    overlay.querySelector('.emr-loading-text').textContent = message;
+    overlay.classList.remove('hidden');
+    document.body.classList.add('emr-loading-active');
+  },
+
+  hide() {
+    if (this.activeCount > 0) {
+      this.activeCount -= 1;
+    }
+
+    if (this.activeCount === 0 && this.overlay) {
+      this.overlay.classList.add('hidden');
+      document.body.classList.remove('emr-loading-active');
+    }
+  },
+
+  setButton(button, isBusy, busyText = 'Đang xử lý...') {
+    if (!button) {
+      return;
+    }
+
+    if (isBusy) {
+      if (!button.dataset.originalHtml) {
+        button.dataset.originalHtml = button.innerHTML;
+      }
+
+      button.disabled = true;
+      button.classList.add('is-loading');
+      button.innerHTML = `<span class="emr-btn-spinner" aria-hidden="true"></span>${busyText}`;
+      return;
+    }
+
+    button.disabled = false;
+    button.classList.remove('is-loading');
+    if (button.dataset.originalHtml) {
+      button.innerHTML = button.dataset.originalHtml;
+      delete button.dataset.originalHtml;
+    }
+  },
+
+  async run(task, options = {}) {
+    const { message = 'Đang tải dữ liệu...', button = null, buttonText = 'Đang xử lý...' } = options;
+
+    if (button) {
+      this.setButton(button, true, buttonText);
+    } else {
+      this.show(message);
+    }
+
+    try {
+      return await task();
+    } finally {
+      if (button) {
+        this.setButton(button, false);
+      } else {
+        this.hide();
+      }
+    }
   }
 };
 

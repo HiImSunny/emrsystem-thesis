@@ -8,6 +8,7 @@ public class UserDto
     public string? Email { get; set; }
     public int RoleId { get; set; }
     public string RoleName { get; set; } = string.Empty;
+    public int? DoctorId { get; set; }
     public bool IsActive { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? LastLoginAt { get; set; }

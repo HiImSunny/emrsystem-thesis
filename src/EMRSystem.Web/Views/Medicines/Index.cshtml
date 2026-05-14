@@ -1,4 +1,4 @@
-@{
+﻿@{
     ViewData["Title"] = "Thuốc";
     Layout = "~/Views/Shared/_AdminLayout.cshtml";
 }
@@ -7,7 +7,7 @@
     <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
         <div>
             <h2 class="emr-card-title" style="margin: 0;">Danh mục thuốc</h2>
-            <p class="text-muted" style="margin: 6px 0 0;">Quản trị danh sách thuốc để bác sĩ dùng trong kê đơn.</p>
+            <p class="text-muted" style="margin: 6px 0 0;">Quản trị danh sách thuốc để bác sĩ dùng trong kê đơn và lưu snapshot cho đơn thuốc điện tử.</p>
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <input type="text" id="medicineSearch" class="emr-form-input" placeholder="Tìm theo mã, tên hoặc hoạt chất..." style="min-width: 320px;">
@@ -24,6 +24,8 @@
                     <th>Mã</th>
                     <th>Tên thuốc</th>
                     <th>Hoạt chất</th>
+                    <th>Hàm lượng</th>
+                    <th>Dạng bào chế</th>
                     <th>Đơn vị</th>
                     <th>Nhà sản xuất</th>
                     <th>Trạng thái</th>
@@ -31,14 +33,14 @@
                 </tr>
             </thead>
             <tbody id="medicinesBody">
-                <tr><td colspan="7" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
+                <tr><td colspan="9" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
             </tbody>
         </table>
     </div>
 </div>
 
 <div class="emr-modal-overlay hidden" id="medicineModal">
-    <div class="emr-modal" style="max-width: 680px;">
+    <div class="emr-modal" style="max-width: 760px;">
         <div class="emr-modal-header">
             <h3 class="emr-modal-title" id="medicineModalTitle">Thêm thuốc</h3>
             <button class="emr-modal-close" onclick="closeModal()">
@@ -68,6 +70,16 @@
                     <div class="emr-form-group">
                         <label class="emr-form-label">Hoạt chất</label>
                         <input type="text" id="medicineIngredient" class="emr-form-input" maxlength="200">
+                    </div>
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Hàm lượng</label>
+                        <input type="text" id="medicineStrength" class="emr-form-input" maxlength="100">
+                    </div>
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Dạng bào chế</label>
+                        <input type="text" id="medicineDosageForm" class="emr-form-input" maxlength="100">
                     </div>
                     <div class="emr-form-group">
                         <label class="emr-form-label">Nhà sản xuất</label>
@@ -101,7 +113,7 @@
                 const tbody = document.getElementById('medicinesBody');
 
                 if (!medicines.length) {
-                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:32px;">Không có thuốc phù hợp.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:32px;">Không có thuốc phù hợp.</td></tr>';
                     return;
                 }
 
@@ -110,6 +122,8 @@
                         <td>${escapeHtml(medicine.medicineCode)}</td>
                         <td><strong>${escapeHtml(medicine.medicineName)}</strong></td>
                         <td>${escapeHtml(medicine.activeIngredient || '-')}</td>
+                        <td>${escapeHtml(medicine.strength || '-')}</td>
+                        <td>${escapeHtml(medicine.dosageForm || '-')}</td>
                         <td>${escapeHtml(medicine.unit)}</td>
                         <td>${escapeHtml(medicine.manufacturer || '-')}</td>
                         <td><span class="emr-badge ${medicine.isActive ? 'emr-badge-success' : 'emr-badge-warning'}">${medicine.isActive ? 'Hoạt động' : 'Ngừng dùng'}</span></td>
@@ -147,6 +161,8 @@
                 document.getElementById('medicineCode').value = medicine.medicineCode;
                 document.getElementById('medicineName').value = medicine.medicineName;
                 document.getElementById('medicineIngredient').value = medicine.activeIngredient || '';
+                document.getElementById('medicineStrength').value = medicine.strength || '';
+                document.getElementById('medicineDosageForm').value = medicine.dosageForm || '';
                 document.getElementById('medicineUnit').value = medicine.unit;
                 document.getElementById('medicineManufacturer').value = medicine.manufacturer || '';
                 document.getElementById('medicineActive').checked = medicine.isActive;
@@ -162,6 +178,8 @@
                 medicineCode: document.getElementById('medicineCode').value.trim(),
                 medicineName: document.getElementById('medicineName').value.trim(),
                 activeIngredient: document.getElementById('medicineIngredient').value.trim() || null,
+                strength: document.getElementById('medicineStrength').value.trim() || null,
+                dosageForm: document.getElementById('medicineDosageForm').value.trim() || null,
                 unit: document.getElementById('medicineUnit').value.trim(),
                 manufacturer: document.getElementById('medicineManufacturer').value.trim() || null,
                 isActive: document.getElementById('medicineActive').checked

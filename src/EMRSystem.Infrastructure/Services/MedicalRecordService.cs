@@ -4,8 +4,10 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using EMRSystem.Core.DTOs;
 using EMRSystem.Core.Interfaces;
+using EMRSystem.Infrastructure.Configuration;
 using EMRSystem.Infrastructure.Data;
 using EMRSystem.Infrastructure.Entities;
 
@@ -15,19 +17,22 @@ public class MedicalRecordService : IMedicalRecordService
 {
     private readonly ApplicationDbContext _context;
     private readonly IHttpClientFactory _httpClientFactory;
+    private readonly ILogger<MedicalRecordService> _logger;
     private readonly string _aiServiceUrl;
 
     public MedicalRecordService(
         ApplicationDbContext context,
         IHttpClientFactory httpClientFactory,
-        IConfiguration configuration)
+        IConfiguration configuration,
+        ILogger<MedicalRecordService> logger)
     {
         _context = context;
         _httpClientFactory = httpClientFactory;
+        _logger = logger;
         _aiServiceUrl = configuration["AIService:BaseUrl"] ?? "http://localhost:5000";
     }
 
-    public async Task<MedicalRecordDto?> CreateAsync(CreateMedicalRecordDto dto, int userId)
+    public async Task<MedicalRecordDto?> CreateAsync(CreateMedicalRecordDto dto, int userId, string requesterRole)
     {
         var patient = await _context.Patients
             .FirstOrDefaultAsync(p => p.PatientId == dto.PatientId && p.IsActive);
@@ -39,6 +44,12 @@ public class MedicalRecordService : IMedicalRecordService
         var doctor = await _context.Doctors
             .FirstOrDefaultAsync(d => d.DoctorId == dto.DoctorId && d.IsActive);
         if (doctor == null)
+        {
+            return null;
+        }
+
+        var scopedDoctorId = await ResolveScopedDoctorIdAsync(userId, requesterRole);
+        if (IsDoctorRole(requesterRole) && scopedDoctorId != dto.DoctorId)
         {
             return null;
         }
@@ -61,13 +72,15 @@ public class MedicalRecordService : IMedicalRecordService
         await _context.SaveChangesAsync();
 
         await SyncSymptomsAsync(record.RecordId, dto.SymptomIds, dto.CustomSymptoms);
+        await TryCompleteMatchingAppointmentAsync(record.PatientId, record.DoctorId, record.VisitDate);
 
-        return await GetByIdAsync(record.RecordId);
+        return await GetByIdAsync(record.RecordId, userId, requesterRole);
     }
 
-    public async Task<MedicalRecordDto?> GetByIdAsync(int recordId)
+    public async Task<MedicalRecordDto?> GetByIdAsync(int recordId, int? requesterUserId = null, string? requesterRole = null)
     {
-        var record = await _context.MedicalRecords
+        var scopedDoctorId = await ResolveScopedDoctorIdAsync(requesterUserId, requesterRole);
+        var query = _context.MedicalRecords
             .Include(r => r.Patient)
             .Include(r => r.Doctor)
             .Include(r => r.Disease)
@@ -78,7 +91,10 @@ public class MedicalRecordService : IMedicalRecordService
                 .ThenInclude(s => s!.AIFeedback)
                     .ThenInclude(f => f!.ActualDisease)
             .Include(r => r.Prescription)
-            .FirstOrDefaultAsync(r => r.RecordId == recordId);
+            .AsQueryable();
+
+        query = ApplyMedicalRecordAccessScope(query, requesterRole, scopedDoctorId);
+        var record = await query.FirstOrDefaultAsync(r => r.RecordId == recordId);
 
         if (record == null)
         {
@@ -88,13 +104,20 @@ public class MedicalRecordService : IMedicalRecordService
         return await MapToMedicalRecordDtoAsync(record);
     }
 
-    public async Task<IReadOnlyList<MedicalRecordListDto>> GetByPatientAsync(int patientId)
+    public async Task<IReadOnlyList<MedicalRecordListDto>> GetByPatientAsync(int patientId, int? requesterUserId = null, string? requesterRole = null)
     {
-        return await _context.MedicalRecords
+        var scopedDoctorId = await ResolveScopedDoctorIdAsync(requesterUserId, requesterRole);
+        _logger.LogInformation("GetByPatientAsync: patientId={PatientId}, role={Role}, requesterUserId={RequesterUserId}, scopedDoctorId={ScopedDoctorId}",
+            patientId, requesterRole, requesterUserId, scopedDoctorId);
+        var query = _context.MedicalRecords
             .Include(r => r.Patient)
             .Include(r => r.Doctor)
             .Include(r => r.Status)
-            .Where(r => r.PatientId == patientId)
+            .Where(r => r.PatientId == patientId);
+
+        query = ApplyMedicalRecordAccessScope(query, requesterRole, scopedDoctorId);
+
+        var records = await query
             .OrderByDescending(r => r.VisitDate)
             .ThenByDescending(r => r.CreatedAt)
             .Select(r => new MedicalRecordListDto
@@ -111,11 +134,16 @@ public class MedicalRecordService : IMedicalRecordService
                 DiagnosisText = r.DiagnosisText
             })
             .ToListAsync();
+
+        _logger.LogInformation("GetByPatientAsync result: patientId={PatientId}, returnedCount={ReturnedCount}",
+            patientId, records.Count);
+
+        return records;
     }
 
-    public async Task<bool> UpdateVitalSignsAsync(int recordId, UpdateVitalSignsDto dto)
+    public async Task<bool> UpdateVitalSignsAsync(int recordId, UpdateVitalSignsDto dto, int requesterUserId, string requesterRole)
     {
-        var record = await _context.MedicalRecords.FindAsync(recordId);
+        var record = await GetAccessibleRecordForWriteAsync(recordId, requesterUserId, requesterRole);
         if (record == null)
         {
             return false;
@@ -123,25 +151,34 @@ public class MedicalRecordService : IMedicalRecordService
 
         record.VitalSigns = JsonSerializer.Serialize(dto.VitalSigns);
         record.ClinicalNotes = dto.ClinicalNotes;
+        if (record.StatusId == 1)
+        {
+            record.StatusId = 2;
+        }
         await _context.SaveChangesAsync();
         return true;
     }
 
-    public async Task<bool> UpdateSymptomsAsync(int recordId, UpdateSymptomsDto dto)
+    public async Task<bool> UpdateSymptomsAsync(int recordId, UpdateSymptomsDto dto, int requesterUserId, string requesterRole)
     {
-        var recordExists = await _context.MedicalRecords.AnyAsync(r => r.RecordId == recordId);
-        if (!recordExists)
+        var record = await GetAccessibleRecordForWriteAsync(recordId, requesterUserId, requesterRole);
+        if (record == null)
         {
             return false;
         }
 
         await SyncSymptomsAsync(recordId, dto.SymptomIds, dto.CustomSymptoms);
+        if (record.StatusId == 1)
+        {
+            record.StatusId = 2;
+            await _context.SaveChangesAsync();
+        }
         return true;
     }
 
-    public async Task<bool> UpdateDiagnosisAsync(int recordId, UpdateDiagnosisDto dto)
+    public async Task<bool> UpdateDiagnosisAsync(int recordId, UpdateDiagnosisDto dto, int requesterUserId, string requesterRole)
     {
-        var record = await _context.MedicalRecords.FindAsync(recordId);
+        var record = await GetAccessibleRecordForWriteAsync(recordId, requesterUserId, requesterRole);
         if (record == null)
         {
             return false;
@@ -157,13 +194,104 @@ public class MedicalRecordService : IMedicalRecordService
         return true;
     }
 
-    public async Task<AISuggestionDto?> RequestAIPredictionAsync(int recordId, AIPredictRequestDto dto)
+    public async Task<bool> UpdateStatusAsync(int recordId, UpdateMedicalRecordStatusDto dto, int requesterUserId, string requesterRole)
     {
-        var record = await _context.MedicalRecords
+        var record = await GetAccessibleRecordForWriteAsync(recordId, requesterUserId, requesterRole, allowAdminArchive: true);
+        if (record == null)
+        {
+            return false;
+        }
+
+        var status = await _context.MedicalRecordStatuses
+            .FirstOrDefaultAsync(item => item.StatusCode == dto.StatusCode);
+        if (status == null)
+        {
+            return false;
+        }
+
+        if (!IsAdminRole(requesterRole) && string.Equals(status.StatusCode, "ARCHIVED", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        record.StatusId = status.StatusId;
+        await _context.SaveChangesAsync();
+        return true;
+    }
+
+    public async Task<MedicalRecordPrintDto?> GetPrintDataAsync(int recordId, int requesterUserId, string requesterRole)
+    {
+        var scopedDoctorId = await ResolveScopedDoctorIdAsync(requesterUserId, requesterRole);
+        var query = _context.MedicalRecords
+            .Include(r => r.Patient)
+            .Include(r => r.Doctor)
+            .Include(r => r.Disease)
+            .Include(r => r.Status)
+            .Include(r => r.RecordSymptoms)
+                .ThenInclude(rs => rs.Symptom)
+            .Include(r => r.AISuggestion)
+            .AsQueryable();
+
+        query = ApplyMedicalRecordAccessScope(query, requesterRole, scopedDoctorId);
+        var record = await query.FirstOrDefaultAsync(r => r.RecordId == recordId);
+        if (record == null)
+        {
+            return null;
+        }
+
+        var settings = await GetSystemSettingsSnapshotAsync();
+        return new MedicalRecordPrintDto
+        {
+            RecordCode = record.RecordCode,
+            VisitDate = record.VisitDate,
+            FacilityName = settings.FacilityName,
+            FacilityAddress = settings.FacilityAddress,
+            FacilityCode = settings.FacilityCode,
+            PatientName = record.Patient.FullName,
+            PatientDateOfBirth = record.Patient.DateOfBirth,
+            PatientGender = record.Patient.Gender,
+            DoctorName = record.Doctor.FullName,
+            DoctorLicenseNumber = record.Doctor.LicenseNumber,
+            ChiefComplaint = record.ChiefComplaint,
+            VitalSigns = DeserializeVitalSigns(record.VitalSigns),
+            Symptoms = record.RecordSymptoms
+                .OrderBy(rs => rs.Symptom.SymptomName)
+                .Select(rs => new SymptomDto
+                {
+                    SymptomId = rs.SymptomId,
+                    SymptomName = rs.Symptom.SymptomName,
+                    SymptomCode = rs.Symptom.SymptomCode,
+                    Note = rs.Note
+                })
+                .ToList(),
+            ClinicalNotes = record.ClinicalNotes,
+            DiagnosisText = record.DiagnosisText,
+            DiseaseName = record.Disease?.DiseaseName,
+            DiseaseIcd10Code = record.Disease?.Icd10Code,
+            TreatmentPlan = record.TreatmentPlan,
+            StatusName = record.Status.StatusName,
+            AISuggestion = record.AISuggestion == null
+                ? null
+                : new AISuggestionDto
+                {
+                    SuggestedDiagnosis = record.AISuggestion.SuggestedDiagnosis,
+                    ModelVersion = record.AISuggestion.ModelVersion,
+                    CreatedAt = record.AISuggestion.CreatedAt
+                }
+        };
+    }
+
+    public async Task<AISuggestionDto?> RequestAIPredictionAsync(int recordId, AIPredictRequestDto dto, int requesterUserId, string requesterRole)
+    {
+        var scopedDoctorId = await ResolveScopedDoctorIdAsync(requesterUserId, requesterRole);
+        var query = _context.MedicalRecords
             .Include(r => r.Patient)
             .Include(r => r.RecordSymptoms)
             .Include(r => r.AISuggestion)
-            .FirstOrDefaultAsync(r => r.RecordId == recordId);
+            .AsQueryable();
+
+        query = ApplyMedicalRecordAccessScope(query, requesterRole, scopedDoctorId);
+        var record = await query.FirstOrDefaultAsync(r => r.RecordId == recordId);
 
         if (record == null)
         {
@@ -268,6 +396,7 @@ public class MedicalRecordService : IMedicalRecordService
             DiseaseIcd10Code = record.Disease?.Icd10Code,
             DiagnosisText = record.DiagnosisText,
             TreatmentPlan = record.TreatmentPlan,
+            StatusId = record.StatusId,
             StatusCode = record.Status.StatusCode,
             StatusName = record.Status.StatusName,
             Symptoms = record.RecordSymptoms
@@ -650,6 +779,121 @@ public class MedicalRecordService : IMedicalRecordService
         }
 
         return age;
+    }
+
+    private IQueryable<MedicalRecord> ApplyMedicalRecordAccessScope(IQueryable<MedicalRecord> query, string? requesterRole, int? scopedDoctorId)
+    {
+        if (!IsDoctorRole(requesterRole))
+        {
+            return query;
+        }
+
+        if (!scopedDoctorId.HasValue)
+        {
+            return query.Where(_ => false);
+        }
+
+        return query.Where(record => record.DoctorId == scopedDoctorId.Value);
+    }
+
+    private async Task<int?> ResolveScopedDoctorIdAsync(int? requesterUserId, string? requesterRole)
+    {
+        if (!IsDoctorRole(requesterRole) || !requesterUserId.HasValue)
+        {
+            return null;
+        }
+
+        return await _context.Doctors
+            .Where(d => d.UserId == requesterUserId.Value && d.IsActive)
+            .Select(d => (int?)d.DoctorId)
+            .FirstOrDefaultAsync();
+    }
+
+    private async Task<MedicalRecord?> GetAccessibleRecordForWriteAsync(int recordId, int requesterUserId, string requesterRole, bool allowAdminArchive = false)
+    {
+        var record = await _context.MedicalRecords
+            .FirstOrDefaultAsync(r => r.RecordId == recordId);
+
+        if (record == null)
+        {
+            return null;
+        }
+
+        if (IsAdminRole(requesterRole))
+        {
+            return record;
+        }
+
+        if (!IsDoctorRole(requesterRole))
+        {
+            return null;
+        }
+
+        var scopedDoctorId = await ResolveScopedDoctorIdAsync(requesterUserId, requesterRole);
+        if (!scopedDoctorId.HasValue || record.DoctorId != scopedDoctorId.Value)
+        {
+            return null;
+        }
+
+        if (!allowAdminArchive && record.StatusId == 4)
+        {
+            return null;
+        }
+
+        return record;
+    }
+
+    private async Task TryCompleteMatchingAppointmentAsync(int patientId, int doctorId, DateTime visitDate)
+    {
+        var appointment = await _context.Appointments
+            .Where(a => a.PatientId == patientId
+                && a.DoctorId == doctorId
+                && a.AppointmentDate.Date == visitDate.Date
+                && (a.StatusId == 1 || a.StatusId == 2))
+            .OrderBy(a => Math.Abs(EF.Functions.DateDiffMinute(a.AppointmentDate, visitDate)))
+            .FirstOrDefaultAsync();
+
+        if (appointment == null)
+        {
+            return;
+        }
+
+        appointment.StatusId = 3;
+        await _context.SaveChangesAsync();
+    }
+
+    private async Task<SystemSettingsDto> GetSystemSettingsSnapshotAsync()
+    {
+        var settings = await _context.SystemSettings
+            .AsNoTracking()
+            .ToDictionaryAsync(item => item.SettingKey, item => item.SettingValue);
+
+        return new SystemSettingsDto
+        {
+            FacilityName = ResolveSetting(settings, SystemSettingKeys.FacilityName, "Phong kham Da khoa EMR System"),
+            FacilityAddress = ResolveSetting(settings, SystemSettingKeys.FacilityAddress, "12 Nguyen Huu Canh, Phuong 22, Binh Thanh, TP. Ho Chi Minh"),
+            FacilityCode = ResolveSetting(settings, SystemSettingKeys.FacilityCode, "PKEMR001")
+        };
+    }
+
+    private static string ResolveSetting(IReadOnlyDictionary<string, string?> settings, string key, string defaultValue)
+    {
+        if (settings.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value))
+        {
+            return value;
+        }
+
+        return defaultValue;
+    }
+
+    private static bool IsDoctorRole(string? requesterRole)
+    {
+        return string.Equals(requesterRole, "Doctor", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsAdminRole(string? requesterRole)
+    {
+        return string.Equals(requesterRole, "Admin", StringComparison.OrdinalIgnoreCase);
     }
 
     private async Task<string> GenerateRecordCodeAsync()
