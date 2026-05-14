@@ -1,0 +1,224 @@
+@{
+    ViewData["Title"] = "Thuốc";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="emr-card mb-lg">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <div>
+            <h2 class="emr-card-title" style="margin: 0;">Danh mục thuốc</h2>
+            <p class="text-muted" style="margin: 6px 0 0;">Quản trị danh sách thuốc để bác sĩ dùng trong kê đơn.</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <input type="text" id="medicineSearch" class="emr-form-input" placeholder="Tìm theo mã, tên hoặc hoạt chất..." style="min-width: 320px;">
+            <button class="emr-btn emr-btn-primary" onclick="openCreateModal()">Thêm thuốc</button>
+        </div>
+    </div>
+</div>
+
+<div class="emr-card">
+    <div class="emr-table-container">
+        <table class="emr-table">
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Tên thuốc</th>
+                    <th>Hoạt chất</th>
+                    <th>Đơn vị</th>
+                    <th>Nhà sản xuất</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="medicinesBody">
+                <tr><td colspan="7" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="emr-modal-overlay hidden" id="medicineModal">
+    <div class="emr-modal" style="max-width: 680px;">
+        <div class="emr-modal-header">
+            <h3 class="emr-modal-title" id="medicineModalTitle">Thêm thuốc</h3>
+            <button class="emr-modal-close" onclick="closeModal()">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="emr-modal-body">
+            <form id="medicineForm">
+                <input type="hidden" id="medicineId">
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Mã thuốc *</label>
+                        <input type="text" id="medicineCode" class="emr-form-input" maxlength="20" required>
+                    </div>
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Đơn vị *</label>
+                        <input type="text" id="medicineUnit" class="emr-form-input" maxlength="50" required>
+                    </div>
+                </div>
+                <div class="emr-form-group">
+                    <label class="emr-form-label">Tên thuốc *</label>
+                    <input type="text" id="medicineName" class="emr-form-input" maxlength="200" required>
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Hoạt chất</label>
+                        <input type="text" id="medicineIngredient" class="emr-form-input" maxlength="200">
+                    </div>
+                    <div class="emr-form-group">
+                        <label class="emr-form-label">Nhà sản xuất</label>
+                        <input type="text" id="medicineManufacturer" class="emr-form-input" maxlength="200">
+                    </div>
+                </div>
+                <label style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+                    <input type="checkbox" id="medicineActive" checked />
+                    <span>Đang hoạt động</span>
+                </label>
+            </form>
+        </div>
+        <div class="emr-modal-footer">
+            <button class="emr-btn emr-btn-secondary" onclick="closeModal()">Hủy</button>
+            <button class="emr-btn emr-btn-primary" id="saveMedicineBtn" onclick="saveMedicine()">Lưu</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let medicineSearchTimer = null;
+
+        async function loadMedicines() {
+            const search = document.getElementById('medicineSearch').value.trim();
+            const url = search ? `/medicines?search=${encodeURIComponent(search)}` : '/medicines';
+
+            try {
+                const response = await API.get(url);
+                const medicines = response.data || [];
+                const tbody = document.getElementById('medicinesBody');
+
+                if (!medicines.length) {
+                    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:32px;">Không có thuốc phù hợp.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = medicines.map(medicine => `
+                    <tr>
+                        <td>${escapeHtml(medicine.medicineCode)}</td>
+                        <td><strong>${escapeHtml(medicine.medicineName)}</strong></td>
+                        <td>${escapeHtml(medicine.activeIngredient || '-')}</td>
+                        <td>${escapeHtml(medicine.unit)}</td>
+                        <td>${escapeHtml(medicine.manufacturer || '-')}</td>
+                        <td><span class="emr-badge ${medicine.isActive ? 'emr-badge-success' : 'emr-badge-warning'}">${medicine.isActive ? 'Hoạt động' : 'Ngừng dùng'}</span></td>
+                        <td>
+                            <div class="emr-table-actions">
+                                <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editMedicine(${medicine.medicineId})">Sửa</button>
+                                <button class="emr-btn emr-btn-danger emr-btn-sm" onclick="deleteMedicine(${medicine.medicineId})">Xóa</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                Toast.error(error.message || 'Không thể tải danh mục thuốc');
+            }
+        }
+
+        function openCreateModal() {
+            document.getElementById('medicineModalTitle').textContent = 'Thêm thuốc';
+            document.getElementById('medicineForm').reset();
+            document.getElementById('medicineId').value = '';
+            document.getElementById('medicineActive').checked = true;
+            document.getElementById('medicineModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('medicineModal').classList.add('hidden');
+        }
+
+        async function editMedicine(id) {
+            try {
+                const response = await API.get(`/medicines/${id}`);
+                const medicine = response.data;
+                document.getElementById('medicineModalTitle').textContent = `Sửa ${medicine.medicineName}`;
+                document.getElementById('medicineId').value = medicine.medicineId;
+                document.getElementById('medicineCode').value = medicine.medicineCode;
+                document.getElementById('medicineName').value = medicine.medicineName;
+                document.getElementById('medicineIngredient').value = medicine.activeIngredient || '';
+                document.getElementById('medicineUnit').value = medicine.unit;
+                document.getElementById('medicineManufacturer').value = medicine.manufacturer || '';
+                document.getElementById('medicineActive').checked = medicine.isActive;
+                document.getElementById('medicineModal').classList.remove('hidden');
+            } catch (error) {
+                Toast.error(error.message || 'Không thể tải thông tin thuốc');
+            }
+        }
+
+        async function saveMedicine() {
+            const id = document.getElementById('medicineId').value;
+            const payload = {
+                medicineCode: document.getElementById('medicineCode').value.trim(),
+                medicineName: document.getElementById('medicineName').value.trim(),
+                activeIngredient: document.getElementById('medicineIngredient').value.trim() || null,
+                unit: document.getElementById('medicineUnit').value.trim(),
+                manufacturer: document.getElementById('medicineManufacturer').value.trim() || null,
+                isActive: document.getElementById('medicineActive').checked
+            };
+
+            if (!payload.medicineCode || !payload.medicineName || !payload.unit) {
+                Toast.error('Mã thuốc, tên thuốc và đơn vị là bắt buộc');
+                return;
+            }
+
+            try {
+                document.getElementById('saveMedicineBtn').disabled = true;
+                if (id) {
+                    await API.patch(`/medicines/${id}`, payload);
+                } else {
+                    await API.post('/medicines', payload);
+                }
+
+                closeModal();
+                await loadMedicines();
+                Toast.success('Đã lưu thuốc');
+            } catch (error) {
+                Toast.error(error.message || 'Không thể lưu thuốc');
+            } finally {
+                document.getElementById('saveMedicineBtn').disabled = false;
+            }
+        }
+
+        async function deleteMedicine(id) {
+            if (!confirm('Xóa thuốc này?')) {
+                return;
+            }
+
+            try {
+                await API.delete(`/medicines/${id}`);
+                await loadMedicines();
+                Toast.success('Đã xóa thuốc');
+            } catch (error) {
+                Toast.error(error.message || 'Không thể xóa thuốc');
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMedicines();
+            document.getElementById('medicineSearch').addEventListener('input', () => {
+                clearTimeout(medicineSearchTimer);
+                medicineSearchTimer = setTimeout(loadMedicines, 250);
+            });
+        });
+    </script>
+}

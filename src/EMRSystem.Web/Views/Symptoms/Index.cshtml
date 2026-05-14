@@ -1,0 +1,197 @@
+@{
+    ViewData["Title"] = "Triệu chứng";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="emr-card mb-lg">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <div>
+            <h2 class="emr-card-title" style="margin: 0;">Danh mục triệu chứng</h2>
+            <p class="text-muted" style="margin: 6px 0 0;">Admin có thể thêm và chuẩn hóa các triệu chứng dùng trong hồ sơ khám.</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <input type="text" id="symptomSearch" class="emr-form-input" placeholder="Tìm theo mã hoặc tên..." style="min-width: 280px;">
+            <button class="emr-btn emr-btn-primary" onclick="openCreateModal()">Thêm triệu chứng</button>
+        </div>
+    </div>
+</div>
+
+<div class="emr-card">
+    <div class="emr-table-container">
+        <table class="emr-table">
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Tên triệu chứng</th>
+                    <th>Mô tả</th>
+                    <th>Nguồn</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="symptomsBody">
+                <tr><td colspan="5" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="emr-modal-overlay hidden" id="symptomModal">
+    <div class="emr-modal">
+        <div class="emr-modal-header">
+            <h3 class="emr-modal-title" id="symptomModalTitle">Thêm triệu chứng</h3>
+            <button class="emr-modal-close" onclick="closeModal()">
+                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="emr-modal-body">
+            <form id="symptomForm">
+                <input type="hidden" id="symptomId">
+                <div class="emr-form-group">
+                    <label class="emr-form-label">Tên triệu chứng *</label>
+                    <input type="text" id="symptomName" class="emr-form-input" maxlength="200" required>
+                </div>
+                <div class="emr-form-group">
+                    <label class="emr-form-label">Mã triệu chứng</label>
+                    <input type="text" id="symptomCode" class="emr-form-input" maxlength="20">
+                </div>
+                <div class="emr-form-group">
+                    <label class="emr-form-label">Mô tả</label>
+                    <textarea id="symptomDescription" class="emr-form-input" rows="4" maxlength="500"></textarea>
+                </div>
+            </form>
+        </div>
+        <div class="emr-modal-footer">
+            <button class="emr-btn emr-btn-secondary" onclick="closeModal()">Hủy</button>
+            <button class="emr-btn emr-btn-primary" id="saveSymptomBtn" onclick="saveSymptom()">Lưu</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let symptomSearchTimer = null;
+
+        async function loadSymptoms() {
+            const search = document.getElementById('symptomSearch').value.trim();
+            const url = search ? `/symptoms?search=${encodeURIComponent(search)}` : '/symptoms';
+
+            try {
+                const response = await API.get(url);
+                const symptoms = response.data || [];
+                const tbody = document.getElementById('symptomsBody');
+
+                if (!symptoms.length) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:32px;">Không có triệu chứng phù hợp.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = symptoms.map(symptom => `
+                    <tr>
+                        <td>${escapeHtml(symptom.symptomCode || '-')}</td>
+                        <td><strong>${escapeHtml(symptom.symptomName)}</strong></td>
+                        <td>${escapeHtml(symptom.description || '-')}</td>
+                        <td><span class="emr-badge ${symptom.isSystemSeed ? 'emr-badge-info' : 'emr-badge-success'}">${symptom.isSystemSeed ? 'Seed hệ thống' : 'Tạo tay'}</span></td>
+                        <td>
+                            <div class="emr-table-actions">
+                                <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editSymptom(${symptom.symptomId})">Sửa</button>
+                                <button class="emr-btn emr-btn-danger emr-btn-sm" onclick="deleteSymptom(${symptom.symptomId})">Xóa</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                Toast.error(error.message || 'Không thể tải danh mục triệu chứng');
+            }
+        }
+
+        function openCreateModal() {
+            document.getElementById('symptomModalTitle').textContent = 'Thêm triệu chứng';
+            document.getElementById('symptomForm').reset();
+            document.getElementById('symptomId').value = '';
+            document.getElementById('symptomModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('symptomModal').classList.add('hidden');
+        }
+
+        async function editSymptom(id) {
+            try {
+                const response = await API.get(`/symptoms/${id}`);
+                const symptom = response.data;
+                document.getElementById('symptomModalTitle').textContent = `Sửa ${symptom.symptomName}`;
+                document.getElementById('symptomId').value = symptom.symptomId;
+                document.getElementById('symptomName').value = symptom.symptomName;
+                document.getElementById('symptomCode').value = symptom.symptomCode || '';
+                document.getElementById('symptomDescription').value = symptom.description || '';
+                document.getElementById('symptomModal').classList.remove('hidden');
+            } catch (error) {
+                Toast.error(error.message || 'Không thể tải thông tin triệu chứng');
+            }
+        }
+
+        async function saveSymptom() {
+            const id = document.getElementById('symptomId').value;
+            const payload = {
+                symptomName: document.getElementById('symptomName').value.trim(),
+                symptomCode: document.getElementById('symptomCode').value.trim() || null,
+                description: document.getElementById('symptomDescription').value.trim() || null
+            };
+
+            if (!payload.symptomName) {
+                Toast.error('Tên triệu chứng là bắt buộc');
+                return;
+            }
+
+            try {
+                document.getElementById('saveSymptomBtn').disabled = true;
+                if (id) {
+                    await API.patch(`/symptoms/${id}`, payload);
+                } else {
+                    await API.post('/symptoms', payload);
+                }
+
+                closeModal();
+                await loadSymptoms();
+                Toast.success('Đã lưu triệu chứng');
+            } catch (error) {
+                Toast.error(error.message || 'Không thể lưu triệu chứng');
+            } finally {
+                document.getElementById('saveSymptomBtn').disabled = false;
+            }
+        }
+
+        async function deleteSymptom(id) {
+            if (!confirm('Xóa triệu chứng này?')) {
+                return;
+            }
+
+            try {
+                await API.delete(`/symptoms/${id}`);
+                await loadSymptoms();
+                Toast.success('Đã xóa triệu chứng');
+            } catch (error) {
+                Toast.error(error.message || 'Không thể xóa triệu chứng');
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSymptoms();
+            document.getElementById('symptomSearch').addEventListener('input', () => {
+                clearTimeout(symptomSearchTimer);
+                symptomSearchTimer = setTimeout(loadSymptoms, 250);
+            });
+        });
+    </script>
+}

@@ -1,0 +1,129 @@
+@{
+    ViewData["Title"] = "ICD-10";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="emr-card mb-lg">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+        <div>
+            <h2 class="emr-card-title" style="margin: 0;">Danh mục ICD-10 chuẩn</h2>
+            <p class="text-muted" style="margin: 6px 0 0;">Nguồn dữ liệu đang bám theo Quyết định 4469/QĐ-BYT 2020. Trang này dùng để tra cứu và đồng bộ vào bảng bệnh nội bộ.</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="emr-btn emr-btn-secondary" onclick="loadCatalog()">Tải lại</button>
+            <button class="emr-btn emr-btn-primary" onclick="syncDiseases()">Đồng bộ sang bảng bệnh</button>
+        </div>
+    </div>
+</div>
+
+<div class="emr-card mb-lg">
+    <div style="display:grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end;">
+        <div class="emr-form-group" style="margin-bottom: 0;">
+            <label class="emr-form-label">Tìm kiếm</label>
+            <input type="text" id="catalogSearch" class="emr-form-input" placeholder="Tìm theo mã, tên Việt hoặc tên Anh...">
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; padding-bottom: 12px;">
+            <input type="checkbox" id="primaryOnly">
+            <span>Chỉ hiện mã dùng làm bệnh chính</span>
+        </label>
+    </div>
+</div>
+
+<div class="emr-card">
+    <div class="emr-table-container">
+        <table class="emr-table">
+            <thead>
+                <tr>
+                    <th>Mã ICD-10</th>
+                    <th>Tên bệnh</th>
+                    <th>Nhóm chính</th>
+                    <th>Chương</th>
+                    <th>PDx</th>
+                    <th>MDC</th>
+                </tr>
+            </thead>
+            <tbody id="catalogBody">
+                <tr><td colspan="6" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let catalogSearchTimer = null;
+
+        async function loadCatalog() {
+            const search = document.getElementById('catalogSearch').value.trim();
+            const primaryOnly = document.getElementById('primaryOnly').checked;
+            const params = new URLSearchParams();
+
+            if (search) {
+                params.set('search', search);
+            }
+            if (primaryOnly) {
+                params.set('primaryOnly', 'true');
+            }
+
+            const url = params.size ? `/icd10-catalog?${params.toString()}` : '/icd10-catalog';
+
+            try {
+                const response = await API.get(url);
+                const entries = response.data || [];
+                const tbody = document.getElementById('catalogBody');
+
+                if (!entries.length) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:32px;">Không có mã ICD-10 phù hợp.</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = entries.map(entry => `
+                    <tr>
+                        <td><strong>${escapeHtml(entry.icd10Code)}</strong></td>
+                        <td>
+                            <div>${escapeHtml(entry.diseaseNameVi || '-')}</div>
+                            <div class="text-muted text-sm">${escapeHtml(entry.diseaseNameEn || '-')}</div>
+                        </td>
+                        <td>${escapeHtml(entry.mainGroupNameVi || entry.typeNameVi || '-')}</td>
+                        <td>${escapeHtml(entry.chapterNameVi || '-')}</td>
+                        <td><span class="emr-badge ${entry.isPrimaryDiagnosisAllowed ? 'emr-badge-success' : 'emr-badge-warning'}">${entry.isPrimaryDiagnosisAllowed ? 'Cho phép' : 'Không'}</span></td>
+                        <td>${escapeHtml(entry.mdc || '-')}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                Toast.error(error.message || 'Không thể tải danh mục ICD-10');
+            }
+        }
+
+        async function syncDiseases() {
+            if (!confirm('Đồng bộ danh mục ICD-10 vào bảng bệnh nội bộ?')) {
+                return;
+            }
+
+            try {
+                await API.post('/icd10-catalog/sync-diseases', {});
+                Toast.success('Đã đồng bộ danh mục bệnh từ ICD-10');
+            } catch (error) {
+                Toast.error(error.message || 'Không thể đồng bộ danh mục bệnh');
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replaceAll('&', '&amp;')
+                .replaceAll('<', '&lt;')
+                .replaceAll('>', '&gt;')
+                .replaceAll('"', '&quot;')
+                .replaceAll("'", '&#39;');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCatalog();
+            document.getElementById('catalogSearch').addEventListener('input', () => {
+                clearTimeout(catalogSearchTimer);
+                catalogSearchTimer = setTimeout(loadCatalog, 250);
+            });
+            document.getElementById('primaryOnly').addEventListener('change', loadCatalog);
+        });
+    </script>
+}
