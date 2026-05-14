@@ -1,0 +1,8559 @@
+{
+  "catalog_version": "icd10-2019-emrsystem-2026.05",
+  "generated_at_utc": "2026-05-14T06:22:40.748766+00:00",
+  "rows": [
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 38,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 56,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 62,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 64,
+      "gender": "Nam",
+      "symptom_ids": [
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 39,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 53,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        10
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 22,
+      "gender": "Nam",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 75,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 49,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 66,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 22,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        3,
+        7
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 61,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 6,
+      "gender": "Nam",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 43,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        4
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 59,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 36,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 45,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 35,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 53,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 39,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        5
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 18,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 7,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 47,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 40,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 48,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 37,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 56,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 3,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 64,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 46,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 41,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 3,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        6
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 72,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 56,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 20,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 31,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 69,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 19,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 17,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 42,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 37,
+      "gender": "Nam",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 54,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 70,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 17,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 69,
+      "gender": "Nam",
+      "symptom_ids": [
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 51,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 39,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 42,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 18,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 31,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 23,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        4,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 64,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 67,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        4,
+        5,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 31,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 43,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        11
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 43,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 43,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5,
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 65,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        10
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 48,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 10,
+      "gender": "Nam",
+      "symptom_ids": [
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 7,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 20,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 44,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 11,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 67,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 59,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 51,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 75,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        4,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        4,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 60,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 33,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 33,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 20,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 11,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        11
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 45,
+      "gender": "Nam",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 44,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 55,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        4,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 68,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 38,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 17,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 46,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 85,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 46,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        3,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 51,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 35,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 32,
+      "gender": "Nam",
+      "symptom_ids": [
+        5
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 61,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 34,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 58,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 43,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 41,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 20,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 29,
+      "gender": "Nam",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 30,
+      "gender": "Nam",
+      "symptom_ids": [
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 52,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        11
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 74,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 63,
+      "gender": "Nữ",
+      "symptom_ids": [
+        4,
+        10
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 26,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 9,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 45,
+      "gender": "Nam",
+      "symptom_ids": [
+        5
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 74,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 21,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 54,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 66,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 68,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 73,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 38,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 66,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 22,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 16,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        11
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 22,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 63,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 50,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        7,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 52,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 43,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        6
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 41,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 40,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 43,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 57,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 25,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 27,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 21,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 18,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 41,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 21,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 33,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        9,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 68,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 44,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 9,
+      "gender": "Nam",
+      "symptom_ids": [
+        10,
+        11
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 6,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 45,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 30,
+      "gender": "Nam",
+      "symptom_ids": [
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 85,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 53,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 28,
+      "gender": "Nam",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 51,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 16,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 52,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 25,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        3
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 31,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 72,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 62,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 15,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 71,
+      "gender": "Nam",
+      "symptom_ids": [
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 3,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 55,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 62,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        3,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 3,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 11,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        11
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 40,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 22,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 32,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 68,
+      "gender": "Nam",
+      "symptom_ids": [
+        3,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 44,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 17,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 5,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 11,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 35,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 14,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        6
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 56,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 41,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        11
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 58,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 58,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 27,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 58,
+      "gender": "Nam",
+      "symptom_ids": [
+        3,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 40,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 46,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 21,
+      "gender": "Nam",
+      "symptom_ids": [
+        3,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 26,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 31,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 54,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 62,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        5
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 39,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 46,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 24,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 64,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 31,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        8,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 43,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 34,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 15,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 3,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 14,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 58,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 41,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 12,
+      "gender": "Nam",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 12,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 43,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 64,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 3,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 28,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 12,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 68,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 53,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 23,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 25,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 41,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 50,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 60,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 57,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 52,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 32,
+      "gender": "Nữ",
+      "symptom_ids": [
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 63,
+      "gender": "Nữ",
+      "symptom_ids": [
+        4,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 47,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 39,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 7,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 52,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        10
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 52,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 56,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 40,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 42,
+      "gender": "Nữ",
+      "symptom_ids": [
+        4,
+        5,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 39,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 49,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 17,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 28,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 33,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 3,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 21,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 53,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 30,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 61,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 10,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 28,
+      "gender": "Nam",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 53,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 31,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 20,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 53,
+      "gender": "Nữ",
+      "symptom_ids": [
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 52,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 5,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 18,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 15,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 44,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        3
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 18,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 22,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 32,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 62,
+      "gender": "Nữ",
+      "symptom_ids": [
+        4,
+        5,
+        10
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 14,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 64,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 66,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 15,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 25,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 23,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 12,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 56,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 22,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 19,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 63,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        3,
+        4,
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 44,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 32,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5,
+        9
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 30,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 24,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        4,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 43,
+      "gender": "Nữ",
+      "symptom_ids": [
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 36,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        3,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 7,
+      "gender": "Nữ",
+      "symptom_ids": [
+        4,
+        7
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 18,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 42,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 41,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 44,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 16,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 37,
+      "gender": "Nam",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 3,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 24,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 57,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 39,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 60,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 45,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 54,
+      "gender": "Nam",
+      "symptom_ids": [
+        6
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 34,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 16,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 21,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 74,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 67,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 56,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        10
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 72,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 70,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 3,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 28,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        4
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 70,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 48,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 3,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 63,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 39,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        4
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 20,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        7
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 46,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 52,
+      "gender": "Nữ",
+      "symptom_ids": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 46,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        6
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 33,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        5,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 16,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        4,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 35,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 35,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 32,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 82,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 59,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 19,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 45,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 44,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 64,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 20,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 77,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 54,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 33,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 65,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        7,
+        10
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 59,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 31,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 36,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        3,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 33,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 64,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 21,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 25,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 61,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 37,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 25,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 12,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 14,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 61,
+      "gender": "Nữ",
+      "symptom_ids": [
+        8,
+        10
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 55,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 26,
+      "gender": "Nam",
+      "symptom_ids": [
+        8
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 50,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 56,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 11,
+      "gender": "Nam",
+      "symptom_ids": [
+        9,
+        11
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 27,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 67,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 52,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 54,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 37,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 26,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 8,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 17,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 68,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 69,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 25,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 51,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 25,
+      "gender": "Nam",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 65,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 43,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 14,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 14,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        6,
+        11
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 56,
+      "gender": "Nam",
+      "symptom_ids": [
+        6
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 7,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 38,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 20,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        8
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 29,
+      "gender": "Nam",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 49,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        10
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 59,
+      "gender": "Nam",
+      "symptom_ids": [
+        8,
+        10
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 14,
+      "gender": "Nam",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 53,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        6
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 59,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 33,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 31,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        6,
+        7,
+        8,
+        11
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 45,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        7
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 11,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 37,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 31,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        5,
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 31,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 23,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 65,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 60,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 45,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 38,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 46,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 45,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 51,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 41,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 20,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 54,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 42,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 15,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 75,
+      "gender": "Nam",
+      "symptom_ids": [
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 58,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 22,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 42,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 31,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 57,
+      "gender": "Nam",
+      "symptom_ids": [
+        6
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 13,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 31,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 24,
+      "gender": "Nam",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 59,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 59,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 59,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        10
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 44,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 16,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        7
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 41,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 9,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 68,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 51,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 45,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 70,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 41,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 54,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 39,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        5,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 36,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 71,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 44,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        9
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 60,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 51,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 68,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        10
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 73,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 56,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        10
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 27,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 39,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        10
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 16,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 23,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 40,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 17,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 16,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 50,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 56,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 61,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 61,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 69,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 57,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        4,
+        9
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 63,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 46,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 7,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 13,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 74,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 26,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 36,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 85,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 82,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 57,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        10,
+        11
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 77,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 71,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 69,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 21,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 68,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 7,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 56,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 46,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 53,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 44,
+      "gender": "Nữ",
+      "symptom_ids": [
+        8
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 37,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 48,
+      "gender": "Nam",
+      "symptom_ids": [
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 61,
+      "gender": "Nữ",
+      "symptom_ids": [
+        9,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 25,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 41,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 40,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 39,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 23,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8,
+        11
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 46,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 48,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 38,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        4,
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 49,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 15,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 5,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 17,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 46,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 36,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 42,
+      "gender": "Nam",
+      "symptom_ids": [
+        5
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 21,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 77,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 45,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 44,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        7,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 48,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 48,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 65,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 33,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 42,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 41,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        3,
+        4,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 33,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 18,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 59,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 67,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        10
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 10,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 27,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 34,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 37,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 28,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 32,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 60,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        10
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 72,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        10
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 28,
+      "gender": "Nam",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 28,
+      "gender": "Nam",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 33,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        11
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 42,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 35,
+      "gender": "Nam",
+      "symptom_ids": [
+        3,
+        4,
+        5,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 54,
+      "gender": "Nam",
+      "symptom_ids": [
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 17,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        11
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 32,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 55,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 41,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 38,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 36,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        5
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 5,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 64,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 41,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 5,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 48,
+      "gender": "Nam",
+      "symptom_ids": [
+        5
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 36,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 33,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        11
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 48,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 52,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 49,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 27,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        7,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 15,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 38,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        6
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 41,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 41,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        4,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 67,
+      "gender": "Nam",
+      "symptom_ids": [
+        5
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        6,
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 20,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 55,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 70,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 57,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 22,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 45,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 14,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 19,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 44,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 33,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 50,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 43,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 64,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        8,
+        10
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 57,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 31,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 60,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 38,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 58,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 44,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 40,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 54,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 22,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 57,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 50,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 2,
+      "gender": "Nam",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 39,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 27,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 61,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 21,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 36,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        5,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 57,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 6,
+      "gender": "Nữ",
+      "symptom_ids": [
+        8,
+        11
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 23,
+      "gender": "Nam",
+      "symptom_ids": [
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 34,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 65,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 46,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 43,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 63,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 36,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        4,
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 6,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        11
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 49,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 80,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 11,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 3,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        3,
+        4,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 22,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 73,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 26,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 37,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 43,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 35,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 42,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 73,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 8,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 14,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 14,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 66,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 28,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 27,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 40,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 33,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        5,
+        6,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 47,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 65,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 23,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 30,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 59,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 50,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 27,
+      "gender": "Nam",
+      "symptom_ids": [
+        8,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 32,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        6,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 50,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        9
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 56,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        10
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 33,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 31,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        4,
+        9
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 17,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        4,
+        7
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 64,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 81,
+      "gender": "Nam",
+      "symptom_ids": [
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 6,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        5,
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 23,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 56,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 76,
+      "gender": "Nam",
+      "symptom_ids": [
+        5
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 59,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 21,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 20,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 46,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 34,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        4,
+        8
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 29,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 5,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 49,
+      "gender": "Nam",
+      "symptom_ids": [
+        8
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 21,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 19,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 66,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 42,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        6,
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 60,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 18,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 61,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 19,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 51,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 53,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 37,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 41,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 18,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 79,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 22,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 17,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 37,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        11
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 76,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 30,
+      "gender": "Nam",
+      "symptom_ids": [
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 55,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 19,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 69,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 53,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 19,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 58,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 56,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 22,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 70,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 72,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 26,
+      "gender": "Nam",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 43,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 23,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 58,
+      "gender": "Nữ",
+      "symptom_ids": [
+        4,
+        5,
+        6,
+        11
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 42,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 13,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 31,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 56,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        9,
+        10
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 70,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 40,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 23,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 54,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 12,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 33,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        11
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 64,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        10
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 10,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 34,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 85,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        3
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 44,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 31,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        5,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 43,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 31,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 34,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        3
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 40,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 77,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        8,
+        9,
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 32,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 54,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 5,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 53,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 70,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 21,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 62,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        11
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 77,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 59,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 30,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 33,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 61,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 70,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 22,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 85,
+      "gender": "Nữ",
+      "symptom_ids": [
+        4,
+        6
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 41,
+      "gender": "Nam",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 49,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 27,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 3,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 9,
+      "gender": "Nữ",
+      "symptom_ids": [
+        9
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 75,
+      "gender": "Nam",
+      "symptom_ids": [
+        3,
+        10
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 22,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 10,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 3,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 15,
+      "gender": "Nữ",
+      "symptom_ids": [
+        8
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 44,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        5,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 24,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 48,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 33,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 29,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 34,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 72,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        6
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 38,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 50,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 45,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 51,
+      "gender": "Nữ",
+      "symptom_ids": [
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 24,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        7
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 3,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        5,
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 60,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 38,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 7,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 51,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 24,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 53,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 9,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 14,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 7,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9,
+        11
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 27,
+      "gender": "Nữ",
+      "symptom_ids": [
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 51,
+      "gender": "Nam",
+      "symptom_ids": [
+        10
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 2,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        11
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 35,
+      "gender": "Nữ",
+      "symptom_ids": [
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 16,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 61,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 7,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        8
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 55,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 58,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 44,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 40,
+      "gender": "Nữ",
+      "symptom_ids": [
+        9,
+        10
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 36,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 47,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        4,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 67,
+      "gender": "Nữ",
+      "symptom_ids": [
+        10,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 32,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 65,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 47,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "M17.9",
+      "disease_name": "Thoái hóa khớp gối không đặc hiệu",
+      "age": 57,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        10
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 42,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 27,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 41,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        5
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 55,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        6,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 41,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 15,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 33,
+      "gender": "Nam",
+      "symptom_ids": [
+        2,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 14,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 9,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 63,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 14,
+      "gender": "Nữ",
+      "symptom_ids": [
+        6,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 73,
+      "gender": "Nữ",
+      "symptom_ids": [
+        4,
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 7,
+      "gender": "Nữ",
+      "symptom_ids": [
+        3,
+        7,
+        11
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 34,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        5
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 37,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        5,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 16,
+      "gender": "Nữ",
+      "symptom_ids": [
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 53,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 9,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 49,
+      "gender": "Nữ",
+      "symptom_ids": [
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 31,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        3
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 52,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 45,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "J06.9",
+      "disease_name": "Nhiễm trùng đường hô hấp trên cấp, không phân loại",
+      "age": 43,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 54,
+      "gender": "Nữ",
+      "symptom_ids": [
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "L20.9",
+      "disease_name": "Viêm da cơ địa, không đặc hiệu",
+      "age": 28,
+      "gender": "Nam",
+      "symptom_ids": [
+        11
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 51,
+      "gender": "Nam",
+      "symptom_ids": [
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 34,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        7,
+        8
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 42,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 72,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6
+      ]
+    },
+    {
+      "icd10_code": "G43.9",
+      "disease_name": "Migraine, không đặc hiệu",
+      "age": 56,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 41,
+      "gender": "Nam",
+      "symptom_ids": [
+        1,
+        2,
+        4,
+        5,
+        7
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 62,
+      "gender": "Nam",
+      "symptom_ids": [
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "N39.0",
+      "disease_name": "Nhiễm khuẩn hệ tiết niệu, vị trí không xác định",
+      "age": 25,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        11,
+        12
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 20,
+      "gender": "Nữ",
+      "symptom_ids": [
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 48,
+      "gender": "Nam",
+      "symptom_ids": [
+        5,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "A09",
+      "disease_name": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "age": 28,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 66,
+      "gender": "Nam",
+      "symptom_ids": [
+        6,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "icd10_code": "I10",
+      "disease_name": "Bệnh lý tăng huyết áp",
+      "age": 58,
+      "gender": "Nam",
+      "symptom_ids": [
+        4,
+        5,
+        12
+      ]
+    },
+    {
+      "icd10_code": "J18.9",
+      "disease_name": "Viêm phổi, không đặc hiệu",
+      "age": 26,
+      "gender": "Nữ",
+      "symptom_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "icd10_code": "K29.7",
+      "disease_name": "Viêm dạ dày, không đặc hiệu",
+      "age": 29,
+      "gender": "Nữ",
+      "symptom_ids": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "icd10_code": "E11.9",
+      "disease_name": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "age": 45,
+      "gender": "Nữ",
+      "symptom_ids": [
+        8,
+        12
+      ]
+    }
+  ],
+  "summary": {
+    "sample_count": 800,
+    "random_seed": 20260514,
+    "distribution": {
+      "A09": 80,
+      "E11.9": 80,
+      "G43.9": 80,
+      "I10": 80,
+      "J06.9": 80,
+      "J18.9": 80,
+      "K29.7": 80,
+      "L20.9": 80,
+      "M17.9": 80,
+      "N39.0": 80
+    }
+  }
+}

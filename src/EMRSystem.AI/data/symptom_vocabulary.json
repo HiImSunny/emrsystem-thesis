@@ -1,0 +1,78 @@
+{
+  "catalog_version": "emrsystem-symptom-vocab-2026.05",
+  "generated_from": "EMRSystem.Infrastructure.Data.ApplicationDbContext.BuildSeedSymptoms",
+  "symptoms": [
+    {
+      "symptom_id": 1,
+      "symptom_code": "SYM001",
+      "symptom_name": "Sot",
+      "description": "Than nhiet tang, co the kem met moi va on lanh"
+    },
+    {
+      "symptom_id": 2,
+      "symptom_code": "SYM002",
+      "symptom_name": "Ho",
+      "description": "Ho khan hoac ho co dom keo dai"
+    },
+    {
+      "symptom_id": 3,
+      "symptom_code": "SYM003",
+      "symptom_name": "Kho tho",
+      "description": "Cam giac thieu hoi, tho nhanh hoac tho gac"
+    },
+    {
+      "symptom_id": 4,
+      "symptom_code": "SYM004",
+      "symptom_name": "Dau nguc",
+      "description": "Dau tuc nguc, co the lan vai trai hoac lung"
+    },
+    {
+      "symptom_id": 5,
+      "symptom_code": "SYM005",
+      "symptom_name": "Dau dau",
+      "description": "Dau am i hoac giat tung con vung dau"
+    },
+    {
+      "symptom_id": 6,
+      "symptom_code": "SYM006",
+      "symptom_name": "Chong mat",
+      "description": "Hoa mat, quay cuong, de mat thang bang"
+    },
+    {
+      "symptom_id": 7,
+      "symptom_code": "SYM007",
+      "symptom_name": "Dau bung",
+      "description": "Dau vung thuong vi, quanh ron hoac ha vi"
+    },
+    {
+      "symptom_id": 8,
+      "symptom_code": "SYM008",
+      "symptom_name": "Buon non",
+      "description": "Co cam giac non nao hoac non thuc su"
+    },
+    {
+      "symptom_id": 9,
+      "symptom_code": "SYM009",
+      "symptom_name": "Tieu chay",
+      "description": "Di ngoai phan long nhieu lan trong ngay"
+    },
+    {
+      "symptom_id": 10,
+      "symptom_code": "SYM010",
+      "symptom_name": "Dau khop",
+      "description": "Dau khi van dong, cung khop vao buoi sang"
+    },
+    {
+      "symptom_id": 11,
+      "symptom_code": "SYM011",
+      "symptom_name": "Phat ban",
+      "description": "Noi san do, ngua hoac kich ung tren da"
+    },
+    {
+      "symptom_id": 12,
+      "symptom_code": "SYM012",
+      "symptom_name": "Kho ngu",
+      "description": "Ngu khong sau, thuc giac nhieu lan trong dem"
+    }
+  ]
+}

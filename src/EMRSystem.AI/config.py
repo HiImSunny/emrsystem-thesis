@@ -12,7 +12,6 @@ class Config:
     PORT = int(os.getenv('PORT', 5000))
 
     # Model
-    MODEL_VERSION = '1.0.0'
     MODEL_PATH = os.path.join(os.path.dirname(__file__), 'models')
 
     # CORS
