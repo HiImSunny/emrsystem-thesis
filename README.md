@@ -17,7 +17,9 @@ Hệ thống quản lý bệnh án điện tử (Electronic Medical Records) v�
 - **Framework:** Flask 3.0
 - **ML Libraries:** Scikit-learn 1.8, Pandas, NumPy
 - **Models:** Random Forest, SVM, Logistic Regression
-- **Ensemble:** Majority voting
+- **Ensemble:** Majority voting + confidence tie-break
+- **Training data:** 800 synthetic samples generated from curated symptom/diagnosis profiles
+- **Catalog:** ICD-10 official workbook `4469/QĐ-BYT 2020` extracted to local JSON and synced into the EMR disease table at startup
 
 ### Frontend (Dự kiến - Phase 3+)
 - HTML5, CSS3, JavaScript
@@ -71,6 +73,9 @@ EMRSystem/
 - [x] Flask AI microservice (Python)
 - [x] 3 ML models: Random Forest, SVM, Logistic Regression
 - [x] Ensemble voting cho dự đoán cuối
+- [x] Synthetic training pipeline + trained runtime artifacts
+- [x] ICD-10 catalog sync vào bảng `Disease`
+- [x] Admin pages cho `Symptoms`, `Medicines`, `ICD-10`
 - [x] API Endpoints:
   - `POST /api/medical-records` - Tạo hồ sơ khám
   - `GET /api/medical-records/{id}` - Chi tiết hồ sơ
@@ -153,6 +158,9 @@ python -m venv venv
 # Windows
 venv\Scripts\pip install -r requirements.txt
 
+# Train artifacts
+venv\Scripts\python train_models.py --samples 800 --seed 20260514
+
 # Linux/Mac
 source venv/bin/activate
 pip install -r requirements.txt
@@ -175,6 +183,7 @@ chmod +x start.sh
 ```bash
 # Terminal 1: Flask AI
 cd src/EMRSystem.AI
+venv\Scripts\python train_models.py --samples 800 --seed 20260514  # chạy một lần khi thiếu models
 venv\Scripts\python app.py  # Windows
 # source venv/bin/activate && python app.py  # Linux/Mac
 

@@ -98,6 +98,30 @@
                             </a>
                         </li>
                         <li class="emr-nav-item" data-roles="Admin">
+                            <a href="/symptoms" class="emr-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "SymptomsView" ? "active" : "")" data-tooltip="Triệu chứng">
+                                <svg class="emr-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a4 4 0 00-5.656-5.656L6 17.544V21h3.456l7.772-7.772z"/>
+                                </svg>
+                                <span class="emr-nav-label">Triệu chứng</span>
+                            </a>
+                        </li>
+                        <li class="emr-nav-item" data-roles="Admin">
+                            <a href="/medicines" class="emr-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "MedicinesView" ? "active" : "")" data-tooltip="Thuốc">
+                                <svg class="emr-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.341A8 8 0 108.659 4.572m10.769 10.769L8.66 4.573m10.768 10.768l-2.121 2.122a3 3 0 01-4.243 0l-6.364-6.364a3 3 0 010-4.243l2.122-2.121"/>
+                                </svg>
+                                <span class="emr-nav-label">Thuốc</span>
+                            </a>
+                        </li>
+                        <li class="emr-nav-item" data-roles="Admin">
+                            <a href="/icd10-catalog" class="emr-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Icd10CatalogView" ? "active" : "")" data-tooltip="ICD-10">
+                                <svg class="emr-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6M7 4h10a2 2 0 012 2v12a2 2 0 01-2 2H7a2 2 0 01-2-2V6a2 2 0 012-2z"/>
+                                </svg>
+                                <span class="emr-nav-label">ICD-10</span>
+                            </a>
+                        </li>
+                        <li class="emr-nav-item" data-roles="Admin">
                             <a href="/users" class="emr-nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "UsersView" ? "active" : "")" data-tooltip="Người dùng">
                                 <svg class="emr-nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>

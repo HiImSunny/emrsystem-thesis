@@ -51,11 +51,15 @@
         <div class="emr-modal-body">
             <form id="doctorForm">
                 <input type="hidden" id="doctorId">
-                <div class="emr-form-group">
+                <div class="emr-form-group" id="doctorUserSelectGroup">
                     <label class="emr-form-label">Tài khoản bác sĩ</label>
                     <select id="userId" class="emr-form-input">
                         <option value="">Chọn tài khoản</option>
                     </select>
+                </div>
+                <div class="emr-form-group hidden" id="doctorUserReadOnlyGroup">
+                    <label class="emr-form-label">Tài khoản bác sĩ</label>
+                    <input type="text" id="doctorUserDisplay" class="emr-form-input" readonly>
                 </div>
                 <div class="emr-form-group">
                     <label class="emr-form-label">Khoa *</label>
@@ -162,6 +166,9 @@
             document.getElementById('modalTitle').textContent = 'Thêm bác sĩ';
             document.getElementById('doctorForm').reset();
             document.getElementById('doctorId').value = '';
+            document.getElementById('doctorUserSelectGroup').classList.remove('hidden');
+            document.getElementById('doctorUserReadOnlyGroup').classList.add('hidden');
+            document.getElementById('doctorUserDisplay').value = '';
             document.getElementById('doctorModal').classList.remove('hidden');
         }
 
@@ -178,6 +185,11 @@
                 document.getElementById('modalTitle').textContent = `Sửa ${doctor.doctorCode}`;
                 document.getElementById('doctorId').value = doctor.doctorId;
                 document.getElementById('userId').value = doctor.userId || '';
+                document.getElementById('doctorUserDisplay').value = doctor.username
+                    ? `${doctor.fullName} (${doctor.username})`
+                    : (doctor.fullName || 'Chưa liên kết tài khoản');
+                document.getElementById('doctorUserSelectGroup').classList.add('hidden');
+                document.getElementById('doctorUserReadOnlyGroup').classList.remove('hidden');
                 document.getElementById('departmentId').value = doctor.departmentId;
                 document.getElementById('specialty').value = doctor.specialty;
                 document.getElementById('licenseNumber').value = doctor.licenseNumber || '';
@@ -189,12 +201,18 @@
 
         async function saveDoctor() {
             const id = document.getElementById('doctorId').value;
-            const payload = {
-                userId: document.getElementById('userId').value ? parseInt(document.getElementById('userId').value, 10) : null,
-                departmentId: parseInt(document.getElementById('departmentId').value, 10),
-                specialty: document.getElementById('specialty').value.trim(),
-                licenseNumber: document.getElementById('licenseNumber').value.trim() || null
-            };
+            const payload = id
+                ? {
+                    departmentId: parseInt(document.getElementById('departmentId').value, 10),
+                    specialty: document.getElementById('specialty').value.trim(),
+                    licenseNumber: document.getElementById('licenseNumber').value.trim() || null
+                }
+                : {
+                    userId: document.getElementById('userId').value ? parseInt(document.getElementById('userId').value, 10) : null,
+                    departmentId: parseInt(document.getElementById('departmentId').value, 10),
+                    specialty: document.getElementById('specialty').value.trim(),
+                    licenseNumber: document.getElementById('licenseNumber').value.trim() || null
+                };
 
             try {
                 document.getElementById('saveDoctorBtn').disabled = true;

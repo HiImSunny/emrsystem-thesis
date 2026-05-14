@@ -896,7 +896,7 @@
         async function loadMaintenanceStatus() {
             try {
                 const response = await fetch('/api/system/maintenance-status');
-                const payload = await response.json();
+                const payload = await API.parseResponseBody(response);
                 const status = payload.data;
                 updateMaintenanceUI(status);
             } catch (error) {
@@ -933,7 +933,7 @@
         async function toggleMaintenance() {
             try {
                 const statusResp = await fetch('/api/system/maintenance-status');
-                const statusPayload = await statusResp.json();
+                const statusPayload = await API.parseResponseBody(statusResp);
                 const isEnabled = statusPayload.data.isEnabled;
 
                 if (isEnabled) {
@@ -1148,7 +1148,7 @@
             // Check maintenance status first
             try {
                 const statusResp = await fetch('/api/system/maintenance-status');
-                const statusPayload = await statusResp.json();
+                const statusPayload = await API.parseResponseBody(statusResp);
                 const isEnabled = statusPayload.data.isEnabled;
 
                 if (!isEnabled) {
@@ -1287,4 +1287,3 @@
         });
     </script>
 }
-

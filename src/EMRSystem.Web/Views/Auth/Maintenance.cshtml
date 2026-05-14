@@ -77,7 +77,7 @@
         async function loadMaintenanceStatus() {
             try {
                 const response = await fetch('/api/system/maintenance-status');
-                const payload = await response.json();
+                const payload = await API.parseResponseBody(response);
                 const status = payload.data;
 
                 document.getElementById('maintenanceReason').textContent = status.reason || 'System maintenance in progress.';

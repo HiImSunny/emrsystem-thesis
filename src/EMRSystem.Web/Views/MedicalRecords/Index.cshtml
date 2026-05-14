@@ -249,6 +249,7 @@
         let selectedMedicines = [];
         let currentPrescription = null;
         let doctorsCache = [];
+        let preferredRecordId = null;
 
         function getCurrentRole() {
             if (currentUserRole) {
@@ -285,6 +286,9 @@
 
         function renderChips(containerId, ids, customValues, onRemove) {
             const container = document.getElementById(containerId);
+            if (!container) {
+                return;
+            }
             const builtInChips = ids.map((item) => `
                 <span class="symptom-chip">
                     ${escapeHtml(item.symptomName)}
@@ -304,6 +308,9 @@
             const response = await API.get('/doctors?page=1&pageSize=100');
             doctorsCache = response.data?.doctors || [];
             const select = document.getElementById('createDoctorId');
+            if (!select) {
+                return;
+            }
             select.innerHTML = doctorsCache.map((doctor) => `<option value="${doctor.doctorId}">${doctor.fullName} - ${doctor.departmentName}</option>`).join('');
 
             if (window.currentUserProfile?.fullName) {
@@ -387,7 +394,11 @@
                     </div>
                 `).join('');
 
-                await loadRecordDetail(records[0].recordId);
+                const targetRecordId = preferredRecordId && records.some((record) => record.recordId === preferredRecordId)
+                    ? preferredRecordId
+                    : records[0].recordId;
+                preferredRecordId = null;
+                await loadRecordDetail(targetRecordId);
             } catch (error) {
                 console.error('Failed to load records:', error);
             }
@@ -439,8 +450,6 @@
                 return chips || '<div class="text-muted text-sm">Chưa ghi nhận triệu chứng.</div>';
             }
 
-            renderChips('editSymptomChips', selectedEditSymptoms, selectedEditCustomSymptoms, 'removeEditSymptom');
-
             return `
                 <div style="position: relative;">
                     <input type="text" class="emr-form-input" id="editSymptomSearch" placeholder="Tìm triệu chứng..." autocomplete="off" />
@@ -458,6 +467,7 @@
         function renderRecordDetail() {
             const editable = isDoctor() && currentRecord.statusCode !== 'COMPLETED';
             const aiSuggestion = currentRecord.aiSuggestion;
+            const aiAvailable = aiSuggestion?.isAvailable !== false;
             const diseaseDisplay = selectedDisease
                 ? `${selectedDisease.diseaseName} (${selectedDisease.icd10Code || 'N/A'})`
                 : '';
@@ -562,8 +572,11 @@
                             ${editable ? '<button class="emr-btn emr-btn-accent" onclick="requestAIPrediction()">Phân tích AI</button>' : ''}
                         </div>
                         ${aiSuggestion
-                            ? `<div style="font-weight: 700;">${escapeHtml(aiSuggestion.suggestedDiagnosis)}</div>
-                               <div class="text-muted text-sm">Model ${escapeHtml(aiSuggestion.modelVersion)}${aiSuggestion.confidence ? ` • độ tin cậy ${aiSuggestion.confidence}%` : ''}</div>`
+                            ? aiAvailable
+                                ? `<div style="font-weight: 700;">${escapeHtml(aiSuggestion.suggestedDiagnosis)}</div>
+                                   <div class="text-muted text-sm">Model ${escapeHtml(aiSuggestion.modelVersion)}${aiSuggestion.confidence ? ` • độ tin cậy ${aiSuggestion.confidence}%` : ''}</div>`
+                                : `<div style="font-weight: 700;">AI tạm thời chưa sẵn sàng</div>
+                                   <div class="text-muted text-sm">${escapeHtml(aiSuggestion.statusMessage || aiSuggestion.suggestedDiagnosis || 'Thiếu model hoặc danh mục AI chưa sẵn sàng.')}</div>`
                             : '<div class="text-muted text-sm">Chưa có gợi ý AI cho hồ sơ này.</div>'}
                     </div>
                 </div>
@@ -580,9 +593,13 @@
                             <div style="padding: 16px; border-radius: 16px; background: var(--color-surface-2);">
                                 <div class="text-muted text-sm">Kết quả AI hiện tại</div>
                                 <div style="font-weight: 700; margin-top: 4px;">${escapeHtml(aiSuggestion.suggestedDiagnosis)}</div>
-                                <div class="text-muted text-sm">${escapeHtml(aiSuggestion.modelVersion)}${aiSuggestion.confidence ? ` • ${aiSuggestion.confidence}%` : ''}</div>
+                                <div class="text-muted text-sm">${aiAvailable
+                                    ? `${escapeHtml(aiSuggestion.modelVersion)}${aiSuggestion.confidence ? ` • ${aiSuggestion.confidence}%` : ''}`
+                                    : escapeHtml(aiSuggestion.statusMessage || 'Thiếu model hoặc danh mục AI chưa sẵn sàng.')}</div>
                             </div>
-                            ${(aiSuggestion.candidates || []).length
+                            ${!aiAvailable
+                                ? '<div class="text-muted text-sm">AI service chưa thể suy luận thật. Hãy kiểm tra model artifact, metadata và danh mục ICD-10 đã đồng bộ.</div>'
+                                : (aiSuggestion.candidates || []).length
                                 ? `<div>
                                     <div style="font-weight: 700; margin-bottom: 8px;">Top gợi ý</div>
                                     ${(aiSuggestion.candidates || []).map((candidate) => `
@@ -598,7 +615,7 @@
                                     `).join('')}
                                    </div>`
                                 : '<div class="text-muted text-sm">AI service chưa trả thêm chi tiết top gợi ý.</div>'}
-                            ${isDoctor() && !aiSuggestion.feedback ? `
+                            ${isDoctor() && aiAvailable && !aiSuggestion.feedback ? `
                                 <div style="padding: 18px; border-radius: 18px; background: rgba(14, 165, 233, 0.08);">
                                     <div style="font-weight: 700; margin-bottom: 12px;">Phản hồi kết quả AI</div>
                                     <div style="display: flex; gap: 16px; margin-bottom: 12px;">
@@ -681,6 +698,9 @@
 
         async function showLookupSuggestions(endpoint, search, containerId, onSelect) {
             const container = document.getElementById(containerId);
+            if (!container) {
+                return;
+            }
             if (!search || search.length < 2) {
                 container.style.display = 'none';
                 return;
@@ -852,12 +872,16 @@
 
             try {
                 const age = new Date().getFullYear() - new Date(currentRecord.patientDateOfBirth).getFullYear();
-                await API.post(`/medical-records/${currentRecord.recordId}/ai-predict`, {
+                const response = await API.post(`/medical-records/${currentRecord.recordId}/ai-predict`, {
                     symptomIds,
                     age,
                     gender: currentRecord.patientGender
                 });
-                Toast.success('Đã nhận gợi ý AI');
+                if (response.data?.isAvailable === false) {
+                    Toast.warning(response.data.statusMessage || 'AI tạm thời chưa sẵn sàng');
+                } else {
+                    Toast.success('Đã nhận gợi ý AI');
+                }
                 await loadRecordDetail(currentRecord.recordId);
             } catch (error) {
                 Toast.error(error.message || 'Không thể lấy gợi ý AI');
@@ -1221,6 +1245,8 @@
         async function bootstrapFromQuery() {
             const params = new URLSearchParams(window.location.search);
             const patientId = params.get('patientId');
+            const recordId = params.get('recordId');
+            preferredRecordId = recordId ? parseInt(recordId, 10) : null;
             if (patientId) {
                 await selectPatient(parseInt(patientId, 10));
             }

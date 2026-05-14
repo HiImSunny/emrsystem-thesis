@@ -24,12 +24,11 @@
                     <th>Mã</th>
                     <th>Tên triệu chứng</th>
                     <th>Mô tả</th>
-                    <th>Nguồn</th>
                     <th>Thao tác</th>
                 </tr>
             </thead>
             <tbody id="symptomsBody">
-                <tr><td colspan="5" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
+                <tr><td colspan="4" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
             </tbody>
         </table>
     </div>
@@ -83,7 +82,7 @@
                 const tbody = document.getElementById('symptomsBody');
 
                 if (!symptoms.length) {
-                    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:32px;">Không có triệu chứng phù hợp.</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:32px;">Không có triệu chứng phù hợp.</td></tr>';
                     return;
                 }
 
@@ -92,7 +91,6 @@
                         <td>${escapeHtml(symptom.symptomCode || '-')}</td>
                         <td><strong>${escapeHtml(symptom.symptomName)}</strong></td>
                         <td>${escapeHtml(symptom.description || '-')}</td>
-                        <td><span class="emr-badge ${symptom.isSystemSeed ? 'emr-badge-info' : 'emr-badge-success'}">${symptom.isSystemSeed ? 'Seed hệ thống' : 'Tạo tay'}</span></td>
                         <td>
                             <div class="emr-table-actions">
                                 <button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editSymptom(${symptom.symptomId})">Sửa</button>

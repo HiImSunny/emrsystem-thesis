@@ -950,7 +950,8 @@ body {
 }
 
 /* Toast */
-.emr-toast-container {
+.emr-toast-container,
+.toast-container {
   position: fixed;
   top: var(--spacing-lg);
   right: var(--spacing-lg);
@@ -960,7 +961,8 @@ body {
   gap: var(--spacing-sm);
 }
 
-.emr-toast {
+.emr-toast,
+.toast {
   background: var(--color-surface);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-lg);
@@ -972,19 +974,23 @@ body {
   animation: slideInRight var(--transition-base);
 }
 
-.emr-toast-success {
+.emr-toast-success,
+.toast.success {
   border-left: 4px solid var(--color-success);
 }
 
-.emr-toast-error {
+.emr-toast-error,
+.toast.error {
   border-left: 4px solid var(--color-error);
 }
 
-.emr-toast-warning {
+.emr-toast-warning,
+.toast.warning {
   border-left: 4px solid var(--color-warning);
 }
 
-.emr-toast-info {
+.emr-toast-info,
+.toast.info {
   border-left: 4px solid var(--color-info);
 }
 

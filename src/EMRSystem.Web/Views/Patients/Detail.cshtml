@@ -128,7 +128,7 @@
                 }
 
                 document.getElementById('recordsBody').innerHTML = records.map(record => `
-                    <tr>
+                    <tr onclick="openMedicalRecord(${record.recordId})" style="cursor: pointer;">
                         <td>${record.recordCode}</td>
                         <td>${formatDateOnly(record.visitDate)}</td>
                         <td>${record.doctorName}</td>
@@ -142,6 +142,10 @@
             } catch (error) {
                 console.error('Failed to load patient history:', error);
             }
+        }
+
+        function openMedicalRecord(recordId) {
+            window.location.href = `/medical-records?patientId=${patientId}&recordId=${recordId}`;
         }
 
         document.addEventListener('DOMContentLoaded', () => {

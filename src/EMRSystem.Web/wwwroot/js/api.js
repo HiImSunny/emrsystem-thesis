@@ -46,7 +46,7 @@ const API = {
 
     try {
       const response = await fetch(url, config);
-      const data = await response.json();
+      const data = await this.parseResponseBody(response);
 
       if (!response.ok) {
         // Handle 401 Unauthorized
@@ -57,17 +57,41 @@ const API = {
         }
 
         if (response.status === 503) {
-          const maintenanceReason = data?.error?.details || 'System maintenance in progress.';
+          const maintenanceReason = typeof data === 'object' && data?.error?.details
+            ? data.error.details
+            : 'System maintenance in progress.';
           window.location.href = '/maintenance';
           throw new Error(maintenanceReason);
         }
 
         // Handle API error response
-        if (data.error) {
+        if (typeof data === 'object' && data?.error) {
           throw new Error(data.error.details || 'An error occurred');
         }
 
-        throw new Error(data.message || 'Request failed');
+        if (typeof data === 'object' && data?.message) {
+          throw new Error(data.message);
+        }
+
+        if (typeof data === 'string' && data) {
+          throw new Error(data);
+        }
+
+        throw new Error(`Request failed (${response.status})`);
+      }
+
+      if (data === null) {
+        return {
+          success: true,
+          data: null
+        };
+      }
+
+      if (typeof data === 'string') {
+        return {
+          success: true,
+          data
+        };
       }
 
       return data;
@@ -75,6 +99,37 @@ const API = {
       console.error('API Error:', error);
       throw error;
     }
+  },
+
+  async parseResponseBody(response) {
+    if (response.status === 204 || response.status === 205) {
+      return null;
+    }
+
+    const raw = await response.text();
+    if (!raw) {
+      return null;
+    }
+
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      return null;
+    }
+
+    const contentType = response.headers.get('content-type') || '';
+    const looksLikeJson = contentType.includes('application/json')
+      || trimmed.startsWith('{')
+      || trimmed.startsWith('[');
+
+    if (looksLikeJson) {
+      try {
+        return JSON.parse(trimmed);
+      } catch (error) {
+        console.warn('Failed to parse JSON response body:', error);
+      }
+    }
+
+    return trimmed;
   },
 
   // GET request
@@ -114,11 +169,15 @@ const Toast = {
 
   init() {
     if (!this.container) {
-      this.container = document.createElement('div');
-      this.container.className = 'toast-container';
+      this.container = document.getElementById('toastContainer') || document.createElement('div');
+      this.container.classList.add('toast-container');
       this.container.setAttribute('aria-live', 'assertive');
       this.container.setAttribute('aria-atomic', 'true');
-      document.body.appendChild(this.container);
+
+      if (!this.container.id) {
+        this.container.id = 'toastContainer';
+        document.body.appendChild(this.container);
+      }
     }
   },
 
