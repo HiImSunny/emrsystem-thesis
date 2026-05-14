@@ -1,3 +1,4 @@
+using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -174,7 +175,9 @@ public class MedicalRecordService : IMedicalRecordService
 
         if (prediction == null)
         {
-            return await CreateMockSuggestionAsync(record);
+            return await CreateUnavailableSuggestionAsync(
+                record,
+                "AI cần ít nhất một triệu chứng nằm trong bộ từ vựng huấn luyện để phân tích.");
         }
 
         var suggestion = record.AISuggestion ?? new AISuggestion
@@ -196,6 +199,8 @@ public class MedicalRecordService : IMedicalRecordService
         return new AISuggestionDto
         {
             SuggestionId = suggestion.SuggestionId,
+            IsAvailable = prediction.IsAvailable,
+            StatusMessage = prediction.StatusMessage,
             SuggestedDiagnosis = suggestion.SuggestedDiagnosis,
             DiseaseId = prediction.DiseaseId,
             DiseaseName = prediction.DiseaseName,
@@ -288,9 +293,12 @@ public class MedicalRecordService : IMedicalRecordService
 
         if (record.AISuggestion != null)
         {
+            var storedSuggestionUnavailable = IsUnavailableSuggestion(record.AISuggestion);
             dto.AISuggestion = new AISuggestionDto
             {
                 SuggestionId = record.AISuggestion.SuggestionId,
+                IsAvailable = !storedSuggestionUnavailable,
+                StatusMessage = storedSuggestionUnavailable ? record.AISuggestion.SuggestedDiagnosis : null,
                 SuggestedDiagnosis = record.AISuggestion.SuggestedDiagnosis,
                 ModelVersion = record.AISuggestion.ModelVersion,
                 CreatedAt = record.AISuggestion.CreatedAt,
@@ -307,20 +315,23 @@ public class MedicalRecordService : IMedicalRecordService
                     }
             };
 
-            var enriched = await TryGetPredictionAsync(new AIPredictRequestDto
+            if (!storedSuggestionUnavailable)
             {
-                SymptomIds = record.RecordSymptoms.Select(rs => rs.SymptomId).ToList(),
-                Age = CalculateAge(record.Patient.DateOfBirth),
-                Gender = record.Patient.Gender
-            });
+                var enriched = await TryGetPredictionAsync(new AIPredictRequestDto
+                {
+                    SymptomIds = record.RecordSymptoms.Select(rs => rs.SymptomId).ToList(),
+                    Age = CalculateAge(record.Patient.DateOfBirth),
+                    Gender = record.Patient.Gender
+                });
 
-            if (enriched != null)
-            {
-                dto.AISuggestion.DiseaseId = enriched.DiseaseId;
-                dto.AISuggestion.DiseaseName = enriched.DiseaseName;
-                dto.AISuggestion.Icd10Code = enriched.Icd10Code;
-                dto.AISuggestion.Confidence = enriched.Confidence;
-                dto.AISuggestion.Candidates = enriched.Candidates;
+                if (enriched?.IsAvailable == true)
+                {
+                    dto.AISuggestion.DiseaseId = enriched.DiseaseId;
+                    dto.AISuggestion.DiseaseName = enriched.DiseaseName;
+                    dto.AISuggestion.Icd10Code = enriched.Icd10Code;
+                    dto.AISuggestion.Confidence = enriched.Confidence;
+                    dto.AISuggestion.Candidates = enriched.Candidates;
+                }
             }
         }
 
@@ -396,15 +407,15 @@ public class MedicalRecordService : IMedicalRecordService
         await _context.SaveChangesAsync();
     }
 
-    private async Task<AISuggestionDto> CreateMockSuggestionAsync(MedicalRecord record)
+    private async Task<AISuggestionDto> CreateUnavailableSuggestionAsync(MedicalRecord record, string statusMessage)
     {
         var suggestion = record.AISuggestion ?? new AISuggestion
         {
             RecordId = record.RecordId
         };
 
-        suggestion.SuggestedDiagnosis = "AI prediction unavailable";
-        suggestion.ModelVersion = "fallback";
+        suggestion.SuggestedDiagnosis = statusMessage;
+        suggestion.ModelVersion = "unavailable";
         suggestion.CreatedAt = DateTime.UtcNow;
 
         if (record.AISuggestion == null)
@@ -417,6 +428,8 @@ public class MedicalRecordService : IMedicalRecordService
         return new AISuggestionDto
         {
             SuggestionId = suggestion.SuggestionId,
+            IsAvailable = false,
+            StatusMessage = statusMessage,
             SuggestedDiagnosis = suggestion.SuggestedDiagnosis,
             ModelVersion = suggestion.ModelVersion,
             CreatedAt = suggestion.CreatedAt
@@ -458,68 +471,156 @@ public class MedicalRecordService : IMedicalRecordService
 
             if (!response.IsSuccessStatusCode)
             {
-                return null;
+                var error = await response.Content.ReadFromJsonAsync<FlaskPredictionErrorResponse>();
+                if (response.StatusCode == HttpStatusCode.BadRequest)
+                {
+                    return null;
+                }
+
+                return PredictionResult.Unavailable(
+                    error?.StatusMessage
+                    ?? error?.Error
+                    ?? "AI service hiện chưa sẵn sàng.");
             }
 
             var result = await response.Content.ReadFromJsonAsync<FlaskPredictionResponse>();
             if (result?.Success != true || result.Data == null)
             {
-                return null;
+                return PredictionResult.Unavailable("AI service trả về dữ liệu không hợp lệ.");
+            }
+
+            if (!result.Data.IsAvailable)
+            {
+                return PredictionResult.Unavailable(
+                    result.Data.StatusMessage
+                    ?? "AI service hiện chưa sẵn sàng.");
+            }
+
+            var predictedCodes = CollectPredictionCodes(result.Data);
+            var diseasesByCode = await _context.Diseases
+                .AsNoTracking()
+                .Where(d => predictedCodes.Contains(d.Icd10Code))
+                .ToDictionaryAsync(d => d.Icd10Code, StringComparer.OrdinalIgnoreCase);
+
+            if (!diseasesByCode.TryGetValue(result.Data.Icd10Code, out var predictedDisease))
+            {
+                return PredictionResult.Unavailable(
+                    $"Không tìm thấy mã ICD-10 {result.Data.Icd10Code} trong danh mục bệnh cục bộ.");
             }
 
             return new PredictionResult
             {
+                IsAvailable = true,
                 SuggestedDiagnosis = result.Data.SuggestedDiagnosis,
-                DiseaseId = result.Data.DiseaseId,
-                DiseaseName = result.Data.DiseaseName,
-                Icd10Code = result.Data.Icd10Code,
+                DiseaseId = predictedDisease.DiseaseId,
+                DiseaseName = predictedDisease.DiseaseName,
+                Icd10Code = predictedDisease.Icd10Code,
                 Confidence = result.Data.Confidence,
                 ModelVersion = result.Data.ModelVersion,
-                Candidates = BuildCandidates(result.Data.Details)
+                Candidates = BuildCandidates(result.Data.Details, diseasesByCode)
             };
         }
         catch
         {
-            return null;
+            return PredictionResult.Unavailable("Không thể kết nối AI service.");
         }
     }
 
-    private static List<AIDiagnosisCandidateDto> BuildCandidates(FlaskPredictionDetails? details)
+    private static List<AIDiagnosisCandidateDto> BuildCandidates(
+        FlaskPredictionDetails? details,
+        IReadOnlyDictionary<string, Disease> diseasesByCode)
     {
         if (details == null)
         {
             return new List<AIDiagnosisCandidateDto>();
         }
 
-        var candidates = new[]
+        if (details.EnsembleCandidates?.Count > 0)
         {
-            MapCandidate("Random Forest", details.RandomForest),
-            MapCandidate("SVM", details.Svm),
-            MapCandidate("Logistic Regression", details.LogisticRegression)
+            return details.EnsembleCandidates
+                .Select(candidate => MapCandidate("Ensemble", candidate, diseasesByCode))
+                .Where(candidate => candidate != null)
+                .Cast<AIDiagnosisCandidateDto>()
+                .OrderByDescending(candidate => candidate.Confidence)
+                .ToList();
         }
-        .Where(candidate => candidate != null)
-        .Cast<AIDiagnosisCandidateDto>()
-        .OrderByDescending(candidate => candidate.Confidence)
-        .ToList();
+
+        var candidates = new[]
+            {
+                MapCandidate("Random Forest", details.RandomForest, diseasesByCode),
+                MapCandidate("SVM", details.Svm, diseasesByCode),
+                MapCandidate("Logistic Regression", details.LogisticRegression, diseasesByCode)
+            }
+            .Where(candidate => candidate != null)
+            .Cast<AIDiagnosisCandidateDto>()
+            .GroupBy(candidate => candidate.Icd10Code, StringComparer.OrdinalIgnoreCase)
+            .Select(group => group.OrderByDescending(candidate => candidate.Confidence).First())
+            .OrderByDescending(candidate => candidate.Confidence)
+            .ToList();
 
         return candidates;
     }
 
-    private static AIDiagnosisCandidateDto? MapCandidate(string source, FlaskPredictionCandidate? candidate)
+    private static AIDiagnosisCandidateDto? MapCandidate(
+        string source,
+        FlaskPredictionCandidate? candidate,
+        IReadOnlyDictionary<string, Disease> diseasesByCode)
     {
         if (candidate == null)
         {
             return null;
         }
 
+        diseasesByCode.TryGetValue(candidate.Icd10Code, out var disease);
+
         return new AIDiagnosisCandidateDto
         {
             Source = source,
-            DiseaseId = candidate.DiseaseId,
-            DiseaseName = candidate.DiseaseName,
+            DiseaseId = disease?.DiseaseId,
+            DiseaseName = disease?.DiseaseName ?? candidate.DiseaseName,
             Icd10Code = candidate.Icd10Code,
             Confidence = candidate.Confidence
         };
+    }
+
+    private static HashSet<string> CollectPredictionCodes(FlaskPredictionData data)
+    {
+        var codes = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            data.Icd10Code
+        };
+
+        foreach (var candidate in new[]
+                 {
+                     data.Details?.RandomForest,
+                     data.Details?.Svm,
+                     data.Details?.LogisticRegression
+                 })
+        {
+            if (!string.IsNullOrWhiteSpace(candidate?.Icd10Code))
+            {
+                codes.Add(candidate.Icd10Code);
+            }
+        }
+
+        if (data.Details?.EnsembleCandidates != null)
+        {
+            foreach (var candidate in data.Details.EnsembleCandidates)
+            {
+                if (!string.IsNullOrWhiteSpace(candidate.Icd10Code))
+                {
+                    codes.Add(candidate.Icd10Code);
+                }
+            }
+        }
+
+        return codes;
+    }
+
+    private static bool IsUnavailableSuggestion(AISuggestion suggestion)
+    {
+        return string.Equals(suggestion.ModelVersion, "unavailable", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(suggestion.ModelVersion, "fallback", StringComparison.OrdinalIgnoreCase);
     }
 
     private static VitalSignsDto? DeserializeVitalSigns(string? json)
@@ -573,13 +674,26 @@ public class MedicalRecordService : IMedicalRecordService
 
 internal sealed class PredictionResult
 {
+    public bool IsAvailable { get; set; }
+    public string? StatusMessage { get; set; }
     public string SuggestedDiagnosis { get; set; } = string.Empty;
-    public int DiseaseId { get; set; }
-    public string DiseaseName { get; set; } = string.Empty;
-    public string Icd10Code { get; set; } = string.Empty;
-    public double Confidence { get; set; }
+    public int? DiseaseId { get; set; }
+    public string? DiseaseName { get; set; }
+    public string? Icd10Code { get; set; }
+    public double? Confidence { get; set; }
     public string ModelVersion { get; set; } = string.Empty;
     public List<AIDiagnosisCandidateDto> Candidates { get; set; } = new();
+
+    public static PredictionResult Unavailable(string statusMessage)
+    {
+        return new PredictionResult
+        {
+            IsAvailable = false,
+            StatusMessage = statusMessage,
+            SuggestedDiagnosis = statusMessage,
+            ModelVersion = "unavailable"
+        };
+    }
 }
 
 internal sealed class FlaskPredictionResponse
@@ -590,11 +704,17 @@ internal sealed class FlaskPredictionResponse
 
 internal sealed class FlaskPredictionData
 {
+    [JsonPropertyName("is_available")]
+    public bool IsAvailable { get; set; } = true;
+
+    [JsonPropertyName("status_message")]
+    public string? StatusMessage { get; set; }
+
     [JsonPropertyName("suggested_diagnosis")]
     public string SuggestedDiagnosis { get; set; } = string.Empty;
 
     [JsonPropertyName("disease_id")]
-    public int DiseaseId { get; set; }
+    public int? DiseaseId { get; set; }
 
     [JsonPropertyName("disease_name")]
     public string DiseaseName { get; set; } = string.Empty;
@@ -622,12 +742,15 @@ internal sealed class FlaskPredictionDetails
 
     [JsonPropertyName("logistic_regression")]
     public FlaskPredictionCandidate? LogisticRegression { get; set; }
+
+    [JsonPropertyName("ensemble_candidates")]
+    public List<FlaskPredictionCandidate>? EnsembleCandidates { get; set; }
 }
 
 internal sealed class FlaskPredictionCandidate
 {
     [JsonPropertyName("disease_id")]
-    public int DiseaseId { get; set; }
+    public int? DiseaseId { get; set; }
 
     [JsonPropertyName("disease_name")]
     public string DiseaseName { get; set; } = string.Empty;
@@ -637,4 +760,13 @@ internal sealed class FlaskPredictionCandidate
 
     [JsonPropertyName("confidence")]
     public double Confidence { get; set; }
+}
+
+internal sealed class FlaskPredictionErrorResponse
+{
+    [JsonPropertyName("error")]
+    public string? Error { get; set; }
+
+    [JsonPropertyName("status_message")]
+    public string? StatusMessage { get; set; }
 }

@@ -12,14 +12,7 @@ public class EncryptionService : IEncryptionService
 
     public EncryptionService(IConfiguration configuration)
     {
-        var keyString = Environment.GetEnvironmentVariable("AES_ENCRYPTION_KEY")
-            ?? configuration["Encryption:Key"]
-            ?? throw new InvalidOperationException("AES_ENCRYPTION_KEY not configured");
-
-        if (keyString.Length != 44)
-            throw new InvalidOperationException("AES_ENCRYPTION_KEY must be 44 characters (base64-encoded 32 bytes)");
-
-        _key = Convert.FromBase64String(keyString);
+        _key = EncryptionKeyResolver.ResolveAes256Key(configuration);
 
         // Use first 16 bytes of key as IV (deterministic, allows searching encrypted data)
         _iv = new byte[16];

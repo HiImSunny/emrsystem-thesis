@@ -88,6 +88,8 @@ public class SymptomDto
 public class AISuggestionDto
 {
     public int SuggestionId { get; set; }
+    public bool IsAvailable { get; set; } = true;
+    public string? StatusMessage { get; set; }
     public string SuggestedDiagnosis { get; set; } = string.Empty;
     public int? DiseaseId { get; set; }
     public string? DiseaseName { get; set; }
@@ -102,7 +104,7 @@ public class AISuggestionDto
 public class AIDiagnosisCandidateDto
 {
     public string Source { get; set; } = string.Empty;
-    public int DiseaseId { get; set; }
+    public int? DiseaseId { get; set; }
     public string DiseaseName { get; set; } = string.Empty;
     public string Icd10Code { get; set; } = string.Empty;
     public double Confidence { get; set; }

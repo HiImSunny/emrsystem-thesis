@@ -234,7 +234,9 @@ public class MedicalRecordsController : ControllerBase
         {
             Success = true,
             Data = result,
-            Message = "AI prediction generated successfully"
+            Message = result.IsAvailable
+                ? "AI prediction generated successfully"
+                : result.StatusMessage ?? "AI prediction unavailable"
         });
     }
 

@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Data.SqlClient;
 using EMRSystem.Core.DTOs;
 using EMRSystem.Core.Interfaces;
@@ -11,16 +12,20 @@ public class SystemService : ISystemService
 {
     private readonly ApplicationDbContext _context;
     private readonly IConfiguration _configuration;
-    private readonly FileEncryptionService _fileEncryption;
+    private readonly IServiceProvider _serviceProvider;
+    private readonly BackupScheduleStore _backupScheduleStore;
     private readonly string _backupDirectory;
-    private readonly object _scheduleLock = new();
-    private BackupScheduleConfigDto _backupSchedule = new();
 
-    public SystemService(ApplicationDbContext context, IConfiguration configuration, FileEncryptionService fileEncryption)
+    public SystemService(
+        ApplicationDbContext context,
+        IConfiguration configuration,
+        IServiceProvider serviceProvider,
+        BackupScheduleStore backupScheduleStore)
     {
         _context = context;
         _configuration = configuration;
-        _fileEncryption = fileEncryption;
+        _serviceProvider = serviceProvider;
+        _backupScheduleStore = backupScheduleStore;
 
         // Default backup directory
         _backupDirectory = configuration["Backup:Directory"]
@@ -50,6 +55,8 @@ public class SystemService : ISystemService
             throw new InvalidOperationException("Could not extract database name from connection string");
         }
 
+        var fileEncryption = GetFileEncryptionService();
+
         // Execute SQL Server backup command
         var sql = $@"
             BACKUP DATABASE [{dbName}]
@@ -66,7 +73,7 @@ public class SystemService : ISystemService
                 new Microsoft.Data.SqlClient.SqlParameter("@backupPath", tempBackupPath));
 
             // Step 2: Encrypt backup file
-            await _fileEncryption.EncryptFileAsync(tempBackupPath, encryptedPath);
+            await fileEncryption.EncryptFileAsync(tempBackupPath, encryptedPath);
 
             // Step 3: Delete unencrypted temp file
             File.Delete(tempBackupPath);
@@ -113,6 +120,7 @@ public class SystemService : ISystemService
             throw new InvalidOperationException("Could not extract database name from connection string");
         }
 
+        var fileEncryption = GetFileEncryptionService();
         string? tempDecryptedPath = null;
 
         try
@@ -122,7 +130,7 @@ public class SystemService : ISystemService
             if (backupPath.EndsWith(".bak.enc", StringComparison.OrdinalIgnoreCase))
             {
                 tempDecryptedPath = Path.Combine(_backupDirectory, $"temp_restore_{Guid.NewGuid()}.bak");
-                await _fileEncryption.DecryptFileAsync(backupPath, tempDecryptedPath);
+                await fileEncryption.DecryptFileAsync(backupPath, tempDecryptedPath);
                 restorePath = tempDecryptedPath;
             }
             else
@@ -209,29 +217,17 @@ public class SystemService : ISystemService
 
     public Task<BackupScheduleConfigDto> GetBackupScheduleAsync()
     {
-        lock (_scheduleLock)
-        {
-            return Task.FromResult(new BackupScheduleConfigDto
-            {
-                Enabled = _backupSchedule.Enabled,
-                IntervalHours = _backupSchedule.IntervalHours,
-                NextBackupAt = _backupSchedule.NextBackupAt
-            });
-        }
+        return Task.FromResult(_backupScheduleStore.GetSnapshot());
     }
 
     public Task SetBackupScheduleAsync(bool enabled, int intervalHours)
     {
-        lock (_scheduleLock)
-        {
-            _backupSchedule = new BackupScheduleConfigDto
-            {
-                Enabled = enabled,
-                IntervalHours = intervalHours,
-                NextBackupAt = enabled ? DateTime.UtcNow.AddHours(intervalHours) : null
-            };
-        }
-
+        _backupScheduleStore.Set(enabled, intervalHours);
         return Task.CompletedTask;
+    }
+
+    private FileEncryptionService GetFileEncryptionService()
+    {
+        return _serviceProvider.GetRequiredService<FileEncryptionService>();
     }
 }
