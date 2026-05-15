@@ -89,7 +89,7 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Receptionist,Admin")]
+    [Authorize(Roles = "Doctor,Receptionist")]
     public async Task<IActionResult> CreateAppointment([FromBody] CreateAppointmentDto dto)
     {
         try
@@ -120,7 +120,7 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpPatch("{id}")]
-    [Authorize(Roles = "Receptionist,Admin")]
+    [Authorize(Roles = "Doctor,Receptionist")]
     public async Task<IActionResult> UpdateAppointment(int id, [FromBody] UpdateAppointmentDto dto)
     {
         AppointmentDto? appointment;
@@ -161,7 +161,7 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Receptionist,Admin")]
+    [Authorize(Roles = "Doctor,Receptionist")]
     public async Task<IActionResult> DeleteAppointment(int id)
     {
         var result = await _appointmentService.DeleteAppointmentAsync(id);
