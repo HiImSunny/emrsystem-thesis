@@ -843,22 +843,14 @@ public class ApplicationDbContext : DbContext
 
     private static PrescriptionDetail[] BuildSeedPrescriptionDetails()
     {
-        var medicines = BuildSeedMedicines().ToDictionary(medicine => medicine.MedicineId);
-
         PrescriptionDetail CreateDetail(int detailId, int prescriptionId, int medicineId, string dosage, string frequency, string duration, string note)
         {
-            var medicine = medicines[medicineId];
             return new PrescriptionDetail
             {
                 DetailId = detailId,
                 PrescriptionId = prescriptionId,
                 MedicineId = medicineId,
                 Quantity = int.TryParse(duration, out var quantity) ? quantity : 1,
-                MedicineNameSnapshot = medicine.MedicineName,
-                ActiveIngredientSnapshot = medicine.ActiveIngredient,
-                StrengthSnapshot = medicine.Strength,
-                DosageFormSnapshot = medicine.DosageForm,
-                UnitSnapshot = medicine.Unit,
                 Dosage = dosage,
                 Frequency = frequency,
                 Duration = duration,

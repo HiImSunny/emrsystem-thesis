@@ -30,7 +30,7 @@ public class InternalPrescriptionSigningProvider : IPrescriptionSigningProvider
         foreach (var detail in details.OrderBy(item => item.DetailId))
         {
             payload.Append('|')
-                .Append(detail.MedicineNameSnapshot)
+                .Append(detail.Medicine.MedicineName)
                 .Append(':')
                 .Append(detail.Quantity)
                 .Append(':')

@@ -19,23 +19,6 @@ public class PrescriptionDetail
     public int Quantity { get; set; } = 1;
 
     [Required]
-    [MaxLength(200)]
-    public string MedicineNameSnapshot { get; set; } = string.Empty;
-
-    [MaxLength(200)]
-    public string? ActiveIngredientSnapshot { get; set; }
-
-    [MaxLength(100)]
-    public string? StrengthSnapshot { get; set; }
-
-    [MaxLength(100)]
-    public string? DosageFormSnapshot { get; set; }
-
-    [Required]
-    [MaxLength(50)]
-    public string UnitSnapshot { get; set; } = string.Empty;
-
-    [Required]
     [MaxLength(100)]
     public string Dosage { get; set; } = string.Empty;
 
