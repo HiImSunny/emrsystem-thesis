@@ -182,18 +182,7 @@ public class UserService : IUserService
 
     private async Task SyncDoctorNameAsync(int userId, string fullName)
     {
-        var doctors = await _context.Doctors
-            .Where(d => d.UserId == userId)
-            .ToListAsync();
-
-        if (doctors.Count == 0)
-            return;
-
-        foreach (var doctor in doctors)
-        {
-            doctor.FullName = fullName;
-        }
-
-        await _context.SaveChangesAsync();
+        // No longer needed - Doctor.FullName removed, now joined from User.FullName
+        await Task.CompletedTask;
     }
 }

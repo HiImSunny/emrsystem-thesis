@@ -30,14 +30,14 @@ public class DoctorService : IDoctorService
         var totalCount = await query.CountAsync();
 
         var doctors = await query
-            .OrderBy(d => d.FullName)
+            .OrderBy(d => d.User != null ? d.User.FullName : d.DoctorCode)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(d => new DoctorListDto
             {
                 DoctorId = d.DoctorId,
                 DoctorCode = d.DoctorCode,
-                FullName = d.FullName,
+                FullName = d.User != null ? d.User.FullName : string.Empty,
                 DepartmentName = d.Department.DepartmentName,
                 Specialty = d.Specialty,
                 LicenseNumber = d.LicenseNumber,
@@ -60,14 +60,9 @@ public class DoctorService : IDoctorService
 
     public async Task<DoctorDto> CreateDoctorAsync(CreateDoctorDto dto)
     {
-        var user = dto.UserId.HasValue
-            ? await _context.Users.FirstOrDefaultAsync(u => u.UserId == dto.UserId.Value)
-            : null;
-
         var doctor = new Doctor
         {
             DoctorCode = await GenerateDoctorCodeAsync(),
-            FullName = user?.FullName ?? string.Empty,
             UserId = dto.UserId,
             DepartmentId = dto.DepartmentId,
             Specialty = dto.Specialty,
@@ -134,7 +129,7 @@ public class DoctorService : IDoctorService
             DoctorCode = doctor.DoctorCode,
             UserId = doctor.UserId,
             Username = doctor.User?.Username ?? string.Empty,
-            FullName = doctor.FullName,
+            FullName = doctor.User?.FullName ?? string.Empty,
             DepartmentId = doctor.DepartmentId,
             DepartmentName = doctor.Department.DepartmentName,
             Specialty = doctor.Specialty,

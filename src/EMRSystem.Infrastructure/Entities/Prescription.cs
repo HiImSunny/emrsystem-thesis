@@ -19,43 +19,7 @@ public class Prescription
     [Required]
     public int DoctorId { get; set; }
 
-    [Required]
-    [MaxLength(200)]
-    public string FacilityName { get; set; } = string.Empty;
-
-    [Required]
-    [MaxLength(255)]
-    public string FacilityAddress { get; set; } = string.Empty;
-
-    [Required]
-    [MaxLength(100)]
-    public string PrescriberName { get; set; } = string.Empty;
-
-    [MaxLength(50)]
-    public string? PrescriberLicenseNumber { get; set; }
-
-    [Required]
-    [MaxLength(100)]
-    public string PatientName { get; set; } = string.Empty;
-
-    public DateTime PatientDateOfBirth { get; set; }
-
-    [Required]
-    [MaxLength(10)]
-    public string PatientGender { get; set; } = string.Empty;
-
-    [MaxLength(255)]
-    public string? PatientAddress { get; set; }
-
     public string? Notes { get; set; }
-
-    [Required]
-    [MaxLength(30)]
-    public string SignatureStatus { get; set; } = "UNSIGNED";
-
-    [Required]
-    [MaxLength(30)]
-    public string PrescriptionStatus { get; set; } = "READY_FOR_SIGN";
 
     [MaxLength(100)]
     public string? SignatureAlgorithm { get; set; }
@@ -64,16 +28,6 @@ public class Prescription
     public string? DigitalSignature { get; set; }
 
     public DateTime? SignedAt { get; set; }
-
-    public DateTime? IssuedAt { get; set; }
-
-    [MaxLength(50)]
-    public string? NationalPrescriptionCode { get; set; }
-
-    [MaxLength(30)]
-    public string? NationalSyncStatus { get; set; }
-
-    public DateTime? NationalSyncedAt { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 

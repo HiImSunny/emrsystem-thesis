@@ -23,10 +23,7 @@ public class InternalPrescriptionSigningProvider : IPrescriptionSigningProvider
 
         var payload = new StringBuilder();
         payload.Append(prescription.PrescriptionCode).Append('|')
-            .Append(prescription.FacilityName).Append('|')
-            .Append(prescription.FacilityAddress).Append('|')
-            .Append(prescription.PrescriberName).Append('|')
-            .Append(prescription.PatientName).Append('|')
+            .Append(record.Patient.FullName).Append('|')
             .Append(record.DiagnosisText ?? record.Disease?.DiseaseName ?? string.Empty).Append('|')
             .Append(prescription.CreatedAt.ToString("O"));
 
@@ -52,12 +49,9 @@ public class InternalPrescriptionSigningProvider : IPrescriptionSigningProvider
 
         return new PrescriptionSignatureArtifact
         {
-            SignatureStatus = "SIGNED_INTERNAL",
-            PrescriptionStatus = "ISSUED",
             SignatureAlgorithm = "HMACSHA256",
             DigitalSignature = Convert.ToBase64String(signatureBytes),
             SignedAt = signedAt,
-            IssuedAt = signedAt,
             Message = "Prescription signed with internal provider"
         };
     }

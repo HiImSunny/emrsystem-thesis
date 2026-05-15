@@ -1488,43 +1488,54 @@
         }
 
         async function selectPatient(patientId) {
+            console.log('[selectPatient] Starting with patientId:', patientId);
             document.getElementById('patientSuggestions').style.display = 'none';
-            document.getElementById('recordsList').innerHTML = '<div class="emr-loading-inline"><span class="emr-loading-spinner" aria-hidden="true"></span>Dang tai ho so benh nhan...</div>';
+            document.getElementById('recordsList').innerHTML = '<div class="emr-loading-inline"><span class="emr-loading-spinner" aria-hidden="true"></span>Đang tải hồ sơ bệnh nhân...</div>';
 
             try {
+                console.log('[selectPatient] Fetching patient data...');
                 const response = await API.get(`/patients/${patientId}`);
+                console.log('[selectPatient] Patient response:', response);
+
                 if (!response.success || !response.data) {
-                    throw new Error('Khong tim thay thong tin benh nhan');
+                    throw new Error('Không tìm thấy thông tin bệnh nhân');
                 }
 
                 currentPatient = response.data;
                 document.getElementById('patientSearchInput').value = currentPatient.fullName;
+                console.log('[selectPatient] Loading records for patient:', currentPatient.fullName);
                 await loadRecordsByPatient(patientId);
             } catch (error) {
+                console.error('[selectPatient] Error:', error);
                 currentPatient = null;
                 currentRecord = null;
                 preferredRecordId = null;
-                document.getElementById('recordsList').innerHTML = '<div style="padding: 32px;" class="text-muted">Khong the tai thong tin benh nhan hoac ban khong co quyen xem benh nhan nay.</div>';
-                document.getElementById('recordDetail').innerHTML = '<div class="text-muted">Chon benh nhan khac de tiep tuc.</div>';
-                document.getElementById('recordTitle').textContent = 'Chi tiet ho so';
-                document.getElementById('recordSubtitle').textContent = 'Chua chon ho so';
+                document.getElementById('recordsList').innerHTML = '<div style="padding: 32px;" class="text-muted">Không thể tải thông tin bệnh nhân hoặc bạn không có quyền xem bệnh nhân này.</div>';
+                document.getElementById('recordDetail').innerHTML = '<div class="text-muted">Chọn bệnh nhân khác để tiếp tục.</div>';
+                document.getElementById('recordTitle').textContent = 'Chi tiết hồ sơ';
+                document.getElementById('recordSubtitle').textContent = 'Chưa chọn hồ sơ';
                 document.getElementById('printRecordBtn').style.display = 'none';
-                Toast.error(error.message || 'Khong the tai thong tin benh nhan');
+                Toast.error(error.message || 'Không thể tải thông tin bệnh nhân');
             }
         }
 
         async function loadRecordsByPatient(patientId) {
+            console.log('[loadRecordsByPatient] Starting with patientId:', patientId);
             const container = document.getElementById('recordsList');
 
             try {
+                console.log('[loadRecordsByPatient] Fetching records from API...');
                 const response = await API.get(`/medical-records/by-patient/${patientId}`);
+                console.log('[loadRecordsByPatient] API response:', response);
                 const records = response.data || [];
+                console.log('[loadRecordsByPatient] Records count:', records.length);
 
                 if (!records.length) {
-                    container.innerHTML = '<div style="padding: 32px;" class="text-muted">Benh nhan chua co ho so kham.</div>';
-                    document.getElementById('recordDetail').innerHTML = '<div class="text-muted">Tao ho so moi de bat dau.</div>';
-                    document.getElementById('recordTitle').textContent = 'Chi tiet ho so';
-                    document.getElementById('recordSubtitle').textContent = currentPatient?.fullName || 'Chua chon ho so';
+                    console.log('[loadRecordsByPatient] No records found for patient');
+                    container.innerHTML = '<div style="padding: 32px;" class="text-muted">Bệnh nhân chưa có hồ sơ khám.</div>';
+                    document.getElementById('recordDetail').innerHTML = '<div class="text-muted">Tạo hồ sơ mới để bắt đầu.</div>';
+                    document.getElementById('recordTitle').textContent = 'Chi tiết hồ sơ';
+                    document.getElementById('recordSubtitle').textContent = currentPatient?.fullName || 'Chưa chọn hồ sơ';
                     document.getElementById('printRecordBtn').style.display = 'none';
                     preferredRecordId = null;
                     return;
@@ -1550,15 +1561,20 @@
                 preferredRecordId = null;
                 await loadRecordDetail(targetRecordId);
             } catch (error) {
-                console.error('Failed to load records:', error);
+                console.error('[loadRecordsByPatient] Error:', error);
+                console.error('[loadRecordsByPatient] Error details:', {
+                    message: error.message,
+                    stack: error.stack,
+                    response: error.response
+                });
                 currentRecord = null;
                 preferredRecordId = null;
-                container.innerHTML = '<div style="padding: 32px;" class="text-muted">Khong the tai danh sach ho so kham cho benh nhan nay.</div>';
-                document.getElementById('recordDetail').innerHTML = '<div class="text-muted">Thu tai lai sau it phut.</div>';
-                document.getElementById('recordTitle').textContent = 'Chi tiet ho so';
-                document.getElementById('recordSubtitle').textContent = currentPatient?.fullName || 'Chua chon ho so';
+                container.innerHTML = '<div style="padding: 32px;" class="text-muted">Không thể tải danh sách hồ sơ khám cho bệnh nhân này.</div>';
+                document.getElementById('recordDetail').innerHTML = '<div class="text-muted">Thử tải lại sau ít phút.</div>';
+                document.getElementById('recordTitle').textContent = 'Chi tiết hồ sơ';
+                document.getElementById('recordSubtitle').textContent = currentPatient?.fullName || 'Chưa chọn hồ sơ';
                 document.getElementById('printRecordBtn').style.display = 'none';
-                Toast.error(error.message || 'Khong the tai danh sach ho so');
+                Toast.error(error.message || 'Không thể tải danh sách hồ sơ');
             }
         }
 
@@ -1585,7 +1601,37 @@
             }
         });
 
+        async function ensureAuthenticated() {
+            const token = API.getToken();
+            if (!token) {
+                const refreshToken = localStorage.getItem('refreshToken');
+                if (refreshToken) {
+                    try {
+                        const response = await fetch('/api/auth/refresh', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ refreshToken })
+                        });
+                        const data = await response.json();
+                        if (response.ok && data.success) {
+                            API.setToken(data.data.accessToken);
+                            localStorage.setItem('refreshToken', data.data.refreshToken);
+                            return true;
+                        }
+                    } catch (error) {
+                        console.error('Token refresh failed:', error);
+                    }
+                }
+                Toast.error('Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.');
+                setTimeout(() => window.location.href = '/login', 2000);
+                return false;
+            }
+            return true;
+        }
+
         document.addEventListener('DOMContentLoaded', async () => {
+            if (!await ensureAuthenticated()) return;
+
             initializeRoleUi();
             await loadDoctors();
             try {

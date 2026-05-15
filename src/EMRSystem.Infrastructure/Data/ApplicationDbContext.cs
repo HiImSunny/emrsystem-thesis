@@ -132,7 +132,6 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<Doctor>(entity =>
         {
             entity.Property(e => e.DoctorCode).HasColumnType("varchar(10)");
-            entity.Property(e => e.FullName).HasColumnType("nvarchar(100)");
             entity.Property(e => e.Specialty).HasColumnType("nvarchar(100)");
             entity.Property(e => e.LicenseNumber).HasColumnType("varchar(50)");
 
@@ -307,8 +306,6 @@ public class ApplicationDbContext : DbContext
         {
             entity.HasIndex(e => e.PrescriptionCode).IsUnique();
             entity.HasIndex(e => e.RecordId).IsUnique();
-            entity.HasIndex(e => e.PrescriptionStatus);
-            entity.HasIndex(e => e.SignatureStatus);
 
             entity.HasOne(e => e.MedicalRecord)
                 .WithOne(m => m.Prescription)
@@ -427,11 +424,11 @@ public class ApplicationDbContext : DbContext
     {
         return
         [
-            new Doctor { DoctorId = 1, DoctorCode = "BS000001", FullName = "BS. Nguyen Minh An", Specialty = "Noi khoa tong quat", LicenseNumber = "BS-260001", DepartmentId = 1, UserId = 2, IsActive = true },
-            new Doctor { DoctorId = 2, DoctorCode = "BS000002", FullName = "BS. Tran Quoc Bao", Specialty = "Ngoai khoa tong quat", LicenseNumber = "BS-260002", DepartmentId = 2, UserId = 3, IsActive = true },
-            new Doctor { DoctorId = 3, DoctorCode = "BS000003", FullName = "BS. Le Thu Ha", Specialty = "Nhi ho hap", LicenseNumber = "BS-260003", DepartmentId = 3, UserId = 4, IsActive = true },
-            new Doctor { DoctorId = 4, DoctorCode = "BS000004", FullName = "BS. Pham Duc Long", Specialty = "Tim mach can thiep", LicenseNumber = "BS-260004", DepartmentId = 4, UserId = 5, IsActive = true },
-            new Doctor { DoctorId = 5, DoctorCode = "BS000005", FullName = "BS. Vo Hai Yen", Specialty = "Than kinh noi khoa", LicenseNumber = "BS-260005", DepartmentId = 5, UserId = 6, IsActive = true }
+            new Doctor { DoctorId = 1, DoctorCode = "BS000001", Specialty = "Noi khoa tong quat", LicenseNumber = "BS-260001", DepartmentId = 1, UserId = 2, IsActive = true },
+            new Doctor { DoctorId = 2, DoctorCode = "BS000002", Specialty = "Ngoai khoa tong quat", LicenseNumber = "BS-260002", DepartmentId = 2, UserId = 3, IsActive = true },
+            new Doctor { DoctorId = 3, DoctorCode = "BS000003", Specialty = "Nhi ho hap", LicenseNumber = "BS-260003", DepartmentId = 3, UserId = 4, IsActive = true },
+            new Doctor { DoctorId = 4, DoctorCode = "BS000004", Specialty = "Tim mach can thiep", LicenseNumber = "BS-260004", DepartmentId = 4, UserId = 5, IsActive = true },
+            new Doctor { DoctorId = 5, DoctorCode = "BS000005", Specialty = "Than kinh noi khoa", LicenseNumber = "BS-260005", DepartmentId = 5, UserId = 6, IsActive = true }
         ];
     }
 
@@ -797,6 +794,8 @@ public class ApplicationDbContext : DbContext
 
     private static Prescription[] BuildSeedPrescriptions()
     {
+        const string passwordHash = "$2a$11$nYjBDgieGW0kDmCo9meoEux6Cx7YYs4qbQ/aQM5VzblhrQrti19v.";
+        var users = BuildSeedUsers(passwordHash).ToDictionary(u => u.UserId);
         var doctors = BuildSeedDoctors().ToDictionary(doctor => doctor.DoctorId);
         var patients = BuildSeedPatients().ToDictionary(patient => patient.PatientId);
         var records = BuildSeedMedicalRecords().ToDictionary(record => record.RecordId);
@@ -830,17 +829,8 @@ public class ApplicationDbContext : DbContext
                 PrescriptionCode = $"RX{createdAt.AddDays(i):yyyyMMdd}{i + 1:D3}",
                 RecordId = recordId,
                 DoctorId = doctorId,
-                FacilityName = "Phong kham Da khoa EMR System",
-                FacilityAddress = "12 Nguyen Huu Canh, Phuong 22, Binh Thanh, TP. Ho Chi Minh",
-                PrescriberName = doctor.FullName,
-                PrescriberLicenseNumber = doctor.LicenseNumber,
-                PatientName = patient.FullName,
-                PatientDateOfBirth = patient.DateOfBirth,
-                PatientGender = patient.Gender,
-                PatientAddress = patient.Address,
                 Notes = i % 2 == 0 ? "Dan benh nhan dung du lieu trinh, quay lai neu sot cao hon hoac khong giam sau 48h." :
                     "Giai thich ky cach dung thuoc va tac dung phu can theo doi.",
-                SignatureStatus = "SIGNED_INTERNAL",
                 SignatureAlgorithm = "HMACSHA256",
                 DigitalSignature = $"LEGACY-SIGN-{i + 1:D3}",
                 SignedAt = createdAt.AddDays(i),

@@ -76,21 +76,9 @@ public class PrescriptionService : IPrescriptionService
             PrescriptionCode = await GeneratePrescriptionCodeAsync(),
             RecordId = dto.RecordId,
             DoctorId = record.DoctorId,
-            FacilityName = settings.FacilityName,
-            FacilityAddress = settings.FacilityAddress,
-            PrescriberName = record.Doctor.FullName,
-            PrescriberLicenseNumber = record.Doctor.LicenseNumber,
-            PatientName = record.Patient.FullName,
-            PatientDateOfBirth = record.Patient.DateOfBirth,
-            PatientGender = record.Patient.Gender,
-            PatientAddress = record.Patient.Address,
             Notes = dto.Notes,
-            SignatureStatus = "UNSIGNED",
-            PrescriptionStatus = "READY_FOR_SIGN",
-            NationalSyncStatus = string.IsNullOrWhiteSpace(settings.NationalPrescriptionApiBaseUrl) ? "NOT_CONFIGURED" : "PENDING",
             CreatedAt = createdAt,
-            SignedAt = null,
-            IssuedAt = null
+            SignedAt = null
         };
 
         _context.Prescriptions.Add(prescription);
@@ -147,7 +135,7 @@ public class PrescriptionService : IPrescriptionService
             query = query.Where(p =>
                 p.PrescriptionCode.Contains(search) ||
                 p.MedicalRecord.Patient.FullName.Contains(search) ||
-                p.Doctor.FullName.Contains(search));
+                p.Doctor.User != null && p.Doctor.User.FullName.Contains(search));
         }
 
         var totalCount = await query.CountAsync();
@@ -159,11 +147,9 @@ public class PrescriptionService : IPrescriptionService
             {
                 PrescriptionId = p.PrescriptionId,
                 PrescriptionCode = p.PrescriptionCode,
-                DoctorName = p.Doctor.FullName,
+                DoctorName = p.Doctor.User != null ? p.Doctor.User.FullName : string.Empty,
                 PatientName = p.MedicalRecord.Patient.FullName,
                 Diagnosis = p.MedicalRecord.Disease != null ? p.MedicalRecord.Disease.DiseaseName : p.MedicalRecord.DiagnosisText,
-                SignatureStatus = p.SignatureStatus,
-                PrescriptionStatus = p.PrescriptionStatus,
                 CreatedAt = p.CreatedAt
             })
             .ToListAsync();
@@ -211,26 +197,17 @@ public class PrescriptionService : IPrescriptionService
         {
             PrescriptionCode = prescription.PrescriptionCode,
             CreatedAt = prescription.CreatedAt,
-            FacilityName = prescription.FacilityName,
-            FacilityAddress = prescription.FacilityAddress,
-            DoctorName = prescription.PrescriberName,
-            DoctorLicenseNumber = prescription.PrescriberLicenseNumber,
-            PatientName = prescription.PatientName,
-            PatientGender = prescription.PatientGender,
+            DoctorName = prescription.Doctor.User != null ? prescription.Doctor.User.FullName : string.Empty,
+            DoctorLicenseNumber = prescription.Doctor.LicenseNumber,
+            PatientName = patient.FullName,
+            PatientGender = patient.Gender,
             PatientAge = age,
-            PatientDateOfBirth = prescription.PatientDateOfBirth,
-            PatientAddress = prescription.PatientAddress,
             Diagnosis = prescription.MedicalRecord.Disease?.DiseaseName ?? prescription.MedicalRecord.DiagnosisText,
             AiSuggestedDiagnosis = prescription.MedicalRecord.AISuggestion?.SuggestedDiagnosis,
             Notes = prescription.Notes,
-            SignatureStatus = prescription.SignatureStatus,
-            PrescriptionStatus = prescription.PrescriptionStatus,
             SignatureAlgorithm = prescription.SignatureAlgorithm,
             DigitalSignature = prescription.DigitalSignature,
             SignedAt = prescription.SignedAt,
-            IssuedAt = prescription.IssuedAt,
-            NationalPrescriptionCode = prescription.NationalPrescriptionCode,
-            NationalSyncStatus = prescription.NationalSyncStatus,
             Details = prescription.PrescriptionDetails.Select(MapToPrescriptionDetailDto).ToList()
         };
     }
@@ -251,17 +228,13 @@ public class PrescriptionService : IPrescriptionService
             throw new UnauthorizedAccessException("Only doctors can sign prescriptions");
         }
 
-        if (string.Equals(prescription.SignatureStatus, "SIGNED_DIGITAL", StringComparison.OrdinalIgnoreCase)
-            || string.Equals(prescription.SignatureStatus, "SIGNED_INTERNAL", StringComparison.OrdinalIgnoreCase))
+        if (prescription.SignedAt.HasValue)
         {
             return new SignPrescriptionResultDto
             {
                 Success = true,
-                SignatureStatus = prescription.SignatureStatus,
-                PrescriptionStatus = prescription.PrescriptionStatus,
                 SignatureAlgorithm = prescription.SignatureAlgorithm,
                 SignedAt = prescription.SignedAt,
-                IssuedAt = prescription.IssuedAt,
                 Message = "Prescription already signed"
             };
         }
@@ -279,8 +252,6 @@ public class PrescriptionService : IPrescriptionService
             return new SignPrescriptionResultDto
             {
                 Success = false,
-                SignatureStatus = prescription.SignatureStatus,
-                PrescriptionStatus = prescription.PrescriptionStatus,
                 Message = providerMode == "INTERNAL"
                     ? "Internal signing provider is not available"
                     : "Digital signing provider is not configured yet"
@@ -288,27 +259,17 @@ public class PrescriptionService : IPrescriptionService
         }
 
         var artifact = provider.Sign(prescription, prescription.PrescriptionDetails.ToList(), prescription.MedicalRecord);
-        prescription.SignatureStatus = artifact.SignatureStatus;
-        prescription.PrescriptionStatus = artifact.PrescriptionStatus;
         prescription.SignatureAlgorithm = artifact.SignatureAlgorithm;
         prescription.DigitalSignature = artifact.DigitalSignature;
         prescription.SignedAt = artifact.SignedAt;
-        prescription.IssuedAt = artifact.IssuedAt;
-        if (!string.IsNullOrWhiteSpace(settings.NationalPrescriptionApiBaseUrl))
-        {
-            prescription.NationalSyncStatus = "PENDING";
-        }
 
         await _context.SaveChangesAsync();
 
         return new SignPrescriptionResultDto
         {
             Success = true,
-            SignatureStatus = prescription.SignatureStatus,
-            PrescriptionStatus = prescription.PrescriptionStatus,
             SignatureAlgorithm = prescription.SignatureAlgorithm,
             SignedAt = prescription.SignedAt,
-            IssuedAt = prescription.IssuedAt,
             Message = artifact.Message
         };
     }
@@ -355,24 +316,11 @@ public class PrescriptionService : IPrescriptionService
             RecordId = prescription.RecordId,
             RecordCode = prescription.MedicalRecord.RecordCode,
             DoctorId = prescription.DoctorId,
-            DoctorName = prescription.Doctor.FullName,
+            DoctorName = prescription.Doctor.User != null ? prescription.Doctor.User.FullName : string.Empty,
             PatientName = prescription.MedicalRecord.Patient.FullName,
-            FacilityName = prescription.FacilityName,
-            FacilityAddress = prescription.FacilityAddress,
-            PrescriberName = prescription.PrescriberName,
-            PrescriberLicenseNumber = prescription.PrescriberLicenseNumber,
-            PatientGender = prescription.PatientGender,
-            PatientDateOfBirth = prescription.PatientDateOfBirth,
-            PatientAddress = prescription.PatientAddress,
-            SignatureStatus = prescription.SignatureStatus,
-            PrescriptionStatus = prescription.PrescriptionStatus,
             SignatureAlgorithm = prescription.SignatureAlgorithm,
             DigitalSignature = prescription.DigitalSignature,
             SignedAt = prescription.SignedAt,
-            IssuedAt = prescription.IssuedAt,
-            NationalPrescriptionCode = prescription.NationalPrescriptionCode,
-            NationalSyncStatus = prescription.NationalSyncStatus,
-            NationalSyncedAt = prescription.NationalSyncedAt,
             Diagnosis = prescription.MedicalRecord.Disease?.DiseaseName ?? prescription.MedicalRecord.DiagnosisText,
             AiSuggestedDiagnosis = prescription.MedicalRecord.AISuggestion?.SuggestedDiagnosis,
             Notes = prescription.Notes,

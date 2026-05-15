@@ -75,7 +75,7 @@ public class AppointmentService : IAppointmentService
                         || a.AppointmentId.ToString().Contains(normalizedSearch, StringComparison.OrdinalIgnoreCase)
                         || a.Patient.PatientCode.Contains(normalizedSearch, StringComparison.OrdinalIgnoreCase)
                         || a.Patient.FullName.Contains(normalizedSearch, StringComparison.OrdinalIgnoreCase)
-                        || a.Doctor.FullName.Contains(normalizedSearch, StringComparison.OrdinalIgnoreCase)
+                        || (a.Doctor.User != null && a.Doctor.User.FullName.Contains(normalizedSearch, StringComparison.OrdinalIgnoreCase))
                         || (!string.IsNullOrWhiteSpace(searchDigits) && patientPhone.Contains(searchDigits, StringComparison.OrdinalIgnoreCase));
                 })
                 .ToList();
@@ -102,7 +102,7 @@ public class AppointmentService : IAppointmentService
                 PatientCode = a.Patient.PatientCode,
                 PatientName = a.Patient.FullName,
                 DoctorCode = a.Doctor.DoctorCode,
-                DoctorName = a.Doctor.FullName,
+                DoctorName = a.Doctor.User != null ? a.Doctor.User.FullName : string.Empty,
                 DepartmentName = a.Doctor.Department.DepartmentName,
                 AppointmentDate = a.AppointmentDate,
                 StatusName = a.Status.StatusName,
@@ -233,7 +233,7 @@ public class AppointmentService : IAppointmentService
             PatientName = appointment.Patient.FullName,
             DoctorId = appointment.DoctorId,
             DoctorCode = appointment.Doctor.DoctorCode,
-            DoctorName = appointment.Doctor.FullName,
+            DoctorName = appointment.Doctor.User != null ? appointment.Doctor.User.FullName : string.Empty,
             DepartmentName = appointment.Doctor.Department.DepartmentName,
             AppointmentDate = appointment.AppointmentDate,
             StatusId = appointment.StatusId,
@@ -254,7 +254,7 @@ public class AppointmentService : IAppointmentService
             PatientName = appointment.Patient.FullName,
             PatientPhone = DecryptNullable(appointment.Patient.Phone),
             DoctorCode = appointment.Doctor.DoctorCode,
-            DoctorName = appointment.Doctor.FullName,
+            DoctorName = appointment.Doctor.User != null ? appointment.Doctor.User.FullName : string.Empty,
             DepartmentName = appointment.Doctor.Department.DepartmentName,
             AppointmentDate = appointment.AppointmentDate,
             StatusName = appointment.Status.StatusName,

@@ -818,11 +818,6 @@ namespace EMRSystem.Infrastructure.Migrations
                         .HasMaxLength(10)
                         .HasColumnType("varchar(10)");
 
-                    b.Property<string>("FullName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
@@ -859,7 +854,6 @@ namespace EMRSystem.Infrastructure.Migrations
                             DoctorId = 1,
                             DepartmentId = 1,
                             DoctorCode = "BS000001",
-                            FullName = "BS. Nguyen Minh An",
                             IsActive = true,
                             LicenseNumber = "BS-260001",
                             Specialty = "Noi khoa tong quat",
@@ -870,7 +864,6 @@ namespace EMRSystem.Infrastructure.Migrations
                             DoctorId = 2,
                             DepartmentId = 2,
                             DoctorCode = "BS000002",
-                            FullName = "BS. Tran Quoc Bao",
                             IsActive = true,
                             LicenseNumber = "BS-260002",
                             Specialty = "Ngoai khoa tong quat",
@@ -881,7 +874,6 @@ namespace EMRSystem.Infrastructure.Migrations
                             DoctorId = 3,
                             DepartmentId = 3,
                             DoctorCode = "BS000003",
-                            FullName = "BS. Le Thu Ha",
                             IsActive = true,
                             LicenseNumber = "BS-260003",
                             Specialty = "Nhi ho hap",
@@ -892,7 +884,6 @@ namespace EMRSystem.Infrastructure.Migrations
                             DoctorId = 4,
                             DepartmentId = 4,
                             DoctorCode = "BS000004",
-                            FullName = "BS. Pham Duc Long",
                             IsActive = true,
                             LicenseNumber = "BS-260004",
                             Specialty = "Tim mach can thiep",
@@ -903,7 +894,6 @@ namespace EMRSystem.Infrastructure.Migrations
                             DoctorId = 5,
                             DepartmentId = 5,
                             DoctorCode = "BS000005",
-                            FullName = "BS. Vo Hai Yen",
                             IsActive = true,
                             LicenseNumber = "BS-260005",
                             Specialty = "Than kinh noi khoa",

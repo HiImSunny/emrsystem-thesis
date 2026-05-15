@@ -211,8 +211,8 @@
                 currentPrescription = prescription;
                 toggleActionButtons();
 
-                const unsignedWarning = prescription.signatureStatus === 'UNSIGNED'
-                    ? '<div class="emr-alert emr-alert-warning" style="margin-bottom: 18px;">Đơn thuốc này chưa có chữ ký số thật. Có thể xem và in nội bộ, nhưng chưa đạt trạng thái ký số pháp lý đầy đủ.</div>'
+                const unsignedWarning = !prescription.signedAt
+                    ? '<div class="emr-alert emr-alert-warning" style="margin-bottom: 18px;">Đơn thuốc này chưa được ký số. Cần ký số trước khi in chính thức.</div>'
                     : '';
 
                 document.getElementById('prescriptionDetail').innerHTML = `
@@ -227,26 +227,17 @@
                             <div style="font-weight: 700;">${formatDate(prescription.createdAt)}</div>
                         </div>
                         <div>
-                            <div class="text-muted text-sm">Cơ sở y tế</div>
-                            <div style="font-weight: 700;">${escapeHtml(prescription.facilityName || '-')}</div>
-                            <div class="text-muted text-sm">${escapeHtml(prescription.facilityAddress || '-')}</div>
-                        </div>
-                        <div>
                             <div class="text-muted text-sm">Bác sĩ kê đơn</div>
-                            <div style="font-weight: 700;">${escapeHtml(prescription.prescriberName || prescription.doctorName || '-')}</div>
-                            <div class="text-muted text-sm">Số CCHN: ${escapeHtml(prescription.prescriberLicenseNumber || '-')}</div>
+                            <div style="font-weight: 700;">${escapeHtml(prescription.doctorName || '-')}</div>
                         </div>
                         <div>
                             <div class="text-muted text-sm">Bệnh nhân</div>
                             <div style="font-weight: 700;">${escapeHtml(prescription.patientName || '-')}</div>
-                            <div class="text-muted text-sm">${formatDateOnly(prescription.patientDateOfBirth)} • ${escapeHtml(prescription.patientGender || '-')}</div>
-                            <div class="text-muted text-sm">${escapeHtml(prescription.patientAddress || '-')}</div>
                         </div>
                         <div>
-                            <div class="text-muted text-sm">Trạng thái đơn</div>
-                            <div class="status-stack" style="margin-top: 6px;">
-                                ${getSignatureBadge(prescription.signatureStatus)}
-                                ${getPrescriptionStatusBadge(prescription.prescriptionStatus)}
+                            <div class="text-muted text-sm">Trạng thái ký số</div>
+                            <div style="margin-top: 6px;">
+                                ${prescription.signedAt ? '<span class="emr-badge emr-badge-success">Đã ký số</span>' : '<span class="emr-badge emr-badge-warning">Chưa ký</span>'}
                             </div>
                             <div class="text-muted text-sm" style="margin-top: 8px;">${prescription.signedAt ? formatDate(prescription.signedAt) : 'Chưa ký phát hành'}</div>
                         </div>
@@ -260,12 +251,6 @@
                     <div class="emr-form-group">
                         <label class="emr-form-label">Gợi ý AI tham chiếu</label>
                         <div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(prescription.aiSuggestedDiagnosis || 'Không có gợi ý AI')}</div>
-                    </div>
-
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Mã liên thông đơn thuốc</label>
-                        <div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(prescription.nationalPrescriptionCode || 'Chưa phát sinh')}</div>
-                        <div class="text-muted text-sm" style="margin-top: 6px;">Trạng thái liên thông: ${escapeHtml(prescription.nationalSyncStatus || 'NOT_CONFIGURED')}</div>
                     </div>
 
                     <div class="emr-form-group">
@@ -349,8 +334,8 @@
 
                 const printData = response.data;
                 const popup = window.open('', '_blank', 'width=960,height=760');
-                const unsignedWarning = printData.signatureStatus === 'UNSIGNED'
-                    ? '<p style="padding: 12px; background: #fef3c7; border-radius: 8px; color: #92400e;"><strong>Lưu ý:</strong> Đơn thuốc này chưa có chữ ký số thật của bác sĩ kê đơn.</p>'
+                const unsignedWarning = !printData.signedAt
+                    ? '<p style="padding: 12px; background: #fef3c7; border-radius: 8px; color: #92400e;"><strong>Lưu ý:</strong> Đơn thuốc này chưa được ký số.</p>'
                     : '';
 
                 popup.document.write(`
@@ -379,8 +364,6 @@
                             <div><strong>Địa chỉ bệnh nhân:</strong> ${escapeHtml(printData.patientAddress || '-')}</div>
                             <div><strong>Chẩn đoán:</strong> ${escapeHtml(printData.diagnosis || '-')}</div>
                             <div><strong>Gợi ý AI tham chiếu:</strong> ${escapeHtml(printData.aiSuggestedDiagnosis || 'Không có')}</div>
-                            <div><strong>Trạng thái ký:</strong> ${escapeHtml(printData.signatureStatus || '-')}</div>
-                            <div><strong>Trạng thái phát hành:</strong> ${escapeHtml(printData.prescriptionStatus || '-')}</div>
                             <div><strong>Thuật toán ký:</strong> ${escapeHtml(printData.signatureAlgorithm || '-')}</div>
                             <div><strong>Thời điểm ký:</strong> ${printData.signedAt ? formatDate(printData.signedAt) : 'Chưa ký'}</div>
                         </div>
