@@ -89,7 +89,7 @@ public class PatientsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize(Roles = "Receptionist,Admin")]
+    [Authorize(Roles = "Doctor,Receptionist,Admin")]
     public async Task<IActionResult> CreatePatient([FromBody] CreatePatientDto dto)
     {
         try
