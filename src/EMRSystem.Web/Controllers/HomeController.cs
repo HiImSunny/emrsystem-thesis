@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using EMRSystem.Web.Models;
+using System.Security.Claims;
 
 namespace EMRSystem.Web.Controllers;
 
@@ -15,10 +16,17 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        // Redirect to dashboard if authenticated, otherwise to login
         if (User.Identity?.IsAuthenticated == true)
         {
-            return Redirect("/dashboard");
+            var role = User.FindFirst(ClaimTypes.Role)?.Value;
+
+            return role switch
+            {
+                "Receptionist" => Redirect("/appointments"),
+                "Doctor" => Redirect("/dashboard"),
+                "Admin" => Redirect("/dashboard"),
+                _ => Redirect("/dashboard")
+            };
         }
         return Redirect("/login");
     }
