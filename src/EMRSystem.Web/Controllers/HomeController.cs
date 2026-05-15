@@ -19,12 +19,13 @@ public class HomeController : Controller
         if (User.Identity?.IsAuthenticated == true)
         {
             var role = User.FindFirst(ClaimTypes.Role)?.Value;
+            var normalizedRole = role?.Trim().ToLowerInvariant();
 
-            return role switch
+            return normalizedRole switch
             {
-                "Receptionist" => Redirect("/appointments"),
-                "Doctor" => Redirect("/dashboard"),
-                "Admin" => Redirect("/dashboard"),
+                "receptionist" => Redirect("/appointments"),
+                "doctor" => Redirect("/dashboard"),
+                "admin" => Redirect("/dashboard"),
                 _ => Redirect("/dashboard")
             };
         }
