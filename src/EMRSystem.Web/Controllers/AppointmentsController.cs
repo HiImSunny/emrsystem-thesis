@@ -89,6 +89,8 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpPost]
+    // Per business requirements: Only Doctor and Receptionist manage appointments
+    // Admin can view for audit but cannot create/modify/delete
     [Authorize(Roles = "Doctor,Receptionist")]
     public async Task<IActionResult> CreateAppointment([FromBody] CreateAppointmentDto dto)
     {
@@ -120,6 +122,8 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpPatch("{id}")]
+    // Per business requirements: Only Doctor and Receptionist manage appointments
+    // Admin can view for audit but cannot create/modify/delete
     [Authorize(Roles = "Doctor,Receptionist")]
     public async Task<IActionResult> UpdateAppointment(int id, [FromBody] UpdateAppointmentDto dto)
     {
@@ -161,6 +165,8 @@ public class AppointmentsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
+    // Per business requirements: Only Doctor and Receptionist manage appointments
+    // Admin can view for audit but cannot create/modify/delete
     [Authorize(Roles = "Doctor,Receptionist")]
     public async Task<IActionResult> DeleteAppointment(int id)
     {
