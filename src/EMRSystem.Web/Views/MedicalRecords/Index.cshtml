@@ -1266,11 +1266,34 @@
                 }
 
                 const printData = response.data;
+
+                // Pre-process all data to avoid function calls in template
+                const safe = {
+                    recordCode: escapeHtml(printData.recordCode),
+                    facilityName: escapeHtml(printData.facilityName || '-'),
+                    facilityAddress: escapeHtml(printData.facilityAddress || '-'),
+                    visitDate: new Date(printData.visitDate).toLocaleString('vi-VN'),
+                    patientName: escapeHtml(printData.patientName),
+                    doctorName: escapeHtml(printData.doctorName),
+                    diagnosis: escapeHtml(printData.diagnosis || '-'),
+                    diseaseIcd10Code: escapeHtml(printData.diseaseIcd10Code || '-'),
+                    chiefComplaint: escapeHtml(printData.chiefComplaint || '-'),
+                    symptoms: (printData.symptoms || []).map(item => escapeHtml(item.symptomName)).join(', ') || '-',
+                    clinicalNotes: escapeHtml(printData.clinicalNotes || '-'),
+                    aiSuggestedDiagnosis: escapeHtml(printData.aiSuggestedDiagnosis || 'Không có'),
+                    temperature: printData.vitalSigns?.temperature ?? '-',
+                    bloodPressure: escapeHtml(printData.vitalSigns?.bloodPressure || '-'),
+                    heartRate: printData.vitalSigns?.heartRate ?? '-',
+                    respiratoryRate: printData.vitalSigns?.respiratoryRate ?? '-',
+                    weight: printData.vitalSigns?.weight ?? '-',
+                    height: printData.vitalSigns?.height ?? '-'
+                };
+
                 const popup = window.open('', '_blank', 'width=1024,height=860');
                 popup.document.write(`
                     <html>
                     <head>
-                        <title>${printData.recordCode}</title>
+                        <title>${safe.recordCode}</title>
                         <style>
                             body { font-family: Arial, sans-serif; padding: 28px; color: #111827; }
                             .meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0 22px; }
@@ -1281,20 +1304,20 @@
                     </head>
                     <body>
                         <h2>HỒ SƠ KHÁM BỆNH</h2>
-                        <div><strong>Cơ sở y tế:</strong> ${escapeHtml(printData.facilityName || '-')}</div>
-                        <div><strong>Địa chỉ:</strong> ${escapeHtml(printData.facilityAddress || '-')}</div>
+                        <div><strong>Cơ sở y tế:</strong> ${safe.facilityName}</div>
+                        <div><strong>Địa chỉ:</strong> ${safe.facilityAddress}</div>
                         <div class="meta">
-                            <div><strong>Mã hồ sơ:</strong> ${escapeHtml(printData.recordCode)}</div>
-                            <div><strong>Ngày khám:</strong> ${formatDate(printData.visitDate)}</div>
-                            <div><strong>Bệnh nhân:</strong> ${escapeHtml(printData.patientName)}</div>
-                            <div><strong>Bác sĩ:</strong> ${escapeHtml(printData.doctorName)}</div>
-                            <div><strong>Chẩn đoán:</strong> ${escapeHtml(printData.diagnosis || '-')}</div>
-                            <div><strong>Mã ICD-10:</strong> ${escapeHtml(printData.diseaseIcd10Code || '-')}</div>
+                            <div><strong>Mã hồ sơ:</strong> ${safe.recordCode}</div>
+                            <div><strong>Ngày khám:</strong> ${safe.visitDate}</div>
+                            <div><strong>Bệnh nhân:</strong> ${safe.patientName}</div>
+                            <div><strong>Bác sĩ:</strong> ${safe.doctorName}</div>
+                            <div><strong>Chẩn đoán:</strong> ${safe.diagnosis}</div>
+                            <div><strong>Mã ICD-10:</strong> ${safe.diseaseIcd10Code}</div>
                         </div>
-                        <div class="card"><strong>Lý do khám:</strong><br>${escapeHtml(printData.chiefComplaint || '-')}</div>
-                        <div class="card"><strong>Triệu chứng:</strong><br>${(printData.symptoms || []).map((item) => escapeHtml(item.symptomName)).join(', ') || '-'}</div>
-                        <div class="card"><strong>Ghi chú lâm sàng:</strong><br>${escapeHtml(printData.clinicalNotes || '-')}</div>
-                        <div class="card"><strong>Gợi ý AI:</strong><br>${escapeHtml(printData.aiSuggestedDiagnosis || 'Không có')}</div>
+                        <div class="card"><strong>Lý do khám:</strong><br>${safe.chiefComplaint}</div>
+                        <div class="card"><strong>Triệu chứng:</strong><br>${safe.symptoms}</div>
+                        <div class="card"><strong>Ghi chú lâm sàng:</strong><br>${safe.clinicalNotes}</div>
+                        <div class="card"><strong>Gợi ý AI:</strong><br>${safe.aiSuggestedDiagnosis}</div>
                         <table>
                             <thead>
                                 <tr>
@@ -1308,12 +1331,12 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>${printData.vitalSigns?.temperature ?? '-'}</td>
-                                    <td>${escapeHtml(printData.vitalSigns?.bloodPressure || '-')}</td>
-                                    <td>${printData.vitalSigns?.heartRate ?? '-'}</td>
-                                    <td>${printData.vitalSigns?.respiratoryRate ?? '-'}</td>
-                                    <td>${printData.vitalSigns?.weight ?? '-'}</td>
-                                    <td>${printData.vitalSigns?.height ?? '-'}</td>
+                                    <td>${safe.temperature}</td>
+                                    <td>${safe.bloodPressure}</td>
+                                    <td>${safe.heartRate}</td>
+                                    <td>${safe.respiratoryRate}</td>
+                                    <td>${safe.weight}</td>
+                                    <td>${safe.height}</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1336,11 +1359,55 @@
             try {
                 const response = await API.get(`/prescriptions/${currentPrescription.prescriptionId}/print`);
                 const printData = response.data;
+
+                // Pre-process all data to avoid function calls in template
+                const safe = {
+                    prescriptionCode: escapeHtml(printData.prescriptionCode),
+                    facilityName: escapeHtml(printData.facilityName || '-'),
+                    facilityAddress: escapeHtml(printData.facilityAddress || '-'),
+                    patientName: escapeHtml(printData.patientName),
+                    patientDateOfBirth: printData.patientDateOfBirth ? new Date(printData.patientDateOfBirth).toLocaleDateString('vi-VN') : '-',
+                    patientGender: escapeHtml(printData.patientGender || '-'),
+                    patientAddress: escapeHtml(printData.patientAddress || '-'),
+                    doctorName: escapeHtml(printData.doctorName),
+                    doctorLicenseNumber: escapeHtml(printData.doctorLicenseNumber || '-'),
+                    diagnosis: escapeHtml(printData.diagnosis || '-'),
+                    aiSuggestedDiagnosis: escapeHtml(printData.aiSuggestedDiagnosis || '-'),
+                    signatureStatus: escapeHtml(printData.signatureStatus || '-'),
+                    signatureAlgorithm: escapeHtml(printData.signatureAlgorithm || '-'),
+                    signedAt: printData.signedAt ? new Date(printData.signedAt).toLocaleString('vi-VN') : '-',
+                    digitalSignature: escapeHtml(printData.digitalSignature || '-')
+                };
+
+                // Pre-process prescription details
+                const detailsHtml = printData.details.map((detail) => {
+                    const medicineMeta = [
+                        detail.activeIngredient,
+                        detail.strength,
+                        detail.dosageForm,
+                        detail.unit ? `Đơn vị: ${detail.unit}` : null
+                    ].filter(Boolean).join(' • ') || detail.unit || '-';
+
+                    return `
+                        <tr>
+                            <td>
+                                <div>${escapeHtml(detail.medicineName)}</div>
+                                <div style="color: #6b7280; font-size: 12px;">${escapeHtml(medicineMeta)}</div>
+                            </td>
+                            <td>${escapeHtml(String(detail.quantity || 1))}</td>
+                            <td>${escapeHtml(detail.dosage)}</td>
+                            <td>${escapeHtml(detail.frequency)}</td>
+                            <td>${escapeHtml(String(detail.duration))}</td>
+                            <td>${escapeHtml(detail.instructions || '-')}</td>
+                        </tr>
+                    `;
+                }).join('');
+
                 const popup = window.open('', '_blank', 'width=900,height=700');
                 popup.document.write(`
                     <html>
                     <head>
-                        <title>${printData.prescriptionCode}</title>
+                        <title>${safe.prescriptionCode}</title>
                         <style>
                             body { font-family: Arial, sans-serif; padding: 24px; color: #111827; }
                             table { width: 100%; border-collapse: collapse; margin-top: 20px; }
@@ -1349,20 +1416,20 @@
                     </head>
                     <body>
                         <h2>ĐƠN THUỐC ĐIỆN TỬ</h2>
-                        <p><strong>Cơ sở y tế:</strong> ${printData.facilityName || '-'}</p>
-                        <p><strong>Địa chỉ:</strong> ${printData.facilityAddress || '-'}</p>
-                        <p><strong>Mã đơn:</strong> ${printData.prescriptionCode}</p>
-                        <p><strong>Bệnh nhân:</strong> ${printData.patientName}</p>
-                        <p><strong>Ngày sinh:</strong> ${formatDateOnly(printData.patientDateOfBirth)} | <strong>Giới tính:</strong> ${printData.patientGender || '-'}</p>
-                        <p><strong>Địa chỉ bệnh nhân:</strong> ${printData.patientAddress || '-'}</p>
-                        <p><strong>Bác sĩ kê đơn:</strong> ${printData.doctorName}</p>
-                        <p><strong>Số CCHN:</strong> ${printData.doctorLicenseNumber || '-'}</p>
-                        <p><strong>Chẩn đoán:</strong> ${printData.diagnosis || '-'}</p>
-                        <p><strong>Gợi ý AI tham chiếu:</strong> ${printData.aiSuggestedDiagnosis || '-'}</p>
-                        <p><strong>Trạng thái ký:</strong> ${printData.signatureStatus || '-'}</p>
-                        <p><strong>Thuật toán ký:</strong> ${printData.signatureAlgorithm || '-'}</p>
-                        <p><strong>Thời điểm ký:</strong> ${printData.signedAt ? formatDate(printData.signedAt) : '-'}</p>
-                        <p><strong>Chữ ký điện tử:</strong> ${printData.digitalSignature || '-'}</p>
+                        <p><strong>Cơ sở y tế:</strong> ${safe.facilityName}</p>
+                        <p><strong>Địa chỉ:</strong> ${safe.facilityAddress}</p>
+                        <p><strong>Mã đơn:</strong> ${safe.prescriptionCode}</p>
+                        <p><strong>Bệnh nhân:</strong> ${safe.patientName}</p>
+                        <p><strong>Ngày sinh:</strong> ${safe.patientDateOfBirth} | <strong>Giới tính:</strong> ${safe.patientGender}</p>
+                        <p><strong>Địa chỉ bệnh nhân:</strong> ${safe.patientAddress}</p>
+                        <p><strong>Bác sĩ kê đơn:</strong> ${safe.doctorName}</p>
+                        <p><strong>Số CCHN:</strong> ${safe.doctorLicenseNumber}</p>
+                        <p><strong>Chẩn đoán:</strong> ${safe.diagnosis}</p>
+                        <p><strong>Gợi ý AI tham chiếu:</strong> ${safe.aiSuggestedDiagnosis}</p>
+                        <p><strong>Trạng thái ký:</strong> ${safe.signatureStatus}</p>
+                        <p><strong>Thuật toán ký:</strong> ${safe.signatureAlgorithm}</p>
+                        <p><strong>Thời điểm ký:</strong> ${safe.signedAt}</p>
+                        <p><strong>Chữ ký điện tử:</strong> ${safe.digitalSignature}</p>
                         <table>
                             <thead>
                                 <tr>
@@ -1375,19 +1442,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                ${printData.details.map((detail) => `
-                                    <tr>
-                                        <td>
-                                            <div>${detail.medicineName}</div>
-                                            <div style="color: #6b7280; font-size: 12px;">${buildPrescriptionMedicineMeta(detail) || detail.unit || '-'}</div>
-                                        </td>
-                                        <td>${detail.quantity || 1}</td>
-                                        <td>${detail.dosage}</td>
-                                        <td>${detail.frequency}</td>
-                                        <td>${detail.duration}</td>
-                                        <td>${detail.instructions || '-'}</td>
-                                    </tr>
-                                `).join('')}
+                                ${detailsHtml}
                             </tbody>
                         </table>
                     </body>
