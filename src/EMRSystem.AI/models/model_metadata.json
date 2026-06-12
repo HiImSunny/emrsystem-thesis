@@ -1,77 +1,97 @@
 {
-  "model_version": "EMR-AI-2026.06.11-v5-kaggle-real",
-  "feature_count": 132,
+  "model_version": "EMR-AI-2026.06.12-v1-nlp",
+  "model_type": "NLP Text Classification",
+  "dataset": "birgermoell/icd10-clinical-notes",
+  "num_classes": 53,
+  "train_samples": 89,
+  "test_samples": 17,
   "supported_icd10_codes": [
-    "H81.1",
-    "B24",
-    "L70.9",
-    "K70.1",
-    "T78.4",
-    "M06.9",
-    "J45.9",
-    "M47.9",
-    "B01.9",
-    "K83.1",
-    "J00",
-    "A97.9",
-    "E11.9",
-    "K64.9",
-    "T88.7",
-    "B35.9",
-    "K21.9",
-    "A09",
-    "I21.9",
-    "B16.9",
-    "B17.1",
-    "B17.0",
-    "B17.2",
-    "I10",
-    "E05.9",
-    "E16.2",
-    "E03.9",
-    "L01.0",
-    "R17",
-    "B54",
-    "G43.9",
-    "M17.9",
-    "I69.3",
-    "K27.9",
-    "J18.9",
-    "L40.9",
-    "A15.9",
-    "A01.0",
-    "N39.0",
-    "I83.9",
-    "B15.9"
+    "A00","A09","A15","A41","B20","C18","C34","C50","C61","D50",
+    "E03","E10","E11","E66","E78","F10","F32","F33","F41","G20",
+    "G30","G35","G40","G43","I10","I20","I21","I25","I48","I50",
+    "I63","J06","J18","J44","J45","K21","K29","K80","M17","M54",
+    "M81","N18","N39","O24","R05","R10","R51","R53","S06","S52",
+    "S72","Z00","Z23"
   ],
-  "symptom_encoding": {
-    "method": "MultiLabelBinarizer"
-  },
   "label_encoding": {
-    "method": "LabelEncoder"
+    "method": "LabelEncoder",
+    "file": "label_encoder.pkl",
+    "verified": true,
+    "classes": 53
   },
   "models": {
-    "xgboost": {
-      "accuracy": 1.0,
-      "classification_report": {},
-      "confusion_matrix": [],
-      "cross_val_score": [],
-      "best_params": {}
+    "vihealthbert": {
+      "base_model": "demdecuong/vihealthbert-base-word",
+      "type": "transformer",
+      "directory": "vihealthbert_model/",
+      "training_metrics": {
+        "eval_accuracy": 0.0,
+        "eval_loss": 3.9934,
+        "training_loss": 3.8975,
+        "epochs": 6
+      },
+      "hyperparameters": {
+        "learning_rate": 2e-5,
+        "batch_size": 8,
+        "max_seq_length": 128
+      }
     },
-    "lightgbm": {
-      "accuracy": 1.0,
-      "classification_report": {},
-      "confusion_matrix": [],
-      "cross_val_score": [],
-      "best_params": {}
+    "phobert": {
+      "base_model": "vinai/phobert-base",
+      "type": "transformer",
+      "directory": "phobert_model/",
+      "training_metrics": {
+        "eval_accuracy": 0.0,
+        "eval_loss": 4.0212,
+        "training_loss": 3.8677,
+        "epochs": 6
+      },
+      "hyperparameters": {
+        "learning_rate": 2e-5,
+        "batch_size": 8,
+        "max_seq_length": 128
+      }
+    },
+    "xlmroberta": {
+      "base_model": "xlm-roberta-base",
+      "type": "transformer",
+      "directory": "xlmr_model/",
+      "training_metrics": {
+        "eval_accuracy": 0.1176,
+        "eval_loss": 3.9727,
+        "training_loss": 3.9703,
+        "epochs": 6
+      },
+      "hyperparameters": {
+        "learning_rate": 2e-5,
+        "batch_size": 8,
+        "max_seq_length": 128
+      }
+    },
+    "tfidf_logistic_regression": {
+      "type": "traditional_ml",
+      "file": "tfidf_classifier.pkl",
+      "training_metrics": {
+        "train_accuracy": 0.9101,
+        "test_accuracy_overall": 0.0,
+        "test_accuracy_seen_codes": 0.0
+      },
+      "hyperparameters": {
+        "tfidf_max_features": 5000,
+        "ngram_range": [1, 3],
+        "logistic_regression_C": 1.0,
+        "logistic_regression_solver": "lbfgs"
+      },
+      "tfidf_vocab_size": 1154
     }
   },
   "training_config": {
-    "dataset": "kaggle-real-non-synthetic",
-    "samples": 4962,
-    "features": 132,
-    "classes": 41,
-    "random_seed": 20260611,
-    "note": "41 real disease classes from Kaggle Disease Prediction dataset. UNKNOWN detection uses confidence threshold < 40%."
+    "dataset": "birgermoell/icd10-clinical-notes",
+    "preprocessing": "textify",
+    "samples": 89,
+    "test_samples": 17,
+    "classes": 53,
+    "random_seed": 42,
+    "note": "NLP-based ICD-10 text classification using 4 models. Clinical notes are processed through textify function then tokenized for transformer models or vectorized for TF-IDF."
   }
 }
