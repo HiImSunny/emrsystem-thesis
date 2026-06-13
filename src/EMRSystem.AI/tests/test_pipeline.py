@@ -1,4 +1,4 @@
-﻿import unittest
+import unittest
 from pathlib import Path
 import sys
 import json
@@ -6,8 +6,8 @@ import json
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from services.data_assets import UNKNOWN_ICD10, generate_synthetic_dataset, load_supported_diseases
-from services.prediction_service import PredictionService
+from services.data_assets import UNKNOWN_ICD10, generate_synthetic_dataset, load_supported_diseases  # noqa: E402
+from services.prediction_service import PredictionService  # noqa: E402
 
 
 class SyntheticDatasetTests(unittest.TestCase):

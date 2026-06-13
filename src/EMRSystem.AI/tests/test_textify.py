@@ -1,4 +1,4 @@
-﻿"""Unit tests for textify function."""
+"""Unit tests for textify function."""
 
 import unittest
 from pathlib import Path
@@ -7,7 +7,7 @@ import sys
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from services.textify import textify, _lookup_symptom_names, _format_vitals_text
+from services.textify import textify, _lookup_symptom_names, _format_vitals_text  # noqa: E402  # noqa: E402
 
 
 class TextifySymptomLookupTests(unittest.TestCase):
