@@ -13,3 +13,6 @@ ENV/
 .env
 .DS_Store
 models/*.pkl
+
+*.npy
+data/icd10_index.json
