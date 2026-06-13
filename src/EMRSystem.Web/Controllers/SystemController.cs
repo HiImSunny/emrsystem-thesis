@@ -287,18 +287,6 @@ public class SystemController : ControllerBase
             });
         }
 
-        if (string.IsNullOrWhiteSpace(request.SigningProviderMode))
-        {
-            return BadRequest(new ApiErrorResponse
-            {
-                Error = new ErrorDetail
-                {
-                    Code = "INVALID_SETTINGS",
-                    Details = "Signing provider mode is required"
-                }
-            });
-        }
-
         var settings = await _systemService.UpdateSystemSettingsAsync(request);
 
         return Ok(new ApiResponse<SystemSettingsDto>

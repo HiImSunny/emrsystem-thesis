@@ -21,14 +21,6 @@ public class Prescription
 
     public string? Notes { get; set; }
 
-    [MaxLength(100)]
-    public string? SignatureAlgorithm { get; set; }
-
-    [MaxLength(500)]
-    public string? DigitalSignature { get; set; }
-
-    public DateTime? SignedAt { get; set; }
-
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     // Navigation properties

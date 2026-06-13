@@ -39,6 +39,7 @@ public class UpdateAppointmentDto
 
 public class AppointmentListDto
 {
+    public int PatientId { get; set; }
     public int AppointmentId { get; set; }
     public string PatientCode { get; set; } = string.Empty;
     public string PatientName { get; set; } = string.Empty;
@@ -50,4 +51,5 @@ public class AppointmentListDto
     public string StatusName { get; set; } = string.Empty;
     public string StatusCode { get; set; } = string.Empty;
     public string? Note { get; set; }
+    public string? Reason { get; set; }
 }

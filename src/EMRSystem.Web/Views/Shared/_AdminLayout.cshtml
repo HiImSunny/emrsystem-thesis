@@ -408,10 +408,20 @@
             });
 
             // Hide empty sections
-            document.querySelectorAll('.emr-nav-section').forEach(section => {
+            const sections = document.querySelectorAll('.emr-sidebar-nav .emr-nav-section');
+            sections.forEach(section => {
                 const visibleItems = Array.from(section.querySelectorAll('.emr-nav-item'))
                     .filter(item => item.style.display !== 'none');
                 section.style.display = visibleItems.length > 0 ? '' : 'none';
+            });
+
+            // Remove top border from first visible section to avoid double divider
+            let firstVisible = true;
+            sections.forEach(section => {
+                if (section.style.display === 'none') return;
+                section.style.borderTop = firstVisible ? 'none' : '';
+                section.style.paddingTop = firstVisible ? '0' : '';
+                firstVisible = false;
             });
         }
 

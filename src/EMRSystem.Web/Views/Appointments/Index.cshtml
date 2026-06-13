@@ -47,7 +47,8 @@
             <option value="4">Đã hủy</option>
             <option value="5">Không đến</option>
         </select>
-        <input type="date" class="emr-form-input" id="dateFilter" style="width: 180px;">
+        <input type="date" class="emr-form-input" id="startDateFilter" style="width: 160px;" placeholder="Từ ngày">
+        <input type="date" class="emr-form-input" id="endDateFilter" style="width: 160px;" placeholder="Đến ngày">
         <button class="emr-btn emr-btn-primary" onclick="openCreateModal()" id="createAppointmentBtn">Tạo lịch hẹn</button>
     </div>
 </div>
@@ -244,11 +245,13 @@
 
             const doctorId = document.getElementById('doctorFilter').value;
             const statusId = document.getElementById('statusFilter').value;
-            const date = document.getElementById('dateFilter').value;
+            const startDate = document.getElementById('startDateFilter').value;
+            const endDate = document.getElementById('endDateFilter').value;
 
             if (doctorId) params.append('doctorId', doctorId);
             if (statusId) params.append('statusId', statusId);
-            if (date) params.append('date', date);
+            if (startDate) params.append('startDate', startDate);
+            if (endDate) params.append('endDate', endDate);
             if (searchQuery) params.append('search', searchQuery);
 
             const tbody = document.getElementById('appointmentsBody');
@@ -306,11 +309,22 @@
         }
 
         function renderActionCell(appointment) {
-            if (!canManageAppointments()) {
+            let canManage = canManageAppointments();
+            let buttons = '';
+
+            if (appointment.statusCode === 'PENDING' || appointment.statusCode === 'CONFIRMED') {
+                buttons += `<a href="/medical-records?patientId=${appointment.patientId}&create=1" class="emr-btn emr-btn-primary emr-btn-sm" style="margin-right: 4px;">Tạo hồ sơ</a>`;
+            }
+
+            if (canManage) {
+                buttons += `<button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editAppointment(${appointment.appointmentId})">Sửa</button>`;
+            }
+
+            if (!canManage && !buttons) {
                 return '<span class="text-muted text-sm">Chỉ xem</span>';
             }
 
-            return `<button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="editAppointment(${appointment.appointmentId})">Sửa</button>`;
+            return buttons;
         }
 
         function resolveStatusClass(statusCode) {
@@ -470,7 +484,12 @@
             loadAppointments();
         });
 
-        document.getElementById('dateFilter').addEventListener('change', () => {
+        document.getElementById('startDateFilter').addEventListener('change', () => {
+            currentPage = 1;
+            loadAppointments();
+        });
+
+        document.getElementById('endDateFilter').addEventListener('change', () => {
             currentPage = 1;
             loadAppointments();
         });

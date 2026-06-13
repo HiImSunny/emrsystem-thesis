@@ -1,0 +1,80 @@
+Nghiên cứu triển khai:
++ đủ tính năng
++ nhẹ (dung lượng, cấu hình tối thiểu)
++ nhanh (thời gian, số lượng phím)
+
+cài file cài đặt (phải nhẹ hơn)
+
+Nghiên cứu lý thuyết
+- product và source code nằm ở introduce
+- dataset, evaluation, 
+
+
+rELATED WORK
+- SẢN PHẨM KHÔNG NẰM RIÊNG thì nằm ở introduce
+- framework -library ko nằm riêng thì nằm ở our proposed
+- research thì nằm ở related work
+
+
+Chia nhận diện biển số xe thành 3 loại các phương pháp
+Viết làm sao mà người ta Nghe được đầy đủ nhưng không không có khoảng trống nghiên cứu
+related work càng nhiều càng tốt. (nhưng nhiều đúng - nếu nhiều references thuộc hướng của người đó thì sẽ dễ accept hơn, một mớ trích dẫn của học trò ổng thì sẽ dễ accept hơn).
+
+Phần cuối của nghiên cứu liên quan: đoạn đầu phải là làm gì, chốt lại rõ rang
+Khoảng trống nghiên cứu: phải tìm được chỗ chưa ai làm.
+
+Related work: nói về thế giới, phải nói về tùm lum, rộng.
+Cơ sở lý thuyết: nói về cơ sở lý thuyết cái mình đang làm.
+Our propose:
+	+ có 3 cách: giải thích bang lời, mã giả, sơ đồ (tốt nhất có 3 cái, đặc biệt pp lý thuyết phải có mã giải)
+	+ phải nói rõ điểm mới, đoạn đầu và đoạn cuối của một chương đều rất quan trọng, mở đầu: nói sơ vè cái gì đó, lỗ hổng, ... tới đoạn giữa,... đoạn cuối chốt lại về vấn đề đó.
+	+ Sơ đồ nên không màu, chữ có chân, nhìn vào có sự nghiên túc, có công thức toán.
+Quy chuẩn thực nghiệm:
+	+ Thực nghiệm là đo đạt chứng minh giải pháp của mình là mới, là tốt,... 
+	+ Thực nghiệm trên bộ dữ liệu phải chạy 10 lần để lấy kết quả trung bình.
+	+ Quy chuẩn thực nghiệm, cách mình làm như thế nào, tại sao chọn phương án đó, phải giải thích được bộ đó lấy ở đâu ra, làm như thế nào, ...
+	+ Liên quan đến thực nghiệm người phải có giấy chứng minh.
+	+ Môi trường chạy, thiết bị nào
+Evaluation:
+	+ Chi tiết đánh giá:
+	+ Bảng so sánh, chung bộ dữ liệu và chung phương pháp, chung bộ dữ liệu và khác phương pháp, chung phương pháp khác bộ dữ liệu. So sánh 
+	+ trình bày kết quả có : trình bày qua cột, qua bang, qua text (tốt nhất có cả 3), pp có độ lệch thì dạng cột.
+BenchMark/ Bộ kiểm thử: 
+	+ Kiểm thử chung: được coi là chuẩn. phải xin, mua, vv.
+	+ Kiểm thử riêng: là bộ kiểm thử tự tạo để test. khi không có bộ kiểm thử phù hợp. dễ điều chỉnh khi cần thiết. dễ nghi vấn.
+Cái gì nên đưa được về bang biểu, sơ đồ hay vv thì phải chuyển về nếu có thể.
+Để hình thì phải có caption - giải thích cái hình đó.
+
+Cơ sở lý thuyết 
+	+ Đôi khi có cũng được, không có cũng được.
+	+ Là những gì liên quan đến lý thuyết trực tiếp liên quan đến ảnh hưởng của mình, chính xác tuyệt đối. Sai thì loại bỏ.
+	+ 
+
+Template mẫu:
+	+ Tuân thủ bản mẫu
+
+Mẫu một cột: 1000 words = 3 page
+Mẫu hai cột: 1000 words = 1 page.
+Mẫu ..
+
+Co Dãn độ dài của bản thảo
+	- xóa enter giữa các đoạn
+	- giản cách 1.0 trong bang biểu, hình ảnh, thu nhỏ size chữ. ngang không tối uu chuyển sang dọc.
+	- Co giãn tài liệu tham khảo, hy sinh một số tài liệu tham khảo.
+
+Phải dung câu bị động, không dung I, không dung You, We. Dữ liệu được thư thập, nghiên cứu này được,....
+
+Dùng AI:
+	- Hoàn thành experiment, nếu là pp ứng dung ghi that chi tiết phương pháp, metrics, + với ideal => result và discussion, + them với ideal cho ra .... + them với dataset, protocol, cấu hình cho nó viết lại,..
+	- Quang code vào ai, để kêu nó sinh ra sơ đồ hoặc mã giả, rồi kêu tiếp các AI khác để so sánh và đánh giá sự khác nhau, để tìm ra sơ đồ cuối cùng do mình tạo ra. cuối cùng kêu nó sinh ra giải thuật ảo, solution, explain, schemas .... => our proposol
+	- bỏ exp vào và idead, our proposol cho ra introduce và conclusion
+	- Bỏ introduce và conclusion, và tất cả những cái đã viết cho ra abstract, keyword, title ...
+	- Notebooklm quăng các tài liệu tham khảo vào và kêu nó viết related work.
+
+Structed
+ our propo: + theory, expl
+ ex: + protocol
+	+ dataset
+	+ result
+	+ discussion
+implementation

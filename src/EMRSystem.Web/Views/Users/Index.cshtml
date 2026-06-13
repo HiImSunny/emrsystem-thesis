@@ -177,17 +177,17 @@
                     </td>
                     <td>${formatDate(user.lastLoginAt)}</td>
                     <td>
-                        <div class="flex gap-1">
+                        <div class="emr-table-actions">
                             <button class="btn btn-secondary btn-sm" onclick="openEditModal(${user.userId})" aria-label="Sửa người dùng ${user.fullName}">
-                                <span aria-hidden="true">✏️</span>
+                                Sửa
                             </button>
                             <button class="btn btn-secondary btn-sm" onclick="openResetPasswordModal(${user.userId})" aria-label="Đặt lại mật khẩu cho ${user.fullName}">
-                                <span aria-hidden="true">🔑</span>
+                                Đặt lại mật khẩu
                             </button>
                             <button class="btn ${user.isActive ? 'btn-danger' : 'btn-accent'} btn-sm"
                                     onclick="toggleUserStatus(${user.userId}, ${!user.isActive})"
                                     aria-label="${user.isActive ? 'Vô hiệu hóa' : 'Kích hoạt'} người dùng ${user.fullName}">
-                                <span aria-hidden="true">${user.isActive ? '🚫' : '✓'}</span>
+                                ${user.isActive ? 'Vô hiệu hóa' : 'Kích hoạt'}
                             </button>
                         </div>
                     </td>

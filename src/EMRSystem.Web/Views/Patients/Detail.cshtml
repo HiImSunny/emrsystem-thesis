@@ -68,14 +68,13 @@
                         <tr>
                             <th>Mã hồ sơ</th>
                             <th>Ngày khám</th>
-                            <th>Bác sĩ</th>
                             <th>Lý do khám</th>
                             <th>Chẩn đoán</th>
                             <th>Trạng thái</th>
                         </tr>
                     </thead>
                     <tbody id="recordsBody">
-                        <tr><td colspan="6" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
+                        <tr><td colspan="5" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -86,6 +85,36 @@
         </div>
     </div>
 </div>
+
+    <div class="emr-card" style="margin-top: 24px;">
+        <div class="emr-card-header">
+            <h2 class="emr-card-title">Lịch hẹn</h2>
+            <span class="text-muted text-sm" id="appointmentCount">-</span>
+        </div>
+        <div class="emr-card-body">
+            <div class="emr-table-container">
+                <table class="emr-table">
+                    <thead>
+                        <tr>
+                            <th>Mã lịch hẹn</th>
+                            <th>Ngày hẹn</th>
+                            <th>Khoa</th>
+                            <th>Lý do</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsBody">
+                        <tr><td colspan="6" style="text-align: center; padding: 32px;">Đang tải...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyAppointments" class="emr-empty-state" style="display: none;">
+                <h3 class="emr-empty-state-title">Chưa có lịch hẹn</h3>
+                <p class="emr-empty-state-text">Bệnh nhân này chưa có lịch hẹn nào.</p>
+            </div>
+        </div>
+    </div>
 
 @section Scripts {
     <script>
@@ -131,7 +160,6 @@
                     <tr onclick="openMedicalRecord(${record.recordId})" style="cursor: pointer;">
                         <td>${record.recordCode}</td>
                         <td>${formatDateOnly(record.visitDate)}</td>
-                        <td>${record.doctorName}</td>
                         <td>${record.chiefComplaint}</td>
                         <td>${record.diagnosisText || '-'}</td>
                         <td><span class="emr-badge emr-badge-${record.statusCode === 'COMPLETED' ? 'success' : 'warning'}">${record.statusName}</span></td>
@@ -148,9 +176,46 @@
             window.location.href = `/medical-records?patientId=${patientId}&recordId=${recordId}`;
         }
 
+        async function loadPatientAppointments() {
+            try {
+                const response = await API.get(`/appointments?patientId=${patientId}&pageSize=50`);
+                const appointments = response.data?.appointments || [];
+                document.getElementById('appointmentCount').textContent = `${appointments.length} lịch hẹn`;
+
+                if (!appointments.length) {
+                    document.getElementById('appointmentsBody').innerHTML = '';
+                    document.getElementById('emptyAppointments').style.display = 'block';
+                    return;
+                }
+
+                document.getElementById('appointmentsBody').innerHTML = appointments.map(appt => `
+                    <tr>
+                        <td><strong>LH${String(appt.appointmentId).padStart(6, '0')}</strong></td>
+                        <td>${formatDateOnly(appt.appointmentDate)}</td>
+                        <td>${appt.departmentName}</td>
+                        <td>${appt.reason || '-'}</td>
+                        <td><span class="emr-badge emr-badge-${getApptStatusClass(appt.statusCode)}">${appt.statusName}</span></td>
+                        <td>${(appt.statusCode === 'PENDING' || appt.statusCode === 'CONFIRMED') ? '<a href="/medical-records?patientId=' + patientId + '&create=1" class="emr-btn emr-btn-primary emr-btn-sm">Tạo hồ sơ</a>' : ''}</td>
+                    </tr>
+                `).join('');
+
+                document.getElementById('emptyAppointments').style.display = 'none';
+            } catch (error) {
+                console.error('Failed to load appointments:', error);
+            }
+        }
+
+        function getApptStatusClass(statusCode) {
+            if (statusCode === 'COMPLETED') return 'success';
+            if (statusCode === 'CONFIRMED') return 'info';
+            if (statusCode === 'PENDING') return 'warning';
+            return 'error';
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             loadPatientDetail();
             loadPatientHistory();
+            loadPatientAppointments();
         });
     </script>
 }

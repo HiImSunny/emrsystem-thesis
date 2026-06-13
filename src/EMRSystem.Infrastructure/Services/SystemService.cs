@@ -15,18 +15,21 @@ public class SystemService : ISystemService
     private readonly IConfiguration _configuration;
     private readonly IServiceProvider _serviceProvider;
     private readonly BackupScheduleStore _backupScheduleStore;
+    private readonly SystemSettingsStore _systemSettingsStore;
     private readonly string _backupDirectory;
 
     public SystemService(
         ApplicationDbContext context,
         IConfiguration configuration,
         IServiceProvider serviceProvider,
-        BackupScheduleStore backupScheduleStore)
+        BackupScheduleStore backupScheduleStore,
+        SystemSettingsStore systemSettingsStore)
     {
         _context = context;
         _configuration = configuration;
         _serviceProvider = serviceProvider;
         _backupScheduleStore = backupScheduleStore;
+        _systemSettingsStore = systemSettingsStore;
 
         // Default backup directory
         _backupDirectory = configuration["Backup:Directory"]
@@ -229,88 +232,16 @@ public class SystemService : ISystemService
 
     public async Task<SystemSettingsDto> GetSystemSettingsAsync()
     {
-        var settings = await _context.SystemSettings
-            .AsNoTracking()
-            .ToDictionaryAsync(item => item.SettingKey, item => item.SettingValue);
-
-        return BuildSystemSettingsDto(settings);
+        return await _systemSettingsStore.LoadAsync();
     }
 
     public async Task<SystemSettingsDto> UpdateSystemSettingsAsync(UpdateSystemSettingsDto dto)
     {
-        var values = new Dictionary<string, string?>
-        {
-            [SystemSettingKeys.FacilityName] = string.IsNullOrWhiteSpace(dto.FacilityName) ? null : dto.FacilityName.Trim(),
-            [SystemSettingKeys.FacilityAddress] = string.IsNullOrWhiteSpace(dto.FacilityAddress) ? null : dto.FacilityAddress.Trim(),
-            [SystemSettingKeys.FacilityCode] = string.IsNullOrWhiteSpace(dto.FacilityCode) ? null : dto.FacilityCode.Trim(),
-            [SystemSettingKeys.SigningProviderMode] = string.IsNullOrWhiteSpace(dto.SigningProviderMode) ? null : dto.SigningProviderMode.Trim().ToUpperInvariant(),
-            [SystemSettingKeys.SigningCertificateName] = string.IsNullOrWhiteSpace(dto.SigningCertificateName) ? null : dto.SigningCertificateName.Trim(),
-            [SystemSettingKeys.NationalPrescriptionApiBaseUrl] = string.IsNullOrWhiteSpace(dto.NationalPrescriptionApiBaseUrl) ? null : dto.NationalPrescriptionApiBaseUrl.Trim(),
-            [SystemSettingKeys.PrescriptionPrintFooter] = string.IsNullOrWhiteSpace(dto.PrescriptionPrintFooter) ? null : dto.PrescriptionPrintFooter.Trim()
-        };
-
-        var existing = await _context.SystemSettings
-            .Where(item => values.Keys.Contains(item.SettingKey))
-            .ToDictionaryAsync(item => item.SettingKey);
-
-        foreach (var entry in values)
-        {
-            if (existing.TryGetValue(entry.Key, out var setting))
-            {
-                setting.SettingValue = entry.Value;
-                setting.UpdatedAt = DateTime.UtcNow;
-            }
-            else
-            {
-                _context.SystemSettings.Add(new Infrastructure.Entities.SystemSetting
-                {
-                    SettingKey = entry.Key,
-                    SettingValue = entry.Value,
-                    UpdatedAt = DateTime.UtcNow
-                });
-            }
-        }
-
-        await _context.SaveChangesAsync();
-        return await GetSystemSettingsAsync();
+        return await _systemSettingsStore.SaveAsync(dto);
     }
 
     private FileEncryptionService GetFileEncryptionService()
     {
         return _serviceProvider.GetRequiredService<FileEncryptionService>();
-    }
-
-    private SystemSettingsDto BuildSystemSettingsDto(IReadOnlyDictionary<string, string?> settings)
-    {
-        return new SystemSettingsDto
-        {
-            FacilityName = ResolveSetting(settings, SystemSettingKeys.FacilityName, _configuration["Facility:Name"], "Phong kham Da khoa EMR System"),
-            FacilityAddress = ResolveSetting(settings, SystemSettingKeys.FacilityAddress, _configuration["Facility:Address"], "12 Nguyen Huu Canh, Phuong 22, Binh Thanh, TP. Ho Chi Minh"),
-            FacilityCode = ResolveSetting(settings, SystemSettingKeys.FacilityCode, null, "PKEMR001"),
-            SigningProviderMode = ResolveSetting(settings, SystemSettingKeys.SigningProviderMode, null, "INTERNAL"),
-            SigningCertificateName = ResolveOptionalSetting(settings, SystemSettingKeys.SigningCertificateName),
-            NationalPrescriptionApiBaseUrl = ResolveOptionalSetting(settings, SystemSettingKeys.NationalPrescriptionApiBaseUrl),
-            PrescriptionPrintFooter = ResolveOptionalSetting(settings, SystemSettingKeys.PrescriptionPrintFooter)
-        };
-    }
-
-    private static string ResolveSetting(IReadOnlyDictionary<string, string?> settings, string key, string? fallback, string defaultValue)
-    {
-        if (settings.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value))
-        {
-            return value;
-        }
-
-        return string.IsNullOrWhiteSpace(fallback) ? defaultValue : fallback;
-    }
-
-    private static string? ResolveOptionalSetting(IReadOnlyDictionary<string, string?> settings, string key)
-    {
-        if (settings.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value))
-        {
-            return value;
-        }
-
-        return null;
     }
 }

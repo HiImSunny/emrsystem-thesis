@@ -1,4 +1,4 @@
-"""Unit tests for ICD-10 Semantic Retriever (Stage 2)."""
+﻿"""Unit tests for ICD-10 Semantic Retriever (Stage 2)."""
 
 from __future__ import annotations
 
@@ -39,16 +39,14 @@ _EMBEDDINGS: np.ndarray | None = None
 
 
 def _get_shared_fixtures():
-    """Lazy-init shared retriever, catalog entries, and embeddings."""
+    """Lazy-init shared retriever from precomputed embeddings."""
     global _RETRIEVER, _CATALOG_ENTRIES, _EMBEDDINGS
     if _RETRIEVER is None:
-        _RETRIEVER = ICD10Retriever()
-        _CATALOG_ENTRIES = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))["entries"]
-        sample_texts = [e["disease_name_vi"] or "" for e in _CATALOG_ENTRIES]
-        _EMBEDDINGS = _RETRIEVER.encode_batch(sample_texts)
-        _RETRIEVER.embeddings = _EMBEDDINGS
-        _RETRIEVER.catalog_entries = _CATALOG_ENTRIES
-        _RETRIEVER.is_loaded = True
+        embeddings_path = PROJECT_ROOT / "data" / "icd10_embeddings.npy"
+        index_path = PROJECT_ROOT / "data" / "icd10_index.json"
+        _RETRIEVER = ICD10Retriever.load(embeddings_path, index_path)
+        _CATALOG_ENTRIES = _RETRIEVER.catalog_entries
+        _EMBEDDINGS = _RETRIEVER.embeddings
     return _RETRIEVER, _CATALOG_ENTRIES, _EMBEDDINGS
 
 
@@ -271,3 +269,4 @@ class PrecomputeEmbeddingScriptTests(TestCase):
 
 if __name__ == "__main__":
     main()
+

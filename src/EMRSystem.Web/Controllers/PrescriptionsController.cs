@@ -191,57 +191,6 @@ public class PrescriptionsController : ControllerBase
         });
     }
 
-    [HttpPost("{id}/sign")]
-    [Authorize(Roles = "Doctor")]
-    public async Task<IActionResult> SignPrescription(int id)
-    {
-        try
-        {
-            var (userId, roleName) = GetCurrentUserContext(required: true);
-            var result = await _prescriptionService.SignPrescriptionAsync(id, userId!.Value, roleName!);
-            if (result == null)
-            {
-                return NotFound(new ApiErrorResponse
-                {
-                    Error = new ErrorDetail
-                    {
-                        Code = "PRESCRIPTION_NOT_FOUND",
-                        Details = $"Prescription with ID {id} not found"
-                    }
-                });
-            }
-
-            return Ok(new ApiResponse<SignPrescriptionResultDto>
-            {
-                Success = result.Success,
-                Data = result,
-                Message = result.Message ?? "Prescription signing completed"
-            });
-        }
-        catch (UnauthorizedAccessException ex)
-        {
-            return StatusCode(StatusCodes.Status403Forbidden, new ApiErrorResponse
-            {
-                Error = new ErrorDetail
-                {
-                    Code = "FORBIDDEN",
-                    Details = ex.Message
-                }
-            });
-        }
-        catch (InvalidOperationException ex)
-        {
-            return BadRequest(new ApiErrorResponse
-            {
-                Error = new ErrorDetail
-                {
-                    Code = "PRESCRIPTION_SIGN_FAILED",
-                    Details = ex.Message
-                }
-            });
-        }
-    }
-
     private (int? UserId, string? RoleName) GetCurrentUserContext(bool required = false)
     {
         var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;

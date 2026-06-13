@@ -7,11 +7,14 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using EMRSystem.Core.Interfaces;
 using EMRSystem.Core.Services;
+using EMRSystem.Infrastructure.Configuration;
 using EMRSystem.Infrastructure.Data;
 using EMRSystem.Infrastructure.Services;
 using EMRSystem.Web.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
+var systemSettingsPath = Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "..", "..", "config", "system-settings.json"));
+builder.Configuration.AddJsonFile(systemSettingsPath, optional: true, reloadOnChange: true);
 
 // Get connection string from environment variable or appsettings
 var connectionString = Environment.GetEnvironmentVariable("CONNECTION_STRING")
@@ -109,7 +112,7 @@ builder.Services.AddScoped<IJwtService, JwtService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IEncryptionService, EncryptionService>();
 builder.Services.AddScoped<FileEncryptionService>();
-builder.Services.AddScoped<IPrescriptionSigningProvider, InternalPrescriptionSigningProvider>();
+builder.Services.AddSingleton<SystemSettingsStore>();
 builder.Services.AddScoped<IPatientService, PatientService>();
 builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 builder.Services.AddScoped<IDoctorService, DoctorService>();

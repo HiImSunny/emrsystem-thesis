@@ -25,7 +25,6 @@ public class ApplicationDbContext : DbContext
     public DbSet<RefreshToken> RefreshTokens { get; set; }
     public DbSet<LogAction> LogActions { get; set; }
     public DbSet<SystemLog> SystemLogs { get; set; }
-    public DbSet<SystemSetting> SystemSettings { get; set; }
 
     // Clinical
     public DbSet<Department> Departments { get; set; }
@@ -112,13 +111,6 @@ public class ApplicationDbContext : DbContext
                 .WithMany(a => a.SystemLogs)
                 .HasForeignKey(e => e.ActionId)
                 .OnDelete(DeleteBehavior.Restrict);
-        });
-
-        modelBuilder.Entity<SystemSetting>(entity =>
-        {
-            entity.Property(e => e.SettingKey).HasColumnType("varchar(100)");
-            entity.Property(e => e.SettingValue).HasColumnType("nvarchar(max)");
-            entity.Property(e => e.UpdatedAt).HasColumnType("datetime");
         });
 
         modelBuilder.Entity<Department>(entity =>
@@ -375,16 +367,14 @@ public class ApplicationDbContext : DbContext
 
     private static LogAction[] BuildSeedLogActions()
     {
-        var createdAt = new DateTime(2026, 1, 5, 1, 30, 0, DateTimeKind.Utc);
-
         return
         [
-            new LogAction { ActionId = 1, ActionCode = "LOGIN", ActionName = "Dang nhap", Description = "Ghi nhan phien dang nhap vao he thong", CreatedAt = createdAt },
-            new LogAction { ActionId = 2, ActionCode = "CREATE", ActionName = "Tao moi", Description = "Tao moi benh nhan, lich hen hoac benh an", CreatedAt = createdAt.AddMinutes(3) },
-            new LogAction { ActionId = 3, ActionCode = "UPDATE", ActionName = "Cap nhat", Description = "Cap nhat thong tin nghiep vu hoac du lieu benh an", CreatedAt = createdAt.AddMinutes(6) },
-            new LogAction { ActionId = 4, ActionCode = "DELETE", ActionName = "Xoa", Description = "Xoa mem hoac vo hieu hoa du lieu", CreatedAt = createdAt.AddMinutes(9) },
-            new LogAction { ActionId = 5, ActionCode = "BACKUP", ActionName = "Sao luu", Description = "Sao luu du lieu he thong dinh ky", CreatedAt = createdAt.AddMinutes(12) },
-            new LogAction { ActionId = 6, ActionCode = "RESTORE", ActionName = "Khoi phuc", Description = "Khoi phuc du lieu tu ban sao luu", CreatedAt = createdAt.AddMinutes(15) }
+            new LogAction { ActionId = 1, ActionCode = "LOGIN", ActionName = "Dang nhap", Description = "Ghi nhan phien dang nhap vao he thong" },
+            new LogAction { ActionId = 2, ActionCode = "CREATE", ActionName = "Tao moi", Description = "Tao moi benh nhan, lich hen hoac benh an" },
+            new LogAction { ActionId = 3, ActionCode = "UPDATE", ActionName = "Cap nhat", Description = "Cap nhat thong tin nghiep vu hoac du lieu benh an" },
+            new LogAction { ActionId = 4, ActionCode = "DELETE", ActionName = "Xoa", Description = "Xoa mem hoac vo hieu hoa du lieu" },
+            new LogAction { ActionId = 5, ActionCode = "BACKUP", ActionName = "Sao luu", Description = "Sao luu du lieu he thong dinh ky" },
+            new LogAction { ActionId = 6, ActionCode = "RESTORE", ActionName = "Khoi phuc", Description = "Khoi phuc du lieu tu ban sao luu" }
         ];
     }
 
@@ -508,56 +498,56 @@ public class ApplicationDbContext : DbContext
     {
         return
         [
-            new Medicine { MedicineId = 1, MedicineCode = "MED001", MedicineName = "Paracetamol", ActiveIngredient = "Paracetamol", Strength = "500 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "DHG Pharma", IsActive = true },
-            new Medicine { MedicineId = 2, MedicineCode = "MED002", MedicineName = "Amoxicillin", ActiveIngredient = "Amoxicillin", Strength = "500 mg", DosageForm = "Vien nang cung", Unit = "viên", Manufacturer = "Imexpharm", IsActive = true },
-            new Medicine { MedicineId = 3, MedicineCode = "MED003", MedicineName = "Losartan", ActiveIngredient = "Losartan potassium", Strength = "50 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Pymepharco", IsActive = true },
-            new Medicine { MedicineId = 4, MedicineCode = "MED004", MedicineName = "Metformin", ActiveIngredient = "Metformin hydrochloride", Strength = "500 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Domesco", IsActive = true },
-            new Medicine { MedicineId = 5, MedicineCode = "MED005", MedicineName = "Omeprazole", ActiveIngredient = "Omeprazole", Strength = "20 mg", DosageForm = "Vien nang", Unit = "viên", Manufacturer = "Traphaco", IsActive = true },
-            new Medicine { MedicineId = 6, MedicineCode = "MED006", MedicineName = "Salbutamol", ActiveIngredient = "Salbutamol", Strength = "100 mcg/lieu", DosageForm = "Thuoc hit khi dung", Unit = "bình", Manufacturer = "GSK", IsActive = true },
-            new Medicine { MedicineId = 7, MedicineCode = "MED007", MedicineName = "Cefuroxime", ActiveIngredient = "Cefuroxime", Strength = "500 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "SaviPharm", IsActive = true },
-            new Medicine { MedicineId = 8, MedicineCode = "MED008", MedicineName = "Loratadine", ActiveIngredient = "Loratadine", Strength = "10 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "STADA", IsActive = true },
-            new Medicine { MedicineId = 9, MedicineCode = "MED009", MedicineName = "Oresol", ActiveIngredient = "Dien giai oresol", Strength = "27.9 g", DosageForm = "Bot pha uong", Unit = "gói", Manufacturer = "OPV", IsActive = true },
-            new Medicine { MedicineId = 10, MedicineCode = "MED010", MedicineName = "Meloxicam", ActiveIngredient = "Meloxicam", Strength = "7.5 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Mekophar", IsActive = true },
-            new Medicine { MedicineId = 11, MedicineCode = "MED011", MedicineName = "Atorvastatin", ActiveIngredient = "Atorvastatin", Strength = "20 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Boston Pharma", IsActive = true },
-            new Medicine { MedicineId = 12, MedicineCode = "MED012", MedicineName = "Nitrofurantoin", ActiveIngredient = "Nitrofurantoin", Strength = "100 mg", DosageForm = "Vien nang", Unit = "viên", Manufacturer = "Vidipha", IsActive = true },
-            new Medicine { MedicineId = 13, MedicineCode = "MED013", MedicineName = "Amlodipine", ActiveIngredient = "Amlodipine", Strength = "5 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Hataphar", IsActive = true },
-            new Medicine { MedicineId = 14, MedicineCode = "MED014", MedicineName = "Perindopril", ActiveIngredient = "Perindopril arginine", Strength = "5 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Servier", IsActive = true },
-            new Medicine { MedicineId = 15, MedicineCode = "MED015", MedicineName = "Bisoprolol", ActiveIngredient = "Bisoprolol fumarate", Strength = "5 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Hasan", IsActive = true },
-            new Medicine { MedicineId = 16, MedicineCode = "MED016", MedicineName = "Clopidogrel", ActiveIngredient = "Clopidogrel", Strength = "75 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Stellapharm", IsActive = true },
-            new Medicine { MedicineId = 17, MedicineCode = "MED017", MedicineName = "Aspirin", ActiveIngredient = "Acetylsalicylic acid", Strength = "81 mg", DosageForm = "Vien nen bao tan ruot", Unit = "viên", Manufacturer = "Bayer", IsActive = true },
-            new Medicine { MedicineId = 18, MedicineCode = "MED018", MedicineName = "Furosemide", ActiveIngredient = "Furosemide", Strength = "40 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Mekophar", IsActive = true },
-            new Medicine { MedicineId = 19, MedicineCode = "MED019", MedicineName = "Spironolactone", ActiveIngredient = "Spironolactone", Strength = "25 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Sanofi", IsActive = true },
-            new Medicine { MedicineId = 20, MedicineCode = "MED020", MedicineName = "Insulin glargine", ActiveIngredient = "Insulin glargine", Strength = "100 IU/ml", DosageForm = "But tiem", Unit = "bút", Manufacturer = "Sanofi", IsActive = true },
-            new Medicine { MedicineId = 21, MedicineCode = "MED021", MedicineName = "Gliclazide MR", ActiveIngredient = "Gliclazide", Strength = "30 mg", DosageForm = "Vien phong thich keo dai", Unit = "viên", Manufacturer = "Servier", IsActive = true },
-            new Medicine { MedicineId = 22, MedicineCode = "MED022", MedicineName = "Pantoprazole", ActiveIngredient = "Pantoprazole", Strength = "40 mg", DosageForm = "Vien nen bao tan ruot", Unit = "viên", Manufacturer = "Meyer-BPC", IsActive = true },
-            new Medicine { MedicineId = 23, MedicineCode = "MED023", MedicineName = "Sucralfate", ActiveIngredient = "Sucralfate", Strength = "1 g", DosageForm = "Hon dich uong", Unit = "gói", Manufacturer = "United Pharma", IsActive = true },
-            new Medicine { MedicineId = 24, MedicineCode = "MED024", MedicineName = "Domperidone", ActiveIngredient = "Domperidone", Strength = "10 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "OPV", IsActive = true },
-            new Medicine { MedicineId = 25, MedicineCode = "MED025", MedicineName = "Zinc sulfate", ActiveIngredient = "Zinc sulfate", Strength = "20 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Nam Ha Pharma", IsActive = true },
-            new Medicine { MedicineId = 26, MedicineCode = "MED026", MedicineName = "Azithromycin", ActiveIngredient = "Azithromycin", Strength = "500 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Domesco", IsActive = true },
-            new Medicine { MedicineId = 27, MedicineCode = "MED027", MedicineName = "Levofloxacin", ActiveIngredient = "Levofloxacin", Strength = "500 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "CPC1", IsActive = true },
-            new Medicine { MedicineId = 28, MedicineCode = "MED028", MedicineName = "Cefixime", ActiveIngredient = "Cefixime", Strength = "200 mg", DosageForm = "Vien nang", Unit = "viên", Manufacturer = "TV Pharm", IsActive = true },
-            new Medicine { MedicineId = 29, MedicineCode = "MED029", MedicineName = "Acetylcysteine", ActiveIngredient = "Acetylcysteine", Strength = "200 mg", DosageForm = "Bot pha uong", Unit = "gói", Manufacturer = "DHG Pharma", IsActive = true },
-            new Medicine { MedicineId = 30, MedicineCode = "MED030", MedicineName = "Dextromethorphan", ActiveIngredient = "Dextromethorphan hydrobromide", Strength = "15 mg/5 ml", DosageForm = "Siro", Unit = "chai", Manufacturer = "OPV", IsActive = true },
-            new Medicine { MedicineId = 31, MedicineCode = "MED031", MedicineName = "Cetirizine", ActiveIngredient = "Cetirizine", Strength = "10 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "US Pharma USA", IsActive = true },
-            new Medicine { MedicineId = 32, MedicineCode = "MED032", MedicineName = "Chlorpheniramine", ActiveIngredient = "Chlorpheniramine maleate", Strength = "4 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Mekophar", IsActive = true },
-            new Medicine { MedicineId = 33, MedicineCode = "MED033", MedicineName = "Methylprednisolone", ActiveIngredient = "Methylprednisolone", Strength = "16 mg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Pfizer", IsActive = true },
-            new Medicine { MedicineId = 34, MedicineCode = "MED034", MedicineName = "Hydrocortisone", ActiveIngredient = "Hydrocortisone", Strength = "1%", DosageForm = "Kem boi da", Unit = "tuýp", Manufacturer = "Mekophar", IsActive = true },
-            new Medicine { MedicineId = 35, MedicineCode = "MED035", MedicineName = "Clotrimazole", ActiveIngredient = "Clotrimazole", Strength = "1%", DosageForm = "Kem boi da", Unit = "tuýp", Manufacturer = "Bayer", IsActive = true },
-            new Medicine { MedicineId = 36, MedicineCode = "MED036", MedicineName = "Calamine lotion", ActiveIngredient = "Calamine", Strength = "100 ml", DosageForm = "Dung dich boi da", Unit = "chai", Manufacturer = "Rohto", IsActive = true },
-            new Medicine { MedicineId = 37, MedicineCode = "MED037", MedicineName = "Diclofenac gel", ActiveIngredient = "Diclofenac diethylamine", Strength = "1%", DosageForm = "Gel boi ngoai da", Unit = "tuýp", Manufacturer = "Novartis", IsActive = true },
-            new Medicine { MedicineId = 38, MedicineCode = "MED038", MedicineName = "Eperisone", ActiveIngredient = "Eperisone hydrochloride", Strength = "50 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Abbott", IsActive = true },
-            new Medicine { MedicineId = 39, MedicineCode = "MED039", MedicineName = "Calcium D3", ActiveIngredient = "Calcium carbonate + Vitamin D3", Strength = "500 mg + 200 IU", DosageForm = "Vien nhai", Unit = "viên", Manufacturer = "Sanofi", IsActive = true },
-            new Medicine { MedicineId = 40, MedicineCode = "MED040", MedicineName = "Sat + Acid folic", ActiveIngredient = "Ferrous fumarate + Folic acid", Strength = "305 mg + 1 mg", DosageForm = "Vien nang", Unit = "viên", Manufacturer = "Phil Inter Pharma", IsActive = true },
-            new Medicine { MedicineId = 41, MedicineCode = "MED041", MedicineName = "Vitamin B complex", ActiveIngredient = "Vitamin B1 + B6 + B12", Strength = "100 mg + 200 mg + 200 mcg", DosageForm = "Vien nen", Unit = "viên", Manufacturer = "Mekophar", IsActive = true },
-            new Medicine { MedicineId = 42, MedicineCode = "MED042", MedicineName = "Natri clorid", ActiveIngredient = "Sodium chloride", Strength = "0.9%", DosageForm = "Dung dich tiem truyen", Unit = "chai", Manufacturer = "B.Braun", IsActive = true },
-            new Medicine { MedicineId = 43, MedicineCode = "MED043", MedicineName = "Ceftriaxone", ActiveIngredient = "Ceftriaxone", Strength = "1 g", DosageForm = "Bot pha tiem", Unit = "lọ", Manufacturer = "Bidiphar", IsActive = true },
-            new Medicine { MedicineId = 44, MedicineCode = "MED044", MedicineName = "Gentamicin", ActiveIngredient = "Gentamicin", Strength = "80 mg/2 ml", DosageForm = "Dung dich tiem", Unit = "ống", Manufacturer = "Mekophar", IsActive = true },
-            new Medicine { MedicineId = 45, MedicineCode = "MED045", MedicineName = "Metronidazole", ActiveIngredient = "Metronidazole", Strength = "250 mg", DosageForm = "Vien nen bao phim", Unit = "viên", Manufacturer = "Imexpharm", IsActive = true },
-            new Medicine { MedicineId = 46, MedicineCode = "MED046", MedicineName = "Mebendazole", ActiveIngredient = "Mebendazole", Strength = "500 mg", DosageForm = "Vien nhai", Unit = "viên", Manufacturer = "Mebiphar", IsActive = true },
-            new Medicine { MedicineId = 47, MedicineCode = "MED047", MedicineName = "Loperamide", ActiveIngredient = "Loperamide hydrochloride", Strength = "2 mg", DosageForm = "Vien nang", Unit = "viên", Manufacturer = "Boston Pharma", IsActive = true },
-            new Medicine { MedicineId = 48, MedicineCode = "MED048", MedicineName = "Lactulose", ActiveIngredient = "Lactulose", Strength = "10 g/15 ml", DosageForm = "Siro", Unit = "chai", Manufacturer = "Fresenius Kabi", IsActive = true },
-            new Medicine { MedicineId = 49, MedicineCode = "MED049", MedicineName = "Budesonide", ActiveIngredient = "Budesonide", Strength = "200 mcg/lieu", DosageForm = "Thuoc hit", Unit = "bình", Manufacturer = "AstraZeneca", IsActive = true },
-            new Medicine { MedicineId = 50, MedicineCode = "MED050", MedicineName = "Nuoc muoi sinh ly", ActiveIngredient = "Sodium chloride", Strength = "0.9%", DosageForm = "Dung dich nho mui", Unit = "chai", Manufacturer = "Vinh Phuc Pharma", IsActive = true }
+            new Medicine { MedicineId = 1, MedicineCode = "MED001", MedicineName = "Paracetamol", ActiveIngredient = "Paracetamol", Unit = "viên", Manufacturer = "DHG Pharma", IsActive = true },
+            new Medicine { MedicineId = 2, MedicineCode = "MED002", MedicineName = "Amoxicillin", ActiveIngredient = "Amoxicillin", Unit = "viên", Manufacturer = "Imexpharm", IsActive = true },
+            new Medicine { MedicineId = 3, MedicineCode = "MED003", MedicineName = "Losartan", ActiveIngredient = "Losartan potassium", Unit = "viên", Manufacturer = "Pymepharco", IsActive = true },
+            new Medicine { MedicineId = 4, MedicineCode = "MED004", MedicineName = "Metformin", ActiveIngredient = "Metformin hydrochloride", Unit = "viên", Manufacturer = "Domesco", IsActive = true },
+            new Medicine { MedicineId = 5, MedicineCode = "MED005", MedicineName = "Omeprazole", ActiveIngredient = "Omeprazole", Unit = "viên", Manufacturer = "Traphaco", IsActive = true },
+            new Medicine { MedicineId = 6, MedicineCode = "MED006", MedicineName = "Salbutamol", ActiveIngredient = "Salbutamol", Unit = "bình", Manufacturer = "GSK", IsActive = true },
+            new Medicine { MedicineId = 7, MedicineCode = "MED007", MedicineName = "Cefuroxime", ActiveIngredient = "Cefuroxime", Unit = "viên", Manufacturer = "SaviPharm", IsActive = true },
+            new Medicine { MedicineId = 8, MedicineCode = "MED008", MedicineName = "Loratadine", ActiveIngredient = "Loratadine", Unit = "viên", Manufacturer = "STADA", IsActive = true },
+            new Medicine { MedicineId = 9, MedicineCode = "MED009", MedicineName = "Oresol", ActiveIngredient = "Dien giai oresol", Unit = "gói", Manufacturer = "OPV", IsActive = true },
+            new Medicine { MedicineId = 10, MedicineCode = "MED010", MedicineName = "Meloxicam", ActiveIngredient = "Meloxicam", Unit = "viên", Manufacturer = "Mekophar", IsActive = true },
+            new Medicine { MedicineId = 11, MedicineCode = "MED011", MedicineName = "Atorvastatin", ActiveIngredient = "Atorvastatin", Unit = "viên", Manufacturer = "Boston Pharma", IsActive = true },
+            new Medicine { MedicineId = 12, MedicineCode = "MED012", MedicineName = "Nitrofurantoin", ActiveIngredient = "Nitrofurantoin", Unit = "viên", Manufacturer = "Vidipha", IsActive = true },
+            new Medicine { MedicineId = 13, MedicineCode = "MED013", MedicineName = "Amlodipine", ActiveIngredient = "Amlodipine", Unit = "viên", Manufacturer = "Hataphar", IsActive = true },
+            new Medicine { MedicineId = 14, MedicineCode = "MED014", MedicineName = "Perindopril", ActiveIngredient = "Perindopril arginine", Unit = "viên", Manufacturer = "Servier", IsActive = true },
+            new Medicine { MedicineId = 15, MedicineCode = "MED015", MedicineName = "Bisoprolol", ActiveIngredient = "Bisoprolol fumarate", Unit = "viên", Manufacturer = "Hasan", IsActive = true },
+            new Medicine { MedicineId = 16, MedicineCode = "MED016", MedicineName = "Clopidogrel", ActiveIngredient = "Clopidogrel", Unit = "viên", Manufacturer = "Stellapharm", IsActive = true },
+            new Medicine { MedicineId = 17, MedicineCode = "MED017", MedicineName = "Aspirin", ActiveIngredient = "Acetylsalicylic acid", Unit = "viên", Manufacturer = "Bayer", IsActive = true },
+            new Medicine { MedicineId = 18, MedicineCode = "MED018", MedicineName = "Furosemide", ActiveIngredient = "Furosemide", Unit = "viên", Manufacturer = "Mekophar", IsActive = true },
+            new Medicine { MedicineId = 19, MedicineCode = "MED019", MedicineName = "Spironolactone", ActiveIngredient = "Spironolactone", Unit = "viên", Manufacturer = "Sanofi", IsActive = true },
+            new Medicine { MedicineId = 20, MedicineCode = "MED020", MedicineName = "Insulin glargine", ActiveIngredient = "Insulin glargine", Unit = "bút", Manufacturer = "Sanofi", IsActive = true },
+            new Medicine { MedicineId = 21, MedicineCode = "MED021", MedicineName = "Gliclazide MR", ActiveIngredient = "Gliclazide", Unit = "viên", Manufacturer = "Servier", IsActive = true },
+            new Medicine { MedicineId = 22, MedicineCode = "MED022", MedicineName = "Pantoprazole", ActiveIngredient = "Pantoprazole", Unit = "viên", Manufacturer = "Meyer-BPC", IsActive = true },
+            new Medicine { MedicineId = 23, MedicineCode = "MED023", MedicineName = "Sucralfate", ActiveIngredient = "Sucralfate", Unit = "gói", Manufacturer = "United Pharma", IsActive = true },
+            new Medicine { MedicineId = 24, MedicineCode = "MED024", MedicineName = "Domperidone", ActiveIngredient = "Domperidone", Unit = "viên", Manufacturer = "OPV", IsActive = true },
+            new Medicine { MedicineId = 25, MedicineCode = "MED025", MedicineName = "Zinc sulfate", ActiveIngredient = "Zinc sulfate", Unit = "viên", Manufacturer = "Nam Ha Pharma", IsActive = true },
+            new Medicine { MedicineId = 26, MedicineCode = "MED026", MedicineName = "Azithromycin", ActiveIngredient = "Azithromycin", Unit = "viên", Manufacturer = "Domesco", IsActive = true },
+            new Medicine { MedicineId = 27, MedicineCode = "MED027", MedicineName = "Levofloxacin", ActiveIngredient = "Levofloxacin", Unit = "viên", Manufacturer = "CPC1", IsActive = true },
+            new Medicine { MedicineId = 28, MedicineCode = "MED028", MedicineName = "Cefixime", ActiveIngredient = "Cefixime", Unit = "viên", Manufacturer = "TV Pharm", IsActive = true },
+            new Medicine { MedicineId = 29, MedicineCode = "MED029", MedicineName = "Acetylcysteine", ActiveIngredient = "Acetylcysteine", Unit = "gói", Manufacturer = "DHG Pharma", IsActive = true },
+            new Medicine { MedicineId = 30, MedicineCode = "MED030", MedicineName = "Dextromethorphan", ActiveIngredient = "Dextromethorphan hydrobromide", Unit = "chai", Manufacturer = "OPV", IsActive = true },
+            new Medicine { MedicineId = 31, MedicineCode = "MED031", MedicineName = "Cetirizine", ActiveIngredient = "Cetirizine", Unit = "viên", Manufacturer = "US Pharma USA", IsActive = true },
+            new Medicine { MedicineId = 32, MedicineCode = "MED032", MedicineName = "Chlorpheniramine", ActiveIngredient = "Chlorpheniramine maleate", Unit = "viên", Manufacturer = "Mekophar", IsActive = true },
+            new Medicine { MedicineId = 33, MedicineCode = "MED033", MedicineName = "Methylprednisolone", ActiveIngredient = "Methylprednisolone", Unit = "viên", Manufacturer = "Pfizer", IsActive = true },
+            new Medicine { MedicineId = 34, MedicineCode = "MED034", MedicineName = "Hydrocortisone", ActiveIngredient = "Hydrocortisone", Unit = "tuýp", Manufacturer = "Mekophar", IsActive = true },
+            new Medicine { MedicineId = 35, MedicineCode = "MED035", MedicineName = "Clotrimazole", ActiveIngredient = "Clotrimazole", Unit = "tuýp", Manufacturer = "Bayer", IsActive = true },
+            new Medicine { MedicineId = 36, MedicineCode = "MED036", MedicineName = "Calamine lotion", ActiveIngredient = "Calamine", Unit = "chai", Manufacturer = "Rohto", IsActive = true },
+            new Medicine { MedicineId = 37, MedicineCode = "MED037", MedicineName = "Diclofenac gel", ActiveIngredient = "Diclofenac diethylamine", Unit = "tuýp", Manufacturer = "Novartis", IsActive = true },
+            new Medicine { MedicineId = 38, MedicineCode = "MED038", MedicineName = "Eperisone", ActiveIngredient = "Eperisone hydrochloride", Unit = "viên", Manufacturer = "Abbott", IsActive = true },
+            new Medicine { MedicineId = 39, MedicineCode = "MED039", MedicineName = "Calcium D3", ActiveIngredient = "Calcium carbonate + Vitamin D3", Unit = "viên", Manufacturer = "Sanofi", IsActive = true },
+            new Medicine { MedicineId = 40, MedicineCode = "MED040", MedicineName = "Sat + Acid folic", ActiveIngredient = "Ferrous fumarate + Folic acid", Unit = "viên", Manufacturer = "Phil Inter Pharma", IsActive = true },
+            new Medicine { MedicineId = 41, MedicineCode = "MED041", MedicineName = "Vitamin B complex", ActiveIngredient = "Vitamin B1 + B6 + B12", Unit = "viên", Manufacturer = "Mekophar", IsActive = true },
+            new Medicine { MedicineId = 42, MedicineCode = "MED042", MedicineName = "Natri clorid", ActiveIngredient = "Sodium chloride", Unit = "chai", Manufacturer = "B.Braun", IsActive = true },
+            new Medicine { MedicineId = 43, MedicineCode = "MED043", MedicineName = "Ceftriaxone", ActiveIngredient = "Ceftriaxone", Unit = "lọ", Manufacturer = "Bidiphar", IsActive = true },
+            new Medicine { MedicineId = 44, MedicineCode = "MED044", MedicineName = "Gentamicin", ActiveIngredient = "Gentamicin", Unit = "ống", Manufacturer = "Mekophar", IsActive = true },
+            new Medicine { MedicineId = 45, MedicineCode = "MED045", MedicineName = "Metronidazole", ActiveIngredient = "Metronidazole", Unit = "viên", Manufacturer = "Imexpharm", IsActive = true },
+            new Medicine { MedicineId = 46, MedicineCode = "MED046", MedicineName = "Mebendazole", ActiveIngredient = "Mebendazole", Unit = "viên", Manufacturer = "Mebiphar", IsActive = true },
+            new Medicine { MedicineId = 47, MedicineCode = "MED047", MedicineName = "Loperamide", ActiveIngredient = "Loperamide hydrochloride", Unit = "viên", Manufacturer = "Boston Pharma", IsActive = true },
+            new Medicine { MedicineId = 48, MedicineCode = "MED048", MedicineName = "Lactulose", ActiveIngredient = "Lactulose", Unit = "chai", Manufacturer = "Fresenius Kabi", IsActive = true },
+            new Medicine { MedicineId = 49, MedicineCode = "MED049", MedicineName = "Budesonide", ActiveIngredient = "Budesonide", Unit = "bình", Manufacturer = "AstraZeneca", IsActive = true },
+            new Medicine { MedicineId = 50, MedicineCode = "MED050", MedicineName = "Nuoc muoi sinh ly", ActiveIngredient = "Sodium chloride", Unit = "chai", Manufacturer = "Vinh Phuc Pharma", IsActive = true }
         ];
     }
 
@@ -831,9 +821,6 @@ public class ApplicationDbContext : DbContext
                 DoctorId = doctorId,
                 Notes = i % 2 == 0 ? "Dan benh nhan dung du lieu trinh, quay lai neu sot cao hon hoac khong giam sau 48h." :
                     "Giai thich ky cach dung thuoc va tac dung phu can theo doi.",
-                SignatureAlgorithm = "HMACSHA256",
-                DigitalSignature = $"LEGACY-SIGN-{i + 1:D3}",
-                SignedAt = createdAt.AddDays(i),
                 CreatedAt = createdAt.AddDays(i)
             });
         }
@@ -850,7 +837,6 @@ public class ApplicationDbContext : DbContext
                 DetailId = detailId,
                 PrescriptionId = prescriptionId,
                 MedicineId = medicineId,
-                Quantity = int.TryParse(duration, out var quantity) ? quantity : 1,
                 Dosage = dosage,
                 Frequency = frequency,
                 Duration = duration,

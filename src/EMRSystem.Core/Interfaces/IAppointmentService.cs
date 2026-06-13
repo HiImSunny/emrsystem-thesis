@@ -13,7 +13,8 @@ public interface IAppointmentService
         int? patientId = null,
         int? doctorId = null,
         int? statusId = null,
-        DateTime? date = null);
+        DateTime? startDate = null,
+        DateTime? endDate = null);
     Task<AppointmentDto?> GetAppointmentByIdAsync(int appointmentId, int? requesterUserId = null, string? requesterRole = null);
     Task<AppointmentDto> CreateAppointmentAsync(CreateAppointmentDto dto);
     Task<AppointmentDto?> UpdateAppointmentAsync(int appointmentId, UpdateAppointmentDto dto);

@@ -16,9 +16,6 @@ public class PrescriptionDetail
     public int MedicineId { get; set; }
 
     [Required]
-    public int Quantity { get; set; } = 1;
-
-    [Required]
     [MaxLength(100)]
     public string Dosage { get; set; } = string.Empty;
 

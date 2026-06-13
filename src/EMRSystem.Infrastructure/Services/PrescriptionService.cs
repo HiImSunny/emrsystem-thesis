@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 using EMRSystem.Core.DTOs;
 using EMRSystem.Core.Interfaces;
 using EMRSystem.Infrastructure.Configuration;
@@ -11,17 +10,14 @@ namespace EMRSystem.Infrastructure.Services;
 public class PrescriptionService : IPrescriptionService
 {
     private readonly ApplicationDbContext _context;
-    private readonly IConfiguration _configuration;
-    private readonly IEnumerable<IPrescriptionSigningProvider> _signingProviders;
+    private readonly SystemSettingsStore _systemSettingsStore;
 
     public PrescriptionService(
         ApplicationDbContext context,
-        IConfiguration configuration,
-        IEnumerable<IPrescriptionSigningProvider> signingProviders)
+        SystemSettingsStore systemSettingsStore)
     {
         _context = context;
-        _configuration = configuration;
-        _signingProviders = signingProviders;
+        _systemSettingsStore = systemSettingsStore;
     }
 
     public async Task<PrescriptionDto> CreatePrescriptionAsync(CreatePrescriptionDto dto, int requesterUserId, string requesterRole)
@@ -69,7 +65,6 @@ public class PrescriptionService : IPrescriptionService
             throw new InvalidOperationException("One or more medicines were not found");
         }
 
-        var settings = await GetSystemSettingsSnapshotAsync();
         var createdAt = DateTime.UtcNow;
         var prescription = new Prescription
         {
@@ -77,8 +72,7 @@ public class PrescriptionService : IPrescriptionService
             RecordId = dto.RecordId,
             DoctorId = record.DoctorId,
             Notes = dto.Notes,
-            CreatedAt = createdAt,
-            SignedAt = null
+            CreatedAt = createdAt
         };
 
         _context.Prescriptions.Add(prescription);
@@ -91,7 +85,6 @@ public class PrescriptionService : IPrescriptionService
             {
                 PrescriptionId = prescription.PrescriptionId,
                 MedicineId = detail.MedicineId,
-                Quantity = Math.Max(detail.Quantity, 1),
                 Dosage = detail.Dosage,
                 Frequency = detail.Frequency,
                 Duration = detail.Duration.ToString(),
@@ -200,72 +193,7 @@ public class PrescriptionService : IPrescriptionService
             Diagnosis = prescription.MedicalRecord.Disease?.DiseaseName ?? prescription.MedicalRecord.DiagnosisText,
             AiSuggestedDiagnosis = prescription.MedicalRecord.AISuggestion?.SuggestedDiagnosis,
             Notes = prescription.Notes,
-            SignatureAlgorithm = prescription.SignatureAlgorithm,
-            DigitalSignature = prescription.DigitalSignature,
-            SignedAt = prescription.SignedAt,
             Details = prescription.PrescriptionDetails.Select(MapToPrescriptionDetailDto).ToList()
-        };
-    }
-
-    public async Task<SignPrescriptionResultDto?> SignPrescriptionAsync(int prescriptionId, int requesterUserId, string requesterRole)
-    {
-        var scopedQuery = await ApplyPrescriptionAccessScope(LoadPrescriptionQuery(), requesterUserId, requesterRole);
-        var prescription = await scopedQuery
-            .FirstOrDefaultAsync(p => p.PrescriptionId == prescriptionId);
-
-        if (prescription == null)
-        {
-            return null;
-        }
-
-        if (!IsDoctorRole(requesterRole))
-        {
-            throw new UnauthorizedAccessException("Only doctors can sign prescriptions");
-        }
-
-        if (prescription.SignedAt.HasValue)
-        {
-            return new SignPrescriptionResultDto
-            {
-                Success = true,
-                SignatureAlgorithm = prescription.SignatureAlgorithm,
-                SignedAt = prescription.SignedAt,
-                Message = "Prescription already signed"
-            };
-        }
-
-        var settings = await GetSystemSettingsSnapshotAsync();
-        var providerMode = string.IsNullOrWhiteSpace(settings.SigningProviderMode)
-            ? "INTERNAL"
-            : settings.SigningProviderMode.Trim().ToUpperInvariant();
-
-        var provider = _signingProviders.FirstOrDefault(item =>
-            string.Equals(item.ProviderMode, providerMode, StringComparison.OrdinalIgnoreCase));
-
-        if (provider == null)
-        {
-            return new SignPrescriptionResultDto
-            {
-                Success = false,
-                Message = providerMode == "INTERNAL"
-                    ? "Internal signing provider is not available"
-                    : "Digital signing provider is not configured yet"
-            };
-        }
-
-        var artifact = provider.Sign(prescription, prescription.PrescriptionDetails.ToList(), prescription.MedicalRecord);
-        prescription.SignatureAlgorithm = artifact.SignatureAlgorithm;
-        prescription.DigitalSignature = artifact.DigitalSignature;
-        prescription.SignedAt = artifact.SignedAt;
-
-        await _context.SaveChangesAsync();
-
-        return new SignPrescriptionResultDto
-        {
-            Success = true,
-            SignatureAlgorithm = prescription.SignatureAlgorithm,
-            SignedAt = prescription.SignedAt,
-            Message = artifact.Message
         };
     }
 
@@ -273,6 +201,7 @@ public class PrescriptionService : IPrescriptionService
     {
         return _context.Prescriptions
             .Include(p => p.Doctor)
+                .ThenInclude(d => d.User)
             .Include(p => p.MedicalRecord)
                 .ThenInclude(r => r.Patient)
             .Include(p => p.MedicalRecord)
@@ -313,9 +242,6 @@ public class PrescriptionService : IPrescriptionService
             DoctorId = prescription.DoctorId,
             DoctorName = prescription.Doctor.User != null ? prescription.Doctor.User.FullName : string.Empty,
             PatientName = prescription.MedicalRecord.Patient.FullName,
-            SignatureAlgorithm = prescription.SignatureAlgorithm,
-            DigitalSignature = prescription.DigitalSignature,
-            SignedAt = prescription.SignedAt,
             Diagnosis = prescription.MedicalRecord.Disease?.DiseaseName ?? prescription.MedicalRecord.DiagnosisText,
             AiSuggestedDiagnosis = prescription.MedicalRecord.AISuggestion?.SuggestedDiagnosis,
             Notes = prescription.Notes,
@@ -334,10 +260,7 @@ public class PrescriptionService : IPrescriptionService
             MedicineId = detail.MedicineId,
             MedicineName = detail.Medicine.MedicineName,
             ActiveIngredient = detail.Medicine.ActiveIngredient,
-            Strength = detail.Medicine.Strength,
-            DosageForm = detail.Medicine.DosageForm,
             Unit = detail.Medicine.Unit,
-            Quantity = detail.Quantity > 0 ? detail.Quantity : 1,
             Dosage = detail.Dosage,
             Frequency = detail.Frequency,
             Duration = int.TryParse(detail.Duration, out var duration) ? duration : 0,
@@ -372,44 +295,6 @@ public class PrescriptionService : IPrescriptionService
             .Where(d => d.UserId == requesterUserId.Value && d.IsActive)
             .Select(d => (int?)d.DoctorId)
             .FirstOrDefaultAsync();
-    }
-
-    private async Task<SystemSettingsDto> GetSystemSettingsSnapshotAsync()
-    {
-        var settings = await _context.SystemSettings
-            .AsNoTracking()
-            .ToDictionaryAsync(item => item.SettingKey, item => item.SettingValue);
-
-        return new SystemSettingsDto
-        {
-            FacilityName = ResolveSetting(settings, SystemSettingKeys.FacilityName, _configuration["Facility:Name"], "Phong kham Da khoa EMR System"),
-            FacilityAddress = ResolveSetting(settings, SystemSettingKeys.FacilityAddress, _configuration["Facility:Address"], "12 Nguyen Huu Canh, Phuong 22, Binh Thanh, TP. Ho Chi Minh"),
-            FacilityCode = ResolveSetting(settings, SystemSettingKeys.FacilityCode, null, "PKEMR001"),
-            SigningProviderMode = ResolveSetting(settings, SystemSettingKeys.SigningProviderMode, null, "INTERNAL"),
-            SigningCertificateName = ResolveOptionalSetting(settings, SystemSettingKeys.SigningCertificateName),
-            NationalPrescriptionApiBaseUrl = ResolveOptionalSetting(settings, SystemSettingKeys.NationalPrescriptionApiBaseUrl),
-            PrescriptionPrintFooter = ResolveOptionalSetting(settings, SystemSettingKeys.PrescriptionPrintFooter)
-        };
-    }
-
-    private static string ResolveSetting(IReadOnlyDictionary<string, string?> settings, string key, string? fallback, string defaultValue)
-    {
-        if (settings.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value))
-        {
-            return value;
-        }
-
-        return string.IsNullOrWhiteSpace(fallback) ? defaultValue : fallback;
-    }
-
-    private static string? ResolveOptionalSetting(IReadOnlyDictionary<string, string?> settings, string key)
-    {
-        if (settings.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value))
-        {
-            return value;
-        }
-
-        return null;
     }
 
     private static bool IsDoctorRole(string? requesterRole)

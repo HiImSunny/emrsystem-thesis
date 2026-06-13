@@ -58,3 +58,15 @@ env/
 *.key
 *.pem
 *.pfx
+
+# Ignore archived files (old models, scripts)
+archived/
+
+# Ignore config and data directories
+config/
+data/
+
+# Ignore large archives and binaries
+*.zip
+*.pdf
+*.docm

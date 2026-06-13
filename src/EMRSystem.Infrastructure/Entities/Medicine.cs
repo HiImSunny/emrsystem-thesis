@@ -20,12 +20,6 @@ public class Medicine
     [MaxLength(200)]
     public string? ActiveIngredient { get; set; }
 
-    [MaxLength(100)]
-    public string? Strength { get; set; }
-
-    [MaxLength(100)]
-    public string? DosageForm { get; set; }
-
     [Required]
     [MaxLength(50)]
     public string Unit { get; set; } = string.Empty;

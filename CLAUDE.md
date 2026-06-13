@@ -369,6 +369,16 @@ refactor: Move AuthService to Infrastructure layer
 7. **HTTPS bắt buộc** trong production
 8. **UI mockups chỉ là tham khảo** - xây dựng UI system nhất quán theo Clinical Clarity
 
+## External Tools Reference
+
+### MarkItDown (microsoft/markitdown)
+- **Repo:** https://github.com/microsoft/markitdown
+- **Công dụng:** Convert PDF, Word, Excel, PowerPoint, HTML, images, audio sang Markdown
+- **Cài đặt:** `pip install 'markitdown[all]'`
+- **Dùng CLI:** `markitdown file.pdf -o output.md`
+- **Dùng Python:** `from markitdown import MarkItDown`
+- **Sao:** 112K+
+
 ## Contact
 
 Nếu có vấn đề khi phát triển, tham khảo:

@@ -9,9 +9,6 @@ public class PrescriptionDto
     public int DoctorId { get; set; }
     public string DoctorName { get; set; } = string.Empty;
     public string? PatientName { get; set; }
-    public string? SignatureAlgorithm { get; set; }
-    public string? DigitalSignature { get; set; }
-    public DateTime? SignedAt { get; set; }
     public string? Diagnosis { get; set; }
     public string? AiSuggestedDiagnosis { get; set; }
     public string? Notes { get; set; }
@@ -35,10 +32,7 @@ public class PrescriptionDetailDto
     public int MedicineId { get; set; }
     public string MedicineName { get; set; } = string.Empty;
     public string? ActiveIngredient { get; set; }
-    public string? Strength { get; set; }
-    public string? DosageForm { get; set; }
     public string Unit { get; set; } = string.Empty;
-    public int Quantity { get; set; }
     public string Dosage { get; set; } = string.Empty;
     public string Frequency { get; set; } = string.Empty;
     public int Duration { get; set; }
@@ -56,7 +50,6 @@ public class CreatePrescriptionDto
 public class CreatePrescriptionDetailDto
 {
     public int MedicineId { get; set; }
-    public int Quantity { get; set; }
     public string Dosage { get; set; } = string.Empty;
     public string Frequency { get; set; } = string.Empty;
     public int Duration { get; set; }
@@ -75,16 +68,5 @@ public class PrescriptionPrintDto
     public string? Diagnosis { get; set; }
     public string? AiSuggestedDiagnosis { get; set; }
     public string? Notes { get; set; }
-    public string? SignatureAlgorithm { get; set; }
-    public string? DigitalSignature { get; set; }
-    public DateTime? SignedAt { get; set; }
     public List<PrescriptionDetailDto> Details { get; set; } = new();
-}
-
-public class SignPrescriptionResultDto
-{
-    public bool Success { get; set; }
-    public string? SignatureAlgorithm { get; set; }
-    public DateTime? SignedAt { get; set; }
-    public string? Message { get; set; }
 }

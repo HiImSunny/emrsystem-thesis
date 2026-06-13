@@ -26,7 +26,8 @@ public class AppointmentService : IAppointmentService
         int? patientId = null,
         int? doctorId = null,
         int? statusId = null,
-        DateTime? date = null)
+        DateTime? startDate = null,
+        DateTime? endDate = null)
     {
         var scopedDoctorId = await ResolveScopedDoctorIdAsync(requesterUserId, requesterRole);
         var query = _context.Appointments
@@ -55,8 +56,12 @@ public class AppointmentService : IAppointmentService
         if (statusId.HasValue)
             query = query.Where(a => a.StatusId == statusId.Value);
 
-        if (date.HasValue)
-            query = query.Where(a => a.AppointmentDate.Date == date.Value.Date);
+        if (startDate.HasValue && endDate.HasValue)
+            query = query.Where(a => a.AppointmentDate.Date >= startDate.Value.Date && a.AppointmentDate.Date <= endDate.Value.Date);
+        else if (startDate.HasValue)
+            query = query.Where(a => a.AppointmentDate.Date >= startDate.Value.Date);
+        else if (endDate.HasValue)
+            query = query.Where(a => a.AppointmentDate.Date <= endDate.Value.Date);
 
         if (!string.IsNullOrWhiteSpace(search))
         {
@@ -99,6 +104,7 @@ public class AppointmentService : IAppointmentService
             .Select(a => new AppointmentListDto
             {
                 AppointmentId = a.AppointmentId,
+                PatientId = a.PatientId,
                 PatientCode = a.Patient.PatientCode,
                 PatientName = a.Patient.FullName,
                 DoctorCode = a.Doctor.DoctorCode,
@@ -107,7 +113,8 @@ public class AppointmentService : IAppointmentService
                 AppointmentDate = a.AppointmentDate,
                 StatusName = a.Status.StatusName,
                 StatusCode = a.Status.StatusCode,
-                Note = a.Note
+                Note = a.Note,
+                Reason = a.Reason
             })
             .ToListAsync();
 
@@ -259,7 +266,8 @@ public class AppointmentService : IAppointmentService
             AppointmentDate = appointment.AppointmentDate,
             StatusName = appointment.Status.StatusName,
             StatusCode = appointment.Status.StatusCode,
-            Note = appointment.Note
+            Note = appointment.Note,
+            Reason = appointment.Reason
         };
     }
 

@@ -608,16 +608,6 @@
 
                         <article class="login-feature-card">
                             <div class="login-feature-icon" aria-hidden="true">
-                                <i data-lucide="brain-circuit"></i>
-                            </div>
-                            <div>
-                                <h2 class="login-feature-title">AI hỗ trợ quyết định</h2>
-                                <p class="login-feature-text">Tăng tốc phân tích triệu chứng và tóm tắt hồ sơ, giúp bác sĩ tập trung vào đánh giá chuyên môn.</p>
-                            </div>
-                        </article>
-
-                        <article class="login-feature-card">
-                            <div class="login-feature-icon" aria-hidden="true">
                                 <i data-lucide="activity"></i>
                             </div>
                             <div>
@@ -801,7 +791,7 @@
                 if (response.ok && data.success) {
                     API.setToken(data.data.accessToken);
                     localStorage.setItem('refreshToken', data.data.refreshToken);
-                    window.location.href = '/dashboard';
+                    window.location.href = '/';
                     return;
                 }
 

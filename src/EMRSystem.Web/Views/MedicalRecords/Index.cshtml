@@ -251,6 +251,61 @@
         let doctorsCache = [];
         let preferredRecordId = null;
 
+        function resolveAIDiseaseSelection() {
+            const aiSuggestion = currentRecord?.aiSuggestion;
+            if (!aiSuggestion?.diseaseId) {
+                return null;
+            }
+
+            return {
+                diseaseId: aiSuggestion.diseaseId,
+                diseaseName: aiSuggestion.diseaseName,
+                icd10Code: aiSuggestion.icd10Code
+            };
+        }
+
+        function applyDiseaseSelection(disease, options = {}) {
+            if (!disease?.diseaseId) {
+                Toast.warning('Gợi ý AI này chưa map được sang danh mục ICD-10.');
+                return false;
+            }
+
+            selectedDisease = {
+                diseaseId: disease.diseaseId,
+                diseaseName: disease.diseaseName,
+                icd10Code: disease.icd10Code
+            };
+
+            const input = document.getElementById('diseaseSearchInput');
+            if (input) {
+                input.value = `${selectedDisease.diseaseName} (${selectedDisease.icd10Code})`;
+            }
+
+            if (options.switchToDiagnosis !== false) {
+                const diagnosisTab = document.querySelector('.record-tab[onclick*="diagnosis"]');
+                setActiveRecordTab('diagnosis', diagnosisTab);
+            }
+
+            if (options.notify !== false) {
+                Toast.success(options.message || 'Đã áp dụng chẩn đoán AI vào form.');
+            }
+
+            return true;
+        }
+
+        function applyCurrentAIDiagnosis() {
+            applyDiseaseSelection(resolveAIDiseaseSelection());
+        }
+
+        function applyAICandidateDiagnosis(index) {
+            const candidate = currentRecord?.aiSuggestion?.candidates?.[index];
+            if (!candidate) {
+                return;
+            }
+
+            applyDiseaseSelection(candidate);
+        }
+
         function getCurrentRole() {
             if (currentUserRole) {
                 return currentUserRole;
@@ -316,9 +371,16 @@
                 if (!select) {
                     return;
                 }
-                select.innerHTML = doctorsCache.map((doctor) => `<option value="${doctor.doctorId}">${doctor.fullName} - ${doctor.departmentName}</option>`).join('');
+                const scopedDoctors = isDoctor() && window.currentUserProfile?.doctorId
+                    ? doctorsCache.filter((doctor) => doctor.doctorId === window.currentUserProfile.doctorId)
+                    : doctorsCache;
 
-                if (window.currentUserProfile?.doctorId) {
+                select.innerHTML = scopedDoctors.map((doctor) => `<option value="${doctor.doctorId}">${doctor.fullName} - ${doctor.departmentName}</option>`).join('');
+
+                if (isDoctor()) {
+                    select.disabled = true;
+                    select.value = window.currentUserProfile?.doctorId || '';
+                } else if (window.currentUserProfile?.doctorId) {
                     const match = doctorsCache.find((doctor) => doctor.doctorId === window.currentUserProfile.doctorId);
                     if (match) {
                         select.value = match.doctorId;
@@ -434,6 +496,9 @@
                         icd10Code: currentRecord.diseaseIcd10Code
                     }
                     : null;
+                if (!selectedDisease) {
+                    selectedDisease = resolveAIDiseaseSelection();
+                }
                 selectedFeedbackDisease = null;
 
                 document.querySelectorAll('.record-list-item').forEach((item) => item.classList.remove('active'));
@@ -601,7 +666,10 @@
                         ${aiSuggestion
                             ? aiAvailable
                                 ? `<div style="font-weight: 700;">${escapeHtml(aiSuggestion.suggestedDiagnosis)}</div>
-                                   <div class="text-muted text-sm">Model ${escapeHtml(aiSuggestion.modelVersion)}${aiSuggestion.confidence ? ` • độ tin cậy ${aiSuggestion.confidence}%` : ''}</div>`
+                                   <div class="text-muted text-sm">Model ${escapeHtml(aiSuggestion.modelVersion)}${aiSuggestion.confidence ? ` • độ tin cậy ${aiSuggestion.confidence}%` : ''}</div>
+                                   ${editable && aiSuggestion.diseaseId && !currentRecord.diseaseId
+                                        ? '<button class="emr-btn emr-btn-secondary" style="margin-top: 12px;" onclick="applyCurrentAIDiagnosis()">Áp dụng chẩn đoán này</button>'
+                                        : ''}`
                                 : `<div style="font-weight: 700;">AI tạm thời chưa sẵn sàng</div>
                                    <div class="text-muted text-sm">${escapeHtml(aiSuggestion.statusMessage || aiSuggestion.suggestedDiagnosis || 'Thiếu model hoặc danh mục AI chưa sẵn sàng.')}</div>`
                             : '<div class="text-muted text-sm">Chưa có gợi ý AI cho hồ sơ này.</div>'}
@@ -629,14 +697,19 @@
                                 : (aiSuggestion.candidates || []).length
                                 ? `<div>
                                     <div style="font-weight: 700; margin-bottom: 8px;">Top gợi ý</div>
-                                    ${(aiSuggestion.candidates || []).map((candidate) => `
+                                    ${(aiSuggestion.candidates || []).map((candidate, index) => `
                                         <div style="padding: 14px 16px; border-radius: 16px; background: var(--color-surface-2); margin-bottom: 10px;">
                                             <div style="display: flex; justify-content: space-between; gap: 12px;">
                                                 <div>
                                                     <div style="font-weight: 700;">${escapeHtml(candidate.diseaseName)}</div>
                                                     <div class="text-muted text-sm">${escapeHtml(candidate.icd10Code)} • ${escapeHtml(candidate.source)}</div>
                                                 </div>
-                                                <div style="font-weight: 700;">${candidate.confidence}%</div>
+                                                <div style="text-align: right;">
+                                                    <div style="font-weight: 700;">${candidate.confidence}%</div>
+                                                    ${editable && candidate.diseaseId
+                                                        ? `<button type="button" class="emr-btn emr-btn-secondary" style="margin-top: 8px;" onclick="applyAICandidateDiagnosis(${index})">Áp dụng</button>`
+                                                        : ''}
+                                                </div>
                                             </div>
                                         </div>
                                     `).join('')}
@@ -676,6 +749,15 @@
             if (editable) {
                 renderChips('editSymptomChips', selectedEditSymptoms, selectedEditCustomSymptoms, 'removeEditSymptom');
                 attachEditableRecordListeners();
+            }
+
+            if (aiSuggestion) {
+                document.querySelectorAll('.record-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.record-panel').forEach(p => p.classList.remove('active'));
+                const aiTab = document.querySelector('.record-tab[onclick*="ai"]');
+                if (aiTab) aiTab.classList.add('active');
+                const aiPanel = document.getElementById('panel-ai');
+                if (aiPanel) aiPanel.classList.add('active');
             }
         }
 
@@ -898,11 +980,26 @@
             }
 
             try {
+                const currentVitalSigns = {
+                    temperature: parseFloat(document.getElementById('editTemperature')?.value) || currentRecord.vitalSigns?.temperature || null,
+                    bloodPressure: document.getElementById('editBloodPressure')?.value.trim() || currentRecord.vitalSigns?.bloodPressure || null,
+                    heartRate: parseInt(document.getElementById('editHeartRate')?.value, 10) || currentRecord.vitalSigns?.heartRate || null,
+                    respiratoryRate: parseInt(document.getElementById('editRespiratoryRate')?.value, 10) || currentRecord.vitalSigns?.respiratoryRate || null,
+                    weight: parseFloat(document.getElementById('editWeight')?.value) || currentRecord.vitalSigns?.weight || null,
+                    height: parseFloat(document.getElementById('editHeight')?.value) || currentRecord.vitalSigns?.height || null
+                };
                 const age = new Date().getFullYear() - new Date(currentRecord.patientDateOfBirth).getFullYear();
                 const response = await API.post(`/medical-records/${currentRecord.recordId}/ai-predict`, {
                     symptomIds,
                     age,
-                    gender: currentRecord.patientGender
+                    gender: currentRecord.patientGender,
+                    temperature: currentVitalSigns.temperature,
+                    bloodPressure: currentVitalSigns.bloodPressure,
+                    heartRate: currentVitalSigns.heartRate,
+                    respiratoryRate: currentVitalSigns.respiratoryRate,
+                    weight: currentVitalSigns.weight,
+                    height: currentVitalSigns.height,
+                    clinicalNotes: document.getElementById('editClinicalNotes')?.value.trim() || currentRecord.clinicalNotes || null
                 });
                 if (response.data?.isAvailable === false) {
                     Toast.warning(response.data.statusMessage || 'AI tạm thời chưa sẵn sàng');
@@ -947,7 +1044,9 @@
         async function loadPrescriptionByRecord(recordId) {
             const panel = document.getElementById('prescriptionPanelBody');
             try {
-                const response = await API.get(`/prescriptions/by-record/${recordId}`);
+                const response = await API.get(`/prescriptions/by-record/${recordId}`, {
+                    suppressErrorLogging: true
+                });
                 currentPrescription = response.data;
                 panel.innerHTML = renderExistingPrescription(currentPrescription);
             } catch (error) {
@@ -1456,11 +1555,19 @@
             }
         }
 
-        function switchRecordTab(event, panelName) {
+        function setActiveRecordTab(panelName, activeTab = null) {
             document.querySelectorAll('.record-tab').forEach((tab) => tab.classList.remove('active'));
             document.querySelectorAll('.record-panel').forEach((panel) => panel.classList.remove('active'));
-            event.target.classList.add('active');
-            document.getElementById(`panel-${panelName}`).classList.add('active');
+
+            if (activeTab) {
+                activeTab.classList.add('active');
+            }
+
+            document.getElementById(`panel-${panelName}`)?.classList.add('active');
+        }
+
+        function switchRecordTab(event, panelName) {
+            setActiveRecordTab(panelName, event?.currentTarget || event?.target || null);
         }
 
         function openCreateModal() {
@@ -1474,8 +1581,8 @@
                 return;
             }
 
-            document.getElementById('createPatientName').value = currentPatient.fullName;
             document.getElementById('createRecordForm').reset();
+            document.getElementById('createPatientName').value = currentPatient.fullName;
             selectedCreateSymptoms = [];
             selectedCreateCustomSymptoms = [];
             renderChips('createSymptomChips', selectedCreateSymptoms, selectedCreateCustomSymptoms, 'removeCreateSymptom');
@@ -1534,11 +1641,19 @@
 
         async function bootstrapFromQuery() {
             const params = new URLSearchParams(window.location.search);
-            const patientId = params.get('patientId');
-            const recordId = params.get('recordId');
-            preferredRecordId = recordId ? parseInt(recordId, 10) : null;
-            if (patientId) {
-                await selectPatient(parseInt(patientId, 10));
+            const patientIdRaw = params.get('patientId');
+            const recordIdRaw = params.get('recordId');
+            const createFlag = params.get('create');
+
+            const patientId = patientIdRaw ? parseInt(patientIdRaw, 10) : NaN;
+            const recordId = recordIdRaw ? parseInt(recordIdRaw, 10) : NaN;
+            preferredRecordId = Number.isFinite(recordId) ? recordId : null;
+
+            if (Number.isFinite(patientId)) {
+                await selectPatient(patientId);
+                if (createFlag === '1') {
+                    openCreateModal();
+                }
             }
         }
 

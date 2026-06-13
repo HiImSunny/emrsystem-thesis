@@ -22,7 +22,7 @@ public class DashboardService : IDashboardService
         _configuration = configuration;
     }
 
-    public async Task<DashboardStatsDto> GetDashboardStatsAsync()
+    public async Task<DashboardStatsDto> GetDashboardStatsAsync(int? doctorId = null)
     {
         var today = DateTime.Today;
         var tomorrow = today.AddDays(1);
@@ -32,15 +32,20 @@ public class DashboardService : IDashboardService
             TotalPatients = await _context.Patients.CountAsync(p => p.IsActive),
             TotalActiveUsers = await _context.Users.CountAsync(u => u.IsActive),
             TotalAppointmentsToday = await _context.Appointments
+                .Where(a => doctorId == null || a.DoctorId == doctorId)
                 .CountAsync(a => a.AppointmentDate >= today && a.AppointmentDate < tomorrow),
             TotalMedicalRecordsToday = await _context.MedicalRecords
+                .Where(m => doctorId == null || m.DoctorId == doctorId)
                 .CountAsync(m => m.VisitDate >= today && m.VisitDate < tomorrow),
-            PendingAppointments = await _context.Appointments.CountAsync(a => a.StatusId == 1),
+            PendingAppointments = await _context.Appointments
+                .Where(a => doctorId == null || a.DoctorId == doctorId)
+                .CountAsync(a => a.StatusId == 1),
             CompletedAppointmentsToday = await _context.Appointments
+                .Where(a => doctorId == null || a.DoctorId == doctorId)
                 .CountAsync(a => a.AppointmentDate >= today && a.AppointmentDate < tomorrow && a.StatusId == 3),
-            DailyVisits = await BuildDailyTrendAsync(today),
-            WeeklyVisits = await BuildWeeklyTrendAsync(today),
-            MonthlyVisits = await BuildMonthlyTrendAsync(today),
+            DailyVisits = await BuildDailyTrendAsync(today, doctorId),
+            WeeklyVisits = await BuildWeeklyTrendAsync(today, doctorId),
+            MonthlyVisits = await BuildMonthlyTrendAsync(today, doctorId),
             TopDiseases = await _context.MedicalRecords
                 .Where(m => m.DiseaseId != null)
                 .GroupBy(m => new { m.Disease!.DiseaseName, m.Disease.Icd10Code })
@@ -72,11 +77,11 @@ public class DashboardService : IDashboardService
         };
     }
 
-    private async Task<List<DashboardTrendPointDto>> BuildDailyTrendAsync(DateTime today)
+    private async Task<List<DashboardTrendPointDto>> BuildDailyTrendAsync(DateTime today, int? doctorId = null)
     {
         var start = today.AddDays(-6);
         var dailyCounts = await _context.MedicalRecords
-            .Where(m => m.VisitDate >= start && m.VisitDate < today.AddDays(1))
+            .Where(m => m.VisitDate >= start && m.VisitDate < today.AddDays(1) && (doctorId == null || m.DoctorId == doctorId))
             .GroupBy(m => m.VisitDate.Date)
             .Select(group => new
             {
@@ -99,7 +104,7 @@ public class DashboardService : IDashboardService
             .ToList();
     }
 
-    private async Task<List<DashboardTrendPointDto>> BuildWeeklyTrendAsync(DateTime today)
+    private async Task<List<DashboardTrendPointDto>> BuildWeeklyTrendAsync(DateTime today, int? doctorId = null)
     {
         var startOfWeek = today.AddDays(-(int)today.DayOfWeek + (int)DayOfWeek.Monday);
         if (today.DayOfWeek == DayOfWeek.Sunday)
@@ -113,7 +118,7 @@ public class DashboardService : IDashboardService
             var weekStart = startOfWeek.AddDays(offset * -7);
             var weekEnd = weekStart.AddDays(7);
             var count = await _context.MedicalRecords
-                .CountAsync(m => m.VisitDate >= weekStart && m.VisitDate < weekEnd);
+                .CountAsync(m => m.VisitDate >= weekStart && m.VisitDate < weekEnd && (doctorId == null || m.DoctorId == doctorId));
 
             points.Add(new DashboardTrendPointDto
             {
@@ -126,7 +131,7 @@ public class DashboardService : IDashboardService
         return points;
     }
 
-    private async Task<List<DashboardTrendPointDto>> BuildMonthlyTrendAsync(DateTime today)
+    private async Task<List<DashboardTrendPointDto>> BuildMonthlyTrendAsync(DateTime today, int? doctorId = null)
     {
         var monthStarts = Enumerable.Range(0, 6)
             .Select(offset =>
@@ -142,7 +147,7 @@ public class DashboardService : IDashboardService
         {
             var nextMonth = monthStart.AddMonths(1);
             var count = await _context.MedicalRecords
-                .CountAsync(m => m.VisitDate >= monthStart && m.VisitDate < nextMonth);
+                .CountAsync(m => m.VisitDate >= monthStart && m.VisitDate < nextMonth && (doctorId == null || m.DoctorId == doctorId));
 
             points.Add(new DashboardTrendPointDto
             {
@@ -169,6 +174,36 @@ public class DashboardService : IDashboardService
         };
     }
 
+
+    public async Task<List<DashboardDiseaseStatDto>> GetTopDiseasesAsync(string range, int? doctorId = null)
+    {
+        var today = DateTime.Today;
+        DateTime? startDate = range switch
+        {
+            "week" => today.AddDays(-(int)today.DayOfWeek + (int)DayOfWeek.Monday),
+            "month" => new DateTime(today.Year, today.Month, 1),
+            "year" => new DateTime(today.Year, 1, 1),
+            _ => null
+        };
+
+        var todayAdjusted = startDate ?? DateTime.MinValue;
+
+        return await _context.MedicalRecords
+            .Where(m => m.DiseaseId != null
+                && (doctorId == null || m.DoctorId == doctorId)
+                && (startDate == null || m.VisitDate >= todayAdjusted))
+            .GroupBy(m => new { m.Disease!.DiseaseName, m.Disease.Icd10Code })
+            .Select(group => new DashboardDiseaseStatDto
+            {
+                DiseaseName = group.Key.DiseaseName,
+                Icd10Code = group.Key.Icd10Code,
+                Count = group.Count()
+            })
+            .OrderByDescending(item => item.Count)
+            .Take(5)
+            .ToListAsync();
+    }
+
     private async Task<bool> CheckDatabaseAsync()
     {
         try
@@ -186,7 +221,7 @@ public class DashboardService : IDashboardService
     {
         try
         {
-            var aiServiceUrl = _configuration["AiService:BaseUrl"] ?? "http://localhost:5000";
+            var aiServiceUrl = _configuration["AIService:BaseUrl"] ?? "http://localhost:5000";
             var client = _httpClientFactory.CreateClient();
             client.Timeout = TimeSpan.FromMilliseconds(1500);
 

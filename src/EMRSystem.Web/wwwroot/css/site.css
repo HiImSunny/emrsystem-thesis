@@ -804,7 +804,10 @@ body {
   transition: opacity var(--transition-fast);
 }
 
-.emr-table tbody tr:hover .emr-table-actions {
+.emr-table tbody tr:hover .emr-table-actions,
+.emr-table tbody tr:focus-within .emr-table-actions,
+.table tbody tr:hover .emr-table-actions,
+.table tbody tr:focus-within .emr-table-actions {
   opacity: 1;
 }
 

@@ -1,31 +1,798 @@
 {
-  "catalog_version": "emrsystem-symptom-vocab-2026.06",
-  "generated_from": "EMRSystem.Infrastructure.Data.ApplicationDbContext.BuildSeedSymptoms",
+  "catalog_version": "kaggle-132-v1",
+  "source": "kaggle-disease-prediction-real-data",
   "symptoms": [
-    { "symptom_id": 1, "symptom_code": "SYM001", "symptom_name": "Sốt", "description": "Thân nhiệt tăng, có thể kèm mệt mỏi và ớn lạnh." },
-    { "symptom_id": 2, "symptom_code": "SYM002", "symptom_name": "Ho", "description": "Ho khan hoặc ho có đờm kéo dài." },
-    { "symptom_id": 3, "symptom_code": "SYM003", "symptom_name": "Khó thở", "description": "Cảm giác thiếu hơi, thở nhanh hoặc thở gắng sức." },
-    { "symptom_id": 4, "symptom_code": "SYM004", "symptom_name": "Đau ngực", "description": "Đau tức ngực, có thể lan vai trái hoặc lưng." },
-    { "symptom_id": 5, "symptom_code": "SYM005", "symptom_name": "Đau đầu", "description": "Đau âm ỉ hoặc giật từng cơn vùng đầu." },
-    { "symptom_id": 6, "symptom_code": "SYM006", "symptom_name": "Chóng mặt", "description": "Hoa mắt, quay cuồng, dễ mất thăng bằng." },
-    { "symptom_id": 7, "symptom_code": "SYM007", "symptom_name": "Đau bụng", "description": "Đau vùng thượng vị, quanh rốn hoặc hạ vị." },
-    { "symptom_id": 8, "symptom_code": "SYM008", "symptom_name": "Buồn nôn", "description": "Có cảm giác nôn nao hoặc nôn thực sự." },
-    { "symptom_id": 9, "symptom_code": "SYM009", "symptom_name": "Tiêu chảy", "description": "Đi ngoài phân lỏng nhiều lần trong ngày." },
-    { "symptom_id": 10, "symptom_code": "SYM010", "symptom_name": "Đau khớp", "description": "Đau khi vận động, cứng khớp vào buổi sáng." },
-    { "symptom_id": 11, "symptom_code": "SYM011", "symptom_name": "Phát ban", "description": "Nổi sẩn đỏ, ngứa hoặc kích ứng trên da." },
-    { "symptom_id": 12, "symptom_code": "SYM012", "symptom_name": "Khó ngủ", "description": "Ngủ không sâu, thức giấc nhiều lần trong đêm." },
-    { "symptom_id": 13, "symptom_code": "SYM013", "symptom_name": "Đau họng", "description": "Rát họng, đau tăng khi nuốt hoặc nói." },
-    { "symptom_id": 14, "symptom_code": "SYM014", "symptom_name": "Sổ mũi", "description": "Chảy nước mũi hoặc nghẹt mũi kéo dài." },
-    { "symptom_id": 15, "symptom_code": "SYM015", "symptom_name": "Mệt mỏi", "description": "Cảm giác uể oải, giảm sức làm việc và sinh hoạt." },
-    { "symptom_id": 16, "symptom_code": "SYM016", "symptom_name": "Khát nước", "description": "Khát nhiều hơn bình thường, phải uống nước liên tục." },
-    { "symptom_id": 17, "symptom_code": "SYM017", "symptom_name": "Tiểu nhiều lần", "description": "Đi tiểu nhiều lần trong ngày hoặc về đêm." },
-    { "symptom_id": 18, "symptom_code": "SYM018", "symptom_name": "Tiểu buốt", "description": "Đau rát hoặc khó chịu khi đi tiểu." },
-    { "symptom_id": 19, "symptom_code": "SYM019", "symptom_name": "Phù chân", "description": "Sưng nề vùng cẳng chân hoặc cổ chân." },
-    { "symptom_id": 20, "symptom_code": "SYM020", "symptom_name": "Ợ nóng", "description": "Nóng rát sau xương ức, tăng sau ăn hoặc khi nằm." },
-    { "symptom_id": 21, "symptom_code": "SYM021", "symptom_name": "Ngứa da", "description": "Ngứa dai dẳng hoặc từng cơn trên da." },
-    { "symptom_id": 22, "symptom_code": "SYM022", "symptom_name": "Đau mỏi cơ", "description": "Đau nhức cơ toàn thân hoặc khu trú." },
-    { "symptom_id": 23, "symptom_code": "SYM023", "symptom_name": "Chán ăn", "description": "Ăn kém, không thấy ngon miệng." },
-    { "symptom_id": 24, "symptom_code": "SYM024", "symptom_name": "Ớn lạnh", "description": "Cảm giác lạnh run, rét dù nhiệt độ môi trường bình thường." },
-    { "symptom_id": 25, "symptom_code": "SYM025", "symptom_name": "Khò khè", "description": "Thở ra có tiếng rít hoặc ran ngáy." }
+    {
+      "symptom_id": 1,
+      "symptom_code": "SYM001",
+      "symptom_name": "Ngứa",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 2,
+      "symptom_code": "SYM002",
+      "symptom_name": "Phát ban da",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 3,
+      "symptom_code": "SYM003",
+      "symptom_name": "Nốt sần trên da",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 4,
+      "symptom_code": "SYM004",
+      "symptom_name": "Hắt hơi liên tục",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 5,
+      "symptom_code": "SYM005",
+      "symptom_name": "Rùng mình",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 6,
+      "symptom_code": "SYM006",
+      "symptom_name": "Ớn lạnh",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 7,
+      "symptom_code": "SYM007",
+      "symptom_name": "Đau khớp",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 8,
+      "symptom_code": "SYM008",
+      "symptom_name": "Đau dạ dày",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 9,
+      "symptom_code": "SYM009",
+      "symptom_name": "Ợ chua",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 10,
+      "symptom_code": "SYM010",
+      "symptom_name": "Loét lưỡi",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 11,
+      "symptom_code": "SYM011",
+      "symptom_name": "Teo cơ",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 12,
+      "symptom_code": "SYM012",
+      "symptom_name": "Nôn mửa",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 13,
+      "symptom_code": "SYM013",
+      "symptom_name": "Tiểu buốt",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 14,
+      "symptom_code": "SYM014",
+      "symptom_name": "Spotting  Urination",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 15,
+      "symptom_code": "SYM015",
+      "symptom_name": "Mệt mỏi",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 16,
+      "symptom_code": "SYM016",
+      "symptom_name": "Tăng cân",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 17,
+      "symptom_code": "SYM017",
+      "symptom_name": "Lo âu",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 18,
+      "symptom_code": "SYM018",
+      "symptom_name": "Lạnh tay chân",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 19,
+      "symptom_code": "SYM019",
+      "symptom_name": "Thay đổi tâm trạng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 20,
+      "symptom_code": "SYM020",
+      "symptom_name": "Sụt cân",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 21,
+      "symptom_code": "SYM021",
+      "symptom_name": "Bồn chồn",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 22,
+      "symptom_code": "SYM022",
+      "symptom_name": "Lơ mơ",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 23,
+      "symptom_code": "SYM023",
+      "symptom_name": "Mảng trắng trong họng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 24,
+      "symptom_code": "SYM024",
+      "symptom_name": "Đường huyết không ổn định",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 25,
+      "symptom_code": "SYM025",
+      "symptom_name": "Ho",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 26,
+      "symptom_code": "SYM026",
+      "symptom_name": "Sốt cao",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 27,
+      "symptom_code": "SYM027",
+      "symptom_name": "Mắt trũng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 28,
+      "symptom_code": "SYM028",
+      "symptom_name": "Khó thở",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 29,
+      "symptom_code": "SYM029",
+      "symptom_name": "Đổ mồ hôi",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 30,
+      "symptom_code": "SYM030",
+      "symptom_name": "Mất nước",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 31,
+      "symptom_code": "SYM031",
+      "symptom_name": "Khó tiêu",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 32,
+      "symptom_code": "SYM032",
+      "symptom_name": "Đau đầu",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 33,
+      "symptom_code": "SYM033",
+      "symptom_name": "Da vàng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 34,
+      "symptom_code": "SYM034",
+      "symptom_name": "Nước tiểu sẫm màu",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 35,
+      "symptom_code": "SYM035",
+      "symptom_name": "Buồn nôn",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 36,
+      "symptom_code": "SYM036",
+      "symptom_name": "Chán ăn",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 37,
+      "symptom_code": "SYM037",
+      "symptom_name": "Đau sau mắt",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 38,
+      "symptom_code": "SYM038",
+      "symptom_name": "Đau lưng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 39,
+      "symptom_code": "SYM039",
+      "symptom_name": "Táo bón",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 40,
+      "symptom_code": "SYM040",
+      "symptom_name": "Đau bụng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 41,
+      "symptom_code": "SYM041",
+      "symptom_name": "Tiêu chảy",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 42,
+      "symptom_code": "SYM042",
+      "symptom_name": "Sốt nhẹ",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 43,
+      "symptom_code": "SYM043",
+      "symptom_name": "Nước tiểu vàng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 44,
+      "symptom_code": "SYM044",
+      "symptom_name": "Vàng mắt",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 45,
+      "symptom_code": "SYM045",
+      "symptom_name": "Suy gan cấp",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 46,
+      "symptom_code": "SYM046",
+      "symptom_name": "Quá tải dịch",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 47,
+      "symptom_code": "SYM047",
+      "symptom_name": "Sưng bụng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 48,
+      "symptom_code": "SYM048",
+      "symptom_name": "Sưng hạch",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 49,
+      "symptom_code": "SYM049",
+      "symptom_name": "Khó chịu toàn thân",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 50,
+      "symptom_code": "SYM050",
+      "symptom_name": "Nhìn mờ và méo",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 51,
+      "symptom_code": "SYM051",
+      "symptom_name": "Có đờm",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 52,
+      "symptom_code": "SYM052",
+      "symptom_name": "Kích ứng họng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 53,
+      "symptom_code": "SYM053",
+      "symptom_name": "Đỏ mắt",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 54,
+      "symptom_code": "SYM054",
+      "symptom_name": "Áp lực xoang",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 55,
+      "symptom_code": "SYM055",
+      "symptom_name": "Sổ mũi",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 56,
+      "symptom_code": "SYM056",
+      "symptom_name": "Nghẹt mũi",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 57,
+      "symptom_code": "SYM057",
+      "symptom_name": "Đau ngực",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 58,
+      "symptom_code": "SYM058",
+      "symptom_name": "Yếu tay chân",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 59,
+      "symptom_code": "SYM059",
+      "symptom_name": "Nhịp tim nhanh",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 60,
+      "symptom_code": "SYM060",
+      "symptom_name": "Đau khi đi tiêu",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 61,
+      "symptom_code": "SYM061",
+      "symptom_name": "Đau vùng hậu môn",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 62,
+      "symptom_code": "SYM062",
+      "symptom_name": "Phân có máu",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 63,
+      "symptom_code": "SYM063",
+      "symptom_name": "Kích ứng hậu môn",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 64,
+      "symptom_code": "SYM064",
+      "symptom_name": "Đau cổ",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 65,
+      "symptom_code": "SYM065",
+      "symptom_name": "Chóng mặt",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 66,
+      "symptom_code": "SYM066",
+      "symptom_name": "Chuột rút",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 67,
+      "symptom_code": "SYM067",
+      "symptom_name": "Bầm tím",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 68,
+      "symptom_code": "SYM068",
+      "symptom_name": "Béo phì",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 69,
+      "symptom_code": "SYM069",
+      "symptom_name": "Sưng chân",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 70,
+      "symptom_code": "SYM070",
+      "symptom_name": "Mạch máu sưng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 71,
+      "symptom_code": "SYM071",
+      "symptom_name": "Mặt và mắt sưng húp",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 72,
+      "symptom_code": "SYM072",
+      "symptom_name": "Tuyến giáp to",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 73,
+      "symptom_code": "SYM073",
+      "symptom_name": "Móng giòn",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 74,
+      "symptom_code": "SYM074",
+      "symptom_name": "Sưng tay chân",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 75,
+      "symptom_code": "SYM075",
+      "symptom_name": "Đói quá mức",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 76,
+      "symptom_code": "SYM076",
+      "symptom_name": "Quan hệ ngoài hôn nhân",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 77,
+      "symptom_code": "SYM077",
+      "symptom_name": "Khô và tê môi",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 78,
+      "symptom_code": "SYM078",
+      "symptom_name": "Nói ngọng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 79,
+      "symptom_code": "SYM079",
+      "symptom_name": "Đau gối",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 80,
+      "symptom_code": "SYM080",
+      "symptom_name": "Đau khớp háng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 81,
+      "symptom_code": "SYM081",
+      "symptom_name": "Yếu cơ",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 82,
+      "symptom_code": "SYM082",
+      "symptom_name": "Cứng cổ",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 83,
+      "symptom_code": "SYM083",
+      "symptom_name": "Sưng khớp",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 84,
+      "symptom_code": "SYM084",
+      "symptom_name": "Cứng khi vận động",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 85,
+      "symptom_code": "SYM085",
+      "symptom_name": "Chóng mặt quay cuồng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 86,
+      "symptom_code": "SYM086",
+      "symptom_name": "Mất thăng bằng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 87,
+      "symptom_code": "SYM087",
+      "symptom_name": "Đứng không vững",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 88,
+      "symptom_code": "SYM088",
+      "symptom_name": "Yếu một bên người",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 89,
+      "symptom_code": "SYM089",
+      "symptom_name": "Mất khứu giác",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 90,
+      "symptom_code": "SYM090",
+      "symptom_name": "Khó chịu bàng quang",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 91,
+      "symptom_code": "SYM091",
+      "symptom_name": "Foul Smell Of Urine",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 92,
+      "symptom_code": "SYM092",
+      "symptom_name": "Cảm giác buồn tiểu liên tục",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 93,
+      "symptom_code": "SYM093",
+      "symptom_name": "Xì hơi nhiều",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 94,
+      "symptom_code": "SYM094",
+      "symptom_name": "Ngứa trong",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 95,
+      "symptom_code": "SYM095",
+      "symptom_name": "Vẻ nhiễm độc",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 96,
+      "symptom_code": "SYM096",
+      "symptom_name": "Trầm cảm",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 97,
+      "symptom_code": "SYM097",
+      "symptom_name": "Cáu gắt",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 98,
+      "symptom_code": "SYM098",
+      "symptom_name": "Đau cơ",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 99,
+      "symptom_code": "SYM099",
+      "symptom_name": "Thay đổi tri giác",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 100,
+      "symptom_code": "SYM100",
+      "symptom_name": "Đốm đỏ toàn thân",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 101,
+      "symptom_code": "SYM101",
+      "symptom_name": "Đau bụng dưới",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 102,
+      "symptom_code": "SYM102",
+      "symptom_name": "Kinh nguyệt bất thường",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 103,
+      "symptom_code": "SYM103",
+      "symptom_name": "Dischromic  Patches",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 104,
+      "symptom_code": "SYM104",
+      "symptom_name": "Chảy nước mắt",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 105,
+      "symptom_code": "SYM105",
+      "symptom_name": "Tăng thèm ăn",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 106,
+      "symptom_code": "SYM106",
+      "symptom_name": "Tiểu nhiều",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 107,
+      "symptom_code": "SYM107",
+      "symptom_name": "Tiền sử gia đình",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 108,
+      "symptom_code": "SYM108",
+      "symptom_name": "Đờm nhầy",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 109,
+      "symptom_code": "SYM109",
+      "symptom_name": "Đờm màu gỉ sắt",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 110,
+      "symptom_code": "SYM110",
+      "symptom_name": "Mất tập trung",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 111,
+      "symptom_code": "SYM111",
+      "symptom_name": "Rối loạn thị giác",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 112,
+      "symptom_code": "SYM112",
+      "symptom_name": "Đã truyền máu",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 113,
+      "symptom_code": "SYM113",
+      "symptom_name": "Đã tiêm không vô khuẩn",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 114,
+      "symptom_code": "SYM114",
+      "symptom_name": "Hôn mê",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 115,
+      "symptom_code": "SYM115",
+      "symptom_name": "Chảy máu dạ dày",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 116,
+      "symptom_code": "SYM116",
+      "symptom_name": "Chướng bụng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 117,
+      "symptom_code": "SYM117",
+      "symptom_name": "Tiền sử uống rượu",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 118,
+      "symptom_code": "SYM118",
+      "symptom_name": "Quá tải dịch",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 119,
+      "symptom_code": "SYM119",
+      "symptom_name": "Máu trong đờm",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 120,
+      "symptom_code": "SYM120",
+      "symptom_name": "Tĩnh mạch nổi ở bắp chân",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 121,
+      "symptom_code": "SYM121",
+      "symptom_name": "Hồi hộp đánh trống ngực",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 122,
+      "symptom_code": "SYM122",
+      "symptom_name": "Đau khi đi",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 123,
+      "symptom_code": "SYM123",
+      "symptom_name": "Mụn mủ",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 124,
+      "symptom_code": "SYM124",
+      "symptom_name": "Mụn đầu đen",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 125,
+      "symptom_code": "SYM125",
+      "symptom_name": "Sẹo",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 126,
+      "symptom_code": "SYM126",
+      "symptom_name": "Bong tróc da",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 127,
+      "symptom_code": "SYM127",
+      "symptom_name": "Vảy bạc trên da",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 128,
+      "symptom_code": "SYM128",
+      "symptom_name": "Lỗ nhỏ trên móng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 129,
+      "symptom_code": "SYM129",
+      "symptom_name": "Viêm móng",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 130,
+      "symptom_code": "SYM130",
+      "symptom_name": "Mụn nước",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 131,
+      "symptom_code": "SYM131",
+      "symptom_name": "Đỏ đau quanh mũi",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    },
+    {
+      "symptom_id": 132,
+      "symptom_code": "SYM132",
+      "symptom_name": "Vảy vàng rỉ dịch",
+      "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
+    }
   ]
 }

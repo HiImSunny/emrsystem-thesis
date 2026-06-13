@@ -23,6 +23,4 @@ public class MedicineLookupDto
     public string MedicineName { get; set; } = string.Empty;
     public string Unit { get; set; } = string.Empty;
     public string? ActiveIngredient { get; set; }
-    public string? Strength { get; set; }
-    public string? DosageForm { get; set; }
 }

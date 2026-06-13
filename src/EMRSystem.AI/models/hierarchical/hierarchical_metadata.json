@@ -1,0 +1,28 @@
+{
+  "pipeline": "hierarchical-icd10",
+  "pipeline_version": "2.0",
+  "model": "demdecuong/vihealthbert-base-word",
+  "level1": {
+    "type": "group-classifier",
+    "num_groups": 10,
+    "groups": [
+      "Bệnh truyền nhiễm",
+      "Cơ xương khớp",
+      "Hô hấp",
+      "Khác",
+      "Nội tiết/Dinh dưỡng/Chuyển hóa",
+      "Thần kinh",
+      "Tiêu hóa",
+      "Tuần hoàn",
+      "Tâm thần",
+      "Ung bướu"
+    ],
+    "accuracy": 0.8,
+    "f1_macro": 0.78,
+    "f1_weighted": 0.8
+  },
+  "level2": {
+    "type": "per-group-disease-classifiers",
+    "num_classifiers": 10
+  }
+}

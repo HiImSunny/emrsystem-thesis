@@ -92,6 +92,15 @@
             grid-template-columns: 1fr;
         }
     }
+
+    .emr-select-sm {
+        font-size: 12px;
+        padding: 4px 8px;
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        background: var(--color-surface);
+        color: var(--color-text);
+    }
 </style>
 
 <div class="emr-kpi-grid">
@@ -200,7 +209,7 @@
 
 <div class="dashboard-grid">
     <div style="display: flex; flex-direction: column; gap: 24px;">
-        <div class="emr-card">
+        <div class="emr-card" id="recentAppointmentsCard">
             <div class="emr-card-header">
                 <h2 class="emr-card-title">Lịch hẹn gần đây</h2>
                 <a href="/appointments" class="emr-btn emr-btn-secondary emr-btn-sm" id="viewAppointmentsBtn">Xem tất cả</a>
@@ -234,29 +243,24 @@
             </div>
         </div>
 
-        <div class="emr-card">
+        <div class="emr-card" id="diseaseRatioCard">
             <div class="emr-card-header">
-                <h2 class="emr-card-title">Tỷ lệ bệnh và độ chính xác AI</h2>
+                <h2 class="emr-card-title">Tỷ lệ bệnh</h2>
+                <select id="diseaseFilterRange" class="emr-select emr-select-sm" style="display:none; width:auto;">
+                    <option value="all">Tất cả</option>
+                    <option value="week">Tuần này</option>
+                    <option value="month">Tháng này</option>
+                    <option value="year">Năm nay</option>
+                </select>
             </div>
-            <div class="emr-card-body" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px;">
-                <div>
-                    <div class="distribution-list" id="topDiseasesList"></div>
-                </div>
-                <div>
-                    <div class="emr-kpi-card" style="height: 100%;">
-                        <div class="emr-kpi-content">
-                            <div class="emr-kpi-label">AI Acceptance Rate</div>
-                            <div class="emr-kpi-value" id="aiAcceptanceRate">-</div>
-                            <div class="text-muted text-sm" id="aiFeedbackSummary">Chưa có phản hồi</div>
-                        </div>
-                    </div>
-                </div>
+            <div class="emr-card-body">
+                <div class="distribution-list" id="topDiseasesList"></div>
             </div>
         </div>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 24px;">
-        <div class="emr-card">
+        <div class="emr-card" id="systemStatusCard">
             <div class="emr-card-header">
                 <h2 class="emr-card-title">Tình trạng hệ thống</h2>
             </div>
@@ -270,36 +274,10 @@
                         <span>Database</span>
                         <span class="emr-badge" id="databaseStatus">-</span>
                     </div>
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span>AI Service</span>
-                        <span class="emr-badge" id="aiServiceStatus">-</span>
-                    </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--color-border);">
                         <span class="text-muted text-sm">Database Version</span>
                         <span style="font-weight: 600;" id="databaseVersion">-</span>
                     </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="emr-card">
-            <div class="emr-card-header">
-                <h2 class="emr-card-title">Thao tác nhanh</h2>
-            </div>
-            <div class="emr-card-body">
-                <div class="quick-actions-grid">
-                    <a href="/patients" class="emr-btn emr-btn-primary" data-roles="Doctor,Receptionist" style="flex-direction: column; padding: 20px; height: auto;">
-                        <span style="font-size: 13px;">Thêm bệnh nhân</span>
-                    </a>
-                    <a href="/appointments" class="emr-btn emr-btn-primary" data-roles="Doctor,Receptionist" style="flex-direction: column; padding: 20px; height: auto;">
-                        <span style="font-size: 13px;">Tạo lịch hẹn</span>
-                    </a>
-                    <a href="/medical-records" class="emr-btn emr-btn-secondary" data-roles="Doctor,Receptionist" style="flex-direction: column; padding: 20px; height: auto;">
-                        <span style="font-size: 13px;">Lập hồ sơ khám</span>
-                    </a>
-                    <a href="/prescriptions" class="emr-btn emr-btn-secondary" data-roles="Doctor" style="flex-direction: column; padding: 20px; height: auto;">
-                        <span style="font-size: 13px;">Kê đơn thuốc</span>
-                    </a>
                 </div>
             </div>
         </div>
@@ -324,16 +302,50 @@
             return payload.role || payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] || '';
         }
 
-        function filterQuickActions(role) {
-            document.querySelectorAll('[data-roles]').forEach((element) => {
-                const allowedRoles = element.dataset.roles.split(',').map((item) => item.trim());
-                if (!allowedRoles.includes(role)) {
-                    element.style.display = 'none';
-                }
-            });
 
-            if (role !== 'Doctor' && role !== 'Receptionist') {
-                document.getElementById('viewAppointmentsBtn').style.display = 'none';
+        function applyRoleLayout(role) {
+            const appointmentsCard = document.getElementById('recentAppointmentsCard');
+            const systemStatusCard = document.getElementById('systemStatusCard');
+            const diseaseRatioCard = document.getElementById('diseaseRatioCard');
+            const doctorColTh = document.querySelector('#recentAppointmentsCard th:nth-child(3)');
+            const filterSelect = document.getElementById('diseaseFilterRange');
+            const kpiCards = document.querySelectorAll('.emr-kpi-card');
+
+            if (role === 'Admin') {
+                if (appointmentsCard) appointmentsCard.style.display = 'none';
+                if (systemStatusCard) systemStatusCard.style.display = 'none';
+                return;
+            }
+
+            if (role === 'Doctor') {
+                if (systemStatusCard) systemStatusCard.style.display = 'none';
+                if (diseaseRatioCard) {
+                    const rightCol = document.querySelector('.dashboard-grid > div:last-child');
+                    if (rightCol) rightCol.appendChild(diseaseRatioCard);
+                }
+                if (filterSelect) filterSelect.style.display = 'inline-block';
+                if (doctorColTh) doctorColTh.style.display = 'none';
+                document.querySelectorAll('#appointmentsBody td:nth-child(3)').forEach(td => td.style.display = 'none');
+            }
+        }
+
+        function handleDiseaseFilterChange() {
+            const range = document.getElementById('diseaseFilterRange').value;
+            if (range === 'all') {
+                loadDashboardStats();
+                return;
+            }
+            loadDiseaseStatsFiltered(range);
+        }
+
+        async function loadDiseaseStatsFiltered(range) {
+            try {
+                const response = await API.get('/dashboard/top-diseases?range=' + range);
+                if (response.success && response.data) {
+                    renderTopDiseases(response.data);
+                }
+            } catch (error) {
+                console.error('Failed to load filtered disease stats:', error);
             }
         }
 
@@ -384,12 +396,6 @@
             }).join('');
         }
 
-        function renderAiAccuracy(aiAccuracy) {
-            document.getElementById('aiAcceptanceRate').textContent = `${aiAccuracy.acceptanceRate || 0}%`;
-            document.getElementById('aiFeedbackSummary').textContent =
-                `${aiAccuracy.acceptedCount || 0} chấp nhận / ${aiAccuracy.rejectedCount || 0} từ chối / ${aiAccuracy.totalFeedbacks || 0} tổng phản hồi`;
-        }
-
         async function loadDashboardStats() {
             try {
                 const response = await API.get('/dashboard/stats');
@@ -409,7 +415,6 @@
                 renderMiniChart('weeklyVisitsChart', stats.weeklyVisits || []);
                 renderMiniChart('monthlyVisitsChart', stats.monthlyVisits || []);
                 renderTopDiseases(stats.topDiseases || []);
-                renderAiAccuracy(stats.aiAccuracy || {});
 
                 const latest = stats.dailyVisits?.[stats.dailyVisits.length - 1]?.value || 0;
                 const previous = stats.dailyVisits?.[stats.dailyVisits.length - 2]?.value || 0;
@@ -436,12 +441,10 @@
 
                 const health = response.data;
                 updateHealthStatus('databaseStatus', health.databaseOnline);
-                updateHealthStatus('aiServiceStatus', health.aiServiceOnline);
                 document.getElementById('databaseVersion').textContent = health.databaseVersion || 'N/A';
             } catch (error) {
                 console.error('Failed to load system health:', error);
                 updateHealthStatus('databaseStatus', false);
-                updateHealthStatus('aiServiceStatus', false);
                 document.getElementById('databaseVersion').textContent = 'N/A';
             }
         }
@@ -475,7 +478,7 @@
                 tbody.innerHTML = appointments.map((appointment) => `
                     <tr>
                         <td>
-                            <div style="font-weight: 600;">${appointment.timeSlot || '--:--'}</div>
+                            <div style="font-weight: 600;">${formatTime(appointment.appointmentDate)}</div>
                             <div class="text-muted text-sm">${formatDateOnly(appointment.appointmentDate)}</div>
                         </td>
                         <td>${appointment.patientName}</td>
@@ -488,16 +491,17 @@
                                 ${appointment.statusName}
                             </span>
                         </td>
+                        <td>${(getCurrentRole() === 'Doctor' && (appointment.statusCode === 'PENDING' || appointment.statusCode === 'CONFIRMED')) ? '<a href="/medical-records?patientId=' + appointment.patientId + '&create=1" class="emr-btn emr-btn-primary emr-btn-sm">Tạo hồ sơ</a>' : ''}</td>
                     </tr>
                 `).join('');
                 emptyState.style.display = 'none';
+                if (getCurrentRole() === 'Doctor') document.querySelectorAll('#appointmentsBody td:nth-child(3)').forEach(td => td.style.display = 'none');
             } catch (error) {
                 console.error('Failed to load recent appointments:', error);
                 document.getElementById('appointmentsBody').innerHTML = '';
                 document.getElementById('emptyAppointments').style.display = 'block';
             }
         }
-
         function startAutoRefresh() {
             refreshInterval = setInterval(() => {
                 loadDashboardStats();
@@ -507,11 +511,13 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            filterQuickActions(getCurrentRole());
+            applyRoleLayout(getCurrentRole());
             loadDashboardStats();
             loadSystemHealth();
             loadRecentAppointments();
             startAutoRefresh();
+            const filterSelect = document.getElementById('diseaseFilterRange');
+            if (filterSelect) filterSelect.addEventListener('change', handleDiseaseFilterChange);
         });
 
         window.addEventListener('beforeunload', () => {

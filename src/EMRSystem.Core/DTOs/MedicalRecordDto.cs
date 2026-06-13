@@ -131,6 +131,13 @@ public class AIPredictRequestDto
     public List<int> SymptomIds { get; set; } = new();
     public int Age { get; set; }
     public string Gender { get; set; } = string.Empty;
+    public decimal? Temperature { get; set; }
+    public string? BloodPressure { get; set; }
+    public int? HeartRate { get; set; }
+    public int? RespiratoryRate { get; set; }
+    public decimal? Weight { get; set; }
+    public decimal? Height { get; set; }
+    public string? ClinicalNotes { get; set; }
 }
 
 public class AIPredictResponseDto

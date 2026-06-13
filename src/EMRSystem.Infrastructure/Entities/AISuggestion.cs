@@ -19,6 +19,10 @@ public class AISuggestion
     [MaxLength(50)]
     public string ModelVersion { get; set; } = string.Empty;
 
+    public double? Confidence { get; set; }
+
+    public string? CandidatesJson { get; set; }
+
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     // Navigation properties

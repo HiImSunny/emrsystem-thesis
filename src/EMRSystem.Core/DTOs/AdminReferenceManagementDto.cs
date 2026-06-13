@@ -29,8 +29,6 @@ public class MedicineAdminDto
     public string MedicineCode { get; set; } = string.Empty;
     public string MedicineName { get; set; } = string.Empty;
     public string? ActiveIngredient { get; set; }
-    public string? Strength { get; set; }
-    public string? DosageForm { get; set; }
     public string Unit { get; set; } = string.Empty;
     public string? Manufacturer { get; set; }
     public bool IsActive { get; set; }
@@ -41,8 +39,6 @@ public class CreateMedicineAdminDto
     public string MedicineCode { get; set; } = string.Empty;
     public string MedicineName { get; set; } = string.Empty;
     public string? ActiveIngredient { get; set; }
-    public string? Strength { get; set; }
-    public string? DosageForm { get; set; }
     public string Unit { get; set; } = string.Empty;
     public string? Manufacturer { get; set; }
     public bool IsActive { get; set; } = true;
@@ -53,8 +49,6 @@ public class UpdateMedicineAdminDto
     public string MedicineCode { get; set; } = string.Empty;
     public string MedicineName { get; set; } = string.Empty;
     public string? ActiveIngredient { get; set; }
-    public string? Strength { get; set; }
-    public string? DosageForm { get; set; }
     public string Unit { get; set; } = string.Empty;
     public string? Manufacturer { get; set; }
     public bool IsActive { get; set; } = true;

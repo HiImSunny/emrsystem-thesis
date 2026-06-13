@@ -26,7 +26,8 @@ public class AppointmentsController : ControllerBase
         [FromQuery] int? patientId = null,
         [FromQuery] int? doctorId = null,
         [FromQuery] int? statusId = null,
-        [FromQuery] DateTime? date = null)
+        [FromQuery] DateTime? startDate = null,
+        [FromQuery] DateTime? endDate = null)
     {
         if (page < 1 || pageSize < 1 || pageSize > 100)
         {
@@ -42,7 +43,7 @@ public class AppointmentsController : ControllerBase
 
         var (userId, roleName) = GetCurrentUserContext();
         var (appointments, totalCount) = await _appointmentService.GetAppointmentsAsync(
-            page, pageSize, userId, roleName, search, patientId, doctorId, statusId, date);
+            page, pageSize, userId, roleName, search, patientId, doctorId, statusId, startDate, endDate);
 
         return Ok(new ApiResponse<object>
         {

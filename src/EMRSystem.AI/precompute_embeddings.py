@@ -53,7 +53,7 @@ def precompute(
     embeddings_path = output_dir / "icd10_embeddings.npy"
     index_path = output_dir / "icd10_index.json"
 
-    print("Loading catalog from {catalog_path}")
+    print(f"Loading catalog from {catalog_path}")
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
     entries = catalog["entries"]
     total = len(entries)

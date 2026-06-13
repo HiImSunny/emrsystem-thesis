@@ -49,11 +49,18 @@ const API = {
       const data = await this.parseResponseBody(response);
 
       if (!response.ok) {
+        const buildError = (message) => {
+          const error = new Error(message);
+          error.status = response.status;
+          error.endpoint = endpoint;
+          return error;
+        };
+
         // Handle 401 Unauthorized
         if (response.status === 401) {
           this.removeToken();
           window.location.href = '/login';
-          throw new Error('Session expired. Please login again.');
+          throw buildError('Session expired. Please login again.');
         }
 
         if (response.status === 503) {
@@ -61,23 +68,23 @@ const API = {
             ? data.error.details
             : 'System maintenance in progress.';
           window.location.href = '/maintenance';
-          throw new Error(maintenanceReason);
+          throw buildError(maintenanceReason);
         }
 
         // Handle API error response
         if (typeof data === 'object' && data?.error) {
-          throw new Error(data.error.details || 'An error occurred');
+          throw buildError(data.error.details || 'An error occurred');
         }
 
         if (typeof data === 'object' && data?.message) {
-          throw new Error(data.message);
+          throw buildError(data.message);
         }
 
         if (typeof data === 'string' && data) {
-          throw new Error(data);
+          throw buildError(data);
         }
 
-        throw new Error(`Request failed (${response.status})`);
+        throw buildError(`Request failed (${response.status})`);
       }
 
       if (data === null) {
@@ -96,7 +103,9 @@ const API = {
 
       return data;
     } catch (error) {
-      console.error('API Error:', error);
+      if (!options.suppressErrorLogging) {
+        console.error('API Error:', error);
+      }
       throw error;
     }
   },
@@ -133,9 +142,10 @@ const API = {
   },
 
   // GET request
-  async get(endpoint) {
+  async get(endpoint, options = {}) {
     return this.request(endpoint, {
-      method: 'GET'
+      method: 'GET',
+      ...options
     });
   },
 
@@ -542,6 +552,13 @@ function formatDateOnly(dateString) {
     month: '2-digit',
     day: '2-digit'
   });
+}
+
+function formatTime(dateString) {
+    if (!dateString) return '--:--';
+    const d = new Date(dateString);
+    if (isNaN(d.getTime())) return '--:--';
+    return d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0');
 }
 
 // Debounce helper

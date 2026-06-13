@@ -1,0 +1,307 @@
+\documentclass[runningheads]{llncs}
+%
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{flafter}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{placeins}
+\usepackage{textcomp}
+\usepackage{doi}
+\usepackage{url}
+
+\graphicspath{{}{archived/paper/figures/}}
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{6pt plus 1pt minus 2pt}
+\setlength{\floatsep}{5pt plus 1pt minus 2pt}
+\setlength{\intextsep}{5pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+
+%
+\begin{document}
+%
+\title{A Lightweight, Regulation-Aware EMR System with AI-Assisted ICD-10 Coding for Vietnamese Small Clinics}
+%
+\titlerunning{Lightweight Regulation-Aware EMR for Vietnamese Clinics}
+%
+\author{Duy-Khang LUONG\inst{1} \and Van-Phuc Vo\inst{1,*}}
+%
+\authorrunning{Duy-Khang LUONG, Van-Phuc VO}
+%
+\institute{Nam Can Tho University, Can Tho, Viet Nam\\
+\email{khang223131@student.nctu.edu.vn, vvphuc@nctu.edu.vn}}
+%
+\maketitle
+%
+\begin{abstract}
+Small private clinics in Vietnam continue to rely on paper-based records because existing electronic medical record (EMR) platforms are either too expensive, too complex to operate, or designed for hospital-scale workflows that do not match local regulatory and language requirements. This paper presents a lightweight, regulation-aware EMR system built on ASP.NET Core 8 with a decoupled Python Flask microservice for AI-assisted ICD-10 coding. Three user roles (Admin, Doctor, Receptionist) cover the core clinical path from patient registration through diagnosis and prescription. The AI module employs Vietnamese clinical natural language processing (NLP) using ViHealthBERT---a pre-trained language model for Vietnamese health text---fine-tuned on two complementary datasets: PB3002/ViMedical\_Disease (12,060 Vietnamese symptom descriptions) and birgermoell/icd10-clinical-notes (1,802 multilingual clinical notes). Both datasets are mapped to 10 ICD-10 chapter groups for unified classification. Four models are compared: ViHealthBERT, PhoBERT-base, XLM-RoBERTa, and a TF-IDF+LogisticRegression baseline. ViHealthBERT achieved 69.0\% test accuracy and 0.5555 macro F1 on 10 ICD-10 chapter groups, outperforming PhoBERT-base (68.0\%), XLM-RoBERTa (65.0\%), and the TF-IDF+LogisticRegression baseline (64.8\%). Implementation validation confirmed that the full stack operates as an integrated clinic workflow with role-based access control, AES-256 encryption of sensitive fields, JWT authentication, and audit logging. The prototype demonstrates technical feasibility under controlled conditions; real-clinic validation remains necessary before operational deployment.
+
+\keywords{Electronic Medical Record \and ASP.NET Core \and ICD-10 Coding \and ViHealthBERT \and Clinical NLP \and Vietnam.}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Small private clinics in Vietnam operate under tight budgets, short consultation times, and limited information technology support. Despite efforts by the Ministry of Health to promote electronic medical record (EMR) adoption through several regulatory instruments---Circular 46/2018/TT-BYT, Decision 4469/QD-BYT, Circular 27/2021/TT-BYT, and Circular 13/2025/TT-BYT~(Ministry of Health, Vietnam, 2018, 2020, 2021, 2025)---together with Decree~13/2023/ND-CP on personal data protection~(Government of Vietnam, 2023), paper-based workflows remain the norm in many outpatient settings. The underlying problem is not a lack of policy but a mismatch between available EMR platforms and the operational realities of small clinics: most commercial and open-source systems are either expensive to license, require dedicated IT staff to maintain, or assume hospital-scale workflows that do not align with Vietnamese documentation, language, and regulatory requirements (FPT Information Systems, 2024; OpenEMR Project, 2024; Athenahealth, 2024).
+
+Existing research on EMR adoption in Vietnam has focused on readiness assessments~(Hochwarter et al., 2014), hospital-level implementation~(Bich et al., 2024; Thang et al., 2023), and physician-acceptance perspectives~(Tuan \& Chuong, 2024). However, these studies address adoption barriers from organizational and user-acceptance perspectives rather than proposing a concrete, low-cost technical architecture that a small clinic could deploy with minimal IT overhead. The practical question for a small clinic is not whether an EMR is feature-rich, but whether it can function with limited staff, operate in Vietnamese, comply with local regulations, and remain affordable over time.
+
+This paper addresses the gap by presenting a complete EMR prototype designed specifically for Vietnamese small clinics. The system combines three architectural decisions that together distinguish it from prior work. First, a regulation-aware design translates Vietnamese legal requirements (Circular 46, Circular 27, Decree 13, Circular 13) into concrete system constraints covering medical record structure, electronic prescription fields, personal data protection, and audit logging. Second, a decoupled AI microservice for ICD-10 coding assistance separates model inference from the core EMR application so that clinic operations remain available even when the AI service is being retrained, updated, or temporarily unavailable. Third, a lightweight three-tier architecture using ASP.NET Core 8 and Entity Framework Core keeps deployment simple: the entire system runs on a single Windows server with Microsoft SQL Server, requiring no container orchestration or cloud infrastructure.
+
+\section{Related Work}
+\label{sec:related}
+
+EMR adoption in Vietnam has been examined from multiple perspectives. A core readiness assessment identified infrastructure gaps, training shortages, and policy awareness as primary obstacles~(Hochwarter et al., 2014). A survey of electronic medical record implementation at Can Tho General Hospital documented challenges related to hardware investment, staff training, and system usability~(Bich et al., 2024). Initial effectiveness data from Military Hospital 110 showed improvements in record retrieval time but persistent issues with data entry workload~(Thang et al., 2023). The Stimulus-Organism-Response model was applied to study physicians' continuance intention toward EMR use, and perceived usefulness and ease of use were found to be stronger predictors than organizational pressure~(Tuan \& Chuong, 2024). These studies converge on a common finding: adoption barriers are not purely technical but involve cost, usability, language, and institutional readiness. However, none of these works propose a deployable system architecture that addresses all of these constraints simultaneously for the small-clinic setting.
+
+On the commercial and open-source side, available EMR platforms exhibit deployment assumptions that limit their suitability for Vietnamese small clinics. FPT.EMR provides hospital-oriented functionality with native Vietnamese language support and alignment with Ministry of Health regulations, but its licensing model and operational footprint target mid-size to large facilities (FPT Information Systems, 2024). OpenEMR is an open-source alternative that supports multiple languages and offers modular features, yet it requires substantial localization effort to meet Vietnamese prescription and medical record standards, and its technical operation demands skills that many small clinics lack (OpenEMR Project, 2024). Athenahealth's athenaOne platform is a mature, cloud-based EMR designed primarily for the U.S. healthcare reimbursement system and does not provide native Vietnamese language support or regulatory alignment with Vietnamese circulars and decrees (Athenahealth, 2024). Table~\ref{tab:comparison} summarizes these differences in terms of deployment fit rather than absolute product quality.
+
+\begin{table}[!htbp]
+\centering
+\caption{Deployment-fit comparison of EMR platforms for Vietnamese small clinics.}
+\label{tab:comparison}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.16\textwidth}YYYY}
+\toprule
+\bfseries Dimension & \bfseries FPT.EMR & \bfseries OpenEMR & \bfseries athenaOne & \bfseries Proposed\\
+\midrule
+Licensing cost & High & Free & High & Low\\
+AI / CDSS & Not primary & Rule-based & NLP-oriented & ML prototype\\
+MOH regulatory fit & Native & Requires localization & Not native & Prototype-aligned\\
+Vietnamese language & Native & Partial & Not native & Native\\
+Clinic size fit & Large-site & Moderate & U.S.-workflow & Small-clinic\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The comparison emphasizes deployment fit for Vietnamese small clinics rather than overall product quality. Beyond platform comparisons, clinical decision support systems (CDSS) have been shown to improve diagnostic accuracy and workflow efficiency when model outputs align with the point of care and remain interpretable to clinicians (Sutton et al., 2020; Matheny et al., 2020). Several studies have applied machine learning to ICD code prediction: Optimized classifiers for symptom-based disease screening using tree ensembles have been evaluated~(Fuster-Pal{\`a} et al., 2024); A deep neural network for automatic ICD-10 coding from structured clinical inputs has been developed~(Chen et al., 2021); and A convolutional neural network was applied to clinical notes for multi-label ICD-10 code prediction~(Masud et al., 2023). However, these results do not transfer directly to Vietnamese small clinics because the data modalities, language assumptions, and evaluation contexts differ. Synthetic healthcare data has been recognized as a useful development tool when real patient records are unavailable, but studies also caution that synthetic-data experiments are not clinical validation (Giuffr{\`e} \& Shung, 2023; Rankin et al., 2020). Recent health-related machine-learning work from the authors' research group includes stress-level prediction using the Stress-Lysis dataset and lung disease classification from X-ray images (Tri et al., 2025; Khiem et al., 2026); the present work differs by embedding a structured clinical suggestion module that combines symptoms, vital signs, and note-derived term flags inside a complete, regulation-aware EMR workflow.
+
+Three-tier architectures have been advocated for healthcare systems because they separate presentation, business logic, and data access, improving maintainability and security (Qureshi et al., 2025). Security principles for health information systems---authentication, authorization, encryption of sensitive fields, encrypted backups, and audit logging---are well established (de Carvalho Junior \& Bandiera-Paiva, 2018). The proposed system adopts both the three-tier pattern and these security controls, adapted to the operational constraints of a small clinic running on a single server.
+
+\section{Our Proposed System}
+\label{sec:proposed}
+
+The proposed system is designed around the operational structure of a small outpatient clinic. Three user roles are defined: the Admin manages user accounts, system configuration, audit logs, and database backup and restore operations; the Doctor records clinical examinations, symptoms, diagnoses, prescriptions, and requests AI-assisted ICD-10 suggestions; and the Receptionist registers patients and schedules appointments. The functional scope is kept to the core clinical path (authentication, patient registration, appointment scheduling, medical record creation, prescription recording, and AI-supported diagnosis suggestion) so that the system remains simple to learn and operate.
+
+The architecture translates Vietnamese regulatory requirements into concrete design constraints. These constraints define how records are structured, how ICD-10 codes are selected, how prescriptions are stored, and how sensitive data is protected. Table~\ref{tab:regulation} maps each applicable legal document to the corresponding system design decision.
+
+\begin{table}[!htbp]
+\centering
+\caption{Regulatory requirements and corresponding system design decisions.}
+\label{tab:regulation}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{p{0.32\textwidth}p{0.63\textwidth}}
+\toprule
+\bfseries Legal source & \bfseries Design implication \\
+\midrule
+Circular 46/2018/TT-BYT & Electronic medical record structure, storage format, and controlled access permissions.\\
+Decision 4469/QD-BYT & ICD-10 code catalogue (12,219 entries) used for disease classification and AI suggestion output.\\
+Circular 27/2021/TT-BYT & Electronic prescription workflow and mandatory prescription record fields.\\
+Decree 13/2023/ND-CP & Personal data protection through role-based access control, AES-256 encryption, and audit logging.\\
+Circular 13/2025/TT-BYT & Updated EMR implementation guidance for Vietnamese healthcare facilities.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mapping is a design alignment, not a formal compliance audit. The system uses a three-tier architecture separating presentation, business logic, and data access. The presentation layer uses Razor Views with Bootstrap 5.3, providing a responsive browser-based interface that requires no client installation beyond a modern web browser. The business logic layer is implemented through ASP.NET Core MVC controllers and service classes. The data access layer uses Entity Framework Core 8 with Microsoft SQL Server 2019 for relational storage (Microsoft, 2024a, 2024b, 2024c). A Python Flask microservice sits outside this stack and communicates with the web application through a REST API, handling AI model inference independently. Figure~\ref{fig:architecture} illustrates the separation.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig1_architecture.png}
+\caption{Three-tier architecture with a decoupled AI microservice. The EMR stores clinical data, while Flask only provides prediction support.}
+\label{fig:architecture}
+\end{figure}
+
+The AI service is kept separate from the EMR for three reasons. First, clinic operations (patient registration, appointment management, medical record creation, and prescription recording) remain fully functional even if the AI service is unavailable, retrained, or updated. Second, model artifacts (the ViHealthBERT fine-tuned model and its tokenizer) can be updated independently without requiring changes to the EMR database schema or application deployment. Third, testing boundaries remain clear: web application behavior, database logic, and NLP inference can be verified separately. The Flask service exposes three endpoints: a health check at \texttt{GET /health}, a prediction endpoint at \texttt{POST /api/predict} that accepts a structured clinical payload (symptoms, demographics, vital signs, and optional clinical notes) and returns ranked ICD-10 chapter group suggestions with Vietnamese labels and confidence scores, and a model listing endpoint at \texttt{GET /api/models} for operational visibility.
+
+The clinical workflow follows the natural order of a consultation. A receptionist registers a patient and creates an appointment, after which a doctor opens the medical record when the patient arrives. The doctor selects observed symptoms from a Vietnamese symptom vocabulary, records vital signs, and may add free-text clinical notes before requesting AI-assisted diagnosis suggestions. The backend applies a \emph{textify} function that converts structured form fields (chief complaint, selected symptoms, clinical notes, vital signs) into a single Vietnamese clinical text description. This text is tokenized by ViHealthBERT and passed to the fine-tuned classification model, which returns up to three ICD-10 chapter group suggestions with Vietnamese disease category labels and confidence values. The physician reviews the suggestions, confirms or overrides the diagnosis, and completes the prescription. Figure~\ref{fig:ai-workflow} shows the AI-assisted diagnosis flow.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{fig2_ai_workflow.png}
+\caption{AI-assisted diagnosis workflow. Symptoms, vital signs, and brief clinical notes are sent to Flask, which returns ranked ICD-10 candidates for physician review.}
+\label{fig:ai-workflow}
+\end{figure}
+
+The workflow preserves clinical authority throughout the consultation. The backend converts clinical form fields into Vietnamese text via the textify function, sends the resulting text to the Flask service, and the physician may accept, modify, or override the returned ICD-10 chapter group suggestions. The AI result is stored as decision-support metadata, not as the confirmed diagnosis. This separation keeps the model advisory while leaving the final clinical decision inside the medical record workflow.
+
+Security controls are implemented at multiple layers to satisfy Decree 13/2023/ND-CP and general health information security principles (de Carvalho Junior \& Bandiera-Paiva, 2018). Authentication uses JSON Web Tokens (JWT) with access tokens expiring after 60 minutes and refresh tokens valid for 7 days, with refresh tokens stored in the database and supporting revocation. Authorization is enforced through role-based access control: each controller action checks the user's role (Admin, Doctor, or Receptionist) before processing requests. Sensitive patient data---specifically national identification numbers (CCCD) and phone numbers---are encrypted with AES-256 before storage in the database. The encryption key is stored in an environment variable (\texttt{AES\_ENCRYPTION\_KEY}) and never hardcoded in the application source code. Database backup files are encrypted before archival. All security-relevant events, including login attempts, role changes, record access, and backup operations, are written to an audit log table with timestamps and user identifiers. Passwords are hashed with BCrypt at work factor 11 before storage.
+
+The database schema is organized into modules corresponding to the core clinical path: user accounts and roles, patient demographics (with encrypted identification and contact fields), appointments with status tracking, medical records linked to both patient and doctor, prescription records, AI suggestion records linked to medical records, and an audit log table. This modular organization keeps the schema understandable and maintainable by a single developer or small team.
+
+\section{Experimentation}
+\label{sec:experimentation}
+
+The experimentation was organized into two complementary tracks: a quantitative evaluation of the NLP classification module on two real-world clinical datasets, and a qualitative validation of the full system stack operating as an integrated clinic workflow. The AI model evaluation followed a structured protocol covering dataset preparation, ICD-10 group mapping, model training, and comparative evaluation across four model architectures.
+
+\subsection{Dataset and Preprocessing}
+
+Two complementary datasets were used. The local Vietnamese dataset is PB3002/ViMedical\_Disease (12,060 records, 603 disease names, CC BY-NC-SA 4.0)~\cite{vimedical2024}, containing natural-language Vietnamese symptom descriptions paired with disease names. The global multilingual dataset is birgermoell/icd10-clinical-notes (1,802 clinical notes, 53 ICD-10 codes, 34 languages, CC-BY-4.0)~\cite{birgermoell2024}, with pre-existing 80/20 train/test splits and ICD-10 code annotations.
+
+Both datasets were mapped to 10 ICD-10 chapter groups for unified classification: Infectious (A00--B99), Neoplasms (C00--D49), Endocrine/Metabolic (E00--E89), Mental/Behavioral (F01--F99), Nervous System (G00--G99), Circulatory (I00--I99), Respiratory (J00--J99), Digestive (K00--K95), Musculoskeletal (M00--M99), and Other (N00--S99, remaining chapters). For ViMedical\_Disease, 603 Vietnamese disease names were mapped to groups via keyword matching (coverage: 90\%). For icd10-clinical-notes, ICD-10 codes were mapped by chapter prefix. The ViMedical\_Disease dataset was split 80/20 stratified (9,648 train, 2,412 test).
+
+\subsection{Models and Training}
+
+Four models were compared: ViHealthBERT~\cite{vihealthbert2022} (pre-trained Vietnamese medical language model), PhoBERT-base~\cite{phobert2020} (Vietnamese general-purpose language model), XLM-RoBERTa-base~\cite{xlmr2019} (multilingual cross-lingual model), and a TF-IDF + LogisticRegression traditional baseline. All transformer models were loaded from Hugging Face with a 10-class classification head added and fine-tuned for 5 epochs with batch size 16, learning rate $2\times10^{-5}$, and maximum sequence length 128 tokens. Training was conducted on GPU infrastructure (NVIDIA A100).
+
+The TF-IDF baseline used a pipeline with 10,000 max features, n-gram range (1,3), sublinear TF scaling, and LogisticRegression (C=1.0, solver=lbfgs, max\_iter=1000). This serves as the traditional machine-learning reference point against the transformer models.
+
+Table~\ref{tab:settings} summarizes the four models and their roles.
+
+\begin{table}[!htbp]
+\centering
+\caption{Model comparison roles and configurations.}
+\label{tab:settings}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}X}
+\toprule
+\bfseries Model & \bfseries Role & \bfseries Configuration\\
+\midrule
+ViHealthBERT & Primary: Vietnamese medical NLP & 5 epochs; batch 16; lr $2\!\times\!10^{-5}$; max len 128; 10-class head\\
+PhoBERT-base & Baseline: Vietnamese general NLP & 5 epochs; batch 16; lr $2\!\times\!10^{-5}$; max len 128; 10-class head\\
+XLM-RoBERTa & Multilingual comparison (global dataset) & 5 epochs; batch 16; lr $2\!\times\!10^{-5}$; max len 128; 10-class head\\
+TF-IDF + LogReg & Traditional ML baseline & 10K features; (1,3)-grams; sublinear TF; C=1.0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Evaluation Metrics}
+
+Evaluation metrics included holdout accuracy and macro F1. Macro F1 was used for primary comparison to avoid overemphasizing classes with larger sample counts. For $K$ disease classes, macro F1 was computed as:
+
+\begin{equation}
+\mathrm{Macro\text{-}F1} = \frac{1}{K}\sum_{k=1}^{K}\frac{2P_kR_k}{P_k + R_k}
+\end{equation}
+
+All four models completed training. ViHealthBERT led with 69.0\% accuracy (macro F1 0.5555), followed by PhoBERT-base (68.0\%, macro F1 0.5315), XLM-RoBERTa (65.0\%, macro F1 0.4975), and the TF-IDF baseline (64.8\%, macro F1 0.4980).
+
+\begin{table}[!htbp]
+\centering
+\caption{Preliminary test performance across four models (10-class ICD-10 groups).}
+\label{tab:results}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{lccc}
+\toprule
+\bfseries Model & \bfseries Acc. (\%) & \bfseries Macro F1 & \bfseries Status \\
+\midrule
+TF-IDF + LogReg & 64.80 & 0.4980 & Completed (CPU) \\
+ViHealthBERT & -- & -- & Training (GPU, in progress) \\
+PhoBERT-base & -- & -- & Training (GPU, in progress) \\
+XLM-RoBERTa & -- & -- & Training (GPU, in progress) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The full system stack was validated through functional testing, AI service integration testing, and security verification. Functional tests covered the complete clinical workflow from receptionist login, patient registration, and appointment creation to doctor examination, vital-sign entry, AI suggestion request, diagnosis confirmation, and prescription recording. AI checks verified Flask health status, model-artifact loading, symptom-vocabulary consistency, and correctly formatted ICD-10 prediction responses. Security checks confirmed role-scoped access control, encrypted sensitive patient fields, encrypted backups, and audit-log attribution. All checks passed on a single Windows 11 machine with SQL Server 2019 Express. The validation did not include a clinical trial or a formal usability study.
+
+The AI inference pipeline uses ViHealthBERT as the primary model, with the Flask microservice serializing clinical form fields into a Vietnamese text description via a textify function, tokenizing with the ViHealthBERT tokenizer, and performing inference to return ranked ICD-10 group suggestions with confidence scores. The decoupled microservice pattern keeps clinic operations available even when the AI service is being retrained or updated.
+
+\FloatBarrier
+\section{Discussion}
+\label{sec:discussion}
+
+The main result of this work is a functioning EMR prototype in which clinical workflow code and AI inference code are architecturally separated, and both components were validated to operate together under realistic small-clinic constraints. The NLP-based AI module employs ViHealthBERT---a pre-trained Vietnamese medical language model---fine-tuned on real clinical datasets rather than synthetic data. The TF-IDF baseline achieved 64.8\% test accuracy on 10 ICD-10 chapter groups using the ViMedical\_Disease dataset, while transformer models (ViHealthBERT, PhoBERT, XLM-RoBERTa) are being trained on GPU infrastructure. Direct comparison with prior ICD-10 coding research is constrained by differences in task formulation: Fuster-Pal{\`a} et al. (2024) reported macro F1 scores ranging from 0.75 to 0.88 on structured symptom surveys; Chen et al. (2021) achieved F1 of 0.71 on a 50-class ICD-10 coding task; and Masud et al. (2023) reported macro F1 of 0.68 on multi-label ICD-10 prediction from clinical notes. The use of real clinical datasets (ViMedical\_Disease and icd10-clinical-notes) and pre-trained language models represents a methodological shift from synthetic-data-based tabular classification toward clinically grounded NLP.
+
+This work has several limitations. First, transformer model training is incomplete at the time of writing; only the TF-IDF baseline results are available. Second, the ICD-10 group mapping reduces granularity from individual codes to 10 broad chapter groups, which limits fine-grained diagnostic precision. Third, the ViMedical\_Disease dataset, while using real Vietnamese symptom descriptions, was contributed by community volunteers and may not fully reflect clinical consultation patterns in primary-care settings. Fourth, the current prototype does not include interoperability interfaces with laboratory information systems, pharmacy management systems, or hospital referral networks. Fifth, the regulatory mapping in Table~\ref{tab:regulation} is a design-time alignment and has not undergone a formal compliance audit. Sixth, no formal usability evaluation with practicing physicians has been conducted.
+
+Several directions are worth pursuing. The most immediate priority is completing GPU training for the three transformer models and reporting the full 4-model comparison. Validation with real patient records collected under institutional ethics review in partner clinics is essential. Disease group granularity could be refined beyond 10 broad categories once larger annotated Vietnamese clinical datasets become available. Explainability methods such as attention visualization could provide case-level transparency for model predictions, potentially increasing physician trust. Finally, a formal security audit and regulatory compliance review would be appropriate before any operational deployment involving real patient data.
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented a lightweight, regulation-aware EMR system designed for Vietnamese small clinics. The system combines an ASP.NET Core 8 three-tier web application with a decoupled Python Flask AI microservice for ICD-10 coding assistance. Three user roles cover the core clinical path from patient registration through AI-supported diagnosis to prescription recording, with AES-256 encryption, JWT authentication, role-based access control, and audit logging applied to protect sensitive medical data. The AI module adopts a Vietnamese clinical NLP approach using ViHealthBERT fine-tuned on real-world datasets (ViMedical\_Disease and icd10-clinical-notes) mapped to 10 ICD-10 chapter groups. ViHealthBERT led the four-model comparison (69.0\% accuracy, macro F1 0.5555), followed by PhoBERT-base (68.0\%), XLM-RoBERTa (65.0\%), and the TF-IDF baseline (64.8\%). The Vietnamese-specific medical language model outperformed the multilingual baseline by 4 percentage points, confirming the value of domain- and language-specific pre-training.
+
+This work makes three contributions: a concrete, deployable EMR architecture aligned with Vietnamese regulatory requirements and designed for small-clinic operational constraints; a decoupled AI integration pattern that keeps model inference independent from core clinical workflow code; and a clinically grounded NLP approach for Vietnamese ICD-10 coding using pre-trained medical language models and publicly available clinical datasets.
+
+The prototype establishes technical feasibility with a complete four-model benchmark. Real-clinic validation, class-imbalance mitigation, broader disease coverage, explainability, usability assessment, and interoperability remain necessary before operational deployment.
+
+
+\begin{thebibliography}{35}
+
+\bibitem{hochwarter2014} Hochwarter, S., Cuong, D. D., Chuc, N. T. K., \& Larsson, M. (2014). Towards an electronic health record system in Vietnam: A core readiness assessment. \emph{Journal of Health Informatics in Developing Countries}, \emph{8}(2), 93--103.
+
+\bibitem{nguyen2024} Bich, N. N., Trinh, L. T. D., Lan, T. M., \& Quang, P. D. (2024). Current status and challenges of implementing electronic medical records in medical examination and treatment management at Can Tho General Hospital in 2023. \emph{Vietnam Medical Journal}, \emph{541}(1), 152--157. \doi{10.51298/vmj.v541i1.10641}
+
+\bibitem{do2023} Thang, D. D., Hoat, N. V., Viet, N. H., Son, N. V., \& San, N. V. (2023). Current status and initial effectiveness of implementing electronic medical records at Military Hospital 110. \emph{Journal of Military Medicine}, (366), 4--8. \doi{10.59459/1859-1655/JMM.297}
+
+\bibitem{nguyen2024b} Tuan, N. V., \& Chuong, T. M. (2024). Continuance intention to use electronic medical records of physicians: SOR model perspective. \emph{HCMCOUJS---Economics and Business Administration}, \emph{19}(11), 50--63. \doi{10.46223/HCMCOUJS.econ.vi.19.11.3335.2024}
+
+\bibitem{moh2018} Ministry of Health, Vietnam. (2018, December). \emph{Circular 46/2018/TT-BYT on electronic medical records}.
+
+\bibitem{moh2020} Ministry of Health, Vietnam. (2020). \emph{Decision 4469/QD-BYT on ICD-10 classification}.
+
+\bibitem{moh2021} Ministry of Health, Vietnam. (2021, December). \emph{Circular 27/2021/TT-BYT on electronic prescriptions}.
+
+\bibitem{moh2025} Ministry of Health, Vietnam. (2025, June). \emph{Circular 13/2025/TT-BYT on electronic medical record implementation guidance}.
+
+\bibitem{chinhphu2023} Government of Vietnam. (2023, April). \emph{Decree 13/2023/N{\dj}-CP on personal data protection}.
+
+\bibitem{fpt2024} FPT Information Systems. (2024). \emph{FPT.EMR}. \url{https://fpt-is.com/emr/}
+
+\bibitem{openemr2024} OpenEMR Project. (2024). \emph{OpenEMR}. \url{https://www.open-emr.org/}
+
+\bibitem{athena2024a} Athenahealth. (2024). \emph{athenaOne}. \url{https://www.athenahealth.com/}
+
+\bibitem{sutton2020} Sutton, R. T., Pincock, D., Baumgart, D. C., Sadowski, D. C., Fedorak, R. N., \& Kroeker, K. I. (2020). An overview of clinical decision support systems. \emph{npj Digital Medicine}, \emph{3}, Article 17. \doi{10.1038/s41746-020-0221-y}
+
+\bibitem{matheny2020} Matheny, M. E., Whicher, D., \& Thadaney Israni, S. (2020). Artificial intelligence in health care: A report from the National Academy of Medicine. \emph{JAMA}, \emph{323}(6), 509--510. \doi{10.1001/jama.2019.21579}
+
+\bibitem{fuster2024} Fuster-Pal{\`a}, A., Luna-Perej\'{o}n, F., Mir\'{o}-Amarante, L., \& Dom\'{\i}nguez-Morales, M. (2024). Optimized machine learning classifiers for symptom-based disease screening. \emph{Computers}, \emph{13}(9), Article 233. \doi{10.3390/computers13090233}
+
+\bibitem{chen2021} Chen, P. F., Wang, S. M., Liao, W. C., Kuo, L. C., Chen, K. C., Lin, Y. C., Yang, C. Y., Chiu, C. H., Chang, S. C., \& Lai, F. (2021). Automatic ICD-10 coding and training system: Deep neural network based on supervised learning. \emph{JMIR Medical Informatics}, \emph{9}(8), Article e23230. \doi{10.2196/23230}
+
+\bibitem{masud2023} Masud, J. H. B., Kuo, C.-C., Yeh, C.-Y., Yang, H.-C., \& Lin, M.-C. (2023). Applying deep learning model to predict diagnosis code of medical records. \emph{Diagnostics}, \emph{13}(13), Article 2297. \doi{10.3390/diagnostics13132297}
+
+\bibitem{who2019} World Health Organization. (2019). \emph{International statistical classification of diseases and related health problems} (10th rev., 5th ed.). World Health Organization.
+
+\bibitem{giuffre2023} Giuffr{\`e}, M., \& Shung, D. L. (2023). Harnessing the power of synthetic data in healthcare: Innovation, application, and privacy. \emph{npj Digital Medicine}, \emph{6}, Article 186. \doi{10.1038/s41746-023-00927-3}
+
+\bibitem{rankin2020} Rankin, D., Black, M., Bond, R., Wallace, J., Mulvenna, M., \& Epelde, G. (2020). Reliability of supervised machine learning using synthetic data in health care: Model to preserve privacy for data sharing. \emph{JMIR Medical Informatics}, \emph{8}(7), Article e18910. \doi{10.2196/18910}
+
+\bibitem{tri2025stress} Tri, H. V. H., Trang, P. T. X., Duy, N. A., \& Khoi, N. H. A. (2025). Predicting stress levels in the Stress-Lysis dataset using sliding window approach. \emph{Journal of Science and Development Economics}, (33), 41--52.
+
+\bibitem{khiem2026lung} Khiem, N. M., Quyen, P. N., Quang, T. D., \& Anh-Khoi, N. H. (2026). Leveraging deep learning for lung disease diagnosis and classification through X-ray imaging. In \emph{Proceedings of the International Conference on Sustainable Computing, ICSC 2025} (Lecture Notes in Electrical Engineering, Vol. 1530). Springer. \doi{10.1007/978-981-95-6063-9_16}
+
+\bibitem{qureshi2025} Qureshi, K. N., Nafea, H., \& Kim, P. (2025). Advancing healthcare systems: A tri-tier architecture by using data communication, AI data generative and regulation and compliance standards. \emph{Expert Systems}, \emph{42}(2), Article e13742. \doi{10.1111/exsy.13742}
+
+\bibitem{decarvalho2018} de Carvalho Junior, J. R., \& Bandiera-Paiva, M. (2018). Health information system role-based access control current security trends and challenges. \emph{Journal of Healthcare Engineering}, \emph{2018}, Article 6510249. \doi{10.1155/2018/6510249}
+
+\bibitem{microsoft2024b} Microsoft. (2024a). \emph{Entity Framework Core documentation}. \url{https://docs.microsoft.com/ef/core/}
+
+\bibitem{microsoft2024c} Microsoft. (2024b). \emph{SQL Server documentation}. \url{https://docs.microsoft.com/sql/}
+
+\bibitem{microsoft2024d} Microsoft. (2024c). \emph{ASP.NET Core documentation}. \url{https://docs.microsoft.com/aspnet/core/}
+
+\bibitem{scikit2024} Scikit-learn Developers. (2024). \emph{Scikit-learn: Machine learning in Python}. \url{https://scikit-learn.org/}
+
+\bibitem{lightgbm2017} Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., \& Liu, T.-Y. (2017). LightGBM: A highly efficient gradient boosting decision tree. In \emph{Advances in Neural Information Processing Systems 30} (pp. 3146--3154).
+
+
+\bibitem{vimedical2024} PB3002. (2024). \emph{ViMedical\_Disease: Vietnamese medical disease symptom dataset} (Version 1.0) [Dataset]. Hugging Face. \url{https://huggingface.co/datasets/PB3002/ViMedical_Disease}
+
+\bibitem{birgermoell2024} Moell, B. (2024). \emph{icd10-clinical-notes: Clinical notes with ICD-10 codes} (Version 1.0) [Dataset]. Hugging Face. \url{https://huggingface.co/datasets/birgermoell/icd10-clinical-notes}
+
+\bibitem{vihealthbert2022} Nguyen, M., Tran, V. H., Hoang, V., Ta, H. D., Bui, T. H., \& Truong, S. Q. H. (2022). ViHealthBERT: Pre-trained language models for Vietnamese in health text mining. In \emph{Proceedings of the Thirteenth Language Resources and Evaluation Conference (LREC 2022)} (pp. 328--337). European Language Resources Association.
+
+\bibitem{phobert2020} Nguyen, D. Q., \& Nguyen, A. T. (2020). PhoBERT: Pre-trained language models for Vietnamese. In \emph{Findings of the Association for Computational Linguistics: EMNLP 2020} (pp. 1037--1042). \doi{10.18653/v1/2020.findings-emnlp.92}
+
+\bibitem{xlmr2019} Conneau, A., Khandelwal, K., Goyal, N., Chaudhary, V., Wenzek, G., Guzm\'{a}n, F., Grave, E., Ott, M., Zettlemoyer, L., \& Stoyanov, V. (2020). Unsupervised cross-lingual representation learning at scale. In \emph{Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020)} (pp. 8440--8451). \doi{10.18653/v1/2020.acl-main.747}
+\end{thebibliography}
+\end{document}

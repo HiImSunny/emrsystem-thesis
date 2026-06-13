@@ -61,7 +61,6 @@
         <div class="emr-card-header" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
             <h2 class="emr-card-title">Chi tiết đơn thuốc</h2>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                <button class="emr-btn emr-btn-secondary" onclick="signPrescription()" id="signBtn" style="display: none;">Ký phát hành</button>
                 <button class="emr-btn emr-btn-accent" onclick="printPrescription()" id="printBtn" style="display: none;">In đơn thuốc</button>
             </div>
         </div>
@@ -106,15 +105,6 @@
                 .replaceAll("'", '&#39;');
         }
 
-        function getSignatureBadge(status) {
-            const normalized = status || 'UNSIGNED';
-            const badgeClass =
-                normalized === 'SIGNED_DIGITAL' ? 'emr-badge-success' :
-                normalized === 'SIGNED_INTERNAL' ? 'emr-badge-info' :
-                'emr-badge-warning';
-            return `<span class="emr-badge ${badgeClass}">${escapeHtml(normalized)}</span>`;
-        }
-
         function getPrescriptionStatusBadge(status) {
             const normalized = status || 'DRAFT';
             const badgeClass =
@@ -125,26 +115,14 @@
         }
 
         function buildMedicineMeta(detail) {
-            return [detail.activeIngredient, detail.strength, detail.dosageForm, detail.unit ? `Đơn vị: ${detail.unit}` : null]
+            return [detail.activeIngredient, detail.unit ? `Đơn vị: ${detail.unit}` : null]
                 .filter(Boolean)
                 .join(' • ');
         }
 
         function toggleActionButtons() {
             const printBtn = document.getElementById('printBtn');
-            const signBtn = document.getElementById('signBtn');
-
-            if (!currentPrescription) {
-                printBtn.style.display = 'none';
-                signBtn.style.display = 'none';
-                return;
-            }
-
-            printBtn.style.display = 'inline-flex';
-            const canSign = isDoctor()
-                && currentPrescription.signatureStatus === 'UNSIGNED'
-                && currentPrescription.prescriptionStatus === 'READY_FOR_SIGN';
-            signBtn.style.display = canSign ? 'inline-flex' : 'none';
+            printBtn.style.display = currentPrescription ? 'inline-flex' : 'none';
         }
 
         async function loadPrescriptions() {
@@ -175,10 +153,6 @@
                             </div>
                             <div style="text-align: right;">
                                 <div class="text-muted text-sm">${formatDate(item.createdAt)}</div>
-                                <div class="status-stack" style="margin-top: 8px; justify-content: flex-end;">
-                                    ${getSignatureBadge(item.signatureStatus)}
-                                    ${getPrescriptionStatusBadge(item.prescriptionStatus)}
-                                </div>
                             </div>
                         </div>
                         <div style="margin-top: 10px;" class="text-muted text-sm">${item.diagnosis || 'Chưa có chẩn đoán'}</div>
@@ -211,12 +185,7 @@
                 currentPrescription = prescription;
                 toggleActionButtons();
 
-                const unsignedWarning = !prescription.signedAt
-                    ? '<div class="emr-alert emr-alert-warning" style="margin-bottom: 18px;">Đơn thuốc này chưa được ký số. Cần ký số trước khi in chính thức.</div>'
-                    : '';
-
                 document.getElementById('prescriptionDetail').innerHTML = `
-                    ${unsignedWarning}
                     <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 24px;">
                         <div>
                             <div class="text-muted text-sm">Mã đơn</div>
@@ -234,13 +203,6 @@
                             <div class="text-muted text-sm">Bệnh nhân</div>
                             <div style="font-weight: 700;">${escapeHtml(prescription.patientName || '-')}</div>
                         </div>
-                        <div>
-                            <div class="text-muted text-sm">Trạng thái ký số</div>
-                            <div style="margin-top: 6px;">
-                                ${prescription.signedAt ? '<span class="emr-badge emr-badge-success">Đã ký số</span>' : '<span class="emr-badge emr-badge-warning">Chưa ký</span>'}
-                            </div>
-                            <div class="text-muted text-sm" style="margin-top: 8px;">${prescription.signedAt ? formatDate(prescription.signedAt) : 'Chưa ký phát hành'}</div>
-                        </div>
                     </div>
 
                     <div class="emr-form-group">
@@ -249,18 +211,8 @@
                     </div>
 
                     <div class="emr-form-group">
-                        <label class="emr-form-label">Gợi ý AI tham chiếu</label>
-                        <div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(prescription.aiSuggestedDiagnosis || 'Không có gợi ý AI')}</div>
-                    </div>
-
-                    <div class="emr-form-group">
                         <label class="emr-form-label">Ghi chú</label>
                         <div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(prescription.notes || 'Không có ghi chú')}</div>
-                    </div>
-
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Chữ ký điện tử</label>
-                        <div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md); font-family: monospace; word-break: break-all;">${escapeHtml(prescription.digitalSignature || '-')}</div>
                     </div>
 
                     <div class="emr-table-container" style="margin-top: 24px;">
@@ -268,7 +220,6 @@
                             <thead>
                                 <tr>
                                     <th>Thuốc</th>
-                                    <th>Số lượng</th>
                                     <th>Liều dùng</th>
                                     <th>Tần suất</th>
                                     <th>Số ngày</th>
@@ -282,7 +233,6 @@
                                             <div style="font-weight: 600;">${escapeHtml(detail.medicineName)}</div>
                                             <div class="text-muted text-sm">${escapeHtml(buildMedicineMeta(detail) || '-')}</div>
                                         </td>
-                                        <td>${detail.quantity || 1}</td>
                                         <td>${escapeHtml(detail.dosage)}</td>
                                         <td>${escapeHtml(detail.frequency)}</td>
                                         <td>${detail.duration}</td>
@@ -299,28 +249,6 @@
             }
         }
 
-        async function signPrescription() {
-            if (!currentPrescriptionId) {
-                return;
-            }
-
-            try {
-                const button = document.getElementById('signBtn');
-                const response = await Loading.run(() => API.post(`/prescriptions/${currentPrescriptionId}/sign`, {}), {
-                    button,
-                    buttonText: 'Đang ký...'
-                });
-
-                if (response.success) {
-                    Toast.success(response.message || 'Đã ký phát hành đơn thuốc');
-                    await loadPrescriptionDetail(currentPrescriptionId);
-                    await loadPrescriptions();
-                }
-            } catch (error) {
-                Toast.error(error.message || 'Không thể ký phát hành đơn thuốc');
-            }
-        }
-
         async function printPrescription() {
             if (!currentPrescriptionId) {
                 return;
@@ -334,9 +262,6 @@
 
                 const printData = response.data;
                 const popup = window.open('', '_blank', 'width=960,height=760');
-                const unsignedWarning = !printData.signedAt
-                    ? '<p style="padding: 12px; background: #fef3c7; border-radius: 8px; color: #92400e;"><strong>Lưu ý:</strong> Đơn thuốc này chưa được ký số.</p>'
-                    : '';
 
                 popup.document.write(`
                     <html>
@@ -350,28 +275,20 @@
                         </style>
                     </head>
                     <body>
-                        <h2>ĐƠN THUỐC ĐIỆN TỬ</h2>
-                        ${unsignedWarning}
+                        <h2>ĐƠN THUỐC</h2>
                         <div class="meta">
-                            <div><strong>Cơ sở y tế:</strong> ${escapeHtml(printData.facilityName)}</div>
-                            <div><strong>Địa chỉ:</strong> ${escapeHtml(printData.facilityAddress)}</div>
                             <div><strong>Mã đơn:</strong> ${escapeHtml(printData.prescriptionCode)}</div>
                             <div><strong>Ngày tạo:</strong> ${formatDate(printData.createdAt)}</div>
                             <div><strong>Bác sĩ kê đơn:</strong> ${escapeHtml(printData.doctorName)}</div>
                             <div><strong>Số CCHN:</strong> ${escapeHtml(printData.doctorLicenseNumber || '-')}</div>
                             <div><strong>Bệnh nhân:</strong> ${escapeHtml(printData.patientName)}</div>
-                            <div><strong>Ngày sinh / Giới tính:</strong> ${formatDateOnly(printData.patientDateOfBirth)} / ${escapeHtml(printData.patientGender)}</div>
-                            <div><strong>Địa chỉ bệnh nhân:</strong> ${escapeHtml(printData.patientAddress || '-')}</div>
+                            <div><strong>Giới tính:</strong> ${escapeHtml(printData.patientGender)}</div>
                             <div><strong>Chẩn đoán:</strong> ${escapeHtml(printData.diagnosis || '-')}</div>
-                            <div><strong>Gợi ý AI tham chiếu:</strong> ${escapeHtml(printData.aiSuggestedDiagnosis || 'Không có')}</div>
-                            <div><strong>Thuật toán ký:</strong> ${escapeHtml(printData.signatureAlgorithm || '-')}</div>
-                            <div><strong>Thời điểm ký:</strong> ${printData.signedAt ? formatDate(printData.signedAt) : 'Chưa ký'}</div>
                         </div>
                         <table>
                             <thead>
                                 <tr>
                                     <th>Thuốc</th>
-                                    <th>Số lượng</th>
                                     <th>Liều dùng</th>
                                     <th>Tần suất</th>
                                     <th>Số ngày</th>
@@ -385,7 +302,6 @@
                                             <div><strong>${escapeHtml(detail.medicineName)}</strong></div>
                                             <div>${escapeHtml(buildMedicineMeta(detail) || '-')}</div>
                                         </td>
-                                        <td>${detail.quantity || 1}</td>
                                         <td>${escapeHtml(detail.dosage)}</td>
                                         <td>${escapeHtml(detail.frequency)}</td>
                                         <td>${detail.duration}</td>
@@ -394,7 +310,6 @@
                                 `).join('')}
                             </tbody>
                         </table>
-                        <p style="margin-top: 18px;"><strong>Chữ ký điện tử:</strong> ${escapeHtml(printData.digitalSignature || '-')}</p>
                         <p><strong>Ghi chú:</strong> ${escapeHtml(printData.notes || 'Không có ghi chú')}</p>
                     </body>
                     </html>

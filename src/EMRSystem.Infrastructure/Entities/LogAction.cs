@@ -20,8 +20,6 @@ public class LogAction
     [MaxLength(255)]
     public string? Description { get; set; }
 
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-
     // Navigation
     public virtual ICollection<SystemLog> SystemLogs { get; set; } = new List<SystemLog>();
 }

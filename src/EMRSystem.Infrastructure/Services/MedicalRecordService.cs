@@ -18,17 +18,20 @@ public class MedicalRecordService : IMedicalRecordService
     private readonly ApplicationDbContext _context;
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly ILogger<MedicalRecordService> _logger;
+    private readonly SystemSettingsStore _systemSettingsStore;
     private readonly string _aiServiceUrl;
 
     public MedicalRecordService(
         ApplicationDbContext context,
         IHttpClientFactory httpClientFactory,
         IConfiguration configuration,
-        ILogger<MedicalRecordService> logger)
+        ILogger<MedicalRecordService> logger,
+        SystemSettingsStore systemSettingsStore)
     {
         _context = context;
         _httpClientFactory = httpClientFactory;
         _logger = logger;
+        _systemSettingsStore = systemSettingsStore;
         _aiServiceUrl = configuration["AIService:BaseUrl"] ?? "http://localhost:5000";
     }
 
@@ -83,6 +86,7 @@ public class MedicalRecordService : IMedicalRecordService
         var query = _context.MedicalRecords
             .Include(r => r.Patient)
             .Include(r => r.Doctor)
+                .ThenInclude(d => d.User)
             .Include(r => r.Disease)
             .Include(r => r.Status)
             .Include(r => r.RecordSymptoms)
@@ -112,6 +116,7 @@ public class MedicalRecordService : IMedicalRecordService
         var query = _context.MedicalRecords
             .Include(r => r.Patient)
             .Include(r => r.Doctor)
+                .ThenInclude(d => d.User)
             .Include(r => r.Status)
             .Where(r => r.PatientId == patientId);
 
@@ -225,6 +230,7 @@ public class MedicalRecordService : IMedicalRecordService
         var query = _context.MedicalRecords
             .Include(r => r.Patient)
             .Include(r => r.Doctor)
+                .ThenInclude(d => d.User)
             .Include(r => r.Disease)
             .Include(r => r.Status)
             .Include(r => r.RecordSymptoms)
@@ -276,7 +282,9 @@ public class MedicalRecordService : IMedicalRecordService
                 {
                     SuggestedDiagnosis = record.AISuggestion.SuggestedDiagnosis,
                     ModelVersion = record.AISuggestion.ModelVersion,
-                    CreatedAt = record.AISuggestion.CreatedAt
+                Confidence = record.AISuggestion.Confidence,
+                Candidates = DeserializeCandidates(record.AISuggestion.CandidatesJson),
+                CreatedAt = record.AISuggestion.CreatedAt
                 }
         };
     }
@@ -315,6 +323,10 @@ public class MedicalRecordService : IMedicalRecordService
 
         suggestion.SuggestedDiagnosis = prediction.SuggestedDiagnosis;
         suggestion.ModelVersion = prediction.ModelVersion;
+        suggestion.Confidence = prediction.Confidence;
+        suggestion.CandidatesJson = prediction.Candidates.Count > 0
+            ? JsonSerializer.Serialize(prediction.Candidates)
+            : null;
         suggestion.CreatedAt = DateTime.UtcNow;
 
         if (record.AISuggestion == null)
@@ -377,6 +389,18 @@ public class MedicalRecordService : IMedicalRecordService
 
     private async Task<MedicalRecordDto> MapToMedicalRecordDtoAsync(MedicalRecord record)
     {
+        Disease? resolvedAiDisease = null;
+        (string DiseaseName, string Icd10Code)? parsedSuggestion = null;
+
+        if (record.AISuggestion != null && !IsUnavailableSuggestion(record.AISuggestion))
+        {
+            parsedSuggestion = TryParseSuggestion(record.AISuggestion.SuggestedDiagnosis);
+            if (parsedSuggestion != null)
+            {
+                resolvedAiDisease = await FindDiseaseByIcd10CodeAsync(parsedSuggestion.Value.Icd10Code);
+            }
+        }
+
         var dto = new MedicalRecordDto
         {
             RecordId = record.RecordId,
@@ -430,6 +454,8 @@ public class MedicalRecordService : IMedicalRecordService
                 StatusMessage = storedSuggestionUnavailable ? record.AISuggestion.SuggestedDiagnosis : null,
                 SuggestedDiagnosis = record.AISuggestion.SuggestedDiagnosis,
                 ModelVersion = record.AISuggestion.ModelVersion,
+                Confidence = record.AISuggestion.Confidence,
+                Candidates = DeserializeCandidates(record.AISuggestion.CandidatesJson),
                 CreatedAt = record.AISuggestion.CreatedAt,
                 Feedback = record.AISuggestion.AIFeedback == null
                     ? null
@@ -446,25 +472,28 @@ public class MedicalRecordService : IMedicalRecordService
 
             if (!storedSuggestionUnavailable)
             {
-                var enriched = await TryGetPredictionAsync(new AIPredictRequestDto
+                if (resolvedAiDisease != null)
                 {
-                    SymptomIds = record.RecordSymptoms.Select(rs => rs.SymptomId).ToList(),
-                    Age = CalculateAge(record.Patient.DateOfBirth),
-                    Gender = record.Patient.Gender
-                });
-
-                if (enriched?.IsAvailable == true)
+                    dto.AISuggestion.DiseaseId = resolvedAiDisease.DiseaseId;
+                    dto.AISuggestion.DiseaseName = resolvedAiDisease.DiseaseName;
+                    dto.AISuggestion.Icd10Code = resolvedAiDisease.Icd10Code;
+                }
+                else if (parsedSuggestion != null)
                 {
-                    dto.AISuggestion.DiseaseId = enriched.DiseaseId;
-                    dto.AISuggestion.DiseaseName = enriched.DiseaseName;
-                    dto.AISuggestion.Icd10Code = enriched.Icd10Code;
-                    dto.AISuggestion.Confidence = enriched.Confidence;
-                    dto.AISuggestion.Candidates = enriched.Candidates;
+                    dto.AISuggestion.DiseaseName = parsedSuggestion.Value.DiseaseName;
+                    dto.AISuggestion.Icd10Code = parsedSuggestion.Value.Icd10Code;
                 }
             }
         }
 
         return dto;
+    }
+
+    private Task<Disease?> FindDiseaseByIcd10CodeAsync(string icd10Code)
+    {
+        return _context.Diseases
+            .AsNoTracking()
+            .FirstOrDefaultAsync(d => d.Icd10Code == icd10Code);
     }
 
     private async Task SyncSymptomsAsync(int recordId, IEnumerable<int>? symptomIds, IEnumerable<string>? customSymptoms)
@@ -567,13 +596,22 @@ public class MedicalRecordService : IMedicalRecordService
 
     private AIPredictRequestDto BuildPredictionRequest(MedicalRecord record, AIPredictRequestDto dto)
     {
+        var vitalSigns = DeserializeVitalSigns(record.VitalSigns);
+
         return new AIPredictRequestDto
         {
             SymptomIds = dto.SymptomIds.Count > 0
                 ? dto.SymptomIds
                 : record.RecordSymptoms.Select(rs => rs.SymptomId).ToList(),
             Age = dto.Age > 0 ? dto.Age : CalculateAge(record.Patient.DateOfBirth),
-            Gender = string.IsNullOrWhiteSpace(dto.Gender) ? record.Patient.Gender : dto.Gender
+            Gender = string.IsNullOrWhiteSpace(dto.Gender) ? record.Patient.Gender : dto.Gender,
+            Temperature = dto.Temperature ?? vitalSigns?.Temperature,
+            BloodPressure = string.IsNullOrWhiteSpace(dto.BloodPressure) ? vitalSigns?.BloodPressure : dto.BloodPressure,
+            HeartRate = dto.HeartRate ?? vitalSigns?.HeartRate,
+            RespiratoryRate = dto.RespiratoryRate ?? vitalSigns?.RespiratoryRate,
+            Weight = dto.Weight ?? vitalSigns?.Weight,
+            Height = dto.Height ?? vitalSigns?.Height,
+            ClinicalNotes = string.IsNullOrWhiteSpace(dto.ClinicalNotes) ? record.ClinicalNotes : dto.ClinicalNotes
         };
     }
 
@@ -595,7 +633,14 @@ public class MedicalRecordService : IMedicalRecordService
                 {
                     symptom_ids = dto.SymptomIds,
                     age = dto.Age,
-                    gender = dto.Gender
+                    gender = dto.Gender,
+                    temperature = dto.Temperature,
+                    blood_pressure = dto.BloodPressure,
+                    heart_rate = dto.HeartRate,
+                    respiratory_rate = dto.RespiratoryRate,
+                    weight = dto.Weight,
+                    height = dto.Height,
+                    clinical_notes = dto.ClinicalNotes
                 });
 
             if (!response.IsSuccessStatusCode)
@@ -631,6 +676,44 @@ public class MedicalRecordService : IMedicalRecordService
                 .Where(d => predictedCodes.Contains(d.Icd10Code))
                 .ToDictionaryAsync(d => d.Icd10Code, StringComparer.OrdinalIgnoreCase);
 
+            if (string.Equals(result.Data.Icd10Code, "UNKNOWN", StringComparison.OrdinalIgnoreCase))
+            {
+                var candidates = BuildCandidates(result.Data.Details, diseasesByCode);
+                var bestNonUnknown = candidates
+                    .FirstOrDefault(c => !string.Equals(c.Icd10Code, "UNKNOWN", StringComparison.OrdinalIgnoreCase));
+
+                if (bestNonUnknown != null && diseasesByCode.TryGetValue(bestNonUnknown.Icd10Code, out var fallbackDisease))
+                {
+                    return new PredictionResult
+                    {
+                        IsAvailable = true,
+                        StatusMessage = "AI không đủ tự tin, đây là dự đoán gần nhất. Vui lòng tham khảo ý kiến bác sĩ chuyên khoa.",
+                        SuggestedDiagnosis = $"{fallbackDisease.DiseaseName} ({fallbackDisease.Icd10Code})",
+                        DiseaseId = fallbackDisease.DiseaseId,
+                        DiseaseName = fallbackDisease.DiseaseName,
+                        Icd10Code = fallbackDisease.Icd10Code,
+                        Confidence = bestNonUnknown.Confidence,
+                        ModelVersion = result.Data.ModelVersion,
+                        Candidates = candidates
+                    };
+                }
+
+                return new PredictionResult
+                {
+                    IsAvailable = true,
+                    StatusMessage = "AI không thể xác định bệnh cụ thể từ các triệu chứng hiện tại.",
+                    SuggestedDiagnosis = string.IsNullOrWhiteSpace(result.Data.SuggestedDiagnosis)
+                        ? "Không thể xác định / Ngoài phạm vi chẩn đoán"
+                        : result.Data.SuggestedDiagnosis,
+                    DiseaseId = null,
+                    DiseaseName = "Không thể xác định",
+                    Icd10Code = null,
+                    Confidence = result.Data.Confidence,
+                    ModelVersion = result.Data.ModelVersion,
+                    Candidates = candidates
+                };
+            }
+
             if (!diseasesByCode.TryGetValue(result.Data.Icd10Code, out var predictedDisease))
             {
                 return PredictionResult.Unavailable(
@@ -655,6 +738,24 @@ public class MedicalRecordService : IMedicalRecordService
         }
     }
 
+    private static (string DiseaseName, string Icd10Code)? TryParseSuggestion(string suggestedDiagnosis)
+    {
+        if (string.IsNullOrWhiteSpace(suggestedDiagnosis))
+            return null;
+
+        var lastParen = suggestedDiagnosis.LastIndexOf(" (", StringComparison.Ordinal);
+        if (lastParen > 0 && suggestedDiagnosis.EndsWith(")") && lastParen < suggestedDiagnosis.Length - 2)
+        {
+            var diseaseName = suggestedDiagnosis[..lastParen].Trim();
+            var icd10Code = suggestedDiagnosis[(lastParen + 2)..^1].Trim();
+            if (!string.IsNullOrEmpty(diseaseName) && !string.IsNullOrEmpty(icd10Code))
+            {
+                return (diseaseName, icd10Code);
+            }
+        }
+        return null;
+    }
+
     private static List<AIDiagnosisCandidateDto> BuildCandidates(
         FlaskPredictionDetails? details,
         IReadOnlyDictionary<string, Disease> diseasesByCode)
@@ -677,8 +778,8 @@ public class MedicalRecordService : IMedicalRecordService
         var candidates = new[]
             {
                 MapCandidate("Random Forest", details.RandomForest, diseasesByCode),
-                MapCandidate("SVM", details.Svm, diseasesByCode),
-                MapCandidate("Logistic Regression", details.LogisticRegression, diseasesByCode)
+                MapCandidate("XGBoost", details.Xgboost, diseasesByCode),
+                MapCandidate("LightGBM", details.Lightgbm, diseasesByCode)
             }
             .Where(candidate => candidate != null)
             .Cast<AIDiagnosisCandidateDto>()
@@ -722,8 +823,8 @@ public class MedicalRecordService : IMedicalRecordService
         foreach (var candidate in new[]
                  {
                      data.Details?.RandomForest,
-                     data.Details?.Svm,
-                     data.Details?.LogisticRegression
+                     data.Details?.Xgboost,
+                     data.Details?.Lightgbm
                  })
         {
             if (!string.IsNullOrWhiteSpace(candidate?.Icd10Code))
@@ -864,31 +965,28 @@ public class MedicalRecordService : IMedicalRecordService
 
     private async Task<SystemSettingsDto> GetSystemSettingsSnapshotAsync()
     {
-        var settings = await _context.SystemSettings
-            .AsNoTracking()
-            .ToDictionaryAsync(item => item.SettingKey, item => item.SettingValue);
-
-        return new SystemSettingsDto
-        {
-            FacilityName = ResolveSetting(settings, SystemSettingKeys.FacilityName, "Phong kham Da khoa EMR System"),
-            FacilityAddress = ResolveSetting(settings, SystemSettingKeys.FacilityAddress, "12 Nguyen Huu Canh, Phuong 22, Binh Thanh, TP. Ho Chi Minh"),
-            FacilityCode = ResolveSetting(settings, SystemSettingKeys.FacilityCode, "PKEMR001")
-        };
-    }
-
-    private static string ResolveSetting(IReadOnlyDictionary<string, string?> settings, string key, string defaultValue)
-    {
-        if (settings.TryGetValue(key, out var value) && !string.IsNullOrWhiteSpace(value))
-        {
-            return value;
-        }
-
-        return defaultValue;
+        return await _systemSettingsStore.LoadAsync();
     }
 
     private static bool IsDoctorRole(string? requesterRole)
     {
         return string.Equals(requesterRole, "Doctor", StringComparison.OrdinalIgnoreCase);
+    }
+    private static List<AIDiagnosisCandidateDto> DeserializeCandidates(string? candidatesJson)
+    {
+        if (string.IsNullOrWhiteSpace(candidatesJson))
+        {
+            return new List<AIDiagnosisCandidateDto>();
+        }
+
+        try
+        {
+            return JsonSerializer.Deserialize<List<AIDiagnosisCandidateDto>>(candidatesJson) ?? new();
+        }
+        catch
+        {
+            return new List<AIDiagnosisCandidateDto>();
+        }
     }
 
     private static bool IsAdminRole(string? requesterRole)
@@ -972,6 +1070,9 @@ internal sealed class FlaskPredictionData
     [JsonPropertyName("model_version")]
     public string ModelVersion { get; set; } = string.Empty;
 
+    [JsonPropertyName("low_confidence_warning")]
+    public bool LowConfidenceWarning { get; set; }
+
     [JsonPropertyName("details")]
     public FlaskPredictionDetails? Details { get; set; }
 }
@@ -981,11 +1082,11 @@ internal sealed class FlaskPredictionDetails
     [JsonPropertyName("random_forest")]
     public FlaskPredictionCandidate? RandomForest { get; set; }
 
-    [JsonPropertyName("svm")]
-    public FlaskPredictionCandidate? Svm { get; set; }
+    [JsonPropertyName("xgboost")]
+    public FlaskPredictionCandidate? Xgboost { get; set; }
 
-    [JsonPropertyName("logistic_regression")]
-    public FlaskPredictionCandidate? LogisticRegression { get; set; }
+    [JsonPropertyName("lightgbm")]
+    public FlaskPredictionCandidate? Lightgbm { get; set; }
 
     [JsonPropertyName("ensemble_candidates")]
     public List<FlaskPredictionCandidate>? EnsembleCandidates { get; set; }

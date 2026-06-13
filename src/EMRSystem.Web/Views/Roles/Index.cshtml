@@ -110,15 +110,15 @@
                     </td>
                     <td>${formatDateOnly(role.createdAt)}</td>
                     <td>
-                        <div class="flex gap-1">
+                        <div class="emr-table-actions">
                             <button class="btn btn-secondary btn-sm" onclick="openEditModal(${role.roleId})" aria-label="Sửa vai trò ${role.roleName}">
-                                <span aria-hidden="true">✏️</span>
+                                Sửa
                             </button>
                             <button class="btn btn-danger btn-sm"
                                     onclick="deleteRole(${role.roleId})"
                                     aria-label="Xóa vai trò ${role.roleName}"
                                     ${role.userCount > 0 ? 'disabled title="Không thể xóa vai trò đang có người dùng"' : ''}>
-                                <span aria-hidden="true">🗑️</span>
+                                Xóa
                             </button>
                         </div>
                     </td>
