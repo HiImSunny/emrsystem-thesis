@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
 
 _BASE_DIR = Path(__file__).resolve().parents[1]
 _DATA_DIR = _BASE_DIR / "data"
@@ -83,6 +82,8 @@ def textify(
     blood_pressure: str | None = None,
     heart_rate: int | None = None,
     respiratory_rate: int | None = None,
+    age: int | None = None,
+    gender: str | None = None,
 ) -> str:
     """
     Convert UI form fields into a coherent Vietnamese clinical text string.
@@ -103,6 +104,10 @@ def textify(
         Heart rate in beats per minute.
     respiratory_rate : int, optional
         Respiratory rate in breaths per minute.
+    age : int, optional
+        Patient age in years.
+    gender : str, optional
+        Patient gender.
 
     Returns
     -------
@@ -122,6 +127,14 @@ def textify(
     symptom_names = _lookup_symptom_names(symptom_ids)
     if symptom_names:
         parts.append(f"Trieu chung: {symptom_names}")
+
+    # Age and gender
+    if age is not None:
+        parts.append(f"Tuoi: {age}")
+    if gender:
+        g = gender.strip()
+        if g:
+            parts.append(f"Gioi tinh: {g}")
 
     # Clinical notes
     if clinical_notes:

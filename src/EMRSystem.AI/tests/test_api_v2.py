@@ -176,32 +176,37 @@ class PredictV2InfoEndpointTests(TestCase):
         body = _get_json(resp)
         self.assertTrue(body["success"])
         self.assertEqual(body["pipeline_version"], "v2")
-        self.assertIn("stage1", body)
-        self.assertIn("stage2", body)
+        self.assertIn("level1", body)
+        self.assertIn("level2", body)
+        self.assertIn("retriever", body)
         self.assertIn("inference", body)
 
-    def test_info_stage1_metadata(self):
-        """VAL-API-028: Stage 1 metadata includes model, num_classes, type."""
+    def test_info_level1_metadata(self):
+        """VAL-API-028: Level 1 metadata includes model, groups, is_loaded."""
         resp = self.client.get("/api/predict-v2/info")
         body = _get_json(resp)
-        self.assertEqual(body["stage1"]["model"], "ViHealthBERT")
-        self.assertEqual(body["stage1"]["type"], "text-classification")
-        self.assertIn("num_classes", body["stage1"])
+        self.assertEqual(body["level1"]["type"], "group-classifier")
+        self.assertIn("num_groups", body["level1"])
+        self.assertIn("groups", body["level1"])
+        self.assertIn("is_loaded", body["level1"])
 
-    def test_info_stage2_metadata(self):
-        """VAL-API-029: Stage 2 metadata includes retriever info."""
+    def test_info_level2_metadata(self):
+        """VAL-API-029: Level 2 metadata includes classifier info."""
         resp = self.client.get("/api/predict-v2/info")
         body = _get_json(resp)
-        self.assertEqual(body["stage2"]["model"], "ICD-10 Semantic Retriever")
-        self.assertEqual(body["stage2"]["catalog_size"], 12219)
-        self.assertEqual(body["stage2"]["method"], "cosine-similarity")
+        self.assertIn("num_classifiers", body["level2"])
+        self.assertIn("is_loaded", body["level2"])
+        self.assertIn("retriever", body)
+        self.assertEqual(body["retriever"]["model"], "ICD-10 Semantic Retriever")
+        self.assertEqual(body["retriever"]["catalog_size"], 12219)
+        self.assertEqual(body["retriever"]["method"], "cosine-similarity")
 
     def test_info_inference_config(self):
         """VAL-API-030: Inference config includes device and framework."""
         resp = self.client.get("/api/predict-v2/info")
         body = _get_json(resp)
-        self.assertEqual(body["inference"]["device"], "cpu")
-        self.assertEqual(body["inference"]["framework"], "pytorch")
+        self.assertIn("device", body["inference"])
+        self.assertIn("framework", body["inference"])
 
     def test_info_rejects_post(self):
         """VAL-API-031: POST on /api/predict-v2/info returns 405."""

@@ -190,6 +190,34 @@ class TextifyFunctionTests(unittest.TestCase):
         result = textify(chief_complaint="Dau dau", symptom_ids=[])
         self.assertNotIn("Trieu chung", result)
 
+    def test_age_and_gender_included(self):
+        """Age and gender should appear in clinical text."""
+        result = textify(
+            chief_complaint="Dau dau",
+            age=35,
+            gender="Nam",
+        )
+        self.assertIn("Tuoi: 35", result)
+        self.assertIn("Gioi tinh: Nam", result)
+
+    def test_age_none_skipped(self):
+        """None age should be skipped."""
+        result = textify(
+            chief_complaint="Dau dau",
+            gender="Nam",
+        )
+        self.assertNotIn("Tuoi:", result)
+        self.assertIn("Gioi tinh: Nam", result)
+
+    def test_gender_none_skipped(self):
+        """None gender should be skipped."""
+        result = textify(
+            chief_complaint="Dau dau",
+            age=35,
+        )
+        self.assertIn("Tuoi: 35", result)
+        self.assertNotIn("Gioi tinh:", result)
+
     def test_temperature_none_skipped(self):
         """None temperature should skip temperature in vitals."""
         result = textify(
