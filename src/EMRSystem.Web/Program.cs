@@ -126,6 +126,8 @@ builder.Services.AddScoped<ISystemLogService, SystemLogService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<IPrescriptionService, PrescriptionService>();
 builder.Services.AddScoped<ISystemService, SystemService>();
+builder.Services.AddScoped<IAISettingsService, AISettingsService>();
+builder.Services.AddScoped<IAIChatService, AIChatService>();
 builder.Services.AddSingleton<BackupScheduleStore>();
 builder.Services.AddSingleton<IMaintenanceModeService, MaintenanceModeService>();
 

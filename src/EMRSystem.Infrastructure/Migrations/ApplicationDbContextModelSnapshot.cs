@@ -22,6 +22,81 @@ namespace EMRSystem.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AIChatMessage", b =>
+                {
+                    b.Property<int>("MessageId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MessageId"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContextJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("SessionId")
+                        .HasColumnType("int");
+
+                    b.HasKey("MessageId");
+
+                    b.HasIndex("SessionId");
+
+                    b.ToTable("AIChatMessages");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AIChatSession", b =>
+                {
+                    b.Property<int>("SessionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SessionId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DoctorId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("LastMessageAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ProviderUsed")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<int?>("RecordId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SessionTitle")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("SessionId");
+
+                    b.HasIndex("DoctorId");
+
+                    b.HasIndex("RecordId");
+
+                    b.ToTable("AIChatSessions");
+                });
+
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AIFeedback", b =>
                 {
                     b.Property<int>("FeedbackId")
@@ -143,6 +218,102 @@ namespace EMRSystem.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AISetting", b =>
+                {
+                    b.Property<int>("SettingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SettingId"));
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("IsEncrypted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SettingKey")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("SettingValue")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("UpdatedBy")
+                        .HasColumnType("int");
+
+                    b.HasKey("SettingId");
+
+                    b.HasIndex("SettingKey")
+                        .IsUnique();
+
+                    b.HasIndex("UpdatedBy");
+
+                    b.ToTable("AISettings");
+
+                    b.HasData(
+                        new
+                        {
+                            SettingId = 1,
+                            Description = "Google Gemini API Key",
+                            IsEncrypted = true,
+                            SettingKey = "gemini_api_key",
+                            SettingValue = "<REDACTED_ENCRYPTED_API_KEY>",
+                            UpdatedAt = new DateTime(2026, 6, 15, 12, 31, 54, 299, DateTimeKind.Utc).AddTicks(6342)
+                        },
+                        new
+                        {
+                            SettingId = 2,
+                            Description = "Gemini model ID",
+                            IsEncrypted = false,
+                            SettingKey = "gemini_model",
+                            SettingValue = "gemini-3.1-flash-lite",
+                            UpdatedAt = new DateTime(2026, 6, 15, 12, 31, 54, 299, DateTimeKind.Utc).AddTicks(6344)
+                        },
+                        new
+                        {
+                            SettingId = 3,
+                            Description = "Ollama server URL",
+                            IsEncrypted = false,
+                            SettingKey = "ollama_base_url",
+                            SettingValue = "http://localhost:11434",
+                            UpdatedAt = new DateTime(2026, 6, 15, 12, 31, 54, 299, DateTimeKind.Utc).AddTicks(6345)
+                        },
+                        new
+                        {
+                            SettingId = 4,
+                            Description = "Ollama model name",
+                            IsEncrypted = false,
+                            SettingKey = "ollama_model",
+                            SettingValue = "qwen3:8b",
+                            UpdatedAt = new DateTime(2026, 6, 15, 12, 31, 54, 299, DateTimeKind.Utc).AddTicks(6346)
+                        },
+                        new
+                        {
+                            SettingId = 5,
+                            Description = "gemini_first | ollama_first | gemini_only | ollama_only",
+                            IsEncrypted = false,
+                            SettingKey = "provider_priority",
+                            SettingValue = "gemini_first",
+                            UpdatedAt = new DateTime(2026, 6, 15, 12, 31, 54, 299, DateTimeKind.Utc).AddTicks(6348)
+                        },
+                        new
+                        {
+                            SettingId = 6,
+                            Description = "Cảnh báo hiển thị cho người dùng",
+                            IsEncrypted = false,
+                            SettingKey = "ai_disclaimer",
+                            SettingValue = "Kết quả chỉ mang tính tham khảo, không thay thế chẩn đoán của bác sĩ",
+                            UpdatedAt = new DateTime(2026, 6, 15, 12, 31, 54, 299, DateTimeKind.Utc).AddTicks(6349)
+                        });
+                });
+
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AISuggestion", b =>
                 {
                     b.Property<int>("SuggestionId")
@@ -152,6 +323,9 @@ namespace EMRSystem.Infrastructure.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SuggestionId"));
 
                     b.Property<string>("CandidatesJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClinicalSummary")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<double?>("Confidence")
@@ -165,11 +339,24 @@ namespace EMRSystem.Infrastructure.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<string>("ProviderUsed")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("ReasoningJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RecommendedTests")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("RecordId")
                         .HasColumnType("int");
 
                     b.Property<string>("SuggestedDiagnosis")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Warnings")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("SuggestionId");
@@ -1004,14 +1191,26 @@ namespace EMRSystem.Infrastructure.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<string>("DifferentialDiagnoses")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("DiseaseId")
                         .HasColumnType("int");
 
                     b.Property<int>("DoctorId")
                         .HasColumnType("int");
 
+                    b.Property<string>("FollowUpPlan")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("HistoryOfPresentIllness")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("PatientId")
                         .HasColumnType("int");
+
+                    b.Property<string>("PhysicalExamination")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("RecordCode")
                         .IsRequired()
@@ -4819,6 +5018,35 @@ namespace EMRSystem.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AIChatMessage", b =>
+                {
+                    b.HasOne("EMRSystem.Infrastructure.Entities.AIChatSession", "ChatSession")
+                        .WithMany("ChatMessages")
+                        .HasForeignKey("SessionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ChatSession");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AIChatSession", b =>
+                {
+                    b.HasOne("EMRSystem.Infrastructure.Entities.Doctor", "Doctor")
+                        .WithMany()
+                        .HasForeignKey("DoctorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EMRSystem.Infrastructure.Entities.MedicalRecord", "MedicalRecord")
+                        .WithMany()
+                        .HasForeignKey("RecordId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Doctor");
+
+                    b.Navigation("MedicalRecord");
+                });
+
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AIFeedback", b =>
                 {
                     b.HasOne("EMRSystem.Infrastructure.Entities.Disease", "ActualDisease")
@@ -4843,6 +5071,16 @@ namespace EMRSystem.Infrastructure.Migrations
                     b.Navigation("ActualDisease");
 
                     b.Navigation("Doctor");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AISetting", b =>
+                {
+                    b.HasOne("EMRSystem.Infrastructure.Entities.User", "UpdatedByUser")
+                        .WithMany()
+                        .HasForeignKey("UpdatedBy")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("UpdatedByUser");
                 });
 
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AISuggestion", b =>
@@ -5038,6 +5276,11 @@ namespace EMRSystem.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Role");
+                });
+
+            modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AIChatSession", b =>
+                {
+                    b.Navigation("ChatMessages");
                 });
 
             modelBuilder.Entity("EMRSystem.Infrastructure.Entities.AISuggestion", b =>

@@ -41,6 +41,9 @@ public class ApplicationDbContext : DbContext
     public DbSet<RecordSymptom> RecordSymptoms { get; set; }
     public DbSet<AISuggestion> AISuggestions { get; set; }
     public DbSet<AIFeedback> AIFeedbacks { get; set; }
+    public DbSet<AIChatSession> AIChatSessions { get; set; }
+    public DbSet<AIChatMessage> AIChatMessages { get; set; }
+    public DbSet<AISetting> AISettings { get; set; }
 
     // Prescriptions
     public DbSet<Medicine> Medicines { get; set; }
@@ -289,6 +292,42 @@ public class ApplicationDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
+        modelBuilder.Entity<AIChatSession>(entity =>
+        {
+            entity.HasIndex(e => e.DoctorId);
+            entity.HasIndex(e => e.RecordId);
+
+            entity.HasOne(e => e.MedicalRecord)
+                .WithMany()
+                .HasForeignKey(e => e.RecordId)
+                .OnDelete(DeleteBehavior.SetNull);
+
+            entity.HasOne(e => e.Doctor)
+                .WithMany()
+                .HasForeignKey(e => e.DoctorId)
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<AIChatMessage>(entity =>
+        {
+            entity.HasIndex(e => e.SessionId);
+
+            entity.HasOne(e => e.ChatSession)
+                .WithMany(s => s.ChatMessages)
+                .HasForeignKey(e => e.SessionId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<AISetting>(entity =>
+        {
+            entity.HasIndex(e => e.SettingKey).IsUnique();
+
+            entity.HasOne(e => e.UpdatedByUser)
+                .WithMany()
+                .HasForeignKey(e => e.UpdatedBy)
+                .OnDelete(DeleteBehavior.SetNull);
+        });
+
         modelBuilder.Entity<Medicine>(entity =>
         {
             entity.HasIndex(e => e.MedicineCode).IsUnique();
@@ -351,6 +390,7 @@ public class ApplicationDbContext : DbContext
         modelBuilder.Entity<Prescription>().HasData(BuildSeedPrescriptions());
         modelBuilder.Entity<PrescriptionDetail>().HasData(BuildSeedPrescriptionDetails());
         modelBuilder.Entity<SystemLog>().HasData(BuildSeedSystemLogs());
+        modelBuilder.Entity<AISetting>().HasData(BuildSeedAiSettings());
     }
 
     private static Role[] BuildSeedRoles()
@@ -895,6 +935,19 @@ public class ApplicationDbContext : DbContext
             new SystemLog { LogId = 18, UserId = 7, ActionId = 3, TableName = "Patients", RecordId = 2, OldValue = "{\"address\":\"old\"}", NewValue = "{\"address\":\"188 Phan Dang Luu, Phuong 3, Binh Thanh, TP.HCM\"}", IpAddress = "10.10.1.21", CreatedAt = createdAt.AddDays(13) },
             new SystemLog { LogId = 19, UserId = 3, ActionId = 2, TableName = "Prescriptions", RecordId = 4, OldValue = null, NewValue = "{\"prescriptionCode\":\"RX20260315004\"}", IpAddress = "10.10.2.12", CreatedAt = createdAt.AddDays(14) },
             new SystemLog { LogId = 20, UserId = 1, ActionId = 6, TableName = "System", RecordId = null, OldValue = "{\"restorePoint\":\"nightly_20260501.bak\"}", NewValue = "{\"status\":\"verified\"}", IpAddress = "127.0.0.1", CreatedAt = createdAt.AddDays(15) }
+        ];
+    }
+
+    private static AISetting[] BuildSeedAiSettings()
+    {
+        return
+        [
+            new AISetting { SettingId = 1, SettingKey = "gemini_api_key", SettingValue = EncryptSeedValue("<REDACTED_GEMINI_API_KEY>"), IsEncrypted = true, Description = "Google Gemini API Key", UpdatedAt = DateTime.UtcNow },
+            new AISetting { SettingId = 2, SettingKey = "gemini_model", SettingValue = "gemini-3.1-flash-lite", IsEncrypted = false, Description = "Gemini model ID", UpdatedAt = DateTime.UtcNow },
+            new AISetting { SettingId = 3, SettingKey = "ollama_base_url", SettingValue = "http://localhost:11434", IsEncrypted = false, Description = "Ollama server URL", UpdatedAt = DateTime.UtcNow },
+            new AISetting { SettingId = 4, SettingKey = "ollama_model", SettingValue = "qwen3:8b", IsEncrypted = false, Description = "Ollama model name", UpdatedAt = DateTime.UtcNow },
+            new AISetting { SettingId = 5, SettingKey = "provider_priority", SettingValue = "gemini_first", IsEncrypted = false, Description = "gemini_first | ollama_first | gemini_only | ollama_only", UpdatedAt = DateTime.UtcNow },
+            new AISetting { SettingId = 6, SettingKey = "ai_disclaimer", SettingValue = "Kết quả chỉ mang tính tham khảo, không thay thế chẩn đoán của bác sĩ", IsEncrypted = false, Description = "Cảnh báo hiển thị cho người dùng", UpdatedAt = DateTime.UtcNow }
         ];
     }
 
