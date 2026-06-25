@@ -11,4 +11,10 @@ public class SystemViewController : Controller
     {
         return View("~/Views/System/Index.cshtml");
     }
+
+    [Route("system/ai-settings")]
+    public IActionResult AISettings()
+    {
+        return View("~/Views/System/AISettings.cshtml");
+    }
 }

@@ -23,6 +23,17 @@ public class AISuggestion
 
     public string? CandidatesJson { get; set; }
 
+    public string? ReasoningJson { get; set; }
+
+    public string? RecommendedTests { get; set; }
+
+    public string? ClinicalSummary { get; set; }
+
+    public string? Warnings { get; set; }
+
+    [MaxLength(50)]
+    public string? ProviderUsed { get; set; }
+
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     // Navigation properties

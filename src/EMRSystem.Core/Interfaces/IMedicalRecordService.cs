@@ -13,5 +13,7 @@ public interface IMedicalRecordService
     Task<bool> UpdateStatusAsync(int recordId, UpdateMedicalRecordStatusDto dto, int requesterUserId, string requesterRole);
     Task<MedicalRecordPrintDto?> GetPrintDataAsync(int recordId, int requesterUserId, string requesterRole);
     Task<AISuggestionDto?> RequestAIPredictionAsync(int recordId, AIPredictRequestDto dto, int requesterUserId, string requesterRole);
+    Task<AISuggestionDto?> RequestAIDiagnosisAsync(int recordId, int requesterUserId, string requesterRole);
     Task<bool> SubmitAIFeedbackAsync(int recordId, int doctorId, AIFeedbackRequestDto dto);
+    Task<string?> GenerateClinicalSummaryAsync(int recordId, int requesterUserId, string requesterRole, UpdateDiagnosisDto? draftDto = null);
 }

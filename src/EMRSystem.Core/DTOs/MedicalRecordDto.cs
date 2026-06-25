@@ -7,6 +7,10 @@ public class CreateMedicalRecordDto
     public string ChiefComplaint { get; set; } = string.Empty;
     public VitalSignsDto? VitalSigns { get; set; }
     public string? ClinicalNotes { get; set; }
+    public string? PhysicalExamination { get; set; }
+    public string? HistoryOfPresentIllness { get; set; }
+    public string? DifferentialDiagnoses { get; set; }
+    public string? FollowUpPlan { get; set; }
     public List<int>? SymptomIds { get; set; }
     public List<string>? CustomSymptoms { get; set; }
 }
@@ -25,6 +29,10 @@ public class MedicalRecordDto
     public string ChiefComplaint { get; set; } = string.Empty;
     public VitalSignsDto? VitalSigns { get; set; }
     public string? ClinicalNotes { get; set; }
+    public string? PhysicalExamination { get; set; }
+    public string? HistoryOfPresentIllness { get; set; }
+    public string? DifferentialDiagnoses { get; set; }
+    public string? FollowUpPlan { get; set; }
     public int? DiseaseId { get; set; }
     public string? DiseaseName { get; set; }
     public string? DiseaseIcd10Code { get; set; }
@@ -68,6 +76,8 @@ public class UpdateVitalSignsDto
 {
     public VitalSignsDto VitalSigns { get; set; } = new();
     public string? ClinicalNotes { get; set; }
+    public string? HistoryOfPresentIllness { get; set; }
+    public string? PhysicalExamination { get; set; }
 }
 
 public class UpdateDiagnosisDto
@@ -76,11 +86,16 @@ public class UpdateDiagnosisDto
     public string? DiagnosisText { get; set; }
     public string? TreatmentPlan { get; set; }
     public string? ClinicalNotes { get; set; }
+    public string? PhysicalExamination { get; set; }
+    public string? HistoryOfPresentIllness { get; set; }
+    public string? DifferentialDiagnoses { get; set; }
+    public string? FollowUpPlan { get; set; }
 }
 
 public class UpdateMedicalRecordStatusDto
 {
     public string StatusCode { get; set; } = string.Empty;
+    public int? StatusId { get; set; }
 }
 
 public class SymptomDto
@@ -102,6 +117,11 @@ public class AISuggestionDto
     public string? Icd10Code { get; set; }
     public double? Confidence { get; set; }
     public string ModelVersion { get; set; } = string.Empty;
+    public string? ReasoningJson { get; set; }
+    public string? RecommendedTests { get; set; }
+    public string? ClinicalSummary { get; set; }
+    public string? Warnings { get; set; }
+    public string? ProviderUsed { get; set; }
     public DateTime CreatedAt { get; set; }
     public List<AIDiagnosisCandidateDto> Candidates { get; set; } = new();
     public AIFeedbackDto? Feedback { get; set; }
@@ -176,12 +196,17 @@ public class MedicalRecordPrintDto
     public string PatientName { get; set; } = string.Empty;
     public DateTime PatientDateOfBirth { get; set; }
     public string PatientGender { get; set; } = string.Empty;
+    public string? PatientAddress { get; set; }
     public string DoctorName { get; set; } = string.Empty;
     public string? DoctorLicenseNumber { get; set; }
     public string ChiefComplaint { get; set; } = string.Empty;
     public VitalSignsDto? VitalSigns { get; set; }
     public List<SymptomDto> Symptoms { get; set; } = new();
     public string? ClinicalNotes { get; set; }
+    public string? PhysicalExamination { get; set; }
+    public string? HistoryOfPresentIllness { get; set; }
+    public string? DifferentialDiagnoses { get; set; }
+    public string? FollowUpPlan { get; set; }
     public string? DiagnosisText { get; set; }
     public string? DiseaseName { get; set; }
     public string? DiseaseIcd10Code { get; set; }

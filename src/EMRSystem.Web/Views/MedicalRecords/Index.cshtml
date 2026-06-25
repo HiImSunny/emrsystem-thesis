@@ -196,33 +196,57 @@
                         </div>
                         <div class="chip-list" id="createSymptomChips"></div>
                     </div>
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Nhiệt độ</label>
-                        <input type="number" class="emr-form-input" id="createTemperature" step="0.1" />
-                    </div>
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Huyết áp</label>
-                        <input type="text" class="emr-form-input" id="createBloodPressure" />
-                    </div>
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Nhịp tim</label>
-                        <input type="number" class="emr-form-input" id="createHeartRate" />
-                    </div>
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Nhịp thở</label>
-                        <input type="number" class="emr-form-input" id="createRespiratoryRate" />
-                    </div>
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Cân nặng</label>
-                        <input type="number" class="emr-form-input" id="createWeight" step="0.1" />
-                    </div>
-                    <div class="emr-form-group">
-                        <label class="emr-form-label">Chiều cao</label>
-                        <input type="number" class="emr-form-input" id="createHeight" step="0.1" />
+                    <!-- Vitals section -->
+                    <div style="grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+                        <div class="emr-form-group">
+                            <label class="emr-form-label">Nhiệt độ (°C)</label>
+                            <input type="number" class="emr-form-input" id="createTemperature" step="0.1" placeholder="VD: 37.0" />
+                        </div>
+                        <div class="emr-form-group">
+                            <label class="emr-form-label">Huyết áp (mmHg)</label>
+                            <input type="text" class="emr-form-input" id="createBloodPressure" placeholder="VD: 120/80" />
+                        </div>
+                        <div class="emr-form-group">
+                            <label class="emr-form-label">Nhịp tim (lần/phút)</label>
+                            <input type="number" class="emr-form-input" id="createHeartRate" placeholder="VD: 80" />
+                        </div>
+                        <div class="emr-form-group">
+                            <label class="emr-form-label">Nhịp thở (lần/phút)</label>
+                            <input type="number" class="emr-form-input" id="createRespiratoryRate" placeholder="VD: 18" />
+                        </div>
+                        <div class="emr-form-group">
+                            <label class="emr-form-label">Cân nặng (kg)</label>
+                            <input type="number" class="emr-form-input" id="createWeight" step="0.1" placeholder="VD: 60.5" />
+                        </div>
+                        <div class="emr-form-group">
+                            <label class="emr-form-label">Chiều cao (cm)</label>
+                            <input type="number" class="emr-form-input" id="createHeight" step="0.1" placeholder="VD: 170" />
+                        </div>
+                        <div class="emr-form-group">
+                            <label class="emr-form-label">Chỉ số SpO2 (%)</label>
+                            <input type="number" class="emr-form-input" id="createSpO2" placeholder="VD: 98" />
+                        </div>
                     </div>
                     <div class="emr-form-group" style="grid-column: 1 / -1;">
-                        <label class="emr-form-label">Ghi chú lâm sàng</label>
-                        <textarea class="emr-form-input" id="createClinicalNotes" rows="3"></textarea>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label class="emr-form-label" style="margin-bottom: 0;">Bệnh sử (History of Present Illness - HPI)</label>
+                            <button type="button" class="emr-btn emr-btn-secondary emr-btn-xs" style="padding: 2px 6px; font-size: 0.7rem;" onclick="toggleExpandTextarea('createHistoryOfPresentIllness', 3)">Phóng to/Thu nhỏ</button>
+                        </div>
+                        <textarea class="emr-form-input" id="createHistoryOfPresentIllness" rows="3" placeholder="Ví dụ: Đau đầu âm ỉ kèm sốt nhẹ từ 3 ngày trước..."></textarea>
+                    </div>
+                    <div class="emr-form-group" style="grid-column: 1 / -1;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label class="emr-form-label" style="margin-bottom: 0;">Khám lâm sàng (Physical Examination)</label>
+                            <button type="button" class="emr-btn emr-btn-secondary emr-btn-xs" style="padding: 2px 6px; font-size: 0.7rem;" onclick="toggleExpandTextarea('createPhysicalExamination', 3)">Phóng to/Thu nhỏ</button>
+                        </div>
+                        <textarea class="emr-form-input" id="createPhysicalExamination" rows="3" placeholder="Ví dụ: Họng đỏ nhẹ, không có giả mạc, tim đều phổi trong..."></textarea>
+                    </div>
+                    <div class="emr-form-group" style="grid-column: 1 / -1;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label class="emr-form-label" style="margin-bottom: 0;">Ghi chú lâm sàng</label>
+                            <button type="button" class="emr-btn emr-btn-secondary emr-btn-xs" style="padding: 2px 6px; font-size: 0.7rem;" onclick="toggleExpandTextarea('createClinicalNotes', 3)">Phóng to/Thu nhỏ</button>
+                        </div>
+                        <textarea class="emr-form-input" id="createClinicalNotes" rows="3" placeholder="Nhập lưu ý hoặc thông tin bổ sung..."></textarea>
                     </div>
                 </div>
             </form>
@@ -306,6 +330,40 @@
             applyDiseaseSelection(candidate);
         }
 
+        function applyTextAIDiagnosis() {
+            const text = currentRecord?.aiSuggestion?.suggestedDiagnosis;
+            if (text) {
+                const diagnosisText = document.getElementById('diagnosisText');
+                if (diagnosisText) {
+                    diagnosisText.value = text;
+                    Toast.success('Đã áp dụng văn bản chẩn đoán AI.');
+                }
+            }
+        }
+
+        function applyAllCandidatesToDifferentialDx() {
+            const candidates = currentRecord?.aiSuggestion?.candidates;
+            if (!candidates || !candidates.length) return;
+            const diffDxText = candidates.map(c => `- ${c.diseaseName} (${c.icd10Code})`).join('\n');
+            const textarea = document.getElementById('editDifferentialDiagnoses');
+            if (textarea) {
+                textarea.value = diffDxText;
+                Toast.success('Đã áp dụng danh sách chẩn đoán phân biệt.');
+            }
+        }
+
+        function copyToTextarea(textareaId, text) {
+            const textarea = document.getElementById(textareaId);
+            if (textarea) {
+                if (textarea.value) {
+                    textarea.value += '\n' + text;
+                } else {
+                    textarea.value = text;
+                }
+                Toast.success('Đã điền thông tin y khoa vào form.');
+            }
+        }
+
         function getCurrentRole() {
             if (currentUserRole) {
                 return currentUserRole;
@@ -343,6 +401,35 @@
             }[char]));
         }
 
+        function toggleExpandTextarea(id, defaultRows = 3) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.rows > defaultRows) {
+                el.rows = defaultRows;
+            } else {
+                el.rows = 12;
+            }
+        }
+
+        function toggleExpandField(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (el.dataset.expanded === "true") {
+                el.style.maxHeight = el.dataset.originalMaxHeight || "180px";
+                el.dataset.expanded = "false";
+                const btn = document.getElementById(id + '-expand-btn');
+                if (btn) btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>`;
+            } else {
+                if (!el.dataset.originalMaxHeight) {
+                    el.dataset.originalMaxHeight = el.style.maxHeight || "180px";
+                }
+                el.style.maxHeight = "none";
+                el.dataset.expanded = "true";
+                const btn = document.getElementById(id + '-expand-btn');
+                if (btn) btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/></svg>`;
+            }
+        }
+
         function renderChips(containerId, ids, customValues, onRemove) {
             const container = document.getElementById(containerId);
             if (!container) {
@@ -365,6 +452,14 @@
 
         async function loadDoctors() {
             try {
+                if (window.currentUserPromise) {
+                    try {
+                        await window.currentUserPromise;
+                    } catch (e) {
+                        console.error('Failed to wait for currentUserPromise:', e);
+                    }
+                }
+
                 const response = await API.get('/doctors?page=1&pageSize=100');
                 doctorsCache = response.data?.doctors || [];
                 const select = document.getElementById('createDoctorId');
@@ -541,7 +636,7 @@
         }
 
         function renderRecordDetail() {
-            const editable = isDoctor() && currentRecord.statusCode !== 'COMPLETED';
+            const editable = isDoctor() && currentRecord.statusCode !== 'COMPLETED' && currentRecord.statusCode !== 'ARCHIVED';
             const canManageStatus = isDoctor() || isAdmin();
             const aiSuggestion = currentRecord.aiSuggestion;
             const aiAvailable = aiSuggestion?.isAvailable !== false;
@@ -554,7 +649,7 @@
                     <button class="record-tab active" onclick="switchRecordTab(event, 'overview')">Thông tin</button>
                     <button class="record-tab" onclick="switchRecordTab(event, 'diagnosis')">Chẩn đoán</button>
                     <button class="record-tab" onclick="switchRecordTab(event, 'prescription')">Đơn thuốc</button>
-                    ${aiSuggestion ? '<button class="record-tab" onclick="switchRecordTab(event, \'ai\')">AI</button>' : ''}
+                    <button class="record-tab" onclick="switchRecordTab(event, 'ai')">Trợ lý AI</button>
                 </div>
 
                 <div class="record-panel active" id="panel-overview">
@@ -568,7 +663,7 @@
                         ${canManageStatus ? `
                             <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
                                 <select class="emr-form-input" id="recordStatusSelect" style="max-width: 220px;">
-                                    ${getRecordStatusOptionsMarkup(currentRecord.statusId)}
+                                    ${getRecordStatusOptionsMarkup(currentRecord.statusId, currentRecord.statusName)}
                                 </select>
                                 <button class="emr-btn emr-btn-secondary" onclick="updateRecordStatus()">Cập nhật trạng thái</button>
                             </div>
@@ -587,10 +682,31 @@
                         <div id="symptomsSection">${renderSymptomsSection(!editable)}</div>
                     </div>
                     <div class="emr-form-group">
-                        <label class="emr-form-label">Ghi chú lâm sàng</label>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label class="emr-form-label" style="margin-bottom: 0;">Ghi chú lâm sàng</label>
+                            ${editable ? `<button type="button" class="emr-btn emr-btn-secondary emr-btn-xs" style="padding: 2px 6px; font-size: 0.7rem;" onclick="toggleExpandTextarea('editClinicalNotes', 3)">Phóng to/Thu nhỏ</button>` : ''}
+                        </div>
                         ${editable
                             ? `<textarea class="emr-form-input" id="editClinicalNotes" rows="3">${escapeHtml(currentRecord.clinicalNotes || '')}</textarea>`
                             : `<div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(currentRecord.clinicalNotes || '-')}</div>`}
+                    </div>
+                    <div class="emr-form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label class="emr-form-label" style="margin-bottom: 0;">Bệnh sử (History of Present Illness - HPI)</label>
+                            ${editable ? `<button type="button" class="emr-btn emr-btn-secondary emr-btn-xs" style="padding: 2px 6px; font-size: 0.7rem;" onclick="toggleExpandTextarea('editHistoryOfPresentIllness', 3)">Phóng to/Thu nhỏ</button>` : ''}
+                        </div>
+                        ${editable
+                            ? `<textarea class="emr-form-input" id="editHistoryOfPresentIllness" rows="3" placeholder="Ví dụ: Đau đầu âm ỉ kèm sốt nhẹ từ 3 ngày trước...">${escapeHtml(currentRecord.historyOfPresentIllness || '')}</textarea>`
+                            : `<div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(currentRecord.historyOfPresentIllness || '-')}</div>`}
+                    </div>
+                    <div class="emr-form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label class="emr-form-label" style="margin-bottom: 0;">Khám lâm sàng (Physical Examination)</label>
+                            ${editable ? `<button type="button" class="emr-btn emr-btn-secondary emr-btn-xs" style="padding: 2px 6px; font-size: 0.7rem;" onclick="toggleExpandTextarea('editPhysicalExamination', 3)">Phóng to/Thu nhỏ</button>` : ''}
+                        </div>
+                        ${editable
+                            ? `<textarea class="emr-form-input" id="editPhysicalExamination" rows="3" placeholder="Ví dụ: Họng đỏ nhẹ, không có giả mạc, tim đều phổi trong...">${escapeHtml(currentRecord.physicalExamination || '')}</textarea>`
+                            : `<div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(currentRecord.physicalExamination || '-')}</div>`}
                     </div>
                     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
                         <div class="emr-form-group">
@@ -642,38 +758,57 @@
                             : `<div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(diseaseDisplay || '-')}</div>`}
                     </div>
                     <div class="emr-form-group">
-                        <label class="emr-form-label">Chẩn đoán</label>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label class="emr-form-label" style="margin-bottom: 0;">Chẩn đoán chính (Sơ bộ)</label>
+                            ${editable ? `<button type="button" class="emr-btn emr-btn-secondary emr-btn-xs" style="padding: 2px 6px; font-size: 0.7rem;" onclick="toggleExpandTextarea('diagnosisText', 3)">Phóng to/Thu nhỏ</button>` : ''}
+                        </div>
                         ${editable
-                            ? `<textarea class="emr-form-input" id="diagnosisText" rows="3">${escapeHtml(currentRecord.diagnosisText || '')}</textarea>`
+                            ? `<textarea class="emr-form-input" id="diagnosisText" rows="3" placeholder="Nhập chẩn đoán sơ bộ...">${escapeHtml(currentRecord.diagnosisText || '')}</textarea>`
                             : `<div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(currentRecord.diagnosisText || '-')}</div>`}
                     </div>
                     <div class="emr-form-group">
-                        <label class="emr-form-label">Hướng xử trí</label>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label class="emr-form-label" style="margin-bottom: 0;">Chẩn đoán phân biệt (Differential Diagnoses)</label>
+                            ${editable ? `<button type="button" class="emr-btn emr-btn-secondary emr-btn-xs" style="padding: 2px 6px; font-size: 0.7rem;" onclick="toggleExpandTextarea('editDifferentialDiagnoses', 3)">Phóng to/Thu nhỏ</button>` : ''}
+                        </div>
                         ${editable
-                            ? `<textarea class="emr-form-input" id="treatmentPlan" rows="4">${escapeHtml(currentRecord.treatmentPlan || '')}</textarea>`
+                            ? `<textarea class="emr-form-input" id="editDifferentialDiagnoses" rows="3" placeholder="Ví dụ: - Bệnh sốt xuất huyết Dengue (A90)\n- Nhiễm siêu vi (B34.9)...">${escapeHtml(currentRecord.differentialDiagnoses || '')}</textarea>`
+                            : `<div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(currentRecord.differentialDiagnoses || '-')}</div>`}
+                    </div>
+                    <div class="emr-form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label class="emr-form-label" style="margin-bottom: 0;">Hướng xử trí / Điều trị</label>
+                            ${editable ? `<button type="button" class="emr-btn emr-btn-secondary emr-btn-xs" style="padding: 2px 6px; font-size: 0.7rem;" onclick="toggleExpandTextarea('treatmentPlan', 4)">Phóng to/Thu nhỏ</button>` : ''}
+                        </div>
+                        ${editable
+                            ? `<textarea class="emr-form-input" id="treatmentPlan" rows="4" placeholder="Nhập hướng xử lý và phác đồ điều trị...">${escapeHtml(currentRecord.treatmentPlan || '')}</textarea>`
                             : `<div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(currentRecord.treatmentPlan || '-')}</div>`}
+                    </div>
+                    <div class="emr-form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <label class="emr-form-label" style="margin-bottom: 0;">Kế hoạch theo dõi & Tái khám (Follow-up Plan)</label>
+                            ${editable ? `<button type="button" class="emr-btn emr-btn-secondary emr-btn-xs" style="padding: 2px 6px; font-size: 0.7rem;" onclick="toggleExpandTextarea('editFollowUpPlan', 3)">Phóng to/Thu nhỏ</button>` : ''}
+                        </div>
+                        ${editable
+                            ? `<textarea class="emr-form-input" id="editFollowUpPlan" rows="3" placeholder="Ví dụ: Tái khám sau 3 ngày hoặc khi có dấu hiệu cảnh báo xuất huyết...">${escapeHtml(currentRecord.followUpPlan || '')}</textarea>`
+                            : `<div style="padding: 12px; background: var(--color-surface-2); border-radius: var(--radius-md);">${escapeHtml(currentRecord.followUpPlan || '-')}</div>`}
                     </div>
                     ${editable ? '<button class="emr-btn emr-btn-primary" onclick="saveDiagnosis()">Lưu chẩn đoán</button>' : ''}
 
-                    <div style="margin-top: 24px; padding: 18px; border-radius: 18px; background: rgba(37, 99, 235, 0.06);">
-                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
-                            <div>
-                                <div style="font-weight: 700;">Gợi ý chẩn đoán AI</div>
-                                <div class="text-muted text-sm">AI phân tích từ triệu chứng đã chọn trong hồ sơ.</div>
+                    ${editable && !currentRecord.aiSuggestion ? `
+                    <div style="margin-top: 24px; padding: 18px; border-radius: 18px; background: rgba(37, 99, 235, 0.05); border: 1px solid rgba(37, 99, 235, 0.12); display: flex; justify-content: space-between; align-items: center; gap: 16px;">
+                        <div>
+                            <div style="font-weight: 700; color: var(--color-primary); display: flex; align-items: center; gap: 6px;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                                Hỗ trợ quyết định lâm sàng bằng AI (RAG-Driven)
                             </div>
-                            ${editable ? '<button class="emr-btn emr-btn-accent" onclick="requestAIPrediction()">Phân tích AI</button>' : ''}
+                            <div class="text-muted text-sm" style="margin-top: 4px; line-height: 1.4;">
+                                Sử dụng trợ lý y khoa AI để phân tích triệu chứng, đề xuất chẩn đoán chính xác hơn, gợi ý xét nghiệm cận lâm sàng và thảo luận trực tiếp qua chat.
+                            </div>
                         </div>
-                        ${aiSuggestion
-                            ? aiAvailable
-                                ? `<div style="font-weight: 700;">${escapeHtml(aiSuggestion.suggestedDiagnosis)}</div>
-                                   <div class="text-muted text-sm">Model ${escapeHtml(aiSuggestion.modelVersion)}${aiSuggestion.confidence ? ` • độ tin cậy ${aiSuggestion.confidence}%` : ''}</div>
-                                   ${editable && aiSuggestion.diseaseId && !currentRecord.diseaseId
-                                        ? '<button class="emr-btn emr-btn-secondary" style="margin-top: 12px;" onclick="applyCurrentAIDiagnosis()">Áp dụng chẩn đoán này</button>'
-                                        : ''}`
-                                : `<div style="font-weight: 700;">AI tạm thời chưa sẵn sàng</div>
-                                   <div class="text-muted text-sm">${escapeHtml(aiSuggestion.statusMessage || aiSuggestion.suggestedDiagnosis || 'Thiếu model hoặc danh mục AI chưa sẵn sàng.')}</div>`
-                            : '<div class="text-muted text-sm">Chưa có gợi ý AI cho hồ sơ này.</div>'}
+                        <button class="emr-btn emr-btn-accent" onclick="setActiveRecordTab('ai')">Kích hoạt Trợ lý AI</button>
                     </div>
+                    ` : ''}
                 </div>
 
                 <div class="record-panel" id="panel-prescription">
@@ -682,68 +817,211 @@
                     </div>
                 </div>
 
-                ${aiSuggestion ? `
-                    <div class="record-panel" id="panel-ai">
-                        <div style="display: grid; gap: 12px;">
-                            <div style="padding: 16px; border-radius: 16px; background: var(--color-surface-2);">
-                                <div class="text-muted text-sm">Kết quả AI hiện tại</div>
-                                <div style="font-weight: 700; margin-top: 4px;">${escapeHtml(aiSuggestion.suggestedDiagnosis)}</div>
-                                <div class="text-muted text-sm">${aiAvailable
-                                    ? `${escapeHtml(aiSuggestion.modelVersion)}${aiSuggestion.confidence ? ` • ${aiSuggestion.confidence}%` : ''}`
-                                    : escapeHtml(aiSuggestion.statusMessage || 'Thiếu model hoặc danh mục AI chưa sẵn sàng.')}</div>
-                            </div>
-                            ${!aiAvailable
-                                ? '<div class="text-muted text-sm">AI service chưa thể suy luận thật. Hãy kiểm tra model artifact, metadata và danh mục ICD-10 đã đồng bộ.</div>'
-                                : (aiSuggestion.candidates || []).length
-                                ? `<div>
-                                    <div style="font-weight: 700; margin-bottom: 8px;">Top gợi ý</div>
-                                    ${(aiSuggestion.candidates || []).map((candidate, index) => `
-                                        <div style="padding: 14px 16px; border-radius: 16px; background: var(--color-surface-2); margin-bottom: 10px;">
-                                            <div style="display: flex; justify-content: space-between; gap: 12px;">
-                                                <div>
-                                                    <div style="font-weight: 700;">${escapeHtml(candidate.diseaseName)}</div>
-                                                    <div class="text-muted text-sm">${escapeHtml(candidate.icd10Code)} • ${escapeHtml(candidate.source)}</div>
+                <div class="record-panel" id="panel-ai">
+                    <div style="padding: 12px 16px; border-radius: var(--radius-md); background: rgba(245, 158, 11, 0.08); border-left: 4px solid var(--color-warning); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-warning)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        <span style="color: var(--color-warning); font-size: 0.85rem; font-weight: 500;">
+                            Cảnh báo: Kết quả gợi ý từ AI chỉ mang tính chất tham khảo lâm sàng, không thay thế cho quyết định điều trị chuyên môn của bác sĩ.
+                        </span>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; min-height: 550px;">
+                        <!-- Left: AI Diagnosis Recommendations -->
+                        <div style="border-right: 1px solid var(--color-border); padding-right: 20px; display: flex; flex-direction: column; gap: 16px;">
+                            ${aiSuggestion ? `
+                                <div style="padding: 18px; border-radius: 14px; background: linear-gradient(135deg, rgba(37, 99, 235, 0.07) 0%, rgba(14, 165, 233, 0.04) 100%); border: 1px solid rgba(37, 99, 235, 0.15); display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+                                    <div>
+                                        <div class="text-muted text-xs" style="text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 4px;">Chẩn đoán chính đề xuất</div>
+                                        <div style="font-size: 1.15rem; font-weight: 800; color: var(--color-primary);">${escapeHtml(aiSuggestion.suggestedDiagnosis)}</div>
+                                        <div class="text-muted text-xs" style="margin-top: 6px;">
+                                            Model: ${escapeHtml(aiSuggestion.modelVersion)} • Nhà cung cấp: <span style="text-transform: uppercase; font-weight: 600;">${escapeHtml(aiSuggestion.providerUsed || 'Gemini')}</span>
+                                            ${aiSuggestion.confidence ? ` • Độ tin cậy: <strong style="color: var(--color-success);">${(aiSuggestion.confidence * 100).toFixed(0)}%</strong>` : ''}
+                                        </div>
+                                    </div>
+                                    <div style="display: flex; flex-direction: column; gap: 8px;">
+                                        ${editable && aiSuggestion.diseaseId && !currentRecord.diseaseId
+                                            ? `<button class="emr-btn emr-btn-primary emr-btn-sm" onclick="applyCurrentAIDiagnosis()">Áp dụng chẩn đoán</button>`
+                                            : editable && aiSuggestion.suggestedDiagnosis
+                                                ? `<button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="applyTextAIDiagnosis()">Sử dụng text</button>`
+                                                : `<span class="emr-badge emr-badge-success">Đã áp dụng</span>`}
+                                        ${editable
+                                            ? `<button class="emr-btn emr-btn-secondary emr-btn-sm" onclick="requestAIPrediction()" style="display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                                                </svg>
+                                                Phân tích lại
+                                               </button>`
+                                            : ''}
+                                    </div>
+                                </div>
+
+                                <div style="padding: 16px; border-radius: 12px; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.15);">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                        <div style="font-weight: 700; color: var(--color-success); display: flex; align-items: center; gap: 8px; font-size: 0.95rem;">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                            Tóm tắt bệnh án lâm sàng
+                                        </div>
+                                        <div style="display: flex; gap: 6px; align-items: center;">
+                                            <button class="emr-btn emr-btn-secondary emr-btn-xs" id="btnGenerateSummary" onclick="triggerAISummary()">
+                                                Tạo tóm tắt
+                                            </button>
+                                            <button class="emr-btn emr-btn-secondary emr-btn-xs" id="aiSummaryContent-expand-btn" onclick="toggleExpandField('aiSummaryContent')" style="display: none; padding: 4px;" title="Phóng to">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div id="aiSummaryContent" style="font-size: 0.85rem; line-height: 1.5; max-height: 180px; overflow-y: auto; background: var(--color-surface-1); padding: 10px; border-radius: 8px; border: 1px solid var(--color-border); display: none;">
+                                    </div>
+                                </div>
+
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                    <div style="padding: 14px; border-radius: 12px; background: var(--color-surface-2); border: 1px solid var(--color-border);">
+                                        <div style="font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; color: var(--color-text-primary); display: flex; align-items: center; gap: 6px;">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                            Biện luận lâm sàng
+                                        </div>
+                                        <ul style="padding-left: 16px; font-size: 0.85rem; line-height: 1.4; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 4px; margin: 0;">
+                                            ${(function() {
+                                                let reasoningList = [];
+                                                try { reasoningList = JSON.parse(aiSuggestion.reasoningJson || '[]'); } catch(e) {}
+                                                return reasoningList.length ? reasoningList.map(item => `<li>${escapeHtml(item)}</li>`).join('') : '<li>Không có biện luận.</li>';
+                                            })()}
+                                        </ul>
+                                    </div>
+
+                                    <div style="padding: 14px; border-radius: 12px; background: var(--color-surface-2); border: 1px solid var(--color-border);">
+                                        <div style="font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; color: var(--color-text-primary); display: flex; align-items: center; gap: 6px;">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                            Xét nghiệm cận lâm sàng đề xuất
+                                        </div>
+                                        <ul style="padding-left: 16px; font-size: 0.85rem; line-height: 1.4; color: var(--color-text-secondary); display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px 0;">
+                                            ${(function() {
+                                                let testsList = [];
+                                                try { testsList = JSON.parse(aiSuggestion.recommendedTests || '[]'); } catch(e) {}
+                                                return testsList.length ? testsList.map(item => `<li>${escapeHtml(item)}</li>`).join('') : '<li>Không có đề xuất cận lâm sàng.</li>';
+                                            })()}
+                                        </ul>
+                                        ${editable ? `
+                                            <button class="emr-btn emr-btn-secondary emr-btn-xs" style="width: 100%;" onclick="(function() {
+                                                let testsList = [];
+                                                try { testsList = JSON.parse(currentRecord.aiSuggestion.recommendedTests || '[]'); } catch(e) {}
+                                                if(testsList.length) copyToTextarea('treatmentPlan', 'Cận lâm sàng đề nghị:\\n- ' + testsList.join('\\n- '));
+                                            })()">Đưa vào hướng xử trí</button>
+                                        ` : ''}
+                                    </div>
+                                </div>
+
+                                ${(function() {
+                                    let warningsList = [];
+                                    try { warningsList = JSON.parse(aiSuggestion.warnings || '[]'); } catch(e) {}
+                                    return warningsList.length ? `
+                                        <div style="padding: 12px; border-radius: 10px; background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.15);">
+                                            <div style="font-weight: 700; margin-bottom: 4px; color: var(--color-danger); display: flex; align-items: center; gap: 6px; font-size: 0.85rem;">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                                                Cảnh báo nguy hiểm / Chống chỉ định
+                                            </div>
+                                            <ul style="padding-left: 16px; font-size: 0.8rem; color: var(--color-danger); margin: 0; line-height: 1.4;">
+                                                ${warningsList.map(item => `<li><strong>${escapeHtml(item)}</strong></li>`).join('')}
+                                            </ul>
+                                        </div>
+                                    ` : '';
+                                })()}
+
+                                <div>
+                                    <div style="font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; color: var(--color-text-primary);">Danh sách chẩn đoán phân biệt đề xuất</div>
+                                    <div style="display: flex; flex-direction: column; gap: 6px;">
+                                        ${(aiSuggestion.candidates || []).map((candidate, idx) => `
+                                            <div style="padding: 10px 12px; border-radius: 10px; background: var(--color-surface-2); border: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
+                                                <div style="font-size: 0.85rem;">
+                                                    <strong style="color: var(--color-text-primary);">${escapeHtml(candidate.diseaseName)}</strong>
+                                                    <span class="text-muted" style="margin-left: 6px;">(${escapeHtml(candidate.icd10Code)})</span>
                                                 </div>
-                                                <div style="text-align: right;">
-                                                    <div style="font-weight: 700;">${candidate.confidence}%</div>
-                                                    ${editable && candidate.diseaseId
-                                                        ? `<button type="button" class="emr-btn emr-btn-secondary" style="margin-top: 8px;" onclick="applyAICandidateDiagnosis(${index})">Áp dụng</button>`
-                                                        : ''}
+                                                <div style="display: flex; gap: 8px; align-items: center;">
+                                                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--color-primary);">${(candidate.confidence * 100).toFixed(0)}%</span>
+                                                    ${editable && candidate.diseaseId ? `
+                                                        <button class="emr-btn emr-btn-secondary emr-btn-xs" onclick="applyAICandidateDiagnosis(${idx})">Áp dụng</button>
+                                                    ` : ''}
                                                 </div>
                                             </div>
+                                        `).join('')}
+                                    </div>
+                                    ${editable && (aiSuggestion.candidates || []).length ? `
+                                        <button class="emr-btn emr-btn-secondary emr-btn-xs" style="margin-top: 8px; width: 100%;" onclick="applyAllCandidatesToDifferentialDx()">
+                                            Đưa chẩn đoán phân biệt vào Hồ sơ
+                                        </button>
+                                    ` : ''}
+                                </div>
+
+                                <!-- Feedback form -->
+                                ${isDoctor() && !aiSuggestion.feedback ? `
+                                    <div style="padding: 14px; border-radius: 12px; background: rgba(14, 165, 233, 0.05); border: 1px solid rgba(14, 165, 233, 0.15); margin-top: 10px;">
+                                        <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 8px;">Đánh giá kết quả chẩn đoán AI</div>
+                                        <div style="display: flex; gap: 16px; margin-bottom: 10px; font-size: 0.85rem;">
+                                            <label style="display: flex; align-items: center; gap: 6px;"><input type="radio" name="aiAccepted" value="true" /> Đồng ý</label>
+                                            <label style="display: flex; align-items: center; gap: 6px;"><input type="radio" name="aiAccepted" value="false" /> Không đồng ý</label>
                                         </div>
-                                    `).join('')}
-                                   </div>`
-                                : '<div class="text-muted text-sm">AI service chưa trả thêm chi tiết top gợi ý.</div>'}
-                            ${isDoctor() && aiAvailable && !aiSuggestion.feedback ? `
-                                <div style="padding: 18px; border-radius: 18px; background: rgba(14, 165, 233, 0.08);">
-                                    <div style="font-weight: 700; margin-bottom: 12px;">Phản hồi kết quả AI</div>
-                                    <div style="display: flex; gap: 16px; margin-bottom: 12px;">
-                                        <label><input type="radio" name="aiAccepted" value="true" /> Đồng ý</label>
-                                        <label><input type="radio" name="aiAccepted" value="false" /> Từ chối</label>
+                                        <div class="emr-form-group" style="position: relative; margin-bottom: 10px;">
+                                            <label class="emr-form-label" style="font-size: 0.75rem;">Chẩn đoán chính xác nếu từ chối</label>
+                                            <input type="text" class="emr-form-input emr-form-input-sm" id="feedbackDiseaseInput" placeholder="Tìm bệnh thực tế..." autocomplete="off" />
+                                            <div class="lookup-dropdown" id="feedbackDiseaseSuggestions" style="display: none; font-size: 0.85rem;"></div>
+                                        </div>
+                                        <div class="emr-form-group" style="margin-bottom: 10px;">
+                                            <label class="emr-form-label" style="font-size: 0.75rem;">Ghi chú / Góp ý</label>
+                                            <textarea class="emr-form-input emr-form-input-sm" id="aiFeedbackComment" rows="2" placeholder="Ghi nhận xét..."></textarea>
+                                        </div>
+                                        <button class="emr-btn emr-btn-accent emr-btn-xs" onclick="submitAIFeedback()">Gửi đánh giá</button>
                                     </div>
-                                    <div class="emr-form-group" style="position: relative;">
-                                        <label class="emr-form-label">Chẩn đoán thực tế nếu từ chối</label>
-                                        <input type="text" class="emr-form-input" id="feedbackDiseaseInput" placeholder="Tìm bệnh thực tế..." autocomplete="off" />
-                                        <div class="lookup-dropdown" id="feedbackDiseaseSuggestions" style="display: none;"></div>
+                                ` : ''}
+
+                                ${aiSuggestion.feedback ? `
+                                    <div style="padding: 12px; border-radius: 10px; background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.15); font-size: 0.85rem; margin-top: 10px;">
+                                        <div style="font-weight: 700; color: var(--color-success);">Bác sĩ đã đánh giá gợi ý AI</div>
+                                        <div style="margin-top: 4px;">Kết quả: ${aiSuggestion.feedback.isAccepted ? 'Đồng ý' : 'Không đồng ý'}</div>
+                                        ${aiSuggestion.feedback.actualDiseaseName ? `<div class="text-muted">Chẩn đoán thay thế: ${escapeHtml(aiSuggestion.feedback.actualDiseaseName)}</div>` : ''}
+                                        ${aiSuggestion.feedback.comment ? `<div class="text-muted">Góp ý: ${escapeHtml(aiSuggestion.feedback.comment)}</div>` : ''}
                                     </div>
-                                    <div class="emr-form-group">
-                                        <label class="emr-form-label">Nhận xét</label>
-                                        <textarea class="emr-form-input" id="aiFeedbackComment" rows="3"></textarea>
+                                ` : ''}
+                            ` : `
+                                <div style="text-align: center; padding: 60px 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                                    <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(37, 99, 235, 0.08); display: flex; align-items: center; justify-content: center; margin-bottom: 12px;">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
                                     </div>
-                                    <button class="emr-btn emr-btn-accent" onclick="submitAIFeedback()">Gửi phản hồi</button>
+                                    <div style="font-weight: 700; font-size: 1rem; margin-bottom: 6px;">Chẩn đoán AI chưa được chạy</div>
+                                    <p class="text-muted text-xs" style="max-width: 280px; text-align: center; margin-bottom: 16px; line-height: 1.4;">
+                                        Hãy chạy phân tích AI để tổng hợp các thông tin lâm sàng và đưa ra hỗ trợ quyết định chẩn đoán.
+                                    </p>
+                                    ${isDoctor() ? `<button class="emr-btn emr-btn-primary emr-btn-sm" onclick="requestAIPrediction()">Bắt đầu Phân tích AI</button>` : ''}
                                 </div>
-                            ` : ''}
-                            ${aiSuggestion.feedback ? `
-                                <div style="padding: 18px; border-radius: 18px; background: rgba(16, 185, 129, 0.08);">
-                                    <div style="font-weight: 700;">Phản hồi bác sĩ</div>
-                                    <div style="margin-top: 6px;">${aiSuggestion.feedback.isAccepted ? 'Đồng ý với gợi ý AI' : 'Từ chối gợi ý AI'}</div>
-                                    <div class="text-muted text-sm">${escapeHtml(aiSuggestion.feedback.actualDiseaseName || aiSuggestion.feedback.comment || 'Không có ghi chú')}</div>
+                            `}
+                        </div>
+
+                        <!-- Right: AI Chat consultation -->
+                        <div style="display: flex; flex-direction: column; align-self: start; width: 100%;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--color-border);">
+                                <div style="font-weight: 700; font-size: 0.95rem; color: var(--color-text-primary); display: flex; align-items: center; gap: 6px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                    Hỏi đáp & Tham vấn y khoa AI
                                 </div>
-                            ` : ''}
+                                <button class="emr-btn emr-btn-secondary emr-btn-xs" onclick="createNewChatSession()">Tạo phiên mới</button>
+                            </div>
+
+                            <!-- Messages container -->
+                            <div id="chatMessageList" style="height: 420px; overflow-y: auto; padding-right: 8px; display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--color-border); border-radius: 8px; padding: 10px; background: var(--color-surface-1);">
+                                <div class="text-muted text-xs" style="text-align: center; padding: 10px;">Chưa khởi tạo cuộc hội thoại.</div>
+                            </div>
+
+                            <!-- Input bar -->
+                            <div style="display: flex; gap: 8px; margin-top: 10px;">
+                                <input type="text" class="emr-form-input emr-form-input-sm" id="chatMessageInput" placeholder="Hỏi về phác đồ, thuốc, hướng dẫn điều trị..." style="flex-grow: 1;" onkeydown="if(event.key === 'Enter') sendChatMessage()" />
+                                <button class="emr-btn emr-btn-primary emr-btn-sm" id="btnSendChatMessage" onclick="sendChatMessage()">Gửi</button>
+                            </div>
                         </div>
                     </div>
-                ` : ''}
+                </div>
             `;
 
             if (editable) {
@@ -752,12 +1030,7 @@
             }
 
             if (aiSuggestion) {
-                document.querySelectorAll('.record-tab').forEach(t => t.classList.remove('active'));
-                document.querySelectorAll('.record-panel').forEach(p => p.classList.remove('active'));
-                const aiTab = document.querySelector('.record-tab[onclick*="ai"]');
-                if (aiTab) aiTab.classList.add('active');
-                const aiPanel = document.getElementById('panel-ai');
-                if (aiPanel) aiPanel.classList.add('active');
+                setActiveRecordTab('ai');
             }
         }
 
@@ -958,7 +1231,11 @@
                     diseaseId: selectedDisease?.diseaseId || null,
                     diagnosisText: document.getElementById('diagnosisText').value.trim() || null,
                     treatmentPlan: document.getElementById('treatmentPlan').value.trim() || null,
-                    clinicalNotes: document.getElementById('editClinicalNotes')?.value.trim() || null
+                    clinicalNotes: document.getElementById('editClinicalNotes')?.value.trim() || null,
+                    historyOfPresentIllness: document.getElementById('editHistoryOfPresentIllness')?.value.trim() || null,
+                    physicalExamination: document.getElementById('editPhysicalExamination')?.value.trim() || null,
+                    differentialDiagnoses: document.getElementById('editDifferentialDiagnoses')?.value.trim() || null,
+                    followUpPlan: document.getElementById('editFollowUpPlan')?.value.trim() || null
                 });
                 Toast.success('Đã cập nhật chẩn đoán');
                 await loadRecordDetail(currentRecord.recordId);
@@ -980,36 +1257,212 @@
             }
 
             try {
-                const currentVitalSigns = {
-                    temperature: parseFloat(document.getElementById('editTemperature')?.value) || currentRecord.vitalSigns?.temperature || null,
-                    bloodPressure: document.getElementById('editBloodPressure')?.value.trim() || currentRecord.vitalSigns?.bloodPressure || null,
-                    heartRate: parseInt(document.getElementById('editHeartRate')?.value, 10) || currentRecord.vitalSigns?.heartRate || null,
-                    respiratoryRate: parseInt(document.getElementById('editRespiratoryRate')?.value, 10) || currentRecord.vitalSigns?.respiratoryRate || null,
-                    weight: parseFloat(document.getElementById('editWeight')?.value) || currentRecord.vitalSigns?.weight || null,
-                    height: parseFloat(document.getElementById('editHeight')?.value) || currentRecord.vitalSigns?.height || null
-                };
-                const age = new Date().getFullYear() - new Date(currentRecord.patientDateOfBirth).getFullYear();
-                const response = await API.post(`/medical-records/${currentRecord.recordId}/ai-predict`, {
-                    symptomIds,
-                    age,
-                    gender: currentRecord.patientGender,
-                    temperature: currentVitalSigns.temperature,
-                    bloodPressure: currentVitalSigns.bloodPressure,
-                    heartRate: currentVitalSigns.heartRate,
-                    respiratoryRate: currentVitalSigns.respiratoryRate,
-                    weight: currentVitalSigns.weight,
-                    height: currentVitalSigns.height,
-                    clinicalNotes: document.getElementById('editClinicalNotes')?.value.trim() || currentRecord.clinicalNotes || null
-                });
+                Toast.info('Đang gửi yêu cầu phân tích y khoa AI...');
+                
+                const editable = isDoctor() && currentRecord.statusCode !== 'COMPLETED' && currentRecord.statusCode !== 'ARCHIVED';
+                if (editable) {
+                    const payload = {
+                        vitalSigns: {
+                            temperature: parseFloat(document.getElementById('editTemperature').value) || null,
+                            bloodPressure: document.getElementById('editBloodPressure').value.trim() || null,
+                            heartRate: parseInt(document.getElementById('editHeartRate').value, 10) || null,
+                            respiratoryRate: parseInt(document.getElementById('editRespiratoryRate').value, 10) || null,
+                            weight: parseFloat(document.getElementById('editWeight').value) || null,
+                            height: parseFloat(document.getElementById('editHeight').value) || null
+                        },
+                        clinicalNotes: document.getElementById('editClinicalNotes')?.value.trim() || null,
+                        historyOfPresentIllness: document.getElementById('editHistoryOfPresentIllness')?.value.trim() || null,
+                        physicalExamination: document.getElementById('editPhysicalExamination')?.value.trim() || null
+                    };
+                    await API.patch(`/medical-records/${currentRecord.recordId}/vital-signs`, payload);
+                }
+
+                const response = await API.post(`/medical-records/${currentRecord.recordId}/ai-diagnose`);
                 if (response.data?.isAvailable === false) {
                     Toast.warning(response.data.statusMessage || 'AI tạm thời chưa sẵn sàng');
                 } else {
-                    Toast.success('Đã nhận gợi ý AI');
+                    Toast.success('Đã nhận gợi ý chẩn đoán lâm sàng AI');
                 }
                 await loadRecordDetail(currentRecord.recordId);
             } catch (error) {
                 Toast.error(error.message || 'Không thể lấy gợi ý AI');
             }
+        }
+
+        // ==========================================
+        // AI CHAT & CLINICAL SUMMARY HELPERS
+        // ==========================================
+        let activeChatSession = null;
+
+        async function initAIChat() {
+            if (!currentRecord) return;
+            const container = document.getElementById('chatMessageList');
+            if (container) {
+                container.innerHTML = '<div class="text-muted text-xs" style="text-align: center; padding: 10px;">Đang tải hội thoại...</div>';
+            }
+            try {
+                const response = await API.get(`/ai-chat/sessions?recordId=${currentRecord.recordId}`);
+                const sessions = response.data || [];
+                const activeSession = sessions.find(s => s.isActive);
+                if (activeSession) {
+                    activeChatSession = activeSession;
+                    await loadChatMessages(activeSession.sessionId);
+                } else {
+                    await createNewChatSession();
+                }
+            } catch (error) {
+                console.error('Failed to init AI Chat:', error);
+                if (container) {
+                    container.innerHTML = '<div class="text-muted text-xs" style="text-align: center; padding: 10px; color: var(--color-danger);">Không thể kết nối chat y khoa.</div>';
+                }
+            }
+        }
+
+        async function createNewChatSession() {
+            if (!currentRecord) return;
+            try {
+                const response = await API.post('/ai-chat/sessions', {
+                    recordId: currentRecord.recordId,
+                    sessionTitle: `Tư vấn bệnh án ${currentRecord.recordCode}`
+                });
+                activeChatSession = response.data;
+                await loadChatMessages(activeChatSession.sessionId);
+            } catch (error) {
+                Toast.error('Không thể tạo phiên tư vấn AI mới.');
+            }
+        }
+
+        async function loadChatMessages(sessionId) {
+            const container = document.getElementById('chatMessageList');
+            if (!container) return;
+            try {
+                const response = await API.get(`/ai-chat/sessions/${sessionId}/messages`);
+                const messages = response.data || [];
+                renderChatMessages(messages);
+            } catch (error) {
+                container.innerHTML = '<div class="text-muted text-xs" style="text-align: center; padding: 10px; color: var(--color-danger);">Lỗi tải tin nhắn.</div>';
+            }
+        }
+
+        function renderChatMessages(messages) {
+            const container = document.getElementById('chatMessageList');
+            if (!container) return;
+            
+            if (messages.length === 0) {
+                container.innerHTML = `
+                    <div style="background: var(--color-surface-2); padding: 12px; border-radius: 10px; font-size: 0.85rem; line-height: 1.4; border: 1px solid var(--color-border);">
+                        👋 <strong>Trợ lý AI y khoa:</strong> Chào Bác sĩ, tôi đã đọc hồ sơ bệnh án của bệnh nhân này và sẵn sàng hỗ trợ. Bác sĩ có câu hỏi nào về chẩn đoán chính, chẩn đoán phân biệt, cận lâm sàng cần làm hoặc phác đồ điều trị của bệnh nhân này không?
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = messages.map(m => {
+                const isUser = m.role === 'user';
+                const bubbleBg = isUser ? 'rgba(37, 99, 235, 0.08)' : 'var(--color-surface-2)';
+                const alignment = isUser ? 'margin-left: 15%; align-self: flex-end;' : 'margin-right: 15%; align-self: flex-start;';
+                const label = isUser ? 'Bác sĩ' : 'Trợ lý AI';
+                const labelColor = isUser ? 'var(--color-primary)' : 'var(--color-success)';
+                
+                return `
+                    <div style="padding: 10px 12px; border-radius: 10px; background: ${bubbleBg}; font-size: 0.85rem; line-height: 1.4; ${alignment} border: 1px solid var(--color-border); max-width: 85%; width: fit-content; box-shadow: 0 1px 2px rgba(0,0,0,0.02);">
+                        <div style="font-weight: 700; font-size: 0.7rem; text-transform: uppercase; color: ${labelColor}; margin-bottom: 4px;">${label}</div>
+                        <div>${formatChatMessageContent(m.content)}</div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function formatChatMessageContent(content) {
+            return escapeHtml(content)
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/\n/g, '<br/>');
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chatMessageInput');
+            if (!input || !input.value.trim() || !activeChatSession) return;
+            
+            const btn = document.getElementById('btnSendChatMessage');
+            btn.disabled = true;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '...';
+            
+            const text = input.value.trim();
+            input.value = '';
+            
+            const container = document.getElementById('chatMessageList');
+            const userBubble = document.createElement('div');
+            userBubble.style.cssText = "padding: 10px 12px; border-radius: 10px; background: rgba(37, 99, 235, 0.08); margin-bottom: 8px; font-size: 0.85rem; line-height: 1.4; margin-left: 15%; align-self: flex-end; border: 1px solid var(--color-border); max-width: 85%; width: fit-content; box-shadow: 0 1px 2px rgba(0,0,0,0.02);";
+            userBubble.innerHTML = `
+                <div style="font-weight: 700; font-size: 0.7rem; text-transform: uppercase; color: var(--color-primary); margin-bottom: 4px;">Bác sĩ</div>
+                <div>${escapeHtml(text).replace(/\n/g, '<br/>')}</div>
+            `;
+            container.appendChild(userBubble);
+            container.scrollTop = container.scrollHeight;
+
+            try {
+                await API.post(`/ai-chat/sessions/${activeChatSession.sessionId}/messages`, {
+                    content: text
+                });
+                await loadChatMessages(activeChatSession.sessionId);
+            } catch (error) {
+                Toast.error('Không thể gửi tin nhắn.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        }
+
+        async function triggerAISummary() {
+            if (!currentRecord) return;
+            const btn = document.getElementById('btnGenerateSummary');
+            const div = document.getElementById('aiSummaryContent');
+            const expandBtn = document.getElementById('aiSummaryContent-expand-btn');
+            if (!btn || !div) return;
+            
+            btn.disabled = true;
+            btn.innerHTML = 'Đang tóm tắt...';
+            div.style.display = 'block';
+            if (expandBtn) expandBtn.style.display = 'inline-flex';
+            div.innerHTML = '<div class="text-muted text-xs" style="text-align: center; padding: 10px;">Đang tổng hợp hồ sơ bằng AI...</div>';
+            
+            // Gather current form values as a draft to ensure summary is generated with current screen data
+            const draftData = {
+                diseaseId: selectedDisease?.diseaseId || currentRecord.diseaseId || null,
+                diagnosisText: document.getElementById('diagnosisText')?.value !== undefined ? document.getElementById('diagnosisText').value : (currentRecord.diagnosisText || ''),
+                treatmentPlan: document.getElementById('treatmentPlan')?.value !== undefined ? document.getElementById('treatmentPlan').value : (currentRecord.treatmentPlan || ''),
+                clinicalNotes: document.getElementById('editClinicalNotes')?.value !== undefined ? document.getElementById('editClinicalNotes').value : (currentRecord.clinicalNotes || ''),
+                physicalExamination: document.getElementById('editPhysicalExamination')?.value !== undefined ? document.getElementById('editPhysicalExamination').value : (currentRecord.physicalExamination || ''),
+                historyOfPresentIllness: document.getElementById('editHistoryOfPresentIllness')?.value !== undefined ? document.getElementById('editHistoryOfPresentIllness').value : (currentRecord.historyOfPresentIllness || ''),
+                differentialDiagnoses: document.getElementById('editDifferentialDiagnoses')?.value !== undefined ? document.getElementById('editDifferentialDiagnoses').value : (currentRecord.differentialDiagnoses || ''),
+                followUpPlan: document.getElementById('editFollowUpPlan')?.value !== undefined ? document.getElementById('editFollowUpPlan').value : (currentRecord.followUpPlan || '')
+            };
+            
+            try {
+                const response = await API.post(`/medical-records/${currentRecord.recordId}/ai-summary`, draftData);
+                const summaryMarkdown = response.data;
+                
+                div.innerHTML = `
+                    <div style="white-space: pre-wrap; font-family: sans-serif; font-size: 0.85rem; margin-bottom: 10px; line-height: 1.5;">${escapeHtml(summaryMarkdown).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>')}</div>
+                    <button class="emr-btn emr-btn-secondary emr-btn-xs" onclick="navigator.clipboard.writeText(\`${escapeJs(summaryMarkdown)}\`); Toast.success('Đã sao chép tóm tắt y khoa');">
+                        Sao chép tóm tắt
+                    </button>
+                `;
+            } catch (error) {
+                div.innerHTML = '<div style="color: var(--color-danger); font-size: 0.85rem; padding: 10px; text-align: center;">Không thể tạo tóm tắt bệnh án bằng AI.</div>';
+                if (expandBtn) expandBtn.style.display = 'none';
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Tạo tóm tắt';
+            }
+        }
+
+        function escapeJs(val) {
+            return (val || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r');
         }
 
         async function submitAIFeedback() {
@@ -1264,7 +1717,7 @@
             return `<span class="emr-badge ${badgeClass}">${escapeHtml(normalized)}</span>`;
         }
 
-        function getRecordStatusOptionsMarkup(currentStatusId) {
+        function getRecordStatusOptionsMarkup(currentStatusId, currentStatusName = null) {
             const options = [
                 { id: 1, label: 'Nháp' },
                 { id: 2, label: 'Đang khám' },
@@ -1274,6 +1727,15 @@
             if (isAdmin()) {
                 options.push({ id: 4, label: 'Lưu trữ' });
             }
+
+            if (currentStatusId && !options.some(o => o.id === currentStatusId)) {
+                options.push({
+                    id: currentStatusId,
+                    label: currentStatusName || (currentStatusId === 4 ? 'Lưu trữ' : (currentStatusId === 5 ? 'Đã hủy' : 'Khác'))
+                });
+            }
+
+            options.sort((a, b) => a.id - b.id);
 
             return options
                 .map((option) => `<option value="${option.id}" ${option.id === currentStatusId ? 'selected' : ''}>${option.label}</option>`)
@@ -1331,7 +1793,8 @@
                     message: 'Đang cập nhật trạng thái hồ sơ...'
                 });
                 Toast.success('Đã cập nhật trạng thái hồ sơ');
-                await loadRecordDetail(currentRecord.recordId);
+                preferredRecordId = currentRecord.recordId;
+                await loadRecordsByPatient(currentRecord.patientId);
             } catch (error) {
                 Toast.error(error.message || 'Không thể cập nhật trạng thái hồ sơ');
             }
@@ -1373,71 +1836,137 @@
                     facilityAddress: escapeHtml(printData.facilityAddress || '-'),
                     visitDate: new Date(printData.visitDate).toLocaleString('vi-VN'),
                     patientName: escapeHtml(printData.patientName),
+                    patientGender: escapeHtml(printData.patientGender || '-'),
+                    patientDateOfBirth: printData.patientDateOfBirth ? new Date(printData.patientDateOfBirth).toLocaleDateString('vi-VN') : '-',
+                    patientAddress: escapeHtml(printData.patientAddress || '-'),
                     doctorName: escapeHtml(printData.doctorName),
-                    diagnosis: escapeHtml(printData.diagnosis || '-'),
+                    doctorLicenseNumber: escapeHtml(printData.doctorLicenseNumber || '-'),
+                    diagnosis: escapeHtml(printData.diseaseName || printData.diagnosisText || '-'),
                     diseaseIcd10Code: escapeHtml(printData.diseaseIcd10Code || '-'),
                     chiefComplaint: escapeHtml(printData.chiefComplaint || '-'),
                     symptoms: (printData.symptoms || []).map(item => escapeHtml(item.symptomName)).join(', ') || '-',
                     clinicalNotes: escapeHtml(printData.clinicalNotes || '-'),
-                    aiSuggestedDiagnosis: escapeHtml(printData.aiSuggestedDiagnosis || 'Không có'),
+                    physicalExamination: escapeHtml(printData.physicalExamination || '-'),
+                    historyOfPresentIllness: escapeHtml(printData.historyOfPresentIllness || '-'),
+                    differentialDiagnoses: escapeHtml(printData.differentialDiagnoses || '-'),
+                    treatmentPlan: escapeHtml(printData.treatmentPlan || '-'),
+                    followUpPlan: escapeHtml(printData.followUpPlan || '-'),
                     temperature: printData.vitalSigns?.temperature ?? '-',
                     bloodPressure: escapeHtml(printData.vitalSigns?.bloodPressure || '-'),
                     heartRate: printData.vitalSigns?.heartRate ?? '-',
                     respiratoryRate: printData.vitalSigns?.respiratoryRate ?? '-',
                     weight: printData.vitalSigns?.weight ?? '-',
-                    height: printData.vitalSigns?.height ?? '-'
+                    height: printData.vitalSigns?.height ?? '-',
+                    spo2: printData.vitalSigns?.spO2 ?? '-'
                 };
 
                 const popup = window.open('', '_blank', 'width=1024,height=860');
                 popup.document.write(`
                     <html>
                     <head>
-                        <title>${safe.recordCode}</title>
+                        <title>Ho So Kham Benh - ${safe.recordCode}</title>
                         <style>
-                            body { font-family: Arial, sans-serif; padding: 28px; color: #111827; }
-                            .meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0 22px; }
-                            .card { margin-bottom: 18px; padding: 14px; border: 1px solid #e5e7eb; border-radius: 10px; }
-                            table { width: 100%; border-collapse: collapse; margin-top: 16px; }
-                            th, td { border: 1px solid #d1d5db; padding: 10px; text-align: left; vertical-align: top; }
+                            body { font-family: Arial, sans-serif; padding: 20px; color: #111827; font-size: 13px; line-height: 1.45; }
+                            table { width: 100%; border-collapse: collapse; }
+                            .border-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 12px; }
+                            .border-table th, .border-table td { border: 1px solid #4b5563; padding: 6px; text-align: left; vertical-align: middle; }
+                            .border-table th { background-color: #f3f4f6; font-weight: bold; text-align: center; }
+                            .section-title { border-bottom: 1.5px solid #111827; padding-bottom: 3px; margin-top: 18px; margin-bottom: 8px; font-size: 12px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+                            .content-block { margin-bottom: 8px; line-height: 1.45; }
+                            @@media print {
+                                body { padding: 5px; font-size: 12px; }
+                                .section-title { margin-top: 12px; margin-bottom: 6px; }
+                            }
                         </style>
                     </head>
                     <body>
-                        <h2>HỒ SƠ KHÁM BỆNH</h2>
-                        <div><strong>Cơ sở y tế:</strong> ${safe.facilityName}</div>
-                        <div><strong>Địa chỉ:</strong> ${safe.facilityAddress}</div>
-                        <div class="meta">
-                            <div><strong>Mã hồ sơ:</strong> ${safe.recordCode}</div>
-                            <div><strong>Ngày khám:</strong> ${safe.visitDate}</div>
-                            <div><strong>Bệnh nhân:</strong> ${safe.patientName}</div>
-                            <div><strong>Bác sĩ:</strong> ${safe.doctorName}</div>
-                            <div><strong>Chẩn đoán:</strong> ${safe.diagnosis}</div>
-                            <div><strong>Mã ICD-10:</strong> ${safe.diseaseIcd10Code}</div>
-                        </div>
-                        <div class="card"><strong>Lý do khám:</strong><br>${safe.chiefComplaint}</div>
-                        <div class="card"><strong>Triệu chứng:</strong><br>${safe.symptoms}</div>
-                        <div class="card"><strong>Ghi chú lâm sàng:</strong><br>${safe.clinicalNotes}</div>
-                        <div class="card"><strong>Gợi ý AI:</strong><br>${safe.aiSuggestedDiagnosis}</div>
-                        <table>
+                        <table style="width: 100%; margin-bottom: 15px;">
+                            <tr>
+                                <td style="width: 60%; vertical-align: top; padding: 0;">
+                                    <div style="font-weight: bold; text-transform: uppercase; font-size: 11px; color: #374151;">SỞ Y TẾ TP. HỒ CHÍ MINH</div>
+                                    <div style="font-weight: bold; text-transform: uppercase; font-size: 13px; color: #1e40af; margin-top: 2px;">${safe.facilityName}</div>
+                                    <div style="font-size: 11px; color: #4b5563; margin-top: 2px;">Địa chỉ: ${safe.facilityAddress}</div>
+                                </td>
+                                <td style="width: 40%; vertical-align: top; text-align: right; padding: 0;">
+                                    <div style="font-size: 12px; font-weight: bold; letter-spacing: 0.5px;">MÃ HỒ SƠ: <span style="font-size: 14px; color: #dc2626;">${safe.recordCode}</span></div>
+                                    <div style="font-size: 11px; color: #4b5563; margin-top: 2px;">Ngày khám: ${safe.visitDate}</div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h2 style="text-align: center; text-transform: uppercase; color: #111827; margin: 15px 0 20px 0; font-size: 18px; letter-spacing: 1px;">PHIẾU KHÁM BỆNH</h2>
+
+                        <div class="section-title">I. PHẦN HÀNH CHÍNH</div>
+                        <table style="width: 100%; margin-bottom: 10px;">
+                            <tr>
+                                <td style="padding: 3px 0; width: 50%;"><strong>Họ tên bệnh nhân:</strong> ${safe.patientName}</td>
+                                <td style="padding: 3px 0; width: 25%;"><strong>Ngày sinh:</strong> ${safe.patientDateOfBirth}</td>
+                                <td style="padding: 3px 0; width: 25%;"><strong>Giới tính:</strong> ${safe.patientGender}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 3px 0;" colspan="3"><strong>Địa chỉ:</strong> ${safe.patientAddress}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 3px 0;" colspan="2"><strong>Bác sĩ khám:</strong> ${safe.doctorName}</td>
+                                <td style="padding: 3px 0;"><strong>Mã CCHN:</strong> ${safe.doctorLicenseNumber}</td>
+                            </tr>
+                        </table>
+
+                        <div class="section-title">II. THÔNG TIN LÂM SÀNG & CHỈ SỐ SINH TỒN</div>
+                        <div class="content-block"><strong>1. Lý do khám bệnh:</strong> ${safe.chiefComplaint}</div>
+                        <div class="content-block"><strong>2. Triệu chứng ghi nhận:</strong> ${safe.symptoms}</div>
+                        
+                        <div style="font-weight: bold; margin-top: 8px; margin-bottom: 4px; font-size: 12px;">3. Chỉ số sinh tồn:</div>
+                        <table class="border-table">
                             <thead>
                                 <tr>
-                                    <th>Nhiệt độ</th>
-                                    <th>Huyết áp</th>
-                                    <th>Nhịp tim</th>
-                                    <th>Nhịp thở</th>
-                                    <th>Cân nặng</th>
-                                    <th>Chiều cao</th>
+                                    <th>Nhiệt độ (°C)</th>
+                                    <th>Huyết áp (mmHg)</th>
+                                    <th>Nhịp tim (nhịp/phút)</th>
+                                    <th>Nhịp thở (lần/phút)</th>
+                                    <th>Cân nặng (kg)</th>
+                                    <th>Chiều cao (cm)</th>
+                                    <th>SpO2 (%)</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td>${safe.temperature}</td>
-                                    <td>${safe.bloodPressure}</td>
-                                    <td>${safe.heartRate}</td>
-                                    <td>${safe.respiratoryRate}</td>
-                                    <td>${safe.weight}</td>
-                                    <td>${safe.height}</td>
+                                    <td style="text-align: center;">${safe.temperature}</td>
+                                    <td style="text-align: center;">${safe.bloodPressure}</td>
+                                    <td style="text-align: center;">${safe.heartRate}</td>
+                                    <td style="text-align: center;">${safe.respiratoryRate}</td>
+                                    <td style="text-align: center;">${safe.weight}</td>
+                                    <td style="text-align: center;">${safe.height}</td>
+                                    <td style="text-align: center; font-weight: bold; color: #1e40af;">${safe.spo2}</td>
                                 </tr>
                             </tbody>
+                        </table>
+
+                        <div class="section-title">III. QUÁ TRÌNH KHÁM BỆNH</div>
+                        <div class="content-block" style="white-space: pre-wrap;"><strong>1. Bệnh sử:</strong>\n${safe.historyOfPresentIllness}</div>
+                        <div class="content-block" style="white-space: pre-wrap;"><strong>2. Khám lâm sàng:</strong>\n${safe.physicalExamination}</div>
+                        <div class="content-block" style="white-space: pre-wrap;"><strong>3. Diễn tiến / Ghi chú lâm sàng khác:</strong>\n${safe.clinicalNotes}</div>
+
+                        <div class="section-title">IV. CHẨN ĐOÁN & ĐIỀU TRỊ</div>
+                        <div class="content-block"><strong>1. Chẩn đoán chính:</strong> <span style="font-weight: bold; text-transform: uppercase; color: #111827;">${safe.diagnosis}</span></div>
+                        <div class="content-block"><strong>2. Mã ICD-10 chính:</strong> <strong style="color: #dc2626;">${safe.diseaseIcd10Code}</strong></div>
+                        <div class="content-block"><strong>3. Chẩn đoán phân biệt:</strong> ${safe.differentialDiagnoses}</div>
+                        <div class="content-block"><strong>4. Hướng xử trí / Điều trị:</strong> ${safe.treatmentPlan}</div>
+                        <div class="content-block"><strong>5. Kế hoạch theo dõi & Tái khám:</strong> ${safe.followUpPlan}</div>
+
+                        <table style="width: 100%; margin-top: 35px; border: none;">
+                            <tr>
+                                <td style="width: 50%; text-align: center; vertical-align: top; border: none; padding: 0;">
+                                    <div style="font-weight: bold; text-transform: uppercase; font-size: 11px;">NGƯỜI BỆNH / THÂN NHÂN</div>
+                                    <div style="font-size: 11px; color: #4b5563; font-style: italic; margin-top: 2px;">(Ký và ghi rõ họ tên)</div>
+                                </td>
+                                <td style="width: 50%; text-align: center; vertical-align: top; border: none; padding: 0;">
+                                    <div style="font-size: 11px; font-style: italic; color: #4b5563; margin-bottom: 4px;">Ngày ..... tháng ..... năm 20...</div>
+                                    <div style="font-weight: bold; text-transform: uppercase; font-size: 11px;">BÁC SĨ KHÁM BỆNH</div>
+                                    <div style="font-size: 11px; color: #4b5563; font-style: italic; margin-top: 2px;">(Ký, ghi rõ họ tên và đóng dấu)</div>
+                                    <div style="margin-top: 55px; font-weight: bold; font-size: 13px; color: #111827;">${safe.doctorName}</div>
+                                </td>
+                            </tr>
                         </table>
                     </body>
                     </html>
@@ -1559,11 +2088,34 @@
             document.querySelectorAll('.record-tab').forEach((tab) => tab.classList.remove('active'));
             document.querySelectorAll('.record-panel').forEach((panel) => panel.classList.remove('active'));
 
+            if (!activeTab) {
+                // Find tab button by text or onclick pattern
+                activeTab = Array.from(document.querySelectorAll('.record-tab')).find(tab => 
+                    tab.getAttribute('onclick')?.includes(`'${panelName}'`) || 
+                    tab.getAttribute('onclick')?.includes(`"${panelName}"`)
+                );
+            }
+
             if (activeTab) {
                 activeTab.classList.add('active');
             }
 
             document.getElementById(`panel-${panelName}`)?.classList.add('active');
+
+            if (panelName === 'ai') {
+                initAIChat();
+                if (currentRecord) {
+                    const canTriggerAI = isDoctor() && !currentRecord.aiSuggestion;
+                    if (canTriggerAI) {
+                        const symptomIds = (currentRecord.symptoms || []).map((item) => item.symptomId);
+                        if (symptomIds.length) {
+                            requestAIPrediction();
+                        } else {
+                            Toast.warning('Bệnh án cần có ít nhất một triệu chứng để khởi chạy Phân tích AI');
+                        }
+                    }
+                }
+            }
         }
 
         function switchRecordTab(event, panelName) {
@@ -1605,6 +2157,8 @@
                     doctorId: parseInt(document.getElementById('createDoctorId').value, 10),
                     chiefComplaint: document.getElementById('createChiefComplaint').value.trim(),
                     clinicalNotes: document.getElementById('createClinicalNotes').value.trim() || null,
+                    physicalExamination: document.getElementById('createPhysicalExamination').value.trim() || null,
+                    historyOfPresentIllness: document.getElementById('createHistoryOfPresentIllness').value.trim() || null,
                     symptomIds: selectedCreateSymptoms.map((item) => item.symptomId),
                     customSymptoms: selectedCreateCustomSymptoms,
                     vitalSigns: {
@@ -1613,7 +2167,8 @@
                         heartRate: parseInt(document.getElementById('createHeartRate').value, 10) || null,
                         respiratoryRate: parseInt(document.getElementById('createRespiratoryRate').value, 10) || null,
                         weight: parseFloat(document.getElementById('createWeight').value) || null,
-                        height: parseFloat(document.getElementById('createHeight').value) || null
+                        height: parseFloat(document.getElementById('createHeight').value) || null,
+                        spO2: parseInt(document.getElementById('createSpO2').value, 10) || null
                     }
                 };
 

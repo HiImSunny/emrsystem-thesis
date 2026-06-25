@@ -186,6 +186,14 @@
         }
 
         async function loadDoctors() {
+            if (window.currentUserPromise) {
+                try {
+                    await window.currentUserPromise;
+                } catch (e) {
+                    console.error('Failed to wait for currentUserPromise:', e);
+                }
+            }
+
             const response = await API.get('/doctors?page=1&pageSize=100');
             const doctors = response.data?.doctors || [];
             if (!response.success || !doctors.length) {

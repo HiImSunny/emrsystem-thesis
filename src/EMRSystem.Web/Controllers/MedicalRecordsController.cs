@@ -303,6 +303,60 @@ public class MedicalRecordsController : ControllerBase
         });
     }
 
+    [HttpPost("{id}/ai-diagnose")]
+    [Authorize(Roles = "Doctor")]
+    public async Task<IActionResult> RequestAIDiagnosis(int id)
+    {
+        var (userId, roleName) = GetCurrentUserContext(required: true);
+        var result = await _medicalRecordService.RequestAIDiagnosisAsync(id, userId.Value, roleName!);
+        if (result == null)
+        {
+            return NotFound(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "NOT_FOUND",
+                    Details = "Medical record not found"
+                }
+            });
+        }
+
+        return Ok(new ApiResponse<AISuggestionDto>
+        {
+            Success = true,
+            Data = result,
+            Message = result.IsAvailable
+                ? $"Kết quả gợi ý chẩn đoán sơ bộ bằng trợ lý AI ({result.ProviderUsed})"
+                : result.StatusMessage ?? "AI diagnosis unavailable"
+        });
+    }
+
+    [HttpPost("{id}/ai-summary")]
+    [Authorize(Roles = "Doctor")]
+    public async Task<IActionResult> GenerateClinicalSummary(int id, [FromBody] UpdateDiagnosisDto? dto = null)
+    {
+        var (userId, roleName) = GetCurrentUserContext(required: true);
+        var result = await _medicalRecordService.GenerateClinicalSummaryAsync(id, userId.Value, roleName!, dto);
+        if (result == null)
+        {
+            return NotFound(new ApiErrorResponse
+            {
+                Error = new ErrorDetail
+                {
+                    Code = "NOT_FOUND",
+                    Details = "Medical record not found"
+                }
+            });
+        }
+
+        return Ok(new ApiResponse<string>
+        {
+            Success = true,
+            Data = result,
+            Message = "Đã tạo tóm tắt bệnh án lâm sàng thành công"
+        });
+    }
+
     [HttpPost("{id}/ai-feedback")]
     [Authorize(Roles = "Doctor")]
     public async Task<IActionResult> SubmitAIFeedback(int id, [FromBody] AIFeedbackRequestDto dto)

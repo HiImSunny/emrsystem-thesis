@@ -40,6 +40,14 @@ public class MedicalRecord
 
     public string? TreatmentPlan { get; set; }
 
+    public string? PhysicalExamination { get; set; }
+
+    public string? HistoryOfPresentIllness { get; set; }
+
+    public string? DifferentialDiagnoses { get; set; }
+
+    public string? FollowUpPlan { get; set; }
+
     [Required]
     public int StatusId { get; set; } = 1;
 
