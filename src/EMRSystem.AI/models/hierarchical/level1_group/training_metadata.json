@@ -1,0 +1,44 @@
+{
+  "classifier_name": "Level 1: 10-Group Classifier",
+  "model_name": "ViHealthBERT",
+  "hf_model_name": "demdecuong/vihealthbert-base-word",
+  "num_classes": 10,
+  "classes": [
+    "Bệnh truyền nhiễm",
+    "Cơ xương khớp",
+    "Hô hấp",
+    "Khác",
+    "Nội tiết/Dinh dưỡng/Chuyển hóa",
+    "Thần kinh",
+    "Tiêu hóa",
+    "Tuần hoàn",
+    "Tâm thần",
+    "Ung bướu"
+  ],
+  "train_samples": 9648,
+  "test_samples": 2412,
+  "accuracy": 0.6865671641791045,
+  "f1_macro": 0.5487632020319927,
+  "f1_weighted": 0.6751107370388547,
+  "training_loss": 1.0866639591172758,
+  "training_time_min": 4.3,
+  "hyperparameters": {
+    "learning_rate": 2e-05,
+    "batch_size": 16,
+    "num_epochs": 5,
+    "max_seq_length": 128
+  },
+  "timestamp": "2026-06-14T07:04:25.514215",
+  "per_class_f1": {
+    "Bệnh truyền nhiễm": 0.466,
+    "Cơ xương khớp": 0.5357,
+    "Hô hấp": 0.6977,
+    "Khác": 0.7636,
+    "Nội tiết/Dinh dưỡng/Chuyển hóa": 0.2022,
+    "Thần kinh": 0.3457,
+    "Tiêu hóa": 0.5556,
+    "Tuần hoàn": 0.6368,
+    "Tâm thần": 0.5714,
+    "Ung bướu": 0.7129
+  }
+}

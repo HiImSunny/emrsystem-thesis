@@ -45,6 +45,12 @@ public class SymptomCatalogSyncService
             var existingSymptoms = await _context.Symptoms
                 .ToDictionaryAsync(s => s.SymptomCode ?? string.Empty, StringComparer.OrdinalIgnoreCase, cancellationToken);
 
+            var existingNames = existingSymptoms.Values
+                .Select(s => s.SymptomName.Trim().ToLowerInvariant())
+                .Where(name => !string.IsNullOrEmpty(name))
+                .Distinct()
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
             var hasChanges = false;
 
             foreach (var item in payload.Symptoms)
@@ -54,24 +60,48 @@ public class SymptomCatalogSyncService
                     continue;
                 }
 
+                var normalizedName = item.SymptomName.Trim();
+                var normalizedNameKey = normalizedName.ToLowerInvariant();
+
                 if (!existingSymptoms.TryGetValue(item.SymptomCode, out var symptom))
                 {
+                    if (existingNames.Contains(normalizedNameKey))
+                    {
+                        _logger.LogWarning("Duplicate symptom name '{SymptomName}' for code '{SymptomCode}' skipped during sync to prevent unique constraint violation.", item.SymptomName, item.SymptomCode);
+                        continue;
+                    }
+
                     symptom = new Symptom
                     {
                         SymptomCode = item.SymptomCode.Trim().ToUpperInvariant(),
-                        SymptomName = item.SymptomName.Trim(),
+                        SymptomName = normalizedName,
                         Description = item.Description?.Trim()
                     };
                     _context.Symptoms.Add(symptom);
                     existingSymptoms[item.SymptomCode] = symptom;
+                    existingNames.Add(normalizedNameKey);
                     hasChanges = true;
                     continue;
                 }
 
-                if (!string.Equals(symptom.SymptomName, item.SymptomName, StringComparison.Ordinal))
+                if (!string.Equals(symptom.SymptomName, normalizedName, StringComparison.Ordinal))
                 {
-                    symptom.SymptomName = item.SymptomName.Trim();
-                    hasChanges = true;
+                    if (existingNames.Contains(normalizedNameKey))
+                    {
+                        _logger.LogWarning("Cannot update symptom '{SymptomCode}' name to '{SymptomName}' because the name is already in use by another symptom.", item.SymptomCode, item.SymptomName);
+                    }
+                    else
+                    {
+                        var oldNameKey = symptom.SymptomName?.Trim().ToLowerInvariant();
+                        if (!string.IsNullOrEmpty(oldNameKey))
+                        {
+                            existingNames.Remove(oldNameKey);
+                        }
+
+                        symptom.SymptomName = normalizedName;
+                        existingNames.Add(normalizedNameKey);
+                        hasChanges = true;
+                    }
                 }
 
                 var normalizedDescription = item.Description?.Trim();

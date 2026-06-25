@@ -22,6 +22,7 @@ class Config:
     DATA_PATH = os.path.join(_BASE, "data")
     ICD10_EMBEDDINGS_PATH = os.path.join(_BASE, "data", "icd10_embeddings.npy")
     ICD10_INDEX_PATH = os.path.join(_BASE, "data", "icd10_index.json")
+    GUIDELINES_PATH = os.path.join(_BASE, "data", "medical_guidelines.json")
 
     # Request limits
     MAX_CONTENT_LENGTH = 1 * 1024 * 1024

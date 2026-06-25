@@ -707,7 +707,7 @@
     {
       "symptom_id": 118,
       "symptom_code": "SYM118",
-      "symptom_name": "Quá tải dịch",
+      "symptom_name": "Quá tải dịch thể",
       "description": "Triệu chứng từ dataset y khoa thực tế (Kaggle)"
     },
     {
