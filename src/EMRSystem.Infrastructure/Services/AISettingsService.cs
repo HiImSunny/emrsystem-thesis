@@ -23,18 +23,22 @@ public class AISettingsService : IAISettingsService
         
         var geminiModel = settings.FirstOrDefault(s => s.SettingKey == "gemini_model")?.SettingValue ?? "gemini-3.1-flash-lite";
         var geminiKey = settings.FirstOrDefault(s => s.SettingKey == "gemini_api_key")?.SettingValue ?? string.Empty;
+        var geminiBaseUrl = settings.FirstOrDefault(s => s.SettingKey == "gemini_base_url")?.SettingValue;
         var ollamaUrl = settings.FirstOrDefault(s => s.SettingKey == "ollama_base_url")?.SettingValue ?? "http://localhost:11434";
         var ollamaModel = settings.FirstOrDefault(s => s.SettingKey == "ollama_model")?.SettingValue ?? "qwen3:8b";
         var priority = settings.FirstOrDefault(s => s.SettingKey == "provider_priority")?.SettingValue ?? "gemini_first";
+        var chatPipeline = settings.FirstOrDefault(s => s.SettingKey == "chat_pipeline")?.SettingValue ?? "rag_vihealthbert_llm";
         var disclaimer = settings.FirstOrDefault(s => s.SettingKey == "ai_disclaimer")?.SettingValue ?? "Kết quả chỉ mang tính tham khảo";
 
         return new AISettingsSummaryDto
         {
             GeminiModel = geminiModel,
             HasGeminiApiKey = !string.IsNullOrWhiteSpace(geminiKey),
+            GeminiBaseUrl = geminiBaseUrl,
             OllamaBaseUrl = ollamaUrl,
             OllamaModel = ollamaModel,
             ProviderPriority = priority,
+            ChatPipeline = chatPipeline,
             Disclaimer = disclaimer
         };
     }
@@ -45,9 +49,11 @@ public class AISettingsService : IAISettingsService
         
         var geminiModel = settings.FirstOrDefault(s => s.SettingKey == "gemini_model")?.SettingValue ?? "gemini-3.1-flash-lite";
         var geminiKeyEncrypted = settings.FirstOrDefault(s => s.SettingKey == "gemini_api_key")?.SettingValue ?? string.Empty;
+        var geminiBaseUrl = settings.FirstOrDefault(s => s.SettingKey == "gemini_base_url")?.SettingValue;
         var ollamaUrl = settings.FirstOrDefault(s => s.SettingKey == "ollama_base_url")?.SettingValue ?? "http://localhost:11434";
         var ollamaModel = settings.FirstOrDefault(s => s.SettingKey == "ollama_model")?.SettingValue ?? "qwen3:8b";
         var priority = settings.FirstOrDefault(s => s.SettingKey == "provider_priority")?.SettingValue ?? "gemini_first";
+        var chatPipeline = settings.FirstOrDefault(s => s.SettingKey == "chat_pipeline")?.SettingValue ?? "rag_vihealthbert_llm";
 
         var geminiKey = string.Empty;
         if (!string.IsNullOrWhiteSpace(geminiKeyEncrypted))
@@ -67,9 +73,11 @@ public class AISettingsService : IAISettingsService
         {
             GeminiApiKey = geminiKey,
             GeminiModel = geminiModel,
+            GeminiBaseUrl = geminiBaseUrl,
             OllamaBaseUrl = ollamaUrl,
             OllamaModel = ollamaModel,
-            ProviderPriority = priority
+            ProviderPriority = priority,
+            ChatPipeline = chatPipeline
         };
     }
 
@@ -91,9 +99,11 @@ public class AISettingsService : IAISettingsService
                     {
                         "gemini_api_key" => "Google Gemini API Key",
                         "gemini_model" => "Gemini model ID",
+                        "gemini_base_url" => "Gemini proxy URL (OpenAI-compatible)",
                         "ollama_base_url" => "Ollama server URL",
                         "ollama_model" => "Ollama model name",
                         "provider_priority" => "Provider priority mode",
+                        "chat_pipeline" => "Chat AI pipeline mode",
                         _ => null
                     }
                 };
@@ -112,9 +122,11 @@ public class AISettingsService : IAISettingsService
 
         await UpsertSetting("gemini_api_key", encryptedKey, true);
         await UpsertSetting("gemini_model", dto.GeminiModel, false);
+        await UpsertSetting("gemini_base_url", dto.GeminiBaseUrl ?? "", false);
         await UpsertSetting("ollama_base_url", dto.OllamaBaseUrl, false);
         await UpsertSetting("ollama_model", dto.OllamaModel, false);
         await UpsertSetting("provider_priority", dto.ProviderPriority, false);
+        await UpsertSetting("chat_pipeline", dto.ChatPipeline, false);
 
         await _context.SaveChangesAsync();
         return true;

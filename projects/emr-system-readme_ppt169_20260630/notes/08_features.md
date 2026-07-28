@@ -1,0 +1,4 @@
+- 12 cards cho 12 phan he
+- Tu xac thuc &amp; phan quyen cho den nhat ky he thong va cau hinh
+- Moi phan he deu phuc vu mot muc dich cu the trong quy trinh kham chua benh
+- Luong kham benh chinh di tu tiep nhan -> kham -> AI goi y -> chan doan -> ke don

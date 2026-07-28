@@ -1,0 +1,4 @@
+- Bang phan quyen 3 vai tro: Admin (toan quyen), Doctor (kham benh + AI), Receptionist (tiep nhan)
+- Admin co the quan ly nguoi dung, vai tro, xem logs, cau hinh he thong
+- Doctor co the kham benh, goi AI (V1/V2/V3/LLM), AI Chat, ke don thuoc
+- Receptionist quan ly benh nhan, lich hen, tiep nhan

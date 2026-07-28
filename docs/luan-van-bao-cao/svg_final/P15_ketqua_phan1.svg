@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE" />
+    <text x="84" y="88" font-family="Georgia, 'Microsoft YaHei', serif" font-size="34" font-weight="700" fill="#1A365D">Kết quả ứng dụng — Phần 1</text>
+    <text x="84" y="118" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#718096" letter-spacing="1.5">XÁC THỰC NGƯỜI DÙNG &amp; QUẢN LÝ BỆNH NHÂN · AUTH &amp; PATIENTS DEMO</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 180)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M12,0 H518 A12,12 0 0 1 530,12 V418 A12,12 0 0 1 518,430 H12 A12,12 0 0 1 0,418 V12 A12,12 0 0 1 12,0 Z" />
+    <path fill="#1A365D" d="M5,0 H525 A5,5 0 0 1 530,5 V5 A5,5 0 0 1 525,10 H5 A5,5 0 0 1 0,5 V5 A5,5 0 0 1 5,0 Z" />
+    
+    <text x="40" y="50" font-family="Georgia, 'Microsoft YaHei', serif" font-size="22" font-weight="700" fill="#1A365D">Giao diện Đăng nhập Hệ thống</text>
+    <line x1="40" y1="65" x2="490" y2="65" stroke="#CBD5E0" stroke-width="1" />
+    
+    
+    <g transform="translate(40, 90)">
+      <text x="0" y="20" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#4A5568">Tên tài khoản (Username):</text>
+      <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1.5" d="M6,30 H444 A6,6 0 0 1 450,36 V64 A6,6 0 0 1 444,70 H6 A6,6 0 0 1 0,64 V36 A6,6 0 0 1 6,30 Z" />
+      <text x="15" y="55" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#2D3748">doctor_nguyenan</text>
+
+      <text x="0" y="110" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#4A5568">Mật khẩu (Password):</text>
+      <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1.5" d="M6,120 H444 A6,6 0 0 1 450,126 V154 A6,6 0 0 1 444,160 H6 A6,6 0 0 1 0,154 V126 A6,6 0 0 1 6,120 Z" />
+      <text x="15" y="145" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#A0AEC0">••••••••••••••••</text>
+
+      
+      <path fill="#3182CE" d="M6,190 H444 A6,6 0 0 1 450,196 V229 A6,6 0 0 1 444,235 H6 A6,6 0 0 1 0,229 V196 A6,6 0 0 1 6,190 Z" />
+      <text x="225" y="218" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Đăng nhập</text>
+      
+      
+      <g transform="translate(0, 265)">
+        <path fill="#EBF8FF" stroke="#BEE3F8" stroke-width="1" d="M6,0 H444 A6,6 0 0 1 450,6 V44 A6,6 0 0 1 444,50 H6 A6,6 0 0 1 0,44 V6 A6,6 0 0 1 6,0 Z" />
+        <text x="15" y="30" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="12" fill="#2B6CB0" font-weight="bold">JWT Authentication Token:</text>
+        <text x="175" y="30" font-family="Consolas, monospace" font-size="11" fill="#4A5568">HS256 signature algorithm with Role Claims.</text>
+      </g>
+    </g>
+  </g>
+
+  
+  <g transform="translate(620, 180)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M12,0 H588 A12,12 0 0 1 600,12 V418 A12,12 0 0 1 588,430 H12 A12,12 0 0 1 0,418 V12 A12,12 0 0 1 12,0 Z" />
+    <path fill="#38A169" d="M5,0 H595 A5,5 0 0 1 600,5 V5 A5,5 0 0 1 595,10 H5 A5,5 0 0 1 0,5 V5 A5,5 0 0 1 5,0 Z" />
+
+    <text x="40" y="50" font-family="Georgia, 'Microsoft YaHei', serif" font-size="22" font-weight="700" fill="#1A365D">Quản lý &amp; Mã hóa Bệnh nhân</text>
+    <line x1="40" y1="65" x2="560" y2="65" stroke="#CBD5E0" stroke-width="1" />
+
+    
+    <g transform="translate(40, 80)">
+      <path fill="#FFFFFF" stroke="#38A169" stroke-width="1.5" d="M6,0 H514 A6,6 0 0 1 520,6 V34 A6,6 0 0 1 514,40 H6 A6,6 0 0 1 0,34 V6 A6,6 0 0 1 6,0 Z" />
+      <text x="15" y="25" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#A0AEC0">Tìm kiếm bệnh nhân theo tên, CCCD hoặc SĐT...</text>
+    </g>
+
+    
+    <g transform="translate(40, 140)">
+      <text x="0" y="20" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#22543D">Mô tả cơ chế mã hóa AES-256 (Dữ liệu PHI):</text>
+      
+      
+      <g transform="translate(0, 40)">
+        <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1" d="M6,0 H514 A6,6 0 0 1 520,6 V174 A6,6 0 0 1 514,180 H6 A6,6 0 0 1 0,174 V6 A6,6 0 0 1 6,0 Z" />
+        
+        
+        <path fill="#EDF2F7" d="M6,0 H514 A6,6 0 0 1 520,6 V29 A6,6 0 0 1 514,35 H6 A6,6 0 0 1 0,29 V6 A6,6 0 0 1 6,0 Z" />
+        <text x="15" y="22" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#4A5568">Trường dữ liệu</text>
+        <text x="160" y="22" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#4A5568">Hiển thị giải mã</text>
+        <text x="320" y="22" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#4A5568">Lưu trữ trong CSDL (Encrypted)</text>
+
+        
+        <text x="15" y="70" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#2D3748">Số CCCD</text>
+        <text x="160" y="70" font-family="Consolas, monospace" font-size="13" fill="#2D3748">038096001234</text>
+        <text x="320" y="70" font-family="Consolas, monospace" font-size="12" fill="#E53E3E">gA8jK1h9pQ... (AES-256)</text>
+
+        
+        <text x="15" y="120" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#2D3748">Số điện thoại</text>
+        <text x="160" y="120" font-family="Consolas, monospace" font-size="13" fill="#2D3748">0912345678</text>
+        <text x="320" y="120" font-family="Consolas, monospace" font-size="12" fill="#E53E3E">8Xm2tYzP9s... (AES-256)</text>
+      </g>
+      
+      <text x="0" y="250" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" fill="#718096" font-style="italic">• Key mã hóa được lưu ở biến môi trường máy chủ (Environment Variable), tránh lộ lọt.</text>
+    </g>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#A0AEC0">15</text>
+</svg>

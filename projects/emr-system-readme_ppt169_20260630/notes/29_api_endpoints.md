@@ -1,0 +1,3 @@
+- .NET: 20 Controllers (Auth, Users, Patients, MedicalRecords, AIChat...)
+- Flask AI: health, predict, predict-v2, predict-v3, diagnose, chat, summary
+- MedicalRecordService (1571 lines) la bridge giua ASP.NET va Flask AI

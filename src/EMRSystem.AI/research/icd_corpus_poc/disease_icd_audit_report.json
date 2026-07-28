@@ -1,0 +1,4308 @@
+{
+  "dilution_report": {
+    "R05": {
+      "n_diseases": 15,
+      "diseases": [
+        "Bàng Quang Tăng Hoạt",
+        "Bệnh Ho",
+        "Hội Chứng Lối Thoát Lồng Ngực",
+        "Sa Tinh Hoàn",
+        "Teo Tính Hoàn",
+        "Thoát Vị Khe Hoành",
+        "Ung Thư Tinh Hoàn",
+        "Viêm Bao Hoạt Dịch Cổ Tay",
+        "Viêm Bao Hoạt Dịch Khớp Cổ Chân",
+        "Viêm Bao Hoạt Dịch Khớp Gối",
+        "Viêm Bao Hoạt Dịch Khớp Háng",
+        "Viêm Bao Hoạt Dịch Khớp Vai",
+        "Đau Tinh Hoàn",
+        "Đau Tinh Hoàn Bên Phải",
+        "Đau Tinh Hoàn Bên Trái"
+      ],
+      "vi_title": "Ho",
+      "en_title": "Cough",
+      "in_v5_prototype": true
+    },
+    "R51": {
+      "n_diseases": 10,
+      "diseases": [
+        "Đau Nửa Đầu",
+        "Đau Nửa Đầu Bên Phải",
+        "Đau Nửa Đầu Bên Trái",
+        "Đau Nửa Đầu Phía Sau",
+        "Đau Nửa Đầu Phía Trước",
+        "Đau Đầu",
+        "Đau Đầu Gối Khi Đứng Lên Ngồi Xuống",
+        "Đau Đầu Sau Gáy",
+        "Đau Đầu Vận Mạch",
+        "Đau Đỉnh Đầu"
+      ],
+      "vi_title": "Đau đầu",
+      "en_title": "Headache",
+      "in_v5_prototype": true
+    },
+    "A39.1†": {
+      "n_diseases": 8,
+      "diseases": [
+        "Hội Chứng Brugada",
+        "Hội Chứng Fournier",
+        "Hội Chứng Kallmann",
+        "Hội Chứng Klinefelter",
+        "Hội Chứng Mông Chết",
+        "Hội Chứng Stevens Johnson",
+        "Hội Chứng Sudeck",
+        "Hội Chứng Swyer"
+      ],
+      "vi_title": "Hội chứng Waterhouse-Friderichsen (E35.1*)",
+      "en_title": "Waterhouse-Friderichsen syndrome (E35.1*)",
+      "in_v5_prototype": true
+    },
+    "A09": {
+      "n_diseases": 7,
+      "diseases": [
+        "Ung Thư Dạ Dày",
+        "Viêm Dạ Dày",
+        "Viêm Dạ Dày Cấp",
+        "Viêm Dạ Dày Tá Tràng",
+        "Viêm Hang Vị Dạ Dày",
+        "Viêm Xung Huyết Hang Vị Dạ Dày",
+        "Đau Dạ Dày"
+      ],
+      "vi_title": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "en_title": "Other gastroenteritis and colitis of infectious and unspecified origin",
+      "in_v5_prototype": true
+    },
+    "I50.9": {
+      "n_diseases": 6,
+      "diseases": [
+        "Suy Tim",
+        "Suy Tim Giai Đoạn Cuối",
+        "Suy Tim Mãn Tính",
+        "Suy Tim Mất Bù",
+        "Suy Tim Phải",
+        "Suy Tim Trái"
+      ],
+      "vi_title": "Suy tim, không đặc hiệu",
+      "en_title": "Heart failure, unspecified",
+      "in_v5_prototype": true
+    },
+    "D01.0": {
+      "n_diseases": 6,
+      "diseases": [
+        "Ung Thư Đại Tràng",
+        "Ung Thư Đại Tràng Giai Đoạn 0",
+        "Ung Thư Đại Tràng Giai Đoạn 1",
+        "Ung Thư Đại Tràng Giai Đoạn 2",
+        "Ung Thư Đại Tràng Giai Đoạn 3",
+        "Ung Thư Đại Tràng Giai Đoạn 4"
+      ],
+      "vi_title": "Ung thư biểu mô tại chỗ của đại tràng",
+      "en_title": "Carcinoma in situ: Colon",
+      "in_v5_prototype": true
+    },
+    "E11.9": {
+      "n_diseases": 4,
+      "diseases": [
+        "Bệnh Võng Mạc Tiểu Đường",
+        "Tiền Tiểu Đường",
+        "Tiểu Đường Tuýp 1",
+        "Tiểu Đường Tuýp 2"
+      ],
+      "vi_title": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "en_title": "Non-insuline-dependent diabetes mellitus (Without complications)",
+      "in_v5_prototype": true
+    },
+    "K70.0": {
+      "n_diseases": 4,
+      "diseases": [
+        "Gan Nhiễm Mỡ",
+        "Gan Nhiễm Mỡ Độ 1",
+        "Gan Nhiễm Mỡ Độ 2",
+        "Gan Nhiễm Mỡ Độ 3"
+      ],
+      "vi_title": "Gan nhiễm mỡ do rượu",
+      "en_title": "Alcoholic fatty liver",
+      "in_v5_prototype": true
+    },
+    "K60.3": {
+      "n_diseases": 4,
+      "diseases": [
+        "Hậu Môn Bị Sưng",
+        "Polyp Hậu Môn",
+        "Rò Hậu Môn",
+        "Viêm Hậu Môn"
+      ],
+      "vi_title": "Rò hậu môn",
+      "en_title": "Anal fistula",
+      "in_v5_prototype": true
+    },
+    "E34": {
+      "n_diseases": 4,
+      "diseases": [
+        "Mụn Nội Tiết",
+        "Nám Nội Tiết",
+        "Rối Loạn Nội Tiết",
+        "Rối Loạn Nội Tiết Tố Sau Sinh"
+      ],
+      "vi_title": "Rối loạn nội tiết khác",
+      "en_title": "Other endocrine disorders",
+      "in_v5_prototype": true
+    },
+    "L70": {
+      "n_diseases": 4,
+      "diseases": [
+        "Mụn Trứng Cá",
+        "Mụn Trứng Cá Tuổi Dậy Thì",
+        "Mụn Trứng Cá Ở Cằm",
+        "Mụn Trứng Cá Ở Lưng"
+      ],
+      "vi_title": "Trứng cá",
+      "en_title": "Acne",
+      "in_v5_prototype": true
+    },
+    "N18.1": {
+      "n_diseases": 4,
+      "diseases": [
+        "Suy Thận Mạn",
+        "Ung Thư Buồng Trứng Giai Đoạn 1",
+        "Ung Thư Vòm Họng Giai Đoạn 1",
+        "Ung Thư Vú Giai Đoạn 1"
+      ],
+      "vi_title": "Suy thận mạn, giai đoạn 1",
+      "en_title": "Chronic kidney disease, stage 1",
+      "in_v5_prototype": true
+    },
+    "I10": {
+      "n_diseases": 4,
+      "diseases": [
+        "Tăng Huyết Áp",
+        "Tăng Huyết Áp Thai Kỳ",
+        "Tăng Huyết Áp Vô Căn",
+        "Tăng Áp Phổi"
+      ],
+      "vi_title": "Bệnh lý tăng huyết áp",
+      "en_title": "Other rheumatic heart diseases",
+      "in_v5_prototype": true
+    },
+    "D06": {
+      "n_diseases": 4,
+      "diseases": [
+        "Ung Thư Cổ Tử Cung",
+        "Ung Thư Cổ Tử Cung Giai Đoạn 1",
+        "Ung Thư Cổ Tử Cung Giai Đoạn 2",
+        "Ung Thư Cổ Tử Cung Giai Đoạn Cuối"
+      ],
+      "vi_title": "Ung thư biểu mô tại chỗ của cổ tử cung",
+      "en_title": "Carcinoma in situ of cervix uteri",
+      "in_v5_prototype": true
+    },
+    "C22.0": {
+      "n_diseases": 4,
+      "diseases": [
+        "Ung Thư Gan",
+        "Ung Thư Phổi Không Tế Bào Nhỏ Giai Đoạn 1",
+        "Ung Thư Phổi Không Tế Bào Nhỏ Giai Đoạn 2",
+        "Ung Thư Phổi Không Tế Bào Nhỏ Giai Đoạn 3"
+      ],
+      "vi_title": "Ung thư biểu mô tế bào gan",
+      "en_title": "Malignant neoplasm: Liver cell carcinoma",
+      "in_v5_prototype": true
+    },
+    "N30": {
+      "n_diseases": 4,
+      "diseases": [
+        "Viêm Bàng Quang",
+        "Viêm Bàng Quang Mạn Tính",
+        "Viêm Bàng Quang Xuất Huyết",
+        "Viêm Bàng Quang Ở Nữ Giới"
+      ],
+      "vi_title": "Viêm bàng quang",
+      "en_title": "Cystitis",
+      "in_v5_prototype": true
+    },
+    "N00": {
+      "n_diseases": 4,
+      "diseases": [
+        "Viêm Cầu Thận",
+        "Viêm Cầu Thận Cấp",
+        "Viêm Cầu Thận Lupus",
+        "Viêm Thận Bể Thận Cấp"
+      ],
+      "vi_title": "Hội chứng viêm cầu thận cấp",
+      "en_title": "Acute nephritic syndrome",
+      "in_v5_prototype": true
+    },
+    "A87.2": {
+      "n_diseases": 4,
+      "diseases": [
+        "Viêm Màng Bồ Đào",
+        "Viêm Màng Não",
+        "Viêm Màng Não Mô Cầu",
+        "Viêm Màng Não Mủ"
+      ],
+      "vi_title": "Viêm màng não - màng nhện tăng lympho bào",
+      "en_title": "Lymphocytic choriomeningitis",
+      "in_v5_prototype": true
+    },
+    "I51.9": {
+      "n_diseases": 3,
+      "diseases": [
+        "Bệnh Hở Van Tim",
+        "Bệnh Tim Bẩm Sinh Không Tím",
+        "Bệnh Tim Bẩm Sinh Tím"
+      ],
+      "vi_title": "Bệnh tim, không đặc hiệu",
+      "en_title": "Heart disease, unspecified",
+      "in_v5_prototype": true
+    },
+    "J02.9": {
+      "n_diseases": 3,
+      "diseases": [
+        "Bệnh Viêm Họng",
+        "Viêm Họng Hạt",
+        "Viêm Họng Xuất Huyết"
+      ],
+      "vi_title": "Viêm họng cấp, không đặc hiệu",
+      "en_title": "Acute pharyngitis, unspecified",
+      "in_v5_prototype": true
+    },
+    "J01": {
+      "n_diseases": 3,
+      "diseases": [
+        "Bệnh Viêm Xoang",
+        "Viêm Da Xoang",
+        "Viêm Xoang Cấp Tính"
+      ],
+      "vi_title": "Viêm xoang cấp",
+      "en_title": "Acute sinusitis",
+      "in_v5_prototype": true
+    },
+    "G47.0": {
+      "n_diseases": 3,
+      "diseases": [
+        "Mất Ngủ",
+        "Mất Ngủ Kéo Dài",
+        "Mất Ngủ Sau Sinh"
+      ],
+      "vi_title": "Rối loạn vào giấc và duy trì giấc ngủ [mất ngủ]",
+      "en_title": "Disorders of initiating and maintaining sleep [insomnias]",
+      "in_v5_prototype": true
+    },
+    "K80": {
+      "n_diseases": 3,
+      "diseases": [
+        "Sỏi Bùn Túi Mật",
+        "Sỏi Mật",
+        "Sỏi Ống Mật Chủ"
+      ],
+      "vi_title": "Sỏi mật",
+      "en_title": "Cholelithiasis",
+      "in_v5_prototype": true
+    },
+    "U85": {
+      "n_diseases": 3,
+      "diseases": [
+        "Ung Thư Phổi",
+        "Ung Thư Thận",
+        "Ung Thư Xương"
+      ],
+      "vi_title": "Kháng các thuốc kháng ung thư",
+      "en_title": "Resistance to antineolastics drugs",
+      "in_v5_prototype": true
+    },
+    "B18.2": {
+      "n_diseases": 3,
+      "diseases": [
+        "Viêm Amidan Mạn Tính",
+        "Viêm Gan Mạn Tính",
+        "Viêm Ruột Mạn Tính"
+      ],
+      "vi_title": "Viêm gan virut C mạn tính",
+      "en_title": "Chronic viral hepatitis C",
+      "in_v5_prototype": true
+    },
+    "M25.5": {
+      "n_diseases": 3,
+      "diseases": [
+        "Đau Khớp",
+        "Đau Khớp Gối",
+        "Đau Khớp Khuỷu Tay"
+      ],
+      "vi_title": "Đau khớp",
+      "en_title": "Pain in joint",
+      "in_v5_prototype": true
+    },
+    "E04.2": {
+      "n_diseases": 2,
+      "diseases": [
+        "Bướu Giáp Đa Nhân 2 Thùy",
+        "Bướu Tuyến Giáp Đa Nhân"
+      ],
+      "vi_title": "Bướu giáp đa nhân -không độc",
+      "en_title": "Nontoxic multinodular goitre",
+      "in_v5_prototype": true
+    },
+    "I42": {
+      "n_diseases": 2,
+      "diseases": [
+        "Bệnh Cơ Tim Giãn Nở",
+        "Bệnh Cơ Tim Phì Đại"
+      ],
+      "vi_title": "Bệnh cơ tim",
+      "en_title": "Cardiomyopathy",
+      "in_v5_prototype": true
+    },
+    "M10.0": {
+      "n_diseases": 2,
+      "diseases": [
+        "Bệnh Gout",
+        "Bệnh Gout Cấp Tính"
+      ],
+      "vi_title": "Bệnh Gút vô căn",
+      "en_title": "Idiopathic gout",
+      "in_v5_prototype": true
+    },
+    "B68": {
+      "n_diseases": 2,
+      "diseases": [
+        "Bệnh Sán Dây",
+        "Bệnh Sán Dây Lợn"
+      ],
+      "vi_title": "Bệnh sán dây",
+      "en_title": "Taeniasis",
+      "in_v5_prototype": true
+    },
+    "B66": {
+      "n_diseases": 2,
+      "diseases": [
+        "Bệnh Sán Lá Gan",
+        "Sán Lá Phổi"
+      ],
+      "vi_title": "Bệnh sán lá gan khác",
+      "en_title": "Other fluke infections",
+      "in_v5_prototype": true
+    },
+    "G70.1": {
+      "n_diseases": 2,
+      "diseases": [
+        "Bệnh Thần Kinh",
+        "Bệnh Thần Kinh Đái Tháo Đường"
+      ],
+      "vi_title": "Bệnh thần kinh - cơ do nhiễm độc",
+      "en_title": "Toxic myoneural disorders",
+      "in_v5_prototype": true
+    },
+    "B15": {
+      "n_diseases": 2,
+      "diseases": [
+        "Bệnh Viêm Gan",
+        "Viêm Gan A"
+      ],
+      "vi_title": "Viêm gan A cấp",
+      "en_title": "Acute hepatitis A",
+      "in_v5_prototype": true
+    },
+    "B18.1": {
+      "n_diseases": 2,
+      "diseases": [
+        "Bệnh Viêm Gan B",
+        "Viêm Gan Gót Chân Achilles"
+      ],
+      "vi_title": "Viêm gan virus B mạn, không có đồng nhiễm viêm gan virus D",
+      "en_title": "Chronic viral hepatitis B without delta-agent",
+      "in_v5_prototype": true
+    },
+    "K25.9": {
+      "n_diseases": 2,
+      "diseases": [
+        "Bệnh Viêm Loét Dạ Dày",
+        "Viêm Loét Dạ Dày Tá Tràng"
+      ],
+      "vi_title": "Loét dạ dày (Không xác định là cấp hay mạn, không xuất huyết hay thủng)",
+      "en_title": "Gastric ulcer (Unspecified as acute or chronic, without\nhaemorrhage or perforation)",
+      "in_v5_prototype": true
+    },
+    "B03": {
+      "n_diseases": 2,
+      "diseases": [
+        "Bệnh Đậu Mùa",
+        "Bệnh Đậu Mùa Khỉ"
+      ],
+      "vi_title": "Đậu mùa",
+      "en_title": "Smallpox",
+      "in_v5_prototype": true
+    },
+    "G40": {
+      "n_diseases": 2,
+      "diseases": [
+        "Bệnh Động Kinh",
+        "Chậm Kinh"
+      ],
+      "vi_title": "Động kinh",
+      "en_title": "Epilepsy",
+      "in_v5_prototype": true
+    },
+    "I07.1": {
+      "n_diseases": 2,
+      "diseases": [
+        "Hở Van 2 Lá",
+        "Hở Van Tim 3 Lá"
+      ],
+      "vi_title": "Hở van ba lá",
+      "en_title": "Tricuspid insufficiency",
+      "in_v5_prototype": true
+    },
+    "L85.3": {
+      "n_diseases": 2,
+      "diseases": [
+        "Khô Khớp",
+        "Nám Da"
+      ],
+      "vi_title": "Khô da",
+      "en_title": "Xerosis cutis",
+      "in_v5_prototype": true
+    },
+    "H05.4": {
+      "n_diseases": 2,
+      "diseases": [
+        "Lẹo Mắt",
+        "Đau Mắt"
+      ],
+      "vi_title": "Lõm mắt",
+      "en_title": "Enophthalmos",
+      "in_v5_prototype": true
+    },
+    "J12.3": {
+      "n_diseases": 2,
+      "diseases": [
+        "Metapneumovirus",
+        "Viêm Phổi Do Metapneumovirus"
+      ],
+      "vi_title": "Viêm phổi do metapneumovirus người",
+      "en_title": "Human metapneumovirus pneumonia",
+      "in_v5_prototype": true
+    },
+    "B07": {
+      "n_diseases": 2,
+      "diseases": [
+        "Mụn Cóc",
+        "Mụn Cóc Phẳng"
+      ],
+      "vi_title": "Bệnh mụn cóc do virus",
+      "en_title": "Viral warts",
+      "in_v5_prototype": true
+    },
+    "Q50.1": {
+      "n_diseases": 2,
+      "diseases": [
+        "Nang Cơ Năng Buồng Trứng",
+        "Ung Thư Buồng Trứng"
+      ],
+      "vi_title": "Nang buồng trứng",
+      "en_title": "Developmental ovarian cyst",
+      "in_v5_prototype": true
+    },
+    "O44": {
+      "n_diseases": 2,
+      "diseases": [
+        "Nhau Tiền Đạo",
+        "Rau Tiền Đạo"
+      ],
+      "vi_title": "Rau tiền đạo",
+      "en_title": "Placenta praevia",
+      "in_v5_prototype": true
+    },
+    "O23": {
+      "n_diseases": 2,
+      "diseases": [
+        "Nhiễm Khuẩn Đường Tiết Niệu",
+        "Viêm Đường Tiết Niệu Khi Mang Thai"
+      ],
+      "vi_title": "Nhiễm khuẩn đường tiết niệu - sinh dục trong khi có thai",
+      "en_title": "Infections of genitourinary tract in pregnancy",
+      "in_v5_prototype": true
+    },
+    "B69": {
+      "n_diseases": 2,
+      "diseases": [
+        "Nhiễm Ấu Trùng Sán Dây Lợn",
+        "Sán Lợn Gạo"
+      ],
+      "vi_title": "Bệnh ấu trùng sán lợn",
+      "en_title": "Cysticercosis",
+      "in_v5_prototype": true
+    },
+    "E03.4": {
+      "n_diseases": 2,
+      "diseases": [
+        "Nhân Tuyến Giáp",
+        "Ung Thư Tuyến Giáp"
+      ],
+      "vi_title": "Teo tuyến giáp (mắc phải)",
+      "en_title": "Atrophy of thyroid (acquired)",
+      "in_v5_prototype": true
+    },
+    "I47.2": {
+      "n_diseases": 2,
+      "diseases": [
+        "Nhịp Nhanh Nhĩ",
+        "Nhịp Nhanh Thất"
+      ],
+      "vi_title": "Nhịp nhanh thất",
+      "en_title": "Ventricular tachycardia",
+      "in_v5_prototype": true
+    },
+    "N41.3": {
+      "n_diseases": 2,
+      "diseases": [
+        "Phì Đại Tuyến Tiền Liệt",
+        "Viêm Tuyến Tiền Liệt"
+      ],
+      "vi_title": "Viêm tuyến tiền liệt - bàng quang",
+      "en_title": "Prostatocystitis",
+      "in_v5_prototype": true
+    },
+    "N95": {
+      "n_diseases": 2,
+      "diseases": [
+        "Rối Loạn Kinh Nguyệt",
+        "Điều Trị Chứng Rối Loạn Tiền Mãn Kinh"
+      ],
+      "vi_title": "Rối loạn mãn kinh và rối loạn chu mãn kinh",
+      "en_title": "Menopausal and other perimenopausal disorders",
+      "in_v5_prototype": true
+    },
+    "O26.3": {
+      "n_diseases": 2,
+      "diseases": [
+        "Sa Tử Cung Khi Mang Thai",
+        "U Xơ Tử Cung Khi Mang Thai"
+      ],
+      "vi_title": "Có thai khi mang dụng cụ tử cung",
+      "en_title": "Retained intrauterine contraceptive device in pregnancy",
+      "in_v5_prototype": true
+    },
+    "I83": {
+      "n_diseases": 2,
+      "diseases": [
+        "Suy Giãn Tĩnh Mạch Chi Dưới",
+        "Suy Giãn Tĩnh Mạch Sau Chi Dưới"
+      ],
+      "vi_title": "Dãn tĩnh mạch chi dưới",
+      "en_title": "Varicose veins of lower extremities",
+      "in_v5_prototype": true
+    },
+    "A90": {
+      "n_diseases": 2,
+      "diseases": [
+        "Sốt Xuất Huyết",
+        "Xuất Huyết Tiêu Hóa"
+      ],
+      "vi_title": "Sốt Dengue (Dengue cổ điển)",
+      "en_title": "Dengue fever (classical Dengue)",
+      "in_v5_prototype": true
+    },
+    "M18": {
+      "n_diseases": 2,
+      "diseases": [
+        "Thoái Hóa Khớp Cổ Chân",
+        "Thoái Hóa Khớp Cổ Tay"
+      ],
+      "vi_title": "thoái hóa khớp cổ - bàn ngón tay cái",
+      "en_title": "Arthrosis of first carpometacarpal joint",
+      "in_v5_prototype": true
+    },
+    "F32.9": {
+      "n_diseases": 2,
+      "diseases": [
+        "Trầm Cảm",
+        "Trầm Cảm Sau Sinh"
+      ],
+      "vi_title": "Giai đoạn trầm cảm không đặc hiệu",
+      "en_title": "Depressive episode, unspecified",
+      "in_v5_prototype": true
+    },
+    "I67": {
+      "n_diseases": 2,
+      "diseases": [
+        "Túi Phình Mạch Máu Não",
+        "Vỡ Mạch Máu Não"
+      ],
+      "vi_title": "Bệnh mạch máu não khác",
+      "en_title": "Other cerebrovascular diseases",
+      "in_v5_prototype": true
+    },
+    "E79.0": {
+      "n_diseases": 2,
+      "diseases": [
+        "Tăng Acid Uric Máu",
+        "Viêm Khớp"
+      ],
+      "vi_title": "Tăng acid uric máu không có biểu hiện của viêm khớp và bệnh tạo sỏi",
+      "en_title": "Hyperuricaemia without signs of inflammatory arthritis and tophaceous disease",
+      "in_v5_prototype": true
+    },
+    "N18.4": {
+      "n_diseases": 2,
+      "diseases": [
+        "Ung Thư Buồng Trứng Giai Đoạn 4",
+        "Ung Thư Vú Giai Đoạn 4"
+      ],
+      "vi_title": "Suy thận mạn, giai đoạn 4",
+      "en_title": "Chronic kidney disease, stage 4",
+      "in_v5_prototype": true
+    },
+    "N18.2": {
+      "n_diseases": 2,
+      "diseases": [
+        "Ung Thư Vòm Họng Giai Đoạn 2",
+        "Ung Thư Vú Giai Đoạn 2"
+      ],
+      "vi_title": "Suy thận mạn, giai đoạn 2",
+      "en_title": "Chronic kidney disease, stage 2",
+      "in_v5_prototype": true
+    },
+    "N18.3": {
+      "n_diseases": 2,
+      "diseases": [
+        "Ung Thư Vòm Họng Giai Đoạn 3",
+        "Ung Thư Vú Giai Đoạn 3"
+      ],
+      "vi_title": "Suy thận mạn, giai đoạn 3",
+      "en_title": "Chronic kidney disease, stage 3",
+      "in_v5_prototype": true
+    },
+    "D05": {
+      "n_diseases": 2,
+      "diseases": [
+        "Ung Thư Vú",
+        "Ung Thư Vú Tái Phát"
+      ],
+      "vi_title": "Ung thư biểu mô tại chỗ của vú",
+      "en_title": "Carcinoma in situ of breast",
+      "in_v5_prototype": true
+    },
+    "J30": {
+      "n_diseases": 2,
+      "diseases": [
+        "Viêm Mũi",
+        "Viêm Mũi Dị Ứng"
+      ],
+      "vi_title": "Viêm mũi vận mạch và viêm mũi dị ứng",
+      "en_title": "Vasomotor and allergic rhinitis",
+      "in_v5_prototype": true
+    },
+    "J30.3": {
+      "n_diseases": 2,
+      "diseases": [
+        "Viêm Mũi Dị Ứng Thời Tiết",
+        "Viêm Xoang Mũi Dị Ứng"
+      ],
+      "vi_title": "Viêm mũi dị ứng khác",
+      "en_title": "Other allergic rhinitis",
+      "in_v5_prototype": true
+    },
+    "K35": {
+      "n_diseases": 2,
+      "diseases": [
+        "Viêm Ruột Thừa",
+        "Viêm Ruột Thừa Cấp"
+      ],
+      "vi_title": "Viêm ruột thừa cấp",
+      "en_title": "Acute appendicitis",
+      "in_v5_prototype": true
+    },
+    "B05.3†": {
+      "n_diseases": 2,
+      "diseases": [
+        "Viêm Tai",
+        "Viêm Tai Giữa"
+      ],
+      "vi_title": "Sởi biến chứng viêm tai giữa H67.1",
+      "en_title": "Measles complicated by otitis mediaH67.1",
+      "in_v5_prototype": true
+    },
+    "N76.0": {
+      "n_diseases": 2,
+      "diseases": [
+        "Viêm Âm Đạo",
+        "Viêm Âm Đạo Mạn Tính"
+      ],
+      "vi_title": "Viêm âm đạo cấp",
+      "en_title": "Acute vaginitis",
+      "in_v5_prototype": true
+    },
+    "N46": {
+      "n_diseases": 2,
+      "diseases": [
+        "Vô Sinh",
+        "Vô Sinh Hiếm Muộn"
+      ],
+      "vi_title": "Vô sinh nam",
+      "en_title": "Male infertility",
+      "in_v5_prototype": true
+    },
+    "N97": {
+      "n_diseases": 2,
+      "diseases": [
+        "Vô Sinh Nữ",
+        "Yếu Sinh Lý Ở Nữ"
+      ],
+      "vi_title": "Vô sinh nữ",
+      "en_title": "Female infertility",
+      "in_v5_prototype": true
+    },
+    "K70.3": {
+      "n_diseases": 2,
+      "diseases": [
+        "Xơ Gan",
+        "Xơ Gan Do Rượu"
+      ],
+      "vi_title": "Xơ gan do rượu",
+      "en_title": "Alcoholic cirrhosis of liver",
+      "in_v5_prototype": true
+    },
+    "G30.9": {
+      "n_diseases": 1,
+      "diseases": [
+        "Alzheimer"
+      ],
+      "vi_title": "Bệnh Alzheimer không đặc hiệu",
+      "en_title": "Alzheimer s disease, unspecified",
+      "in_v5_prototype": true
+    },
+    "E28.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Buồng Trứng Đa Nang"
+      ],
+      "vi_title": "Hội chứng buồng trứng đa nang",
+      "en_title": "Polycystic ovarian syndrome",
+      "in_v5_prototype": true
+    },
+    "M14.27*": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bàn Chân Đái Tháo Đường"
+      ],
+      "vi_title": "Bệnh khớp do đái tháo đường đường (E10-E14 với ký tự thứ tư chung .6†), cổ, bàn chân",
+      "en_title": "Diabetic arthropathy (E10-E14 with common fourth character .6†), ankle and foot",
+      "in_v5_prototype": true
+    },
+    "E65": {
+      "n_diseases": 1,
+      "diseases": [
+        "Béo Phì"
+      ],
+      "vi_title": "Béo phì khu trú",
+      "en_title": "Localized adiposity",
+      "in_v5_prototype": true
+    },
+    "E66": {
+      "n_diseases": 1,
+      "diseases": [
+        "Béo Phì Độ 1"
+      ],
+      "vi_title": "Bệnh béo phì",
+      "en_title": "Obesity",
+      "in_v5_prototype": true
+    },
+    "C44.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bướu Cổ Ác Tính"
+      ],
+      "vi_title": "U da ác tính đầu và da cổ",
+      "en_title": "Malignant neoplasm: Skin of scalp and neck",
+      "in_v5_prototype": true
+    },
+    "E04.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bướu Giáp Lan Tỏa"
+      ],
+      "vi_title": "Bướu giáp lan toả -không độc",
+      "en_title": "Nontoxic diffuse goitre",
+      "in_v5_prototype": true
+    },
+    "E04.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bướu Giáp Nhân Thùy Phải"
+      ],
+      "vi_title": "Bướu giáp đơn nhân -không độc",
+      "en_title": "Nontoxic single thyroid nodule",
+      "in_v5_prototype": true
+    },
+    "E05.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Basedow"
+      ],
+      "vi_title": "Nhiễm độc giáp với bướu lan toả",
+      "en_title": "Thyrotoxicosis with diffuse goitre",
+      "in_v5_prototype": true
+    },
+    "A36.9": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Bạch Hầu"
+      ],
+      "vi_title": "Bệnh bạch hầu, không xác định",
+      "en_title": "Diphtheria, unspecified",
+      "in_v5_prototype": true
+    },
+    "A55": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Chlamydia"
+      ],
+      "vi_title": "Viêm hạch lympho do Chlamydia (Bệnh hột xoài)",
+      "en_title": "Clamydia lymphogranuloma (venereum)",
+      "in_v5_prototype": true
+    },
+    "B00.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Chàm"
+      ],
+      "vi_title": "Chàm do virus Herpes",
+      "en_title": "Eczema herpeticum",
+      "in_v5_prototype": true
+    },
+    "K50.9": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Crohn"
+      ],
+      "vi_title": "Bệnh Crohn không đặc hiệu",
+      "en_title": "Crohn s disease, unspecified",
+      "in_v5_prototype": true
+    },
+    "J09": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Cúm"
+      ],
+      "vi_title": "Cúm do virus đã được định danh",
+      "en_title": "Influenza due to certain  identified influenza virus",
+      "in_v5_prototype": true
+    },
+    "K11": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Cườm Nước Glaucoma"
+      ],
+      "vi_title": "Bệnh tuyến nước bọt",
+      "en_title": "Diseases of salivary glands",
+      "in_v5_prototype": true
+    },
+    "A82": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Dại"
+      ],
+      "vi_title": "Bệnh dại",
+      "en_title": "Rabies",
+      "in_v5_prototype": true
+    },
+    "A50": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Giang Mai"
+      ],
+      "vi_title": "Giang mai bẩm sinh",
+      "en_title": "Congenital syphilis",
+      "in_v5_prototype": true
+    },
+    "B78": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Giun Lươn"
+      ],
+      "vi_title": "Bệnh giun lươn",
+      "en_title": "Strongyloidiasis",
+      "in_v5_prototype": true
+    },
+    "B72": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Giun Rồng"
+      ],
+      "vi_title": "Bệnh giun Dracunculus",
+      "en_title": "Dracunculiasis",
+      "in_v5_prototype": true
+    },
+    "B77": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Giun Đũa"
+      ],
+      "vi_title": "Bệnh giun đũa",
+      "en_title": "Ascariasis",
+      "in_v5_prototype": true
+    },
+    "B83.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Giun Đầu Gai"
+      ],
+      "vi_title": "Nhiễm giun đầu gai (Gnathostoma)",
+      "en_title": "Gnathostomiasis",
+      "in_v5_prototype": true
+    },
+    "H18.6": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Giác Mạc Hình Chóp"
+      ],
+      "vi_title": "Giác mạc hình chóp",
+      "en_title": "Keratoconus",
+      "in_v5_prototype": true
+    },
+    "A15.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Lao Phổi"
+      ],
+      "vi_title": "Lao phổi, xác nhận bằng soi đờm có cấy hoặc không cấy đờm",
+      "en_title": "Tuberculosis of lung, confirmed by sputum microscopy with or without culture",
+      "in_v5_prototype": true
+    },
+    "H59.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Lý Ống Phúc Tinh Mạc"
+      ],
+      "vi_title": "Bệnh lý giác mạc (không có thể thủy tinh)",
+      "en_title": "Keratopathy (bullous aphakic) following cataract surgery",
+      "in_v5_prototype": true
+    },
+    "A54": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Lậu"
+      ],
+      "vi_title": "Bệnh lậu",
+      "en_title": "Gonococcal infection",
+      "in_v5_prototype": true
+    },
+    "I67.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Moyamoya"
+      ],
+      "vi_title": "Bệnh Moyamoya",
+      "en_title": "Moyamoya disease",
+      "in_v5_prototype": true
+    },
+    "I24.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Mạch Vành"
+      ],
+      "vi_title": "Huyết khối mạch vành không gây nhồi máu cơ tim",
+      "en_title": "Coronary thrombosis not resulting in myocardial infarction",
+      "in_v5_prototype": true
+    },
+    "B66.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Nhiễm Sán Chó"
+      ],
+      "vi_title": "Bệnh sán Dicrocoelium",
+      "en_title": "Dicrocoeliasis",
+      "in_v5_prototype": true
+    },
+    "G70.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Nhược Cơ"
+      ],
+      "vi_title": "Nhược cơ",
+      "en_title": "Myasthenia gravis",
+      "in_v5_prototype": true
+    },
+    "G20": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Parkinson"
+      ],
+      "vi_title": "Bệnh Parkinson",
+      "en_title": "Parkinson disease",
+      "in_v5_prototype": true
+    },
+    "J44": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Phổi Tắc Nghẽn Mạn Tính (COPD)"
+      ],
+      "vi_title": "Các bệnh phổi tắc nghẽn mãn tính khác",
+      "en_title": "Other chronic obstructive pulmonary disease",
+      "in_v5_prototype": true
+    },
+    "A36.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Polyp Mũi"
+      ],
+      "vi_title": "Bệnh bạch hầu thể mũi - họng",
+      "en_title": "Nasopharyngeal diphtheria",
+      "in_v5_prototype": true
+    },
+    "B26": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Quai Bị"
+      ],
+      "vi_title": "Bệnh quai bị",
+      "en_title": "Mumps",
+      "in_v5_prototype": true
+    },
+    "B06": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Rubella"
+      ],
+      "vi_title": "Bệnh rubella (sởi Đức)",
+      "en_title": "Rubella [German measles]",
+      "in_v5_prototype": true
+    },
+    "B85.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Rận Mu"
+      ],
+      "vi_title": "Bệnh chấy rận",
+      "en_title": "Phthiriasis",
+      "in_v5_prototype": true
+    },
+    "B35.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Tay Chân Miệng"
+      ],
+      "vi_title": "Bệnh nấm da chân",
+      "en_title": "Tinea pedis",
+      "in_v5_prototype": true
+    },
+    "K40": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Thoát Vị Bẹn"
+      ],
+      "vi_title": "Thoát vị bẹn",
+      "en_title": "Inguinal hernia",
+      "in_v5_prototype": true
+    },
+    "C47": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Thần Kinh Ngoại Biên"
+      ],
+      "vi_title": "U ác của dây thần kinh ngoại biên và của hệ thần kinh tự động",
+      "en_title": "Malignant neoplasm of peripheral nerves and autonomic nervous system",
+      "in_v5_prototype": true
+    },
+    "B01": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Thủy Đậu"
+      ],
+      "vi_title": "Thủy đậu",
+      "en_title": "Varicella [chickenpox]",
+      "in_v5_prototype": true
+    },
+    "Q24.6": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Tim Bẩm Sinh"
+      ],
+      "vi_title": "Nghẽn tim bẩm sinh",
+      "en_title": "Congenital heart block",
+      "in_v5_prototype": true
+    },
+    "K64": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Trĩ"
+      ],
+      "vi_title": "Trĩ và huyết khối tĩnh mạch qua hậu môn",
+      "en_title": "Other diseases of intestine",
+      "in_v5_prototype": true
+    },
+    "M31.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Trĩ Huyết Khối"
+      ],
+      "vi_title": "Bệnh vi mạch có huyết khối",
+      "en_title": "Thrombotic microangiopathy",
+      "in_v5_prototype": true
+    },
+    "I73": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Trĩ Ngoại"
+      ],
+      "vi_title": "Bệnh mạch máu ngoại biên",
+      "en_title": "Other peripheral vascular diseases",
+      "in_v5_prototype": true
+    },
+    "B83.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Trĩ Nội"
+      ],
+      "vi_title": "Bệnh đỉa nội tạng",
+      "en_title": "Internal hirudiniasis",
+      "in_v5_prototype": true
+    },
+    "O87.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Trĩ Sau Sinh"
+      ],
+      "vi_title": "Trĩ sau đẻ",
+      "en_title": "Haemorrhoids in the puerperium",
+      "in_v5_prototype": true
+    },
+    "K57": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Túi Thừa Đại Tràng"
+      ],
+      "vi_title": "Bệnh túi thừa của ruột",
+      "en_title": "Diverticular disease of intestine",
+      "in_v5_prototype": true
+    },
+    "H34": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Tắc Tĩnh Mạch Võng Mạc"
+      ],
+      "vi_title": "Tắc mạch võng mạc",
+      "en_title": "Retinal vascular occlusions",
+      "in_v5_prototype": true
+    },
+    "D59.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Tự Miễn"
+      ],
+      "vi_title": "Thiếu máu tan máu tự miễn dịch do thuốc",
+      "en_title": "Drug-induced autoimmune haemolytic anaemia",
+      "in_v5_prototype": true
+    },
+    "I08": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Van Tim"
+      ],
+      "vi_title": "Bệnh lý của nhiều van tim",
+      "en_title": "Multiple valve diseases",
+      "in_v5_prototype": true
+    },
+    "I01.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Viêm Cơ Tim"
+      ],
+      "vi_title": "Viêm cơ tim do thấp cấp",
+      "en_title": "Acute rheumatic myocarditis",
+      "in_v5_prototype": true
+    },
+    "J02": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Viêm Họng Cấp"
+      ],
+      "vi_title": "Viêm họng cấp",
+      "en_title": "Acute pharyngitis",
+      "in_v5_prototype": true
+    },
+    "K85": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Viêm Tụy Cấp"
+      ],
+      "vi_title": "Viêm tụy cấp",
+      "en_title": "Acute pancreatitis",
+      "in_v5_prototype": true
+    },
+    "A00": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Whitmore"
+      ],
+      "vi_title": "Bệnh tả",
+      "en_title": "Cholera",
+      "in_v5_prototype": true
+    },
+    "H80": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Xốp Xơ Tai"
+      ],
+      "vi_title": "Xốp xơ tai",
+      "en_title": "Otosclerosis",
+      "in_v5_prototype": true
+    },
+    "G51": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bệnh Đau Dây Thần Kinh Sinh Ba"
+      ],
+      "vi_title": "Bệnh dây thần kinh mặt",
+      "en_title": "Facial nerve disorders",
+      "in_v5_prototype": true
+    },
+    "J60": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bụi Phổi"
+      ],
+      "vi_title": "Bệnh bụi phổi của công nhân ngành than",
+      "en_title": "Coalworker pneumoconsiosis",
+      "in_v5_prototype": true
+    },
+    "J62": {
+      "n_diseases": 1,
+      "diseases": [
+        "Bụi Phổi Silic"
+      ],
+      "vi_title": "Bệnh bụi phổi do bụi silic",
+      "en_title": "Pneumoconiosis due to dust containing silica",
+      "in_v5_prototype": true
+    },
+    "O63": {
+      "n_diseases": 1,
+      "diseases": [
+        "Chuyển Dạ Kéo Dài"
+      ],
+      "vi_title": "Chuyển dạ kéo dài",
+      "en_title": "Long labour",
+      "in_v5_prototype": true
+    },
+    "O64": {
+      "n_diseases": 1,
+      "diseases": [
+        "Chuyển Dạ Đình Trệ"
+      ],
+      "vi_title": "Chuyển dạ đình trệ do ngôi và thế của thai bất thường",
+      "en_title": "Obstructed labour due to malposition and malpresentation of fetus",
+      "in_v5_prototype": true
+    },
+    "O61": {
+      "n_diseases": 1,
+      "diseases": [
+        "Chuyển Phôi Thất Bại"
+      ],
+      "vi_title": "Khởi phát chuyển dạ thất bại",
+      "en_title": "Failed induction of labour",
+      "in_v5_prototype": true
+    },
+    "L30.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Chàm Đồng Tiền"
+      ],
+      "vi_title": "Chàm đồng tiền",
+      "en_title": "Nummular dermatitis",
+      "in_v5_prototype": true
+    },
+    "A88.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Chóng Mặt"
+      ],
+      "vi_title": "Chóng mặt gây dịch",
+      "en_title": "Epidemic vertigo",
+      "in_v5_prototype": true
+    },
+    "H81.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Chóng Mặt Tư Thế Kịch Phát Lành Tính"
+      ],
+      "vi_title": "Chóng mặt kịch phát lành tính",
+      "en_title": "Benign paroxysmal vertigo",
+      "in_v5_prototype": true
+    },
+    "S06.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Chấn Thương Sọ Não"
+      ],
+      "vi_title": "Phù não chấn thương",
+      "en_title": "Traumatic cerebral oedema",
+      "in_v5_prototype": true
+    },
+    "E55.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Còi Xương"
+      ],
+      "vi_title": "Còi xương, tiến triển",
+      "en_title": "Rickets, active",
+      "in_v5_prototype": true
+    },
+    "Q25.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Còn Ống Động Mạch"
+      ],
+      "vi_title": "Còn ống động mạch",
+      "en_title": "Patent ductus arteriosus",
+      "in_v5_prototype": true
+    },
+    "O47": {
+      "n_diseases": 1,
+      "diseases": [
+        "Cơn Gò Chuyển Dạ Giả"
+      ],
+      "vi_title": "Chuyển dạ giả",
+      "en_title": "False labour",
+      "in_v5_prototype": true
+    },
+    "E05.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Cường Giáp"
+      ],
+      "vi_title": "Cơn cường giáp cấp hay cơn bão giáp",
+      "en_title": "Thyroid crisis or storm",
+      "in_v5_prototype": true
+    },
+    "H52.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Cận Thị"
+      ],
+      "vi_title": "Cận thị",
+      "en_title": "Myopia",
+      "in_v5_prototype": true
+    },
+    "M24.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Cứng Khớp"
+      ],
+      "vi_title": "Cứng khớp",
+      "en_title": "Contracture of joint",
+      "in_v5_prototype": true
+    },
+    "Q54.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Dương Vật Cong"
+      ],
+      "vi_title": "Cong dương vật bẩm sinh",
+      "en_title": "Congenital chordee",
+      "in_v5_prototype": true
+    },
+    "E30.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Dậy Thì Sớm"
+      ],
+      "vi_title": "Dậy thì sớm",
+      "en_title": "Precocious puberty",
+      "in_v5_prototype": true
+    },
+    "T18.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Dị Vật Trong Mắt"
+      ],
+      "vi_title": "Dị vật trong miệng",
+      "en_title": "Foreign body in mouth",
+      "in_v5_prototype": true
+    },
+    "J45.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Dị Ứng Mắt"
+      ],
+      "vi_title": "Hen không dị ứng",
+      "en_title": "Nonallergic asthma",
+      "in_v5_prototype": true
+    },
+    "D16.6": {
+      "n_diseases": 1,
+      "diseases": [
+        "Gai Cột Sống"
+      ],
+      "vi_title": "Cột sống",
+      "en_title": "Benign neoplasm: Vertebral column",
+      "in_v5_prototype": true
+    },
+    "M25.7": {
+      "n_diseases": 1,
+      "diseases": [
+        "Gai Xương"
+      ],
+      "vi_title": "Gai xương",
+      "en_title": "Osteophyte",
+      "in_v5_prototype": true
+    },
+    "R16": {
+      "n_diseases": 1,
+      "diseases": [
+        "Gan To"
+      ],
+      "vi_title": "Gan to và lá lách to, chưa được phân loại ở phần khác",
+      "en_title": "Hepatomegaly and splenomegaly, not elsewhere classified",
+      "in_v5_prototype": true
+    },
+    "B75": {
+      "n_diseases": 1,
+      "diseases": [
+        "Giun Xoắn"
+      ],
+      "vi_title": "Bệnh giun xoắn Trichinella",
+      "en_title": "Trichinellosis",
+      "in_v5_prototype": true
+    },
+    "Q33.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Giãn Phế Quản"
+      ],
+      "vi_title": "Giãn phế quản bẩm sinh",
+      "en_title": "Congenital bronchiectasis",
+      "in_v5_prototype": true
+    },
+    "I87.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Giãn Tĩnh Mạch Thừng Tinh"
+      ],
+      "vi_title": "Ép tĩnh mạch",
+      "en_title": "Compression of vein",
+      "in_v5_prototype": true
+    },
+    "J45.9": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hen Suyễn"
+      ],
+      "vi_title": "Hen, không phân loại",
+      "en_title": "Asthma, unspecified",
+      "in_v5_prototype": true
+    },
+    "A60": {
+      "n_diseases": 1,
+      "diseases": [
+        "Herpes"
+      ],
+      "vi_title": "Bệnh do Herpes simplex vùng hậu môn sinh dục",
+      "en_title": "Anogenital herpesviral [herpes simplex] infection",
+      "in_v5_prototype": true
+    },
+    "N81": {
+      "n_diseases": 1,
+      "diseases": [
+        "Herpes Sinh Dục"
+      ],
+      "vi_title": "Sa sinh dục nữ",
+      "en_title": "Female genital prolapse",
+      "in_v5_prototype": true
+    },
+    "P70.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hạ Đường Huyết"
+      ],
+      "vi_title": "Hạ đường huyết sơ sinh do thầy thuốc",
+      "en_title": "Iatrogenic neonatal hypoglycaemia",
+      "in_v5_prototype": true
+    },
+    "M15.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hạt Tophi"
+      ],
+      "vi_title": "Hạt Bouchard (có kèm tổn thương khớp)",
+      "en_title": "Bouchard s nodes (with arthropathy)",
+      "in_v5_prototype": true
+    },
+    "N47": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hẹp Bao Quy Đầu"
+      ],
+      "vi_title": "Bao quy đầu rộng, hẹp bao quy đầu và nghẹt bao quy đầu",
+      "en_title": "Redundant prepuce, phimosis and paraphimosis",
+      "in_v5_prototype": true
+    },
+    "S83.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hẹp Khe Khớp Gối"
+      ],
+      "vi_title": "Sai khớp gối",
+      "en_title": "Dislocation of knee",
+      "in_v5_prototype": true
+    },
+    "I25.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hẹp Mạch Vành"
+      ],
+      "vi_title": "Phình động mạch vành",
+      "en_title": "Coronary artery aneurysm",
+      "in_v5_prototype": true
+    },
+    "I05.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hẹp Van Hai Lá"
+      ],
+      "vi_title": "Hẹp van hai lá",
+      "en_title": "Mitral stenosis",
+      "in_v5_prototype": true
+    },
+    "I06.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hẹp Van Động Mạch Chủ"
+      ],
+      "vi_title": "Hẹp van động mạch chủ do thấp",
+      "en_title": "Rheumatic aortic stenosis",
+      "in_v5_prototype": true
+    },
+    "I37.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hẹp Van Động Mạch Phổi"
+      ],
+      "vi_title": "Hẹp van động mạch phổi",
+      "en_title": "Pulmonary valve stenosis",
+      "in_v5_prototype": true
+    },
+    "I65.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hẹp Động Mạch Cảnh"
+      ],
+      "vi_title": "Nghẽn tắc và hẹp động mạch cảnh",
+      "en_title": "Occlusion and stenosis of carotid artery",
+      "in_v5_prototype": true
+    },
+    "O14.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hội Chứng HELLP"
+      ],
+      "vi_title": "Hội chứng HELLP (Sự kết hợp của tan máu, tăng men gan và giảm tiểu cầu)",
+      "en_title": "HELLP syndrome (Combination of hemolysis, elevated liver enzymes and low platelet count)",
+      "in_v5_prototype": true
+    },
+    "K58": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hội Chứng Ruột Kích Thích"
+      ],
+      "vi_title": "Hội chứng ruột kích thích",
+      "en_title": "Irritable bowel syndrome",
+      "in_v5_prototype": true
+    },
+    "D82.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hội Chứng Suy Giảm Miễn Dịch"
+      ],
+      "vi_title": "Suy giảm miễn dịch kèm chứng ngắn chi",
+      "en_title": "Immunodeficiency with short-limbed stature",
+      "in_v5_prototype": true
+    },
+    "N04": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hội Chứng Thận Hư"
+      ],
+      "vi_title": "Hội chứng thận hư",
+      "en_title": "Nephrotic syndrome",
+      "in_v5_prototype": true
+    },
+    "G56.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Hội Chứng Ống Cổ Tay"
+      ],
+      "vi_title": "Hội chứng ống cổ tay",
+      "en_title": "Carpal tunnel syndrome",
+      "in_v5_prototype": true
+    },
+    "R49.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Khàn Tiếng"
+      ],
+      "vi_title": "Mất tiếng",
+      "en_title": "Aphonia",
+      "in_v5_prototype": true
+    },
+    "T79.7": {
+      "n_diseases": 1,
+      "diseases": [
+        "Khí Phế Thũng"
+      ],
+      "vi_title": "Khí thũng do chấn thương",
+      "en_title": "Traumatic subcutaneous emphysema",
+      "in_v5_prototype": true
+    },
+    "R06.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Khó Thở"
+      ],
+      "vi_title": "Khó thở",
+      "en_title": "Dyspnoea",
+      "in_v5_prototype": true
+    },
+    "N76.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Khô Âm Đạo"
+      ],
+      "vi_title": "Loét âm đạo",
+      "en_title": "Ulceration of vagina",
+      "in_v5_prototype": true
+    },
+    "H27.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Không Có Tinh Trùng"
+      ],
+      "vi_title": "Không có thể thủy tinh",
+      "en_title": "Aphakia",
+      "in_v5_prototype": true
+    },
+    "J38.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Liệt Dây Thanh Quản"
+      ],
+      "vi_title": "Liệt dây thanh âm và thanh quản",
+      "en_title": "Paralysis of vocal cords and larynx",
+      "in_v5_prototype": true
+    },
+    "G51.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Liệt Mặt"
+      ],
+      "vi_title": "Liệt Bell",
+      "en_title": "Bell palsy",
+      "in_v5_prototype": true
+    },
+    "M81.9": {
+      "n_diseases": 1,
+      "diseases": [
+        "Loãng Xương"
+      ],
+      "vi_title": "Loãng xương không đặc hiệu",
+      "en_title": "Osteoporosis, unspecified",
+      "in_v5_prototype": true
+    },
+    "H52.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Loạn Thị"
+      ],
+      "vi_title": "Loạn thị",
+      "en_title": "Astigmatism",
+      "in_v5_prototype": true
+    },
+    "L93.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Lupus Ban Đỏ Dạng Đĩa"
+      ],
+      "vi_title": "Lupus ban đỏ dạng đĩa",
+      "en_title": "Discoid lupus erythematosus",
+      "in_v5_prototype": true
+    },
+    "M32": {
+      "n_diseases": 1,
+      "diseases": [
+        "Lupus Ban Đỏ Hệ Thống"
+      ],
+      "vi_title": "Lupus ban đỏ hệ thống",
+      "en_title": "Systemic lupus erythematosus",
+      "in_v5_prototype": true
+    },
+    "Q67.6": {
+      "n_diseases": 1,
+      "diseases": [
+        "Lõm Ngực Bẩm Sinh"
+      ],
+      "vi_title": "Ngực lõm",
+      "en_title": "Pectus excavatum",
+      "in_v5_prototype": true
+    },
+    "J34.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Lệch Vách Ngăn Mũi"
+      ],
+      "vi_title": "Lệch vách mũi",
+      "en_title": "Deviated nasal septum",
+      "in_v5_prototype": true
+    },
+    "Q54.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Lỗ Tiểu Lệch Thấp"
+      ],
+      "vi_title": "Lỗ đái lệch thấp thể dương vật",
+      "en_title": "Hypospadias, penile",
+      "in_v5_prototype": true
+    },
+    "O00": {
+      "n_diseases": 1,
+      "diseases": [
+        "Mang Thai Ngoài Tử Cung"
+      ],
+      "vi_title": "Chửa ngoài tử cung",
+      "en_title": "Ectopic pregnancy",
+      "in_v5_prototype": true
+    },
+    "L50": {
+      "n_diseases": 1,
+      "diseases": [
+        "Mề Đay"
+      ],
+      "vi_title": "Mày đay",
+      "en_title": "Urticaria",
+      "in_v5_prototype": true
+    },
+    "F51.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Mộng Mắt"
+      ],
+      "vi_title": "Ác mộng",
+      "en_title": "Nightmares",
+      "in_v5_prototype": true
+    },
+    "R39.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Mỡ Máu Cao"
+      ],
+      "vi_title": "Urê máu cao ngoài thận",
+      "en_title": "Extrarenal uraemia",
+      "in_v5_prototype": true
+    },
+    "L72.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Mụn Cóc Ở Chân"
+      ],
+      "vi_title": "Kén ở chân lông",
+      "en_title": "Trichilemmal cyst",
+      "in_v5_prototype": true
+    },
+    "H50.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Mụn Ẩn"
+      ],
+      "vi_title": "Lác ẩn",
+      "en_title": "Heterophoria",
+      "in_v5_prototype": true
+    },
+    "N60.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nang Vú"
+      ],
+      "vi_title": "Nang đơn vú",
+      "en_title": "Solitary cyst of breast",
+      "in_v5_prototype": true
+    },
+    "Q61.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nang Đơn Thận"
+      ],
+      "vi_title": "Nang thận đơn bẩm sinh",
+      "en_title": "Congenital single renal cyst",
+      "in_v5_prototype": true
+    },
+    "H91": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nghe Kém"
+      ],
+      "vi_title": "Nghe kém khác",
+      "en_title": "Other hearing loss",
+      "in_v5_prototype": true
+    },
+    "H91.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nghe Kém Một Bên Tai"
+      ],
+      "vi_title": "Nghe kém do ngộ độc tai",
+      "en_title": "Ototoxic hearing loss",
+      "in_v5_prototype": true
+    },
+    "I49.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ngoại Tâm Thu Thất"
+      ],
+      "vi_title": "Ngoại tâm thu thất",
+      "en_title": "Ventricular premature depolarization",
+      "in_v5_prototype": true
+    },
+    "G47.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ngưng Thở Khi Ngủ"
+      ],
+      "vi_title": "Ngừng thở khi ngủ",
+      "en_title": "Sleep apnoea",
+      "in_v5_prototype": true
+    },
+    "T37.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ngộ Độc Botulinum"
+      ],
+      "vi_title": "Ngộ độc Sulfonamid",
+      "en_title": "Poisoning: Sulfonamides",
+      "in_v5_prototype": true
+    },
+    "T60.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ngộ Độc Thuốc Diệt Chuột"
+      ],
+      "vi_title": "Nhiễm độc Thuốc diệt chuột",
+      "en_title": "Toxic effect: Rodenticides",
+      "in_v5_prototype": true
+    },
+    "T62": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ngộ Độc Thực Phẩm"
+      ],
+      "vi_title": "Ngộ độc chất độc do ăn thực phẩm",
+      "en_title": "Toxic effect of other noxious substances eaten as food",
+      "in_v5_prototype": true
+    },
+    "R40.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ngủ Ngáy"
+      ],
+      "vi_title": "Buồn ngủ",
+      "en_title": "Somnolence",
+      "in_v5_prototype": true
+    },
+    "L29.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ngứa Hậu Môn"
+      ],
+      "vi_title": "Ngứa hậu môn",
+      "en_title": "Pruritus ani",
+      "in_v5_prototype": true
+    },
+    "O45": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nhau Bong Non"
+      ],
+      "vi_title": "Rau bong non",
+      "en_title": "Premature separation of placenta [abruptio placentae]",
+      "in_v5_prototype": true
+    },
+    "A39.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nhiễm Khuẩn H"
+      ],
+      "vi_title": "Nhiễm khuẩn huyết não mô cầu cấp tính",
+      "en_title": "Acute meningococcaemia",
+      "in_v5_prototype": true
+    },
+    "B82.9": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nhiễm Ký Sinh Trùng"
+      ],
+      "vi_title": "Nhiễm ký sinh trùng đường ruột không đặc hiệu",
+      "en_title": "Intestinal parasitism, unspecified",
+      "in_v5_prototype": true
+    },
+    "E87.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nhiễm Toan Ceton"
+      ],
+      "vi_title": "Nhiễm toan",
+      "en_title": "Acidosis",
+      "in_v5_prototype": true
+    },
+    "A08.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nhiễm Trùng Bàn Chân Tiểu Đường"
+      ],
+      "vi_title": "Nhiễm trùng đường ruột, xác định khác",
+      "en_title": "Other specified intestinal infections",
+      "in_v5_prototype": true
+    },
+    "A41": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nhiễm Trùng Hậu Sản"
+      ],
+      "vi_title": "Nhiễm trùng khác",
+      "en_title": "Other septicaemia",
+      "in_v5_prototype": true
+    },
+    "A04": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nhiễm Trùng Đường Ruột"
+      ],
+      "vi_title": "Nhiễm trùng đường ruột do vi khuẩn khác",
+      "en_title": "Other bacterial intestinal infections",
+      "in_v5_prototype": true
+    },
+    "A02": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nhiễm Vi Khuẩn Salmonella"
+      ],
+      "vi_title": "Nhiễm salmonella khác",
+      "en_title": "Other salmonella infections",
+      "in_v5_prototype": true
+    },
+    "I21.9": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nhồi Máu Cơ Tim Không ST Chênh Lên"
+      ],
+      "vi_title": "Nhồi máu cơ tim cấp, không đặc hiệu",
+      "en_title": "Acute myocardial infarction, unspecified",
+      "in_v5_prototype": true
+    },
+    "I21": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nhồi Máu Cơ Tim Thất Phải"
+      ],
+      "vi_title": "Nhồi máu cơ tim cấp",
+      "en_title": "Acute myocardial infarction",
+      "in_v5_prototype": true
+    },
+    "I63": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nhồi Máu Não"
+      ],
+      "vi_title": "Nhồi máu não",
+      "en_title": "Cerebral infarction",
+      "in_v5_prototype": true
+    },
+    "O33.6": {
+      "n_diseases": 1,
+      "diseases": [
+        "Não Úng Thủy"
+      ],
+      "vi_title": "Chăm sóc bà mẹ vì bất tương xứng do thai bị não úng thủy",
+      "en_title": "Maternal care for disproportion due to hydrocephalic fetus",
+      "in_v5_prototype": true
+    },
+    "Z52.6": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nóng Gan"
+      ],
+      "vi_title": "Hiến gan",
+      "en_title": "Liver donor",
+      "in_v5_prototype": true
+    },
+    "H61.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nấm Ống Tai Ngoài"
+      ],
+      "vi_title": "Hẹp ống tai ngoài mắc phải",
+      "en_title": "Acquired stenosis of external ear canal",
+      "in_v5_prototype": true
+    },
+    "D22": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nốt Ruồi"
+      ],
+      "vi_title": "Nốt ruồi",
+      "en_title": "Melanocytic naevi",
+      "in_v5_prototype": true
+    },
+    "K60.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nứt Kẽ Hậu Môn"
+      ],
+      "vi_title": "Nứt kẽ hậu môn cấp",
+      "en_title": "Acute anal fissure",
+      "in_v5_prototype": true
+    },
+    "N60.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Nữ Hóa Tuyến Vú"
+      ],
+      "vi_title": "U xơ tuyến vú",
+      "en_title": "Fibroadenosis of breast",
+      "in_v5_prototype": true
+    },
+    "N62": {
+      "n_diseases": 1,
+      "diseases": [
+        "Phì Đại Tuyến Vú"
+      ],
+      "vi_title": "Vú phì đại",
+      "en_title": "Hypertrophy of breast",
+      "in_v5_prototype": true
+    },
+    "I89.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Phù Mạch Bạch Huyết Cánh Tay"
+      ],
+      "vi_title": "Viêm mạch bạch huyết",
+      "en_title": "Lymphangitis",
+      "in_v5_prototype": true
+    },
+    "J38.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Polyp Dây Thanh Quản"
+      ],
+      "vi_title": "Polyp của dây thanh âm và thanh quản",
+      "en_title": "Polyp of vocal cord and larynx",
+      "in_v5_prototype": true
+    },
+    "K31.7": {
+      "n_diseases": 1,
+      "diseases": [
+        "Polyp Dạ Dày"
+      ],
+      "vi_title": "Polyp dạ dày và tá tràng",
+      "en_title": "Polyp of stomach and duodenum",
+      "in_v5_prototype": true
+    },
+    "K60.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Polyp Trực Tràng"
+      ],
+      "vi_title": "Rò trực tràng",
+      "en_title": "Rectal fistula",
+      "in_v5_prototype": true
+    },
+    "K63.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Polyp Đại Tràng"
+      ],
+      "vi_title": "Polyp đại tràng",
+      "en_title": "Polyp of colon",
+      "in_v5_prototype": true
+    },
+    "N06": {
+      "n_diseases": 1,
+      "diseases": [
+        "Protein Niệu"
+      ],
+      "vi_title": "Protein niệu đơn độc với tổn thương hình thái đặc hiệu",
+      "en_title": "Isolated proteinuria with specified morphological lesion",
+      "in_v5_prototype": true
+    },
+    "R61.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ra Mồ Hôi Tay Chân Nhiều"
+      ],
+      "vi_title": "Tiết nhiều mồ hôi khu trú",
+      "en_title": "Localized hyperhidrosis",
+      "in_v5_prototype": true
+    },
+    "O43.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rau Cài Răng Lược"
+      ],
+      "vi_title": "Rau cài răng lược",
+      "en_title": "Morbidly adherent placenta",
+      "in_v5_prototype": true
+    },
+    "N92.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rong Kinh"
+      ],
+      "vi_title": "Rong kinh lúc dậy thì",
+      "en_title": "Excessive menstruation at puberty",
+      "in_v5_prototype": true
+    },
+    "N92.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rong Kinh Tiền Mãn Kinh"
+      ],
+      "vi_title": "Chảy máu nặng lúc tiền mãn kinh",
+      "en_title": "Excessive bleeding in the premenopausal period",
+      "in_v5_prototype": true
+    },
+    "I48": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rung Nhĩ"
+      ],
+      "vi_title": "Rung nhĩ và cuồng nhĩ",
+      "en_title": "Paroxysmal tachycardia",
+      "in_v5_prototype": true
+    },
+    "H83.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rò Luân Nhĩ"
+      ],
+      "vi_title": "Rò mê nhĩ",
+      "en_title": "Labyrinthine fistula",
+      "in_v5_prototype": true
+    },
+    "E70.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Chuyển Hóa Bẩm Sinh"
+      ],
+      "vi_title": "Rối loạn chuyển hóa tyrosine",
+      "en_title": "Disorders of tyrosine metabolism",
+      "in_v5_prototype": true
+    },
+    "K07.6": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Cương Dương"
+      ],
+      "vi_title": "Rối loạn ở khớp thái dương",
+      "en_title": "Temporomandibular joint disorders",
+      "in_v5_prototype": true
+    },
+    "G47": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Giấc Ngủ"
+      ],
+      "vi_title": "Rối loạn giấc ngủ",
+      "en_title": "Sleep disorders",
+      "in_v5_prototype": true
+    },
+    "R49": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Giọng Nói"
+      ],
+      "vi_title": "Rối loạn giọng nói",
+      "en_title": "Voice disturbances",
+      "in_v5_prototype": true
+    },
+    "D55": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Lipid Máu"
+      ],
+      "vi_title": "Thiếu máu do rối loạn men",
+      "en_title": "Anaemia due to enzyme disorders",
+      "in_v5_prototype": true
+    },
+    "F06.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Lo Âu"
+      ],
+      "vi_title": "Rối loạn lo âu thực tổn",
+      "en_title": "Organic anxiety disorder",
+      "in_v5_prototype": true
+    },
+    "F41.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Lo Âu Lan Tỏa"
+      ],
+      "vi_title": "Rối loạn lo âu lan toả",
+      "en_title": "Generalized anxiety disorder",
+      "in_v5_prototype": true
+    },
+    "F31": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Lưỡng Cực"
+      ],
+      "vi_title": "Rối loạn cảm xúc lưỡng cực",
+      "en_title": "Bipolar affective disorder",
+      "in_v5_prototype": true
+    },
+    "I49.9": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Nhịp Tim"
+      ],
+      "vi_title": "Rối loạn nhịp tim, không đặc hiệu",
+      "en_title": "Cardiac arrhythmia, unspecified",
+      "in_v5_prototype": true
+    },
+    "I49": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Nhịp Tim Chậm"
+      ],
+      "vi_title": "Loạn nhịp tim khác",
+      "en_title": "Other cardiac arrhythmias",
+      "in_v5_prototype": true
+    },
+    "F06.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Phân Ly"
+      ],
+      "vi_title": "Rối loạn phân ly thực tổn",
+      "en_title": "Organic dissociative disorder",
+      "in_v5_prototype": true
+    },
+    "E25.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Sàn Chậu"
+      ],
+      "vi_title": "Rối loạn thượng thận - sinh dục bẩm sinh kết hợp với thiếu enzym",
+      "en_title": "Congenital adrenogenital disorders associated with enzyme deficiency",
+      "in_v5_prototype": true
+    },
+    "K91": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Tiêu Hóa"
+      ],
+      "vi_title": "Rối loạn tiêu hóa sau phẫu thuật không phân loại nơi khác",
+      "en_title": "Postprocedural disorders of digestive system, not elsewhere classified",
+      "in_v5_prototype": true
+    },
+    "H82": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rối Loạn Tiền Đình"
+      ],
+      "vi_title": "Rối loạn chức năng tiền đình",
+      "en_title": "Disorders of vestibular function",
+      "in_v5_prototype": true
+    },
+    "L63": {
+      "n_diseases": 1,
+      "diseases": [
+        "Rụng Tóc"
+      ],
+      "vi_title": "Rụng tóc từng mảng",
+      "en_title": "Alopecia areata",
+      "in_v5_prototype": true
+    },
+    "F00*": {
+      "n_diseases": 1,
+      "diseases": [
+        "Sa Sút Trí Tuệ"
+      ],
+      "vi_title": "Sa sút trí tuệ trong bệnh Alzheimer (G30.-†)",
+      "en_title": "Dementia in Alzheimer s disease G30.-†)",
+      "in_v5_prototype": true
+    },
+    "N81.6": {
+      "n_diseases": 1,
+      "diseases": [
+        "Sa Trực Tràng"
+      ],
+      "vi_title": "Sa trực tràng",
+      "en_title": "Rectocele",
+      "in_v5_prototype": true
+    },
+    "N81.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Sa Tử Cung"
+      ],
+      "vi_title": "Sa tử cung âm đạo không hoàn toàn",
+      "en_title": "Incomplete uterovaginal prolapse",
+      "in_v5_prototype": true
+    },
+    "P78.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Sinh Non"
+      ],
+      "vi_title": "Thủng ruột non chu sinh",
+      "en_title": "Perinatal intestinal perforation",
+      "in_v5_prototype": true
+    },
+    "E28.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Suy Buồng Trứng Sớm"
+      ],
+      "vi_title": "Suy buồng trứng nguyên phát",
+      "en_title": "Primary ovarian failure",
+      "in_v5_prototype": true
+    },
+    "K70.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Suy Gan"
+      ],
+      "vi_title": "Suy gan do rượu",
+      "en_title": "Alcoholic hepatic failure",
+      "in_v5_prototype": true
+    },
+    "K72.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Suy Gan Cấp"
+      ],
+      "vi_title": "Suy gan cấp và bán cấp",
+      "en_title": "Acute and subacute hepatic failure",
+      "in_v5_prototype": true
+    },
+    "K72.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Suy Gan Mãn Tính"
+      ],
+      "vi_title": "Suy gan mãn",
+      "en_title": "Chronic hepatic failure",
+      "in_v5_prototype": true
+    },
+    "J80": {
+      "n_diseases": 1,
+      "diseases": [
+        "Suy Hô Hấp"
+      ],
+      "vi_title": "Hội chứng suy hô hấp ở người lớn",
+      "en_title": "Adult respiratory distress syndrome",
+      "in_v5_prototype": true
+    },
+    "I12.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Suy Thận"
+      ],
+      "vi_title": "Bệnh thận do tăng huyết áp, có suy thận",
+      "en_title": "Hypertensive renal disease with renal failure",
+      "in_v5_prototype": true
+    },
+    "N17": {
+      "n_diseases": 1,
+      "diseases": [
+        "Suy Thận Cấp"
+      ],
+      "vi_title": "Suy thận cấp",
+      "en_title": "Acute renal failure",
+      "in_v5_prototype": true
+    },
+    "I50.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Suy Tim Sung Huyết"
+      ],
+      "vi_title": "Suy tim sung huyết",
+      "en_title": "Congestive heart failure",
+      "in_v5_prototype": true
+    },
+    "A18.7†": {
+      "n_diseases": 1,
+      "diseases": [
+        "Suy Tuyến Thượng Thận"
+      ],
+      "vi_title": "Lao tuyến thượng thận (E35.1*)",
+      "en_title": "Tuberculosis of adrenal glands (E35.1*)",
+      "in_v5_prototype": true
+    },
+    "I87.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Suy Tĩnh Mạch Mạn Tính"
+      ],
+      "vi_title": "Suy tĩnh mạch (mạn) (ngoại biên)",
+      "en_title": "Venous insufficiency (chronic)(peripheral)",
+      "in_v5_prototype": true
+    },
+    "O15": {
+      "n_diseases": 1,
+      "diseases": [
+        "Sản Giật"
+      ],
+      "vi_title": "Sản giật",
+      "en_title": "Eclampsia",
+      "in_v5_prototype": true
+    },
+    "L73.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Sẹo Lồi"
+      ],
+      "vi_title": "Sẹo lồi do trứng cá",
+      "en_title": "Acne keloid",
+      "in_v5_prototype": true
+    },
+    "H17.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Sẹo Rỗ"
+      ],
+      "vi_title": "Sẹo dính",
+      "en_title": "Adherent leukoma",
+      "in_v5_prototype": true
+    },
+    "N21.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Sỏi Bàng Quang"
+      ],
+      "vi_title": "Sỏi bàng quang",
+      "en_title": "Calculus in bladder",
+      "in_v5_prototype": true
+    },
+    "N20.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Sỏi Niệu Quản"
+      ],
+      "vi_title": "Sỏi niệu quản",
+      "en_title": "Calculus of ureter",
+      "in_v5_prototype": true
+    },
+    "N20.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Sỏi Thận"
+      ],
+      "vi_title": "Sỏi thận",
+      "en_title": "Calculus of kidney",
+      "in_v5_prototype": true
+    },
+    "N20.9": {
+      "n_diseases": 1,
+      "diseases": [
+        "Sỏi Tiết Niệu"
+      ],
+      "vi_title": "Sỏi tiết niệu, không đặc hiệu",
+      "en_title": "Urinary calculus, unspecified",
+      "in_v5_prototype": true
+    },
+    "B50": {
+      "n_diseases": 1,
+      "diseases": [
+        "Sốt Rét"
+      ],
+      "vi_title": "Sốt rét do Plasmodium falciparum",
+      "en_title": "Plasmodium falciparum malaria",
+      "in_v5_prototype": true
+    },
+    "I64": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tai Biến Mạch Máu Não"
+      ],
+      "vi_title": "Đột quị, không xác định do xuất huyết hay nhồi máu (Tai biến mạch máu não)",
+      "en_title": "Stroke, not specified as haemorrhage or infarction",
+      "in_v5_prototype": true
+    },
+    "M14.2*": {
+      "n_diseases": 1,
+      "diseases": [
+        "Teo Cơ Do Đái Tháo Đường"
+      ],
+      "vi_title": "Bệnh khớp do đái tháo đường đường (E10-E14 với ký tự thứ tư chung .6†)",
+      "en_title": "Diabetic arthropathy (E10-E14 with common fourth character .6†)",
+      "in_v5_prototype": true
+    },
+    "O30": {
+      "n_diseases": 1,
+      "diseases": [
+        "Thai Lưu"
+      ],
+      "vi_title": "Đa thai",
+      "en_title": "Multiple gestation",
+      "in_v5_prototype": true
+    },
+    "E73.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Thiếu Men G6PD"
+      ],
+      "vi_title": "Thiếu men lactase bẩm sinh",
+      "en_title": "Congenital lactase deficiency",
+      "in_v5_prototype": true
+    },
+    "I25.6": {
+      "n_diseases": 1,
+      "diseases": [
+        "Thiếu Máu Cơ Tim"
+      ],
+      "vi_title": "Thiếu máu cơ tim thầm lặng",
+      "en_title": "Silent myocardial ischaemia",
+      "in_v5_prototype": true
+    },
+    "I25": {
+      "n_diseases": 1,
+      "diseases": [
+        "Thiếu Máu Cơ Tim Cục Bộ Mạn Tính"
+      ],
+      "vi_title": "Bệnh tim thiếu máu cục bộ mạn",
+      "en_title": "Chronic ischaemic heart disease",
+      "in_v5_prototype": true
+    },
+    "G45": {
+      "n_diseases": 1,
+      "diseases": [
+        "Thiếu Máu Não"
+      ],
+      "vi_title": "Cơn thiếu máu não cục bộ thóang qua và hội chứng liên quan",
+      "en_title": "Transient cerebral ischaemic attacks and related syndromes",
+      "in_v5_prototype": true
+    },
+    "M15.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Thoái Hóa Khớp"
+      ],
+      "vi_title": "thoái hóa khớp nguyên phát có tính gia đình",
+      "en_title": "Primary generalized (osteo)arthrosis",
+      "in_v5_prototype": true
+    },
+    "O88.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Thuyên Tắc Ối"
+      ],
+      "vi_title": "Tắc mạch ối",
+      "en_title": "Amniotic fluid embolism",
+      "in_v5_prototype": true
+    },
+    "Q21.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Thông Liên Nhĩ"
+      ],
+      "vi_title": "Thông liên nhĩ",
+      "en_title": "Atrial septal defect",
+      "in_v5_prototype": true
+    },
+    "Q21.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Thông Liên Thất"
+      ],
+      "vi_title": "Thông liên thất",
+      "en_title": "Ventricular septal defect",
+      "in_v5_prototype": true
+    },
+    "Q61.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Thận Đa Nang"
+      ],
+      "vi_title": "Bệnh thận đa nang, di truyền lặn trên nhiễm sắc thể thường",
+      "en_title": "Polycystic kidney, autosomal recessive",
+      "in_v5_prototype": true
+    },
+    "E28.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Thừa Estrogen"
+      ],
+      "vi_title": "Thừa estrogen",
+      "en_title": "Ovarian dysfunction: Estrogen excess",
+      "in_v5_prototype": true
+    },
+    "Q53": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tinh Hoàn Lạc Chỗ"
+      ],
+      "vi_title": "Tinh hoàn lạc chỗ",
+      "en_title": "Undescended testicle",
+      "in_v5_prototype": true
+    },
+    "Q53.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tinh Hoàn Ẩn"
+      ],
+      "vi_title": "Tinh hoàn ẩn",
+      "en_title": "Ectopic testis",
+      "in_v5_prototype": true
+    },
+    "K58.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tiêu Chảy"
+      ],
+      "vi_title": "Hội chứng ruột kích thích, có tiêu chảy",
+      "en_title": "Irritable bowel syndrome with diarrhoea",
+      "in_v5_prototype": true
+    },
+    "Q83.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tiết Dịch Núm Vú"
+      ],
+      "vi_title": "Thiếu núm vú",
+      "en_title": "Absent nipple",
+      "in_v5_prototype": true
+    },
+    "O14": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tiền Sản Giật"
+      ],
+      "vi_title": "Tiền sản giật",
+      "en_title": "Gestational [pregnancy-induced] hypertension with significant proteinuria",
+      "in_v5_prototype": true
+    },
+    "G56.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tiểu Buốt"
+      ],
+      "vi_title": "Bỏng buốt",
+      "en_title": "Causalgia",
+      "in_v5_prototype": true
+    },
+    "R32": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tiểu Không Tự Chủ"
+      ],
+      "vi_title": "Tiểu tiện mất tự chủ không xác định",
+      "en_title": "Unspecified urinary incontinence",
+      "in_v5_prototype": true
+    },
+    "L29": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tiểu Đường Bị Ngứa Da"
+      ],
+      "vi_title": "Ngứa",
+      "en_title": "Pruritus",
+      "in_v5_prototype": true
+    },
+    "O30.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Truyền Máu Song Thai"
+      ],
+      "vi_title": "Song thai",
+      "en_title": "Twin pregnancy",
+      "in_v5_prototype": true
+    },
+    "K21": {
+      "n_diseases": 1,
+      "diseases": [
+        "Trào Ngược Dạ Dày Thực Quản"
+      ],
+      "vi_title": "Bệnh trào ngược dạ dày - thực quản",
+      "en_title": "Gastro-oesophageal reflux disease",
+      "in_v5_prototype": true
+    },
+    "K59.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Táo Bón"
+      ],
+      "vi_title": "Táo bón",
+      "en_title": "Constipation",
+      "in_v5_prototype": true
+    },
+    "N36.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Túi Thừa Niệu Đạo"
+      ],
+      "vi_title": "Túi thừa niệu đạo",
+      "en_title": "Urethral diverticulum",
+      "in_v5_prototype": true
+    },
+    "R61": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tăng Tiết Mồ Hôi"
+      ],
+      "vi_title": "Tăng tiết mồ hôi",
+      "en_title": "Hyperhidrosis",
+      "in_v5_prototype": true
+    },
+    "H52.6": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tật Khúc Xạ"
+      ],
+      "vi_title": "Tật khúc xạ khác",
+      "en_title": "Other disorders of refraction",
+      "in_v5_prototype": true
+    },
+    "I63.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tắc Mạch Máu Não"
+      ],
+      "vi_title": "Nhồi máu não do thuyên tắc động mạch não",
+      "en_title": "Cerebral infarction due to embolism of cerebral arteries",
+      "in_v5_prototype": true
+    },
+    "H68.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tắc Vòi Trứng"
+      ],
+      "vi_title": "Tắc vòi Eustache",
+      "en_title": "Obstruction of Eustachian tube",
+      "in_v5_prototype": true
+    },
+    "Q55.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tắc Ống Dẫn Tinh"
+      ],
+      "vi_title": "Teo ống dẫn tinh",
+      "en_title": "Atresia of vas deferens",
+      "in_v5_prototype": true
+    },
+    "Q21.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Tứ Chứng Fallot"
+      ],
+      "vi_title": "Tứ chứng Fallot",
+      "en_title": "Tetralogy of Fallot",
+      "in_v5_prototype": true
+    },
+    "D46.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Máu"
+      ],
+      "vi_title": "Thiếu máu kháng điều trị không có nguyên hồng cầu sắc hình vòng, được xác lập như vậy",
+      "en_title": "Refractory anaemia without sideroblasts, so stated",
+      "in_v5_prototype": true
+    },
+    "B08.1†": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Mềm Treo"
+      ],
+      "vi_title": "U mềm lây",
+      "en_title": "Molluscum contagiosum",
+      "in_v5_prototype": true
+    },
+    "N83.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Nang Buồng Trứng"
+      ],
+      "vi_title": "Các u nang buồng trứng khác và không đặc hiệu",
+      "en_title": "Other and unspecified ovarian cysts",
+      "in_v5_prototype": true
+    },
+    "D29": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Nhú Sinh Dục"
+      ],
+      "vi_title": "U lành của cơ quan sinh dục nam",
+      "en_title": "Benign neoplasm of male genital organs",
+      "in_v5_prototype": true
+    },
+    "C31.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Nhầy Xoang Trán"
+      ],
+      "vi_title": "U ác của xoang trán",
+      "en_title": "Malignant neoplasm: Frontal sinus",
+      "in_v5_prototype": true
+    },
+    "C71.6": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Não"
+      ],
+      "vi_title": "U ác của tiểu não",
+      "en_title": "Malignant neoplasm: Cerebellum",
+      "in_v5_prototype": true
+    },
+    "D32.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Não Lành Tính"
+      ],
+      "vi_title": "U lành màng não",
+      "en_title": "Benign neoplasm: Cerebral meninges",
+      "in_v5_prototype": true
+    },
+    "D30.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Thận Lành Tính"
+      ],
+      "vi_title": "U lành của Thận",
+      "en_title": "Benign neoplasm: Kidney",
+      "in_v5_prototype": true
+    },
+    "D15.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Trung Thất"
+      ],
+      "vi_title": "U lành của trung thất",
+      "en_title": "Benign neoplasm: Mediastinum",
+      "in_v5_prototype": true
+    },
+    "C41.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Tuy Sống"
+      ],
+      "vi_title": "U ác của cột sống",
+      "en_title": "Malignant neoplasm: Vertebral column",
+      "in_v5_prototype": true
+    },
+    "C73": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Tuyến Giáp"
+      ],
+      "vi_title": "U ác của tuyến giáp",
+      "en_title": "Malignant neoplasm of thyroid gland",
+      "in_v5_prototype": true
+    },
+    "C07": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Tuyến Nước Bọt Mang Tai"
+      ],
+      "vi_title": "U ác tuyến mang tai",
+      "en_title": "Malignant neoplasm of parotid gland",
+      "in_v5_prototype": true
+    },
+    "D35.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Tuyến Tùng"
+      ],
+      "vi_title": "U lành tuyến tùng",
+      "en_title": "Benign neoplasm: Pineal gland",
+      "in_v5_prototype": true
+    },
+    "M72.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "U Xương"
+      ],
+      "vi_title": "U đầu xương bàn tay",
+      "en_title": "Knuckle pads",
+      "in_v5_prototype": true
+    },
+    "D05.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ung Thư Biểu Mô Ống Tuyến Vú Tại Chỗ"
+      ],
+      "vi_title": "Ung thư biểu mô ống tuyến vú tại chỗ",
+      "en_title": "Intraductal carcinoma in situ",
+      "in_v5_prototype": true
+    },
+    "C46.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ung Thư Da"
+      ],
+      "vi_title": "Ung thư mô liên kết Kaposi của da",
+      "en_title": "Kaposi s sarcoma of skin",
+      "in_v5_prototype": true
+    },
+    "D07.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ung Thư Dương Vật"
+      ],
+      "vi_title": "Ung thư biểu mô tại chỗ của dương vật",
+      "en_title": "Carcinoma in situ: Penis",
+      "in_v5_prototype": true
+    },
+    "D02.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ung Thư Thanh Quản"
+      ],
+      "vi_title": "Ung thư biểu mô tại chỗ của thanh quản",
+      "en_title": "Carcinoma in situ: Larynx",
+      "in_v5_prototype": true
+    },
+    "D00.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ung Thư Thực Quản"
+      ],
+      "vi_title": "Ung thư biểu mô tại chỗ của của thực quản",
+      "en_title": "Carcinoma in situ: Oesophagus",
+      "in_v5_prototype": true
+    },
+    "D07.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ung Thư Tuyến Tiền Liệt"
+      ],
+      "vi_title": "Ung thư biểu mô tại chỗ của tuyến tiền liệt",
+      "en_title": "Carcinoma in situ: Prostate",
+      "in_v5_prototype": true
+    },
+    "A71.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ung Thư Vú Giai Đoạn Đầu"
+      ],
+      "vi_title": "Giai đoạn đầu của bệnh mắt hột",
+      "en_title": "Initial stage of trachoma",
+      "in_v5_prototype": true
+    },
+    "A46": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Amidan"
+      ],
+      "vi_title": "Viêm quầng (nhiễm streptococcus ở da)",
+      "en_title": "Erysipelas",
+      "in_v5_prototype": true
+    },
+    "L08.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Amidan Hốc Mủ"
+      ],
+      "vi_title": "Viêm da mủ",
+      "en_title": "Pyoderma",
+      "in_v5_prototype": true
+    },
+    "Q69.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Bao Gan Ngón Tay"
+      ],
+      "vi_title": "Ngón tay phụ",
+      "en_title": "Accessory finger(s)",
+      "in_v5_prototype": true
+    },
+    "N48.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Bao Quy Đầu"
+      ],
+      "vi_title": "Viêm quy đầu - bao quy đầu",
+      "en_title": "Balanoposthitis",
+      "in_v5_prototype": true
+    },
+    "N30.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Bàng Quang Cấp"
+      ],
+      "vi_title": "Viêm bàng quang cấp",
+      "en_title": "Acute cystitis",
+      "in_v5_prototype": true
+    },
+    "N30.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Bàng Quang Kẽ"
+      ],
+      "vi_title": "Viêm bàng quang kẽ (mạn)",
+      "en_title": "Interstitial cystitis (chronic)",
+      "in_v5_prototype": true
+    },
+    "N11.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Bể Thận"
+      ],
+      "vi_title": "Viêm thận bể thận mạn do tắc nghẽn",
+      "en_title": "Chronic obstructive pyelonephritis",
+      "in_v5_prototype": true
+    },
+    "H01.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Bờ Mi Trên Mắt"
+      ],
+      "vi_title": "Viêm bờ mi",
+      "en_title": "Blepharitis",
+      "in_v5_prototype": true
+    },
+    "N03": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Cầu Thận Mạn"
+      ],
+      "vi_title": "Hội chứng viêm cầu thận mạn",
+      "en_title": "Chronic nephritic syndrome",
+      "in_v5_prototype": true
+    },
+    "L20": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Da Cơ Địa"
+      ],
+      "vi_title": "Viêm da cơ địa",
+      "en_title": "Atopic dermatitis",
+      "in_v5_prototype": true
+    },
+    "L23.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Da Dị Ứng"
+      ],
+      "vi_title": "Viêm da dị ứng tiếp xúc do kim loại",
+      "en_title": "Allergic contact dermatitis due to metals",
+      "in_v5_prototype": true
+    },
+    "B17.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Gan C"
+      ],
+      "vi_title": "Viêm gan C cấp",
+      "en_title": "Acute hepatitis C",
+      "in_v5_prototype": true
+    },
+    "S62.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Gan Gấp Ngón Tay Cái"
+      ],
+      "vi_title": "Gãy xương ngón tay cái",
+      "en_title": "Fracture of thumb",
+      "in_v5_prototype": true
+    },
+    "K75.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Gan Tự Miễn"
+      ],
+      "vi_title": "Viêm gan tự miễn",
+      "en_title": "Autoimmune hepatitis",
+      "in_v5_prototype": true
+    },
+    "E06.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Khớp Cấp"
+      ],
+      "vi_title": "Viêm giáp cấp",
+      "en_title": "Acute thyroiditis",
+      "in_v5_prototype": true
+    },
+    "M77.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Khớp Cổ Tay"
+      ],
+      "vi_title": "Viêm quanh khớp cổ tay",
+      "en_title": "Periarthritis of wrist",
+      "in_v5_prototype": true
+    },
+    "J02.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Khớp Liên Cầu"
+      ],
+      "vi_title": "Viêm họng do liên cầu",
+      "en_title": "Streptococcal pharyngitis",
+      "in_v5_prototype": true
+    },
+    "S63.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Khớp Ngón Tay"
+      ],
+      "vi_title": "Sai khớp ngón tay",
+      "en_title": "Dislocation of finger",
+      "in_v5_prototype": true
+    },
+    "M00": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Khớp Nhiễm Khuẩn"
+      ],
+      "vi_title": "Viêm khớp nhiễm khuẩn do vi khuẩn sinh mủ",
+      "en_title": "Pyogenic arthritis",
+      "in_v5_prototype": true
+    },
+    "M02": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Khớp Phản Ứng"
+      ],
+      "vi_title": "Viêm khớp phản ứng",
+      "en_title": "Reactive arthropathies",
+      "in_v5_prototype": true
+    },
+    "L40": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Khớp Vảy Nến"
+      ],
+      "vi_title": "Vảy nến",
+      "en_title": "Psoriasis",
+      "in_v5_prototype": true
+    },
+    "H10": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Kết Mạc"
+      ],
+      "vi_title": "Viêm kết mạc",
+      "en_title": "Conjunctivitis",
+      "in_v5_prototype": true
+    },
+    "H16.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Loét Giác Mạc"
+      ],
+      "vi_title": "Loét giác mạc",
+      "en_title": "Corneal ulcer",
+      "in_v5_prototype": true
+    },
+    "N45": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Mào Tinh Hoàn"
+      ],
+      "vi_title": "Viêm tinh hoàn và viêm mào tinh hoàn",
+      "en_title": "Orchitis and epididymitis",
+      "in_v5_prototype": true
+    },
+    "J31.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Mũi Mạn Tính"
+      ],
+      "vi_title": "Viêm mũi mãn tính",
+      "en_title": "Chronic rhinitis",
+      "in_v5_prototype": true
+    },
+    "H20.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Mống Mắt"
+      ],
+      "vi_title": "Viêm mống mắt thể mi cấp và bán cấp",
+      "en_title": "Acute and subacute iridocyclitis",
+      "in_v5_prototype": true
+    },
+    "K29.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Niêm Mạc Dạ Dày"
+      ],
+      "vi_title": "Viêm nông niêm mạc dạ dày mãn tính",
+      "en_title": "Chronic superficial gastritis",
+      "in_v5_prototype": true
+    },
+    "N34": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Niệu Đạo"
+      ],
+      "vi_title": "Viêm niệu đạo và hội chứng niệu đạo",
+      "en_title": "Urethritis and urethral syndrome",
+      "in_v5_prototype": true
+    },
+    "N80.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Nội Mạc Tử Cung"
+      ],
+      "vi_title": "Bệnh lạc nội mạc tử cung",
+      "en_title": "Endometriosis of uterus",
+      "in_v5_prototype": true
+    },
+    "J20": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Phế Quản Mạn Tính"
+      ],
+      "vi_title": "Viêm phế quản cấp",
+      "en_title": "Acute bronchitis",
+      "in_v5_prototype": true
+    },
+    "J18.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Phế Quản Phổi"
+      ],
+      "vi_title": "Viêm phế quản phổi, không đặc hiệu",
+      "en_title": "Bronchopneumonia, unspecified",
+      "in_v5_prototype": true
+    },
+    "J15.9": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Phổi"
+      ],
+      "vi_title": "Viêm phổi do vi khuẩn, không đặc hiệu",
+      "en_title": "Bacterial pneumonia, unspecified",
+      "in_v5_prototype": true
+    },
+    "H72": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tai Giữa Thủng Màng Nhĩ"
+      ],
+      "vi_title": "Thủng màng nhĩ",
+      "en_title": "Perforation of tympanic membrane",
+      "in_v5_prototype": true
+    },
+    "H65.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tai Giữa Ứ Dịch"
+      ],
+      "vi_title": "Viêm tai giữa xuất tiết mạn viêm tai giữa thanh dịch mạn",
+      "en_title": "Chronic serous otitis media",
+      "in_v5_prototype": true
+    },
+    "H65": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tai Giữa Ứ Mủ"
+      ],
+      "vi_title": "Viêm tai giữa không nung mủ viêm tai giữa không mủ",
+      "en_title": "Nonsuppurative otitis media",
+      "in_v5_prototype": true
+    },
+    "H60": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tai Ngoài"
+      ],
+      "vi_title": "Viêm tai ngoài",
+      "en_title": "Otitis externa",
+      "in_v5_prototype": true
+    },
+    "H70.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tai Xương Chũm"
+      ],
+      "vi_title": "Viêm xương chũm cấp",
+      "en_title": "Acute mastoiditis",
+      "in_v5_prototype": true
+    },
+    "J04": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Thanh Quản"
+      ],
+      "vi_title": "Viêm thanh quản và khí quản cấp",
+      "en_title": "Acute laryngitis and tracheitis",
+      "in_v5_prototype": true
+    },
+    "B26.0†": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tinh Hoàn"
+      ],
+      "vi_title": "Viêm tinh hoàn do quai bị (N51.1*)",
+      "en_title": "Mumps orchitis (N51.1*)",
+      "in_v5_prototype": true
+    },
+    "K62.7": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Trực Tràng"
+      ],
+      "vi_title": "Viêm trực tràng do tia xạ",
+      "en_title": "Radiation proctitis",
+      "in_v5_prototype": true
+    },
+    "O90.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tuyến Giáp"
+      ],
+      "vi_title": "Viêm tuyến giáp sau đẻ",
+      "en_title": "Postpartum thyroiditis",
+      "in_v5_prototype": true
+    },
+    "K11.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tuyến Nước Bọt"
+      ],
+      "vi_title": "Viêm tuyến nước bọt",
+      "en_title": "Sialoadenitis",
+      "in_v5_prototype": true
+    },
+    "N41.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tuyến Tiền Liệt Cấp Tính"
+      ],
+      "vi_title": "Viêm tuyến tiền liệt cấp",
+      "en_title": "Acute prostatitis",
+      "in_v5_prototype": true
+    },
+    "N41.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tuyến Tiền Liệt Mạn Tính"
+      ],
+      "vi_title": "Viêm tuyến tiền liệt mạn",
+      "en_title": "Chronic prostatitis",
+      "in_v5_prototype": true
+    },
+    "N61": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tuyến Vú"
+      ],
+      "vi_title": "Viêm vú",
+      "en_title": "Inflammatory disorders of breast",
+      "in_v5_prototype": true
+    },
+    "K81": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Túi Mật"
+      ],
+      "vi_title": "Viêm túi mật",
+      "en_title": "Cholecystitis",
+      "in_v5_prototype": true
+    },
+    "B25.2†": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tụy"
+      ],
+      "vi_title": "Viêm tụy do cytomegalovirus (K87.1*)",
+      "en_title": "Cytomegaloviral pancreatitisK87.1",
+      "in_v5_prototype": true
+    },
+    "K85.8": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Tụy Mạn Tính"
+      ],
+      "vi_title": "Viêm tụy cấp tính khác",
+      "en_title": "Other acute pancreatitis",
+      "in_v5_prototype": true
+    },
+    "J01.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Xoang Bướm"
+      ],
+      "vi_title": "Viêm xoang bướm cấp",
+      "en_title": "Acute sphenoidal sinusitis",
+      "in_v5_prototype": true
+    },
+    "M01.6*": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Xoang Do Nấm"
+      ],
+      "vi_title": "Viêm khớp do nấm (B35-B49†)",
+      "en_title": "Arthritis in mycoses (B35-B49†)",
+      "in_v5_prototype": true
+    },
+    "J01.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Xoang Hàm"
+      ],
+      "vi_title": "Viêm xoang hàm cấp",
+      "en_title": "Acute maxillary sinusitis",
+      "in_v5_prototype": true
+    },
+    "J32": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Xoang Mạn Tính"
+      ],
+      "vi_title": "Viêm xoang mãn tính",
+      "en_title": "Chronic sinusitis",
+      "in_v5_prototype": true
+    },
+    "J01.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Xoang Trán"
+      ],
+      "vi_title": "Viêm xoang trán cấp",
+      "en_title": "Acute frontal sinusitis",
+      "in_v5_prototype": true
+    },
+    "J01.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Xoang sàng"
+      ],
+      "vi_title": "Viêm xoang sàng cấp",
+      "en_title": "Acute ethmoidal sinusitis",
+      "in_v5_prototype": true
+    },
+    "R04": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Đường Hô Hấp Dưới"
+      ],
+      "vi_title": "Chảy máu đường hô hấp",
+      "en_title": "Haemorrhage from respiratory passages",
+      "in_v5_prototype": true
+    },
+    "K83.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Đường Ruột"
+      ],
+      "vi_title": "Viêm đường mật",
+      "en_title": "Cholangitis",
+      "in_v5_prototype": true
+    },
+    "N21": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Đường Tiết Niệu"
+      ],
+      "vi_title": "Sỏi đường tiết niệu dưới",
+      "en_title": "Calculus of lower urinary tract",
+      "in_v5_prototype": true
+    },
+    "O86.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Đường Tiết Niệu Sau Sinh"
+      ],
+      "vi_title": "Nhiễm khuẩn đường tiết niệu sau đẻ",
+      "en_title": "Urinary tract infection following delivery",
+      "in_v5_prototype": true
+    },
+    "A06.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viêm Đại Tràng"
+      ],
+      "vi_title": "Viêm đại tràng do amíp không gây hội chứng lỵ",
+      "en_title": "Amoebic nondysenteric colitis",
+      "in_v5_prototype": true
+    },
+    "H52.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Viễn Thị"
+      ],
+      "vi_title": "Viễn thị",
+      "en_title": "Hypermetropia",
+      "in_v5_prototype": true
+    },
+    "N91.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Vô Sinh Nguyên Phát"
+      ],
+      "vi_title": "Vô kinh nguyên phát",
+      "en_title": "Primary amenorrhoea",
+      "in_v5_prototype": true
+    },
+    "Q78.2": {
+      "n_diseases": 1,
+      "diseases": [
+        "Vôi Hóa Xương"
+      ],
+      "vi_title": "Xương hóa đá",
+      "en_title": "Osteopetrosis",
+      "in_v5_prototype": true
+    },
+    "O71.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Vỡ Tử Cung"
+      ],
+      "vi_title": "Vỡ tử cung trước chuyển dạ",
+      "en_title": "Rupture of uterus before onset of labour",
+      "in_v5_prototype": true
+    },
+    "N44": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xoắn Tinh Hoàn"
+      ],
+      "vi_title": "Xoắn tinh hoàn",
+      "en_title": "Torsion of testis",
+      "in_v5_prototype": true
+    },
+    "K29.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xuất Huyết Dạ Dày"
+      ],
+      "vi_title": "Viêm dạ dày xuất huyết cấp tính",
+      "en_title": "Acute haemorrhagic gastritis",
+      "in_v5_prototype": true
+    },
+    "H57.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xuất Huyết Tử Cung Bất Thường"
+      ],
+      "vi_title": "Bất thường chức năng đồng tử",
+      "en_title": "Anomalies of pupillary function",
+      "in_v5_prototype": true
+    },
+    "F52.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xuất Tinh Sớm"
+      ],
+      "vi_title": "Phóng tinh sớm",
+      "en_title": "Premature ejaculation",
+      "in_v5_prototype": true
+    },
+    "K74.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xơ Cứng Bi"
+      ],
+      "vi_title": "Gan xơ cứng",
+      "en_title": "Hepatic sclerosis",
+      "in_v5_prototype": true
+    },
+    "L94.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xơ Cứng Bi Khu Trú"
+      ],
+      "vi_title": "Xơ cứng bì khu trú [dạng mảng]",
+      "en_title": "Localized scleroderma [morphea]",
+      "in_v5_prototype": true
+    },
+    "M34": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xơ Cứng Bi Toàn Thể"
+      ],
+      "vi_title": "Xơ cứng toàn thể",
+      "en_title": "Systemic sclerosis",
+      "in_v5_prototype": true
+    },
+    "K74.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xơ Gan Còn Bù"
+      ],
+      "vi_title": "Gan xơ hóa",
+      "en_title": "Hepatic fibrosis",
+      "in_v5_prototype": true
+    },
+    "K66.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xơ Gan Cổ Trướng"
+      ],
+      "vi_title": "Cổ trướng máu",
+      "en_title": "Haemoperitoneum",
+      "in_v5_prototype": true
+    },
+    "K74.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xơ Gan Mật Bù"
+      ],
+      "vi_title": "Xơ gan mật tiên phát",
+      "en_title": "Primary biliary cirrhosis",
+      "in_v5_prototype": true
+    },
+    "J63.3": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xơ Phổi"
+      ],
+      "vi_title": "Xơ phổi do than chì (của phổi)",
+      "en_title": "Graphite fibrosis (of lung)",
+      "in_v5_prototype": true
+    },
+    "I70": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xơ Vữa Động Mạch"
+      ],
+      "vi_title": "Xơ vữa động mạch",
+      "en_title": "Atherosclerosis",
+      "in_v5_prototype": true
+    },
+    "I25.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xơ Vữa Động Mạch Vành"
+      ],
+      "vi_title": "Bệnh tim mạch do xơ vữa động mạch vành",
+      "en_title": "Atherosclerotic cardiovascular disease, so described",
+      "in_v5_prototype": true
+    },
+    "M48.5": {
+      "n_diseases": 1,
+      "diseases": [
+        "Xẹp Đốt Sống"
+      ],
+      "vi_title": "Xẹp đốt sống, chưa được xếp loại ở mục khác",
+      "en_title": "Collapsed vertebra, not elsewhere classified",
+      "in_v5_prototype": true
+    },
+    "Z31": {
+      "n_diseases": 1,
+      "diseases": [
+        "Yếu Sinh Lý"
+      ],
+      "vi_title": "Quản lý sinh sản",
+      "en_title": "Procreative management",
+      "in_v5_prototype": true
+    },
+    "K61.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Áp Xe Hậu Môn"
+      ],
+      "vi_title": "áp xe hậu môn",
+      "en_title": "Anal abscess",
+      "in_v5_prototype": true
+    },
+    "A06.5†": {
+      "n_diseases": 1,
+      "diseases": [
+        "Áp Xe Phổi"
+      ],
+      "vi_title": "Áp xe phổi do amíp (J99.8*)",
+      "en_title": "Amoebic lung abscess (J99.8*)",
+      "in_v5_prototype": true
+    },
+    "N94.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đau Bụng Kinh"
+      ],
+      "vi_title": "Đau kinh nguyên phát",
+      "en_title": "Primary dysmenorrhoea",
+      "in_v5_prototype": true
+    },
+    "R07": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đau Họng"
+      ],
+      "vi_title": "Đau họng và ngực",
+      "en_title": "Pain in throat and chest",
+      "in_v5_prototype": true
+    },
+    "H57.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đau Nhức Hốc Mắt"
+      ],
+      "vi_title": "Nhức mắt",
+      "en_title": "Ocular pain",
+      "in_v5_prototype": true
+    },
+    "I20": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đau Thắt Ngực"
+      ],
+      "vi_title": "Cơn đau thắt ngực",
+      "en_title": "Angina pectoris",
+      "in_v5_prototype": true
+    },
+    "N64.4": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đau Vú"
+      ],
+      "vi_title": "Đau vú",
+      "en_title": "Mastodynia",
+      "in_v5_prototype": true
+    },
+    "G43": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đau Đầu Migraine"
+      ],
+      "vi_title": "Migraine",
+      "en_title": "Migraine",
+      "in_v5_prototype": true
+    },
+    "E10.9": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đái Tháo Đường"
+      ],
+      "vi_title": "Bệnh đái tháo đường phụ thuộc insuline (Chưa có biến chứng)",
+      "en_title": "Insuline-dependent diabetes mellitus (Without complications)",
+      "in_v5_prototype": true
+    },
+    "O24": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đái Tháo Đường Thai Kỳ"
+      ],
+      "vi_title": "Đái tháo đường trong khi có thai",
+      "en_title": "Diabetes mellitus in pregnancy",
+      "in_v5_prototype": true
+    },
+    "K92.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đái Tiểu Ra Máu"
+      ],
+      "vi_title": "Nôn ra máu",
+      "en_title": "Haematemesis",
+      "in_v5_prototype": true
+    },
+    "R35": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đạm Niệu"
+      ],
+      "vi_title": "Đa niệu",
+      "en_title": "Polyuria",
+      "in_v5_prototype": true
+    },
+    "G45.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Động Mạch Cảnh"
+      ],
+      "vi_title": "Hội chứng động mạch cảnh (bán cầu não)",
+      "en_title": "Carotid artery syndrome (hemispheric)",
+      "in_v5_prototype": true
+    },
+    "G46.3*": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đột Quỵ"
+      ],
+      "vi_title": "Hội chứng đột quỵ thân não (I60-I67†)",
+      "en_title": "Brain stem stroke syndrome (I60-I67†)",
+      "in_v5_prototype": true
+    },
+    "P91.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đột Quỵ Thiếu Máu Cục Bộ"
+      ],
+      "vi_title": "Thiếu máu cục bộ sơ sinh",
+      "en_title": "Neonatal cerebral ischaemia",
+      "in_v5_prototype": true
+    },
+    "H25": {
+      "n_diseases": 1,
+      "diseases": [
+        "Đục Thủy Tinh Thể"
+      ],
+      "vi_title": "Đục thủy tinh thể người già",
+      "en_title": "Senile cataract",
+      "in_v5_prototype": true
+    },
+    "P01.1": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ối Vỡ Non"
+      ],
+      "vi_title": "Thai nhi và trẻ sơ sinh bị ảnh hưởng do ối vỡ non",
+      "en_title": "Fetus and newborn affected by premature rupture of membranes",
+      "in_v5_prototype": true
+    },
+    "O12.0": {
+      "n_diseases": 1,
+      "diseases": [
+        "Ốm Nghén Khi Mang Thai"
+      ],
+      "vi_title": "Phù thai nghén",
+      "en_title": "Gestational oedema",
+      "in_v5_prototype": true
+    }
+  },
+  "key_inspections": [
+    {
+      "disease": "Tiểu Đường Tuýp 2",
+      "icd_code": "E11.9",
+      "icd_vi_title": "Bệnh đái tháo đường không phụ thuộc insuline (Chưa có biến chứng)",
+      "icd_en_title": "Non-insuline-dependent diabetes mellitus (Without complications)",
+      "other_diseases_under_same_icd": [
+        "Bệnh Võng Mạc Tiểu Đường",
+        "Tiền Tiểu Đường",
+        "Tiểu Đường Tuýp 1"
+      ],
+      "n_total_diseases_under_icd": 4
+    },
+    {
+      "disease": "Đái Tháo Đường",
+      "icd_code": "E10.9",
+      "icd_vi_title": "Bệnh đái tháo đường phụ thuộc insuline (Chưa có biến chứng)",
+      "icd_en_title": "Insuline-dependent diabetes mellitus (Without complications)",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Đái Tháo Đường Thai Kỳ",
+      "icd_code": "O24",
+      "icd_vi_title": "Đái tháo đường trong khi có thai",
+      "icd_en_title": "Diabetes mellitus in pregnancy",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Bệnh Viêm Tụy Cấp",
+      "icd_code": "K85",
+      "icd_vi_title": "Viêm tụy cấp",
+      "icd_en_title": "Acute pancreatitis",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Viêm Tụy",
+      "icd_code": "B25.2†",
+      "icd_vi_title": "Viêm tụy do cytomegalovirus (K87.1*)",
+      "icd_en_title": "Cytomegaloviral pancreatitisK87.1",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Viêm Tụy Mạn Tính",
+      "icd_code": "K85.8",
+      "icd_vi_title": "Viêm tụy cấp tính khác",
+      "icd_en_title": "Other acute pancreatitis",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Bệnh Viêm Họng",
+      "icd_code": "J02.9",
+      "icd_vi_title": "Viêm họng cấp, không đặc hiệu",
+      "icd_en_title": "Acute pharyngitis, unspecified",
+      "other_diseases_under_same_icd": [
+        "Viêm Họng Hạt",
+        "Viêm Họng Xuất Huyết"
+      ],
+      "n_total_diseases_under_icd": 3
+    },
+    {
+      "disease": "Viêm Họng Hạt",
+      "icd_code": "J02.9",
+      "icd_vi_title": "Viêm họng cấp, không đặc hiệu",
+      "icd_en_title": "Acute pharyngitis, unspecified",
+      "other_diseases_under_same_icd": [
+        "Bệnh Viêm Họng",
+        "Viêm Họng Xuất Huyết"
+      ],
+      "n_total_diseases_under_icd": 3
+    },
+    {
+      "disease": "Viêm Họng Xuất Huyết",
+      "icd_code": "J02.9",
+      "icd_vi_title": "Viêm họng cấp, không đặc hiệu",
+      "icd_en_title": "Acute pharyngitis, unspecified",
+      "other_diseases_under_same_icd": [
+        "Bệnh Viêm Họng",
+        "Viêm Họng Hạt"
+      ],
+      "n_total_diseases_under_icd": 3
+    },
+    {
+      "disease": "Sốt Xuất Huyết",
+      "icd_code": "A90",
+      "icd_vi_title": "Sốt Dengue (Dengue cổ điển)",
+      "icd_en_title": "Dengue fever (classical Dengue)",
+      "other_diseases_under_same_icd": [
+        "Xuất Huyết Tiêu Hóa"
+      ],
+      "n_total_diseases_under_icd": 2
+    },
+    {
+      "disease": "Sốt Siêu Vi",
+      "icd_code": "UNMAPPED",
+      "icd_vi_title": "",
+      "icd_en_title": "",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 0
+    },
+    {
+      "disease": "Tăng Huyết Áp",
+      "icd_code": "I10",
+      "icd_vi_title": "Bệnh lý tăng huyết áp",
+      "icd_en_title": "Other rheumatic heart diseases",
+      "other_diseases_under_same_icd": [
+        "Tăng Huyết Áp Thai Kỳ",
+        "Tăng Huyết Áp Vô Căn",
+        "Tăng Áp Phổi"
+      ],
+      "n_total_diseases_under_icd": 4
+    },
+    {
+      "disease": "Tăng Huyết Áp Vô Căn",
+      "icd_code": "I10",
+      "icd_vi_title": "Bệnh lý tăng huyết áp",
+      "icd_en_title": "Other rheumatic heart diseases",
+      "other_diseases_under_same_icd": [
+        "Tăng Huyết Áp",
+        "Tăng Huyết Áp Thai Kỳ",
+        "Tăng Áp Phổi"
+      ],
+      "n_total_diseases_under_icd": 4
+    },
+    {
+      "disease": "Tăng Huyết Áp Thai Kỳ",
+      "icd_code": "I10",
+      "icd_vi_title": "Bệnh lý tăng huyết áp",
+      "icd_en_title": "Other rheumatic heart diseases",
+      "other_diseases_under_same_icd": [
+        "Tăng Huyết Áp",
+        "Tăng Huyết Áp Vô Căn",
+        "Tăng Áp Phổi"
+      ],
+      "n_total_diseases_under_icd": 4
+    },
+    {
+      "disease": "Viêm Phổi",
+      "icd_code": "J15.9",
+      "icd_vi_title": "Viêm phổi do vi khuẩn, không đặc hiệu",
+      "icd_en_title": "Bacterial pneumonia, unspecified",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Viêm Phế Quản Phổi",
+      "icd_code": "J18.0",
+      "icd_vi_title": "Viêm phế quản phổi, không đặc hiệu",
+      "icd_en_title": "Bronchopneumonia, unspecified",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Đau Đầu",
+      "icd_code": "R51",
+      "icd_vi_title": "Đau đầu",
+      "icd_en_title": "Headache",
+      "other_diseases_under_same_icd": [
+        "Đau Nửa Đầu",
+        "Đau Nửa Đầu Bên Phải",
+        "Đau Nửa Đầu Bên Trái",
+        "Đau Nửa Đầu Phía Sau",
+        "Đau Nửa Đầu Phía Trước"
+      ],
+      "n_total_diseases_under_icd": 10
+    },
+    {
+      "disease": "Đau Nửa Đầu",
+      "icd_code": "R51",
+      "icd_vi_title": "Đau đầu",
+      "icd_en_title": "Headache",
+      "other_diseases_under_same_icd": [
+        "Đau Nửa Đầu Bên Phải",
+        "Đau Nửa Đầu Bên Trái",
+        "Đau Nửa Đầu Phía Sau",
+        "Đau Nửa Đầu Phía Trước",
+        "Đau Đầu"
+      ],
+      "n_total_diseases_under_icd": 10
+    },
+    {
+      "disease": "Migraine",
+      "icd_code": "UNMAPPED",
+      "icd_vi_title": "",
+      "icd_en_title": "",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 0
+    },
+    {
+      "disease": "Chóng Mặt",
+      "icd_code": "A88.1",
+      "icd_vi_title": "Chóng mặt gây dịch",
+      "icd_en_title": "Epidemic vertigo",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Chóng Mặt Khi Nằm Xuống Giường",
+      "icd_code": "UNMAPPED",
+      "icd_vi_title": "",
+      "icd_en_title": "",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 0
+    },
+    {
+      "disease": "Bệnh Parkinson",
+      "icd_code": "G20",
+      "icd_vi_title": "Bệnh Parkinson",
+      "icd_en_title": "Parkinson disease",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Bệnh Alzheimer",
+      "icd_code": "UNMAPPED",
+      "icd_vi_title": "",
+      "icd_en_title": "",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 0
+    },
+    {
+      "disease": "Viêm Bàng Quang",
+      "icd_code": "N30",
+      "icd_vi_title": "Viêm bàng quang",
+      "icd_en_title": "Cystitis",
+      "other_diseases_under_same_icd": [
+        "Viêm Bàng Quang Mạn Tính",
+        "Viêm Bàng Quang Xuất Huyết",
+        "Viêm Bàng Quang Ở Nữ Giới"
+      ],
+      "n_total_diseases_under_icd": 4
+    },
+    {
+      "disease": "Viêm Bàng Quang Mạn Tính",
+      "icd_code": "N30",
+      "icd_vi_title": "Viêm bàng quang",
+      "icd_en_title": "Cystitis",
+      "other_diseases_under_same_icd": [
+        "Viêm Bàng Quang",
+        "Viêm Bàng Quang Xuất Huyết",
+        "Viêm Bàng Quang Ở Nữ Giới"
+      ],
+      "n_total_diseases_under_icd": 4
+    },
+    {
+      "disease": "Trầm Cảm",
+      "icd_code": "F32.9",
+      "icd_vi_title": "Giai đoạn trầm cảm không đặc hiệu",
+      "icd_en_title": "Depressive episode, unspecified",
+      "other_diseases_under_same_icd": [
+        "Trầm Cảm Sau Sinh"
+      ],
+      "n_total_diseases_under_icd": 2
+    },
+    {
+      "disease": "Trầm Cảm Sau Sinh",
+      "icd_code": "F32.9",
+      "icd_vi_title": "Giai đoạn trầm cảm không đặc hiệu",
+      "icd_en_title": "Depressive episode, unspecified",
+      "other_diseases_under_same_icd": [
+        "Trầm Cảm"
+      ],
+      "n_total_diseases_under_icd": 2
+    },
+    {
+      "disease": "Mất Ngủ",
+      "icd_code": "G47.0",
+      "icd_vi_title": "Rối loạn vào giấc và duy trì giấc ngủ [mất ngủ]",
+      "icd_en_title": "Disorders of initiating and maintaining sleep [insomnias]",
+      "other_diseases_under_same_icd": [
+        "Mất Ngủ Kéo Dài",
+        "Mất Ngủ Sau Sinh"
+      ],
+      "n_total_diseases_under_icd": 3
+    },
+    {
+      "disease": "Mất Ngủ Kéo Dài",
+      "icd_code": "G47.0",
+      "icd_vi_title": "Rối loạn vào giấc và duy trì giấc ngủ [mất ngủ]",
+      "icd_en_title": "Disorders of initiating and maintaining sleep [insomnias]",
+      "other_diseases_under_same_icd": [
+        "Mất Ngủ",
+        "Mất Ngủ Sau Sinh"
+      ],
+      "n_total_diseases_under_icd": 3
+    },
+    {
+      "disease": "Hen Suyễn",
+      "icd_code": "J45.9",
+      "icd_vi_title": "Hen, không phân loại",
+      "icd_en_title": "Asthma, unspecified",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Bệnh Crohn",
+      "icd_code": "K50.9",
+      "icd_vi_title": "Bệnh Crohn không đặc hiệu",
+      "icd_en_title": "Crohn s disease, unspecified",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Viêm Dạ Dày",
+      "icd_code": "A09",
+      "icd_vi_title": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "icd_en_title": "Other gastroenteritis and colitis of infectious and unspecified origin",
+      "other_diseases_under_same_icd": [
+        "Ung Thư Dạ Dày",
+        "Viêm Dạ Dày Cấp",
+        "Viêm Dạ Dày Tá Tràng",
+        "Viêm Hang Vị Dạ Dày",
+        "Viêm Xung Huyết Hang Vị Dạ Dày"
+      ],
+      "n_total_diseases_under_icd": 7
+    },
+    {
+      "disease": "Viêm Dạ Dày Tá Tràng",
+      "icd_code": "A09",
+      "icd_vi_title": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+      "icd_en_title": "Other gastroenteritis and colitis of infectious and unspecified origin",
+      "other_diseases_under_same_icd": [
+        "Ung Thư Dạ Dày",
+        "Viêm Dạ Dày",
+        "Viêm Dạ Dày Cấp",
+        "Viêm Hang Vị Dạ Dày",
+        "Viêm Xung Huyết Hang Vị Dạ Dày"
+      ],
+      "n_total_diseases_under_icd": 7
+    },
+    {
+      "disease": "Loãng Xương",
+      "icd_code": "M81.9",
+      "icd_vi_title": "Loãng xương không đặc hiệu",
+      "icd_en_title": "Osteoporosis, unspecified",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Bệnh Gout",
+      "icd_code": "M10.0",
+      "icd_vi_title": "Bệnh Gút vô căn",
+      "icd_en_title": "Idiopathic gout",
+      "other_diseases_under_same_icd": [
+        "Bệnh Gout Cấp Tính"
+      ],
+      "n_total_diseases_under_icd": 2
+    },
+    {
+      "disease": "Bệnh Gout Cấp Tính",
+      "icd_code": "M10.0",
+      "icd_vi_title": "Bệnh Gút vô căn",
+      "icd_en_title": "Idiopathic gout",
+      "other_diseases_under_same_icd": [
+        "Bệnh Gout"
+      ],
+      "n_total_diseases_under_icd": 2
+    },
+    {
+      "disease": "Bệnh Basedow",
+      "icd_code": "E05.0",
+      "icd_vi_title": "Nhiễm độc giáp với bướu lan toả",
+      "icd_en_title": "Thyrotoxicosis with diffuse goitre",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Cường Giáp",
+      "icd_code": "E05.5",
+      "icd_vi_title": "Cơn cường giáp cấp hay cơn bão giáp",
+      "icd_en_title": "Thyroid crisis or storm",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Suy Tim",
+      "icd_code": "I50.9",
+      "icd_vi_title": "Suy tim, không đặc hiệu",
+      "icd_en_title": "Heart failure, unspecified",
+      "other_diseases_under_same_icd": [
+        "Suy Tim Giai Đoạn Cuối",
+        "Suy Tim Mãn Tính",
+        "Suy Tim Mất Bù",
+        "Suy Tim Phải",
+        "Suy Tim Trái"
+      ],
+      "n_total_diseases_under_icd": 6
+    },
+    {
+      "disease": "Suy Tim Giai Đoạn Cuối",
+      "icd_code": "I50.9",
+      "icd_vi_title": "Suy tim, không đặc hiệu",
+      "icd_en_title": "Heart failure, unspecified",
+      "other_diseases_under_same_icd": [
+        "Suy Tim",
+        "Suy Tim Mãn Tính",
+        "Suy Tim Mất Bù",
+        "Suy Tim Phải",
+        "Suy Tim Trái"
+      ],
+      "n_total_diseases_under_icd": 6
+    },
+    {
+      "disease": "Bệnh Lao Phổi",
+      "icd_code": "A15.0",
+      "icd_vi_title": "Lao phổi, xác nhận bằng soi đờm có cấy hoặc không cấy đờm",
+      "icd_en_title": "Tuberculosis of lung, confirmed by sputum microscopy with or without culture",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 1
+    },
+    {
+      "disease": "Viêm Bàng Quang Xuất Huyết",
+      "icd_code": "N30",
+      "icd_vi_title": "Viêm bàng quang",
+      "icd_en_title": "Cystitis",
+      "other_diseases_under_same_icd": [
+        "Viêm Bàng Quang",
+        "Viêm Bàng Quang Mạn Tính",
+        "Viêm Bàng Quang Ở Nữ Giới"
+      ],
+      "n_total_diseases_under_icd": 4
+    },
+    {
+      "disease": "Ho",
+      "icd_code": "UNMAPPED",
+      "icd_vi_title": "",
+      "icd_en_title": "",
+      "other_diseases_under_same_icd": [],
+      "n_total_diseases_under_icd": 0
+    },
+    {
+      "disease": "Bệnh Ho",
+      "icd_code": "R05",
+      "icd_vi_title": "Ho",
+      "icd_en_title": "Cough",
+      "other_diseases_under_same_icd": [
+        "Bàng Quang Tăng Hoạt",
+        "Hội Chứng Lối Thoát Lồng Ngực",
+        "Sa Tinh Hoàn",
+        "Teo Tính Hoàn",
+        "Thoát Vị Khe Hoành"
+      ],
+      "n_total_diseases_under_icd": 15
+    }
+  ],
+  "coverage_summary": {
+    "single_disease_icds": 343,
+    "multi_disease_icds": 69,
+    "max_dilution": 15,
+    "avg_dilution": 1.3
+  }
+}

@@ -1,0 +1,1 @@
+Quy trình quản lý lịch hẹn do lễ tân đảm nhiệm. Lễ tân tìm kiếm thông tin bệnh nhân, chọn chuyên khoa, chọn bác sĩ và đặt lịch. Trạng thái lịch hẹn được cập nhật liên tục: Chờ xác nhận, Đã xác nhận, Đã khám xong, Đã hủy.

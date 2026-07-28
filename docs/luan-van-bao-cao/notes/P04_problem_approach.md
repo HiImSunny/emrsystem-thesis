@@ -1,0 +1,1 @@
+Để giải quyết các thách thức trên, đề tài đề xuất 3 hướng tiếp cận tương ứng: So hóa quy trình lâm sàng bằng EMR System Web-based; tích hợp pipeline AI hỗ trợ chẩn đoán (Ensemble + LLM RAG); và áp dụng mã hóa AES-256 bảo vệ danh tính bệnh nhân.

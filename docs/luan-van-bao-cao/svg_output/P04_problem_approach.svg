@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2"/>
+      <feFlood flood-color="#1A365D" flood-opacity="0.06"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    
+    <!-- Arrow Marker -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3182CE" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE"/>
+    <text x="84" y="88" font-family="Georgia, 'Microsoft YaHei', serif" font-size="34" font-weight="700" fill="#1A365D">Tiếp cận Giải quyết Vấn đề</text>
+    <text x="84" y="118" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#718096" letter-spacing="1.5">TIẾP CẬN GIẢI QUYẾT VẤN ĐỀ · PROBLEM SOLVING APPROACH</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Challenges (Thách thức) -->
+  <g transform="translate(60, 170)">
+    <text x="0" y="30" font-family="Georgia, 'Microsoft YaHei', serif" font-size="24" font-weight="700" fill="#E53E3E">Thách thức lớn nhất (Challenges)</text>
+    
+    <!-- P1 -->
+    <g transform="translate(0, 60)" filter="url(#subtleShadow)">
+      <rect width="450" height="100" fill="#FFF5F5" rx="8" stroke="#FEB2B2" stroke-width="1.5"/>
+      <rect width="8" height="100" fill="#E53E3E" rx="4"/>
+      <text x="30" y="35" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#9B2C2C">P1. Bệnh án giấy cồng kềnh</text>
+      <text x="30" y="65" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#7B341E">Thao tác thủ công, tốn thời gian tìm kiếm và ghi chép,</text>
+      <text x="30" y="85" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#7B341E">không có khả năng liên thông dữ liệu.</text>
+    </g>
+
+    <!-- P2 -->
+    <g transform="translate(0, 190)" filter="url(#subtleShadow)">
+      <rect width="450" height="100" fill="#FFF5F5" rx="8" stroke="#FEB2B2" stroke-width="1.5"/>
+      <rect width="8" height="100" fill="#E53E3E" rx="4"/>
+      <text x="30" y="35" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#9B2C2C">P2. Quyết định lâm sàng đơn độc</text>
+      <text x="30" y="65" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#7B341E">Thiếu công cụ phân tích triệu chứng tự động,</text>
+      <text x="30" y="85" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#7B341E">dễ xảy ra sai sót chẩn đoán dưới áp lực thời gian.</text>
+    </g>
+
+    <!-- P3 -->
+    <g transform="translate(0, 320)" filter="url(#subtleShadow)">
+      <rect width="450" height="100" fill="#FFF5F5" rx="8" stroke="#FEB2B2" stroke-width="1.5"/>
+      <rect width="8" height="100" fill="#E53E3E" rx="4"/>
+      <text x="30" y="35" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#9B2C2C">P3. Rủi ro rò rỉ dữ liệu y tế</text>
+      <text x="30" y="65" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#7B341E">Các thông tin định danh cá nhân nhạy cảm lưu thô,</text>
+      <text x="30" y="85" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#7B341E">chưa tuân thủ quy định bảo vệ thông tin PHI.</text>
+    </g>
+  </g>
+
+  <!-- Connective Arrows -->
+  <g>
+    <path d="M 530, 280 L 710, 280" fill="none" stroke="#3182CE" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+    <path d="M 530, 410 L 710, 410" fill="none" stroke="#3182CE" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+    <path d="M 530, 540 L 710, 540" fill="none" stroke="#3182CE" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Right: Solutions (Hướng giải quyết) -->
+  <g transform="translate(730, 170)">
+    <text x="0" y="30" font-family="Georgia, 'Microsoft YaHei', serif" font-size="24" font-weight="700" fill="#38A169">Hướng giải quyết (Solutions)</text>
+    
+    <!-- S1 -->
+    <g transform="translate(0, 60)" filter="url(#subtleShadow)">
+      <rect width="450" height="100" fill="#F0FFF4" rx="8" stroke="#C6F6D5" stroke-width="1.5"/>
+      <rect width="8" height="100" fill="#38A169" rx="4"/>
+      <text x="30" y="35" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#22543D">S1. Số hóa bệnh án EMR Web-based</text>
+      <text x="30" y="65" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#276749">Hệ thống quản lý trực quan trên nền tảng Web,</text>
+      <text x="30" y="85" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#276749">tra cứu tức thời lịch sử khám và thông tin ICD-10.</text>
+    </g>
+
+    <!-- S2 -->
+    <g transform="translate(0, 190)" filter="url(#subtleShadow)">
+      <rect width="450" height="100" fill="#F0FFF4" rx="8" stroke="#C6F6D5" stroke-width="1.5"/>
+      <rect width="8" height="100" fill="#38A169" rx="4"/>
+      <text x="30" y="35" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#22543D">S2. Trợ lý AI hỗ trợ chẩn đoán song song</text>
+      <text x="30" y="65" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#276749">Mô hình dự báo offline kết hợp Gemini Flash online,</text>
+      <text x="30" y="85" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#276749">đưa ra gợi ý chẩn đoán dựa trên mô tả triệu chứng.</text>
+    </g>
+
+    <!-- S3 -->
+    <g transform="translate(0, 320)" filter="url(#subtleShadow)">
+      <rect width="450" height="100" fill="#F0FFF4" rx="8" stroke="#C6F6D5" stroke-width="1.5"/>
+      <rect width="8" height="100" fill="#38A169" rx="4"/>
+      <text x="30" y="35" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#22543D">S3. Mã hóa dữ liệu nhạy cảm AES-256</text>
+      <text x="30" y="65" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#276749">Mã hóa tự động CCCD và Số điện thoại trước khi lưu,</text>
+      <text x="30" y="85" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#276749">chỉ giải mã khi hiển thị cho tài khoản được phân quyền.</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#A0AEC0">4</text>
+</svg>

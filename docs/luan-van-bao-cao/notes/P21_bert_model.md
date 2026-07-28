@@ -1,0 +1,1 @@
+Mô hình PhoBERT-base được tinh chỉnh (fine-tuned) trên bộ dữ liệu triệu chứng nội khoa để chuyển đổi văn bản triệu chứng thành vector nhúng dense 768 chiều, sau đó dùng Cosine Similarity tìm kiếm các mã ICD-10 tương quan nhất làm ngữ cảnh RAG.

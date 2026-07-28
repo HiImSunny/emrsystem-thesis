@@ -1,0 +1,1 @@
+Nội dung bài báo cáo gồm 6 phần chính: 1. Đặt vấn đề và Giải pháp, 2. Cơ sở lý thuyết, 3. Phương pháp nghiên cứu và Thiết kế kiến trúc, 4. Kết quả triển khai thực tế, 5. Các Pipeline AI hỗ trợ lâm sàng, 6. Kết luận và Hướng đi tương lai.

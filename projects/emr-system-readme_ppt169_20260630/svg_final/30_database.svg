@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3" />
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35" />
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">06 Database Schema - AI Entities</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA" />
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B" />
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">22 entities, AI-specific: AISuggestion, AIFeedback, AIChatSession, AIChatMessage, AISetting</text>
+  <path fill="#0066B3" d="M88,155 H292 A8,8 0 0 1 300,163 V227 A8,8 0 0 1 292,235 H88 A8,8 0 0 1 80,227 V163 A8,8 0 0 1 88,155 Z" />
+  <text x="190" y="195" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">MedicalRecord</text>
+  <text x="190" y="220" text-anchor="middle" fill="#E6F3FA" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">RecordCode, PatientId, DoctorId</text>
+  <line x1="300" y1="195" x2="360" y2="195" stroke="#0066B3" stroke-width="2" />
+  <path fill="#004080" d="M378,155 H602 A8,8 0 0 1 610,163 V227 A8,8 0 0 1 602,235 H378 A8,8 0 0 1 370,227 V163 A8,8 0 0 1 378,155 Z" />
+  <text x="490" y="195" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">AISuggestion (1:1)</text>
+  <text x="490" y="220" text-anchor="middle" fill="#E6F3FA" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">SuggestedDiagnosis, Confidence, ModelVersion</text>
+  <line x1="610" y1="195" x2="670" y2="195" stroke="#0066B3" stroke-width="2" />
+  <path fill="#004080" d="M688,155 H902 A8,8 0 0 1 910,163 V227 A8,8 0 0 1 902,235 H688 A8,8 0 0 1 680,227 V163 A8,8 0 0 1 688,155 Z" />
+  <text x="795" y="195" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">AIFeedback (1:1)</text>
+  <text x="795" y="220" text-anchor="middle" fill="#E6F3FA" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">IsAccepted, ActualDiseaseId</text>
+  <line x1="190" y1="235" x2="190" y2="290" stroke="#00A86B" stroke-width="2" />
+  <path fill="#00A86B" d="M88,295 H292 A8,8 0 0 1 300,303 V367 A8,8 0 0 1 292,375 H88 A8,8 0 0 1 80,367 V303 A8,8 0 0 1 88,295 Z" />
+  <text x="190" y="335" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">AIChatSession</text>
+  <text x="190" y="360" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.8" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">SessionId, RecordId, DoctorId</text>
+  <line x1="300" y1="335" x2="360" y2="335" stroke="#00A86B" stroke-width="2" />
+  <path fill="#00A86B" d="M378,295 H602 A8,8 0 0 1 610,303 V367 A8,8 0 0 1 602,375 H378 A8,8 0 0 1 370,367 V303 A8,8 0 0 1 378,295 Z" />
+  <text x="490" y="335" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">AIChatMessage (1:N)</text>
+  <text x="490" y="360" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.8" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Role (user/model), Content</text>
+  <path fill="#F7FAFC" stroke="#FF6B35" stroke-width="1" d="M688,295 H1172 A8,8 0 0 1 1180,303 V367 A8,8 0 0 1 1172,375 H688 A8,8 0 0 1 680,367 V303 A8,8 0 0 1 688,295 Z" />
+  <text x="930" y="330" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">AISetting (Key-Value)</text>
+  <text x="930" y="360" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">gemini_api_key (AES-encrypted) | gemini_model | ollama_base_url | ollama_model | provider_priority</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M48,420 H1232 A8,8 0 0 1 1240,428 V552 A8,8 0 0 1 1232,560 H48 A8,8 0 0 1 40,552 V428 A8,8 0 0 1 48,420 Z" />
+  <text x="640" y="455" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Seed Data (ApplicationDbContext - 971 lines)</text>
+  <text x="640" y="490" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">3 roles, 11 users, 5 doctors (5 khoa), 20 patients | 25 symptoms (SYM001-SYM025), 10 diseases (ICD-10)</text>
+  <text x="640" y="515" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">50 medical records, 12 AI suggestions, 8 AI feedbacks (6 accepted, 2 rejected)</text>
+  <text x="640" y="540" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">10 prescriptions with 20 details | 6 AI settings with encrypted Gemini API key</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1" />
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Cai dat &amp; Trien khai</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">30</text>
+</svg>

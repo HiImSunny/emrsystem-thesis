@@ -1,0 +1,2 @@
+- Phan nay trinh bay chi tiet 3 pipeline AI va 3 dich vu LLM
+- Day la phan trong tam nhat cua he thong

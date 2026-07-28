@@ -1,0 +1,5 @@
+- 22 entities, 5 AI-specific
+- MedicalRecord -> AISuggestion (1:1) -> AIFeedback (1:1)
+- MedicalRecord -> AIChatSession (1:N) -> AIChatMessage (1:N)
+- AISettings: key-value voi Gemini API key ma hoa AES-256
+- Seed data: 3 roles, 11 users, 20 patients, 25 symptoms, 10 diseases...

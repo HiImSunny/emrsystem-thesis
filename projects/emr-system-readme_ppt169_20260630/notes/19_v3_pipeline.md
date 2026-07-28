@@ -1,0 +1,3 @@
+- V3 bo qua Level 2, dung L1 + Retriever truc tiep
+- 3 modes: retriever_only, top1_filter, top3_union (default)
+- Uu diem: khong can train 10 Level 2 classifiers, van coverage du 12.219 ma

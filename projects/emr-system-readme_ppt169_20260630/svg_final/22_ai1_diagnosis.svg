@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3" />
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35" />
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">04 AI #1: Clinical Diagnosis Assistant</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA" />
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B" />
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Input (full patient data) -&gt; RAG augment -&gt; LLM -&gt; JSON output (diagnosis, reasoning, tests, warnings)</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M48,140 H622 A8,8 0 0 1 630,148 V412 A8,8 0 0 1 622,420 H48 A8,8 0 0 1 40,412 V148 A8,8 0 0 1 48,140 Z" />
+  <path fill="#0066B3" d="M43,140 H627 A3,3 0 0 1 630,143 V143 A3,3 0 0 1 627,146 H43 A3,3 0 0 1 40,143 V143 A3,3 0 0 1 43,140 Z" />
+  <text x="335" y="175" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Input - Process - Output</text>
+  <text x="65" y="210" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Input (du lieu lam sang day du):</text>
+  <text x="80" y="238" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">- age, gender, chief complaint, symptoms</text>
+  <text x="80" y="260" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">- vitals (temp, BP, HR, RR, weight, height)</text>
+  <text x="80" y="282" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">- HPI, physical exam, medical history, allergies</text>
+  <text x="80" y="304" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">- clinical notes</text>
+  <text x="65" y="340" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Process:</text>
+  <text x="80" y="365" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">RAG Retrieval -&gt; Prompt Augmentation -&gt; LLM</text>
+  <text x="65" y="400" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Timeout: 45s | Endpoint: POST /api/diagnose</text>
+  <path fill="#E8F5EE" stroke="#00A86B" stroke-width="1" d="M668,140 H1232 A8,8 0 0 1 1240,148 V412 A8,8 0 0 1 1232,420 H668 A8,8 0 0 1 660,412 V148 A8,8 0 0 1 668,140 Z" />
+  <path fill="#00A86B" d="M663,140 H1237 A3,3 0 0 1 1240,143 V143 A3,3 0 0 1 1237,146 H663 A3,3 0 0 1 660,143 V143 A3,3 0 0 1 663,140 Z" />
+  <text x="950" y="175" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">JSON Output Structure</text>
+  <text x="690" y="210" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">suggested_diagnosis: "Viem phe quan cap (J20.9)"</text>
+  <text x="690" y="235" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">confidence: 0.85</text>
+  <text x="690" y="260" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">candidates: [{icd10_code, disease_name, confidence, source}]</text>
+  <text x="690" y="290" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">reasoning: ["Bac si co trieu chung...", "..."]</text>
+  <text x="690" y="320" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">recommended_tests: ["CTM", "X-quang phoi", "CRP"]</text>
+  <text x="690" y="350" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">clinical_summary: "Benh nhan nam 45 tuoi..."</text>
+  <text x="690" y="380" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">warnings: ["Theo doi dau hieu kho tho tien trien"]</text>
+  <text x="690" y="410" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Luon kem AI disclaimer</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M48,450 H1232 A8,8 0 0 1 1240,458 V532 A8,8 0 0 1 1232,540 H48 A8,8 0 0 1 40,532 V458 A8,8 0 0 1 48,450 Z" />
+  <text x="640" y="485" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Tich hop .NET</text>
+  <text x="640" y="515" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">ASP.NET: POST /api/medical-records/{id}/ai-diagnose -&gt; MedicalRecordService -&gt; Flask /api/diagnose -&gt; luu AISuggestion vao DB</text>
+  <text x="640" y="535" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">AISuggestion entity: SuggestedDiagnosis, Confidence, CandidatesJson, ReasoningJson, RecommendedTests, Warnings</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1" />
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">LLM Clinical Assistant</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">22</text>
+</svg>

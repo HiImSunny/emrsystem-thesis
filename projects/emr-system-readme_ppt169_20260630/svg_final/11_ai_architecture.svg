@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3" />
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35" />
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">03 Kien truc AI tong the</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA" />
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B" />
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">ASP.NET goi Flask AI qua HTTP; Flask chua V1 Classic ML, V2/V3 NLP + 3 LLM services</text>
+  <path fill="#0066B3" d="M88,150 H572 A8,8 0 0 1 580,158 V212 A8,8 0 0 1 572,220 H88 A8,8 0 0 1 80,212 V158 A8,8 0 0 1 88,150 Z" />
+  <text x="330" y="190" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">ASP.NET Core Backend</text>
+  <text x="330" y="210" text-anchor="middle" fill="#E6F3FA" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">MedicalRecordService -&gt; goi Flask AI -&gt; luu AISuggestion</text>
+  <line x1="580" y1="185" x2="660" y2="185" stroke="#0066B3" stroke-width="2" marker-end="url(#ar)" />
+  <path fill="#004080" d="M678,150 H1192 A8,8 0 0 1 1200,158 V212 A8,8 0 0 1 1192,220 H678 A8,8 0 0 1 670,212 V158 A8,8 0 0 1 678,150 Z" />
+  <text x="935" y="190" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Flask AI Service (:5000)</text>
+  <text x="935" y="210" text-anchor="middle" fill="#E6F3FA" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">12 service modules, 15+ endpoints</text>
+  <path fill="#EBF4FA" stroke="#0066B3" stroke-width="2" d="M678,245 H910 A8,8 0 0 1 918,253 V367 A8,8 0 0 1 910,375 H678 A8,8 0 0 1 670,367 V253 A8,8 0 0 1 678,245 Z" />
+  <text x="794" y="280" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">V1 Pipeline</text>
+  <text x="794" y="310" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Classic ML</text>
+  <text x="794" y="335" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">XGBoost, LightGBM</text>
+  <text x="794" y="360" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">RF, MLP, Stacking</text>
+  <path fill="#E8F5EE" stroke="#00A86B" stroke-width="2" d="M943,245 H1192 A8,8 0 0 1 1200,253 V367 A8,8 0 0 1 1192,375 H943 A8,8 0 0 1 935,367 V253 A8,8 0 0 1 943,245 Z" />
+  <text x="1067" y="280" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">V2/V3 Pipeline</text>
+  <text x="1067" y="310" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">NLP Deep Learning</text>
+  <text x="1067" y="335" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">ViHealthBERT</text>
+  <text x="1067" y="360" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">ICD-10 Retriever</text>
+  <path fill="#F7FAFC" stroke="#FF6B35" stroke-width="2" d="M678,400 H1192 A8,8 0 0 1 1200,408 V522 A8,8 0 0 1 1192,530 H678 A8,8 0 0 1 670,522 V408 A8,8 0 0 1 678,400 Z" />
+  <text x="935" y="435" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">LLM Services (Gemini + Ollama + RAG)</text>
+  <text x="935" y="465" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">AI #1: Clinical Diagnosis | AI #2: Medical Chatbot | AI #3: Clinical Summary</text>
+  <text x="935" y="495" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">RAG Engine: ICD-10 semantic search + clinical guidelines -&gt; prompt augmentation</text>
+  <text x="935" y="520" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">LLM Router: 4 priority modes (gemini_first, ollama_first, ...)</text>
+  <line x1="670" y1="560" x2="1200" y2="560" stroke="#E2E8F0" stroke-width="1" />
+  <path fill="#0066B3" d="M674,570 H806 A4,4 0 0 1 810,574 V601 A4,4 0 0 1 806,605 H674 A4,4 0 0 1 670,601 V574 A4,4 0 0 1 674,570 Z" />
+  <text x="740" y="593" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold">/api/predict</text>
+  <path fill="#00A86B" d="M829,570 H991 A4,4 0 0 1 995,574 V601 A4,4 0 0 1 991,605 H829 A4,4 0 0 1 825,601 V574 A4,4 0 0 1 829,570 Z" />
+  <text x="910" y="593" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold">/api/predict-v2/v3</text>
+  <path fill="#FF6B35" d="M1014,570 H1196 A4,4 0 0 1 1200,574 V601 A4,4 0 0 1 1196,605 H1014 A4,4 0 0 1 1010,601 V574 A4,4 0 0 1 1014,570 Z" />
+  <text x="1105" y="593" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold">/api/diagnose/chat/summary</text>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0,0 8,3 0,6" fill="#0066B3" />
+    </marker>
+  </defs>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1" />
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Kien truc AI</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">11</text>
+</svg>

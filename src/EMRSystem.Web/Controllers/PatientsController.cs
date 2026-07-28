@@ -23,7 +23,7 @@ public class PatientsController : ControllerBase
 
     [HttpGet]
     [Authorize(Roles = "Doctor,Receptionist,Admin")]
-    public async Task<IActionResult> GetPatients([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] string? search = null)
+    public async Task<IActionResult> GetPatients([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] string? search = null, [FromQuery] string? gender = null, [FromQuery] bool? isActive = null, [FromQuery] DateTime? dateFrom = null, [FromQuery] DateTime? dateTo = null)
     {
         if (page < 1 || pageSize < 1 || pageSize > 100)
         {
@@ -38,9 +38,9 @@ public class PatientsController : ControllerBase
         }
 
         var (userId, roleName) = GetCurrentUserContext();
-        _logger.LogInformation("GET /api/patients role={Role}, userId={UserId}, search={Search}, page={Page}, pageSize={PageSize}",
-            roleName, userId, search, page, pageSize);
-        var (patients, totalCount) = await _patientService.GetPatientsAsync(page, pageSize, search, userId, roleName);
+        _logger.LogInformation("GET /api/patients role={Role}, userId={UserId}, search={Search}, gender={Gender}, isActive={IsActive}, dateFrom={DateFrom}, dateTo={DateTo}, page={Page}, pageSize={PageSize}",
+            roleName, userId, search, gender, isActive, dateFrom, dateTo, page, pageSize);
+        var (patients, totalCount) = await _patientService.GetPatientsAsync(page, pageSize, search, gender, isActive, dateFrom, dateTo, userId, roleName);
 
         return Ok(new ApiResponse<object>
         {

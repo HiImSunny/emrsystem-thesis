@@ -133,8 +133,8 @@ class EMRTui(App):
         if self.zoomed_pane is None:
             focused = self.focused
             web_log = self.query_one("#web-pane RichLog", RichLog)
-            if (focused is web_pane or web_log.has_focus or
-                bool(web_pane.query("*").exclude("Screen").filter(lambda w: w.has_focus))):
+            focused_in_web = focused is not None and web_pane in focused.ancestors
+            if focused is web_pane or web_log.has_focus or focused_in_web:
                 ai_pane.display = False
                 self.zoomed_pane = "web"
                 web_log.focus()
@@ -185,9 +185,29 @@ class EMRTui(App):
         self.launch_web(self.query_one("#web-pane RichLog", RichLog))
         self.launch_ai(self.query_one("#ai-pane RichLog", RichLog))
 
+    @staticmethod
+    def _kill_port(port: int) -> None:
+        """Kill any process listening on the given port."""
+        import subprocess
+        try:
+            result = subprocess.run(
+                ["netstat", "-ano"], capture_output=True, text=True, timeout=5
+            )
+            for line in result.stdout.splitlines():
+                parts = line.strip().split()
+                if len(parts) >= 5 and f":{port}" in parts[1]:
+                    pid = parts[4]
+                    subprocess.run(
+                        ["taskkill", "/F", "/PID", pid],
+                        capture_output=True, text=True, timeout=3,
+                    )
+        except Exception:
+            pass
+
     @work
     async def launch_web(self, log: RichLog) -> None:
         import subprocess
+        self._kill_port(5174)
         env = os.environ.copy()
         env["AES_ENCRYPTION_KEY"] = AES_KEY
         log.write("[cyan]Starting ASP.NET Core on http://localhost:5174 ...[/]\n")
@@ -206,6 +226,7 @@ class EMRTui(App):
 
     @work
     async def launch_ai(self, log: RichLog) -> None:
+        self._kill_port(5000)
         python_exe = find_python()
         log.write(f"[cyan]Starting Flask AI on http://localhost:5000 ...[/]\n")
         try:

@@ -18,7 +18,7 @@ public class DoctorsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetDoctors([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] int? departmentId = null)
+    public async Task<IActionResult> GetDoctors([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] int? departmentId = null, [FromQuery] string? search = null, [FromQuery] bool? isActive = null)
     {
         if (page < 1 || pageSize < 1 || pageSize > 100)
         {
@@ -32,7 +32,7 @@ public class DoctorsController : ControllerBase
             });
         }
 
-        var (doctors, totalCount) = await _doctorService.GetDoctorsAsync(page, pageSize, departmentId);
+        var (doctors, totalCount) = await _doctorService.GetDoctorsAsync(page, pageSize, departmentId, search, isActive);
 
         return Ok(new ApiResponse<object>
         {

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">03 V3 Pipeline: L1 Group + Retriever</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">3 modes: retriever_only (truc tiep), top1_filter (loc 1 nhom), top3_union (default: union 3 nhom)</text>
+  <rect x="40" y="140" width="370" height="180" fill="#EBF4FA" rx="8" stroke="#0066B3" stroke-width="2"/>
+  <text x="225" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Mode A: retriever_only</text>
+  <text x="70" y="215" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Tim kiem truc tiep</text>
+  <text x="70" y="240" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Toan bo 12.219 ma ICD-10</text>
+  <text x="70" y="265" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Cosine similarity</text>
+  <text x="70" y="290" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Khong qua Level 1</text>
+  <text x="70" y="315" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Nhanh nhat, coverage rong nhat</text>
+  <rect x="455" y="140" width="370" height="180" fill="#E8F5EE" rx="8" stroke="#00A86B" stroke-width="1"/>
+  <text x="640" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Mode B: top1_filter</text>
+  <text x="485" y="215" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Level 1: top-1 group</text>
+  <text x="485" y="240" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Loc catalog theo nhom</text>
+  <text x="485" y="265" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Tim kiem trong filtered set</text>
+  <text x="485" y="290" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Score: 0.7*sim + 0.3*prior</text>
+  <text x="485" y="315" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Chinh xac nhat, chi 1 nhom</text>
+  <rect x="870" y="140" width="370" height="180" fill="#F7FAFC" rx="8" stroke="#FF6B35" stroke-width="2"/>
+  <text x="1055" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Mode C: top3_union (DEFAULT)</text>
+  <text x="900" y="215" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Level 1: top-3 groups</text>
+  <text x="900" y="240" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Union all diseases</text>
+  <text x="900" y="265" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Weighted search</text>
+  <text x="900" y="290" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Score: 0.7*sim + 0.3*prior</text>
+  <text x="900" y="315" text-anchor="middle" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="bold">Can bang tot nhat</text>
+  <rect x="40" y="360" width="1200" height="150" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="360" width="6" height="150" fill="#FF6B35" rx="3"/>
+  <text x="80" y="400" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Flow V3 (top3_union)</text>
+  <text x="80" y="435" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">1. textify(symptoms, clinical_data) -> clinical text | 2. L1: predict top-3 groups + softmax priors</text>
+  <text x="80" y="465" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">3. Union tat ca disease candidates trong 3 nhom | 4. Retriever search trong filtered set</text>
+  <text x="80" y="495" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">5. Rerank: combined_score = 0.7 * similarity + 0.3 * group_prior -> Top-k ICD-10</text>
+  <rect x="40" y="545" width="1200" height="50" fill="#E8F5EE" rx="6"/>
+  <text x="640" y="576" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Endpoint: POST /api/predict-v3?mode=top3_union&amp;top_k=5 | Uu diem: khong can train Level 2 (10 classifiers)</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Kien truc AI - V3</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">19</text>
+</svg>

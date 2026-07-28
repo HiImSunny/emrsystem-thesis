@@ -1,0 +1,1 @@
+Phạm vi hệ thống tập trung vào điều trị nội khoa với 35 bệnh phổ biến. Đối tượng sử dụng chính gồm 3 vai trò: Admin quản trị hệ thống, Bác sĩ thực hiện khám và điều trị, Nhân viên lễ tân tiếp nhận bệnh nhân và xếp lịch hẹn.

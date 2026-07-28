@@ -1,0 +1,4 @@
+- Input la symptom IDs + vitals + demographics
+- Qua MultiLabelBinarizer, demographic features, vital signs, clinical notes
+- Tong 833 features dau vao cho 5 models
+- Ensemble voting: majority vote + confidence tie-break

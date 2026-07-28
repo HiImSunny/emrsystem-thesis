@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">03 V1 Ket qua thuc nghiem</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Train tren synthetic dataset 10.800 samples, 36 classes (35 benh + UNKNOWN), 833 features</text>
+  <rect x="40" y="135" width="1200" height="32" fill="#0066B3" rx="4"/>
+  <text x="60" y="157" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Model</text>
+  <text x="500" y="157" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Accuracy</text>
+  <text x="800" y="157" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Macro-F1</text>
+  <text x="1100" y="157" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Ghi chu</text>
+  <rect x="40" y="167" width="1200" height="32" fill="#E8F5EE"/>
+  <text x="60" y="189" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">XGBoost</text>
+  <text x="500" y="189" text-anchor="middle" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">80.93%</text>
+  <text x="800" y="189" text-anchor="middle" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">80.64%</text>
+  <text x="1100" y="189" text-anchor="middle" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">BEST</text>
+  <rect x="40" y="199" width="1200" height="28" fill="#EBF4FA"/>
+  <text x="60" y="218" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Stacking Ensemble</text>
+  <text x="500" y="218" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">79.54%</text>
+  <text x="800" y="218" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">79.31%</text>
+  <text x="1100" y="218" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">meta-learner</text>
+  <rect x="40" y="227" width="1200" height="28" fill="#FFFFFF"/>
+  <text x="60" y="246" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Random Forest</text>
+  <text x="500" y="246" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">78.94%</text>
+  <text x="800" y="246" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">78.55%</text>
+  <rect x="40" y="255" width="1200" height="28" fill="#EBF4FA"/>
+  <text x="60" y="274" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Logistic Regression</text>
+  <text x="500" y="274" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">78.56%</text>
+  <text x="800" y="274" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">78.37%</text>
+  <rect x="40" y="283" width="1200" height="28" fill="#FFFFFF"/>
+  <text x="60" y="302" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">MLP (Neural Network)</text>
+  <text x="500" y="302" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">76.25%</text>
+  <text x="800" y="302" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">75.97%</text>
+  <rect x="40" y="340" width="380" height="140" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="230" y="375" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Thong so train</text>
+  <text x="70" y="410" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Samples: 10,800</text>
+  <text x="70" y="435" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Classes: 36 (35 + UNKNOWN)</text>
+  <text x="70" y="460" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Comorbidity: 0.04, Noise: 0.1</text>
+  <rect x="450" y="340" width="380" height="140" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640" y="375" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Truoc toi uu (baseline)</text>
+  <text x="480" y="410" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">LR 62.78%, SVM 61.39%</text>
+  <text x="480" y="435" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">RF 59.17%, XGBoost 59.44%</text>
+  <text x="480" y="460" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Chi 42 features ban dau</text>
+  <rect x="860" y="340" width="380" height="140" fill="#E8F5EE" rx="8" stroke="#00A86B" stroke-width="1"/>
+  <text x="1050" y="375" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Cai thien chinh</text>
+  <text x="890" y="410" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Tang samples (1.800 -> 10.800)</text>
+  <text x="890" y="435" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Feature engineering (42 -> 833)</text>
+  <text x="890" y="460" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Bo SVM, chon XGBoost chinh</text>
+  <rect x="40" y="505" width="1200" height="45" fill="#F7FAFC" rx="6" stroke="#FF6B35" stroke-width="1"/>
+  <text x="640" y="533" text-anchor="middle" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Luu y: ket qua danh gia tren synthetic dataset, khong phai du lieu benh an thuc te</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Kien truc AI - V1</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">15</text>
+</svg>

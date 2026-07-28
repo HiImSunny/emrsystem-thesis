@@ -1,0 +1,1 @@
+Cơ sở dữ liệu lưu trữ thông tin thực thể bệnh án. Hệ thống tích hợp danh mục ICD-10 chuẩn với hơn 12.219 mã bệnh và danh mục thuốc. Công nghệ chính gồm ASP.NET Core 8, EF Core 8, Python Flask, Google Generative AI SDK (Gemini 3.1 Flash Lite).

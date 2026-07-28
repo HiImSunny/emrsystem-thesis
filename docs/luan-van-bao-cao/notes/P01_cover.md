@@ -1,0 +1,1 @@
+Xin chào quý thầy cô và các bạn. Tôi tên là [Tên], hôm nay tôi xin trình bày luận văn tốt nghiệp với đề tài: "Xây dựng hệ thống EMR thông minh với AI hỗ trợ chẩn đoán lâm sàng". Đây là hệ thống quản lý hồ sơ bệnh án điện tử tích hợp trí tuệ nhân tạo nhằm tối ưu hóa quy trình nghiệp vụ và nâng cao độ chính xác chẩn đoán.

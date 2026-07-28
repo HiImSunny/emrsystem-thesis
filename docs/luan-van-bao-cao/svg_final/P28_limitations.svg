@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#DD6B20" />
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">Hạn chế &amp; Hướng phát triển</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">NHÌN NHẬN THỰC TIỄN VÀ LỘ TRÌNH PHÁT TRIỂN HỆ THỐNG TRONG TƯƠNG LAI</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 170)">
+    
+    
+    <g transform="translate(0, 0)" filter="url(#subtleShadow)">
+      <path fill="#FFF5F5" stroke="#FEB2B2" stroke-width="2" d="M8,0 H542 A8,8 0 0 1 550,8 V472 A8,8 0 0 1 542,480 H8 A8,8 0 0 1 0,472 V8 A8,8 0 0 1 8,0 Z" />
+      <path fill="#E53E3E" d="M8,0 H542 A8,8 0 0 1 550,8 V32 A8,8 0 0 1 542,40 H8 A8,8 0 0 1 0,32 V8 A8,8 0 0 1 8,0 Z" />
+      <rect x="0" y="20" width="550" height="20" fill="#E53E3E" />
+      <text x="20" y="26" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">CÁC HẠN CHẾ CÒN TỒN TẠI (LIMITATIONS)</text>
+
+      <g transform="translate(30, 70)">
+        <text x="0" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#9B2C2C">1. Tập dữ liệu thử nghiệm quy mô nhỏ</text>
+        <text x="20" y="45" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#7B341E">Dữ liệu huấn luyện còn giới hạn ở số lượng mẫu và chưa đa dạng</text>
+        <text x="20" y="65" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#7B341E">đầy đủ các trường hợp ca bệnh lâm sàng phức tạp thực tế.</text>
+
+        <text x="0" y="110" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#9B2C2C">2. Số lượng bệnh lý phân loại giới hạn</text>
+        <text x="20" y="135" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#7B341E">Hiện tại chỉ phân loại được 35 lớp bệnh ICD-10 chính chuyên khoa,</text>
+        <text x="20" y="155" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#7B341E">chưa bao phủ toàn bộ danh mục mã bệnh học khổng lồ.</text>
+
+        <text x="0" y="200" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#9B2C2C">3. Chưa có kiểm thử thực tế tại bệnh viện</text>
+        <text x="20" y="225" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#7B341E">Phần mềm mới chỉ được đánh giá dựa trên tập dữ liệu mô phỏng,</text>
+        <text x="20" y="245" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#7B341E">chưa tích hợp kiểm thử quy trình thực tế tại các bệnh viện lớn.</text>
+
+        <text x="0" y="290" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#9B2C2C">4. Hạn chế về McNemar p = 0.69</text>
+        <text x="20" y="315" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#7B341E">Kiểm định McNemar cho thấy sự khác biệt về mặt thống kê giữa RAG</text>
+        <text x="20" y="335" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#7B341E">và mô hình không RAG là chưa quá rõ rệt trên tập test nhỏ.</text>
+      </g>
+    </g>
+
+    
+    <g transform="translate(610, 0)" filter="url(#subtleShadow)">
+      <path fill="#F0FFF4" stroke="#9AE6B4" stroke-width="2" d="M8,0 H542 A8,8 0 0 1 550,8 V472 A8,8 0 0 1 542,480 H8 A8,8 0 0 1 0,472 V8 A8,8 0 0 1 8,0 Z" />
+      <path fill="#38A169" d="M8,0 H542 A8,8 0 0 1 550,8 V32 A8,8 0 0 1 542,40 H8 A8,8 0 0 1 0,32 V8 A8,8 0 0 1 8,0 Z" />
+      <rect x="0" y="20" width="550" height="20" fill="#38A169" />
+      <text x="20" y="26" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">HƯỚNG PHÁT TRIỂN TƯƠNG LAI (FUTURE WORK)</text>
+
+      <g transform="translate(30, 70)">
+        <text x="0" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#22543D">1. Mở rộng tập dữ liệu huấn luyện (10K+ mẫu)</text>
+        <text x="20" y="45" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#276749">Thu thập và gán nhãn tập dữ liệu lớn hơn nhiều từ nhiều bệnh viện</text>
+        <text x="20" y="65" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#276749">khác nhau để cải thiện năng lực tổng quát hóa của AI.</text>
+
+        <text x="0" y="110" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#22543D">2. Nâng số lượng bệnh lý lên 100+ bệnh</text>
+        <text x="20" y="135" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#276749">Huấn luyện mô hình để phân loại nhiều nhóm bệnh phức tạp hơn,</text>
+        <text x="20" y="155" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#276749">bao phủ đầy đủ các chuyên khoa y học cốt lõi.</text>
+
+        <text x="0" y="200" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#22543D">3. Triển khai thử nghiệm lâm sàng thực tế</text>
+        <text x="20" y="225" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#276749">Hợp tác thử nghiệm thực tế tại một số phòng khám, khoa điều trị</text>
+        <text x="20" y="245" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#276749">để nhận phản hồi trực tiếp và tối ưu hóa giao diện y bác sĩ.</text>
+
+        <text x="0" y="290" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#22543D">4. Cải tiến mô hình nhãn đa hướng (Multi-label)</text>
+        <text x="20" y="315" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#276749">Nghiên cứu kiến trúc dự đoán đa nhãn giúp chẩn đoán đồng thời</text>
+        <text x="20" y="335" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#276749">nhiều bệnh nền phức tạp đi kèm ở bệnh nhân lớn tuổi.</text>
+      </g>
+    </g>
+
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">28</text>
+</svg>

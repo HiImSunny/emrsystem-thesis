@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" />
+      <feOffset dx="0" dy="3" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.08" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <rect x="0" y="0" width="30" height="720" fill="#1A365D" />
+
+  
+  <g transform="translate(120, 160)">
+    
+    
+    <text x="0" y="80" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="64" font-weight="700" fill="#1A365D">CẢM ƠN!</text>
+    
+    
+    <text x="0" y="130" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="22" font-weight="700" fill="#3182CE" letter-spacing="1">HỆ THỐNG HỒ SƠ BỆNH ÁN ĐIỆN TỬ THÔNG MINH — EMRSystem</text>
+    
+    
+    <line x1="0" y1="165" x2="350" y2="165" stroke="#1A365D" stroke-width="3" />
+
+    
+    <g transform="translate(0, 210)">
+      <text x="0" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="18" font-weight="700" fill="#4A5568">Nhóm thực hiện:</text>
+      <text x="180" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="18" fill="#1A365D" font-weight="700">Sinh viên thực hiện &amp; Giảng viên hướng dẫn</text>
+      
+      <text x="0" y="70" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" fill="#718096">Đơn vị công tác:</text>
+      <text x="180" y="70" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" fill="#4A5568">Trường Đại học Công nghệ Thông tin — ĐHQG TPHCM</text>
+    </g>
+
+    
+    <g transform="translate(0, 360)">
+      <text x="0" y="40" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="24" font-style="italic" fill="#2B6CB0">Xin chân thành cảm ơn quý thầy cô và các bạn đã chú ý lắng nghe!</text>
+    </g>
+
+  </g>
+
+  
+  <g transform="translate(940, 200)" filter="url(#subtleShadow)">
+    
+    <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M12,0 H208 A12,12 0 0 1 220,12 V288 A12,12 0 0 1 208,300 H12 A12,12 0 0 1 0,288 V12 A12,12 0 0 1 12,0 Z" />
+    <path fill="#1A365D" d="M10,0 H210 A10,7.50 0 0 1 220,7.50 V7.50 A10,7.50 0 0 1 210,15 H10 A10,7.50 0 0 1 0,7.50 V7.50 A10,7.50 0 0 1 10,0 Z" />
+
+    
+    <g transform="translate(110, 130)">
+      <circle cx="0" cy="0" r="50" fill="#EBF8FF" stroke="#3182CE" stroke-width="2" />
+      
+      <path fill="#3182CE" d="M-26,-10 H26 A4,4 0 0 1 30,-6 V6 A4,4 0 0 1 26,10 H-26 A4,4 0 0 1 -30,6 V-6 A4,4 0 0 1 -26,-10 Z" />
+      
+      <path fill="#3182CE" d="M-6,-30 H6 A4,4 0 0 1 10,-26 V26 A4,4 0 0 1 6,30 H-6 A4,4 0 0 1 -10,26 V-26 A4,4 0 0 1 -6,-30 Z" />
+    </g>
+
+    <text x="110" y="240" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="20" font-weight="700" fill="#1A365D" text-anchor="middle">EMRSystem</text>
+    <text x="110" y="265" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#718096" text-anchor="middle" letter-spacing="1.5">INTELLIGENT MEDICAL OS</text>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">29</text>
+</svg>

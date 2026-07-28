@@ -176,6 +176,13 @@ class V3Pipeline:
                 idx = self.disease_to_icd10_idx.get(disease)
                 if idx is not None:
                     candidate_indices.add(idx)
+        # Also add top global retriever matches to avoid missing codes outside predicted groups
+        global_results = self.retriever.search(text, top_k=top_k_out * 2)
+        for r in global_results:
+            idx = r.get("_catalog_idx")
+            if idx is not None:
+                candidate_indices.add(idx)
+
         if not candidate_indices:
             return self._retriever_only(text, top_k_out)
         query_emb = self.retriever.encode(text)

@@ -1,0 +1,3 @@
+- XGBoost best: 80.93% accuracy, 80.64% Macro-F1 tren 36-class synthetic
+- Truoc toi uu chi dat ~60%, sau khi them feature engineering dat >80%
+- Cai thien chinh: tang samples, feature engineering, chon XGBoost chinh, bo SVM

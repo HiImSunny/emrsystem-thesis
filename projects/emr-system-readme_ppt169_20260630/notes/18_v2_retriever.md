@@ -1,0 +1,3 @@
+- Level 2: 10 per-group classifiers, 15-170 benh / nhom
+- Retriever: ViHealthBERT embedding 768d, cosine similarity tren 12.219 ma ICD-10
+- Luong xu ly: textify -> L1 group -> L2 diseases -> Retriever ICD-10 -> rerank

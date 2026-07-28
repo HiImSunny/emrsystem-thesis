@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE" />
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">Kết quả ứng dụng — Phần 5</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">BẢNG ĐIỀU KHIỂN DASHBOARD &amp; QUẢN TRỊ HỆ THỐNG</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 170)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H532 A8,8 0 0 1 540,8 V472 A8,8 0 0 1 532,480 H8 A8,8 0 0 1 0,472 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#1A365D" d="M8,0 H532 A8,8 0 0 1 540,8 V32 A8,8 0 0 1 532,40 H8 A8,8 0 0 1 0,32 V8 A8,8 0 0 1 8,0 Z" />
+    <rect x="0" y="20" width="540" height="20" fill="#1A365D" />
+    <text x="20" y="26" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">DASHBOARD CHỈ SỐ HOẠT ĐỘNG</text>
+
+    
+    <g transform="translate(20, 60)">
+      
+      <path fill="#EBF8FF" stroke="#BEE3F8" stroke-width="1" d="M6,0 H149 A6,6 0 0 1 155,6 V94 A6,6 0 0 1 149,100 H6 A6,6 0 0 1 0,94 V6 A6,6 0 0 1 6,0 Z" />
+      <text x="15" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#2B6CB0" font-weight="700">BỆNH NHÂN HÔM NAY</text>
+      <text x="15" y="75" font-family="Consolas" font-size="36" font-weight="700" fill="#1A365D">42</text>
+      <text x="140" y="75" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#38A169" font-weight="700" text-anchor="end">↑ 12%</text>
+
+      
+      <g transform="translate(170, 0)">
+        <path fill="#FFF5F5" stroke="#FED7D7" stroke-width="1" d="M6,0 H149 A6,6 0 0 1 155,6 V94 A6,6 0 0 1 149,100 H6 A6,6 0 0 1 0,94 V6 A6,6 0 0 1 6,0 Z" />
+        <text x="15" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#C53030" font-weight="700">LỊCH HẸN CHỜ</text>
+        <text x="15" y="75" font-family="Consolas" font-size="36" font-weight="700" fill="#742A2A">08</text>
+      </g>
+
+      
+      <g transform="translate(340, 0)">
+        <path fill="#E6FFFA" stroke="#B2F5EA" stroke-width="1" d="M6,0 H154 A6,6 0 0 1 160,6 V94 A6,6 0 0 1 154,100 H6 A6,6 0 0 1 0,94 V6 A6,6 0 0 1 6,0 Z" />
+        <text x="15" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#00A3C4" font-weight="700">TỔNG HỒ SƠ BỆNH ÁN</text>
+        <text x="15" y="75" font-family="Consolas" font-size="36" font-weight="700" fill="#086F83">1,248</text>
+      </g>
+    </g>
+
+    
+    <text x="20" y="195" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#4A5568">Biểu đồ lượt khám 5 ngày gần nhất</text>
+    <g transform="translate(30, 220)">
+      
+      <line x1="40" y1="200" x2="460" y2="200" stroke="#718096" stroke-width="1.5" />
+      <line x1="40" y1="40" x2="40" y2="200" stroke="#718096" stroke-width="1.5" />
+
+      
+      <g transform="translate(70, 0)">
+        <path fill="#4299E1" d="M2,80 H28 A2,2 0 0 1 30,82 V198 A2,2 0 0 1 28,200 H2 A2,2 0 0 1 0,198 V82 A2,2 0 0 1 2,80 Z" />
+        <text x="15" y="215" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#718096" text-anchor="middle">25/06</text>
+        <text x="15" y="75" font-family="Consolas" font-size="11" fill="#4A5568" text-anchor="middle">30</text>
+      </g>
+
+      <g transform="translate(150, 0)">
+        <path fill="#4299E1" d="M2,60 H28 A2,2 0 0 1 30,62 V198 A2,2 0 0 1 28,200 H2 A2,2 0 0 1 0,198 V62 A2,2 0 0 1 2,60 Z" />
+        <text x="15" y="215" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#718096" text-anchor="middle">26/06</text>
+        <text x="15" y="55" font-family="Consolas" font-size="11" fill="#4A5568" text-anchor="middle">35</text>
+      </g>
+
+      <g transform="translate(230, 0)">
+        <path fill="#A0AEC0" d="M2,110 H28 A2,2 0 0 1 30,112 V198 A2,2 0 0 1 28,200 H2 A2,2 0 0 1 0,198 V112 A2,2 0 0 1 2,110 Z" />
+        <text x="15" y="215" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#718096" text-anchor="middle">27/06</text>
+        <text x="15" y="105" font-family="Consolas" font-size="11" fill="#4A5568" text-anchor="middle">22</text>
+      </g>
+
+      <g transform="translate(310, 0)">
+        <path fill="#A0AEC0" d="M2,130 H28 A2,2 0 0 1 30,132 V198 A2,2 0 0 1 28,200 H2 A2,2 0 0 1 0,198 V132 A2,2 0 0 1 2,130 Z" />
+        <text x="15" y="215" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#718096" text-anchor="middle">28/06</text>
+        <text x="15" y="125" font-family="Consolas" font-size="11" fill="#4A5568" text-anchor="middle">18</text>
+      </g>
+
+      <g transform="translate(390, 0)">
+        <path fill="#3182CE" d="M2,32 H28 A2,2 0 0 1 30,34 V198 A2,2 0 0 1 28,200 H2 A2,2 0 0 1 0,198 V34 A2,2 0 0 1 2,32 Z" />
+        <text x="15" y="215" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#718096" text-anchor="middle">29/06</text>
+        <text x="15" y="27" font-family="Consolas" font-size="11" fill="#1A365D" text-anchor="middle">42</text>
+      </g>
+    </g>
+  </g>
+
+  
+  <g transform="translate(640, 170)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H572 A8,8 0 0 1 580,8 V472 A8,8 0 0 1 572,480 H8 A8,8 0 0 1 0,472 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#3182CE" d="M8,0 H572 A8,8 0 0 1 580,8 V32 A8,8 0 0 1 572,40 H8 A8,8 0 0 1 0,32 V8 A8,8 0 0 1 8,0 Z" />
+    <rect x="0" y="20" width="580" height="20" fill="#3182CE" />
+    <text x="20" y="26" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">QUẢN TRỊ TÀI KHOẢN &amp; SAO LƯU HỆ THỐNG</text>
+
+    
+    <text x="30" y="75" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#2B6CB0">Tài khoản nhân viên y khoa</text>
+    
+    
+    <g transform="translate(30, 95)">
+      <text x="0" y="18" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#718096">Tên đăng nhập</text>
+      <text x="180" y="18" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#718096">Họ và tên</text>
+      <text x="360" y="18" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#718096">Vai trò</text>
+      <line x1="0" y1="28" x2="520" y2="28" stroke="#CBD5E0" stroke-width="1.5" />
+    </g>
+
+    
+    <g transform="translate(30, 135)">
+      <text x="0" y="20" font-family="Consolas" font-size="14" fill="#2D3748">admin_sys</text>
+      <text x="180" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2D3748">Nguyễn Văn Quản Trị</text>
+      
+      <path fill="#E2E8F0" d="M364,3 H446 A4,4 0 0 1 450,7 V21 A4,4 0 0 1 446,25 H364 A4,4 0 0 1 360,21 V7 A4,4 0 0 1 364,3 Z" />
+      <text x="405" y="18" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#4A5568" font-weight="700" text-anchor="middle">Administrator</text>
+      <line x1="0" y1="34" x2="520" y2="34" stroke="#E2E8F0" stroke-width="1" />
+    </g>
+
+    
+    <g transform="translate(30, 180)">
+      <text x="0" y="20" font-family="Consolas" font-size="14" fill="#2D3748">nam.nh</text>
+      <text x="180" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2D3748">BS. Nguyễn Hoàng Nam</text>
+      
+      <path fill="#EBF8FF" d="M364,3 H446 A4,4 0 0 1 450,7 V21 A4,4 0 0 1 446,25 H364 A4,4 0 0 1 360,21 V7 A4,4 0 0 1 364,3 Z" />
+      <text x="405" y="18" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#2B6CB0" font-weight="700" text-anchor="middle">Doctor</text>
+      <line x1="0" y1="34" x2="520" y2="34" stroke="#E2E8F0" stroke-width="1" />
+    </g>
+
+    
+    <g transform="translate(30, 225)">
+      <text x="0" y="20" font-family="Consolas" font-size="14" fill="#2D3748">reception_01</text>
+      <text x="180" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2D3748">Lê Thị Tiếp Đón</text>
+      
+      <path fill="#E6FFFA" d="M364,3 H446 A4,4 0 0 1 450,7 V21 A4,4 0 0 1 446,25 H364 A4,4 0 0 1 360,21 V7 A4,4 0 0 1 364,3 Z" />
+      <text x="405" y="18" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#319795" font-weight="700" text-anchor="middle">Receptionist</text>
+      <line x1="0" y1="34" x2="520" y2="34" stroke="#E2E8F0" stroke-width="1" />
+    </g>
+
+    
+    <text x="30" y="300" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#2B6CB0">Bảo mật dữ liệu hệ thống (Database Backup)</text>
+    
+    <g transform="translate(30, 320)">
+      <path fill="#F7FAFC" stroke="#CBD5E0" stroke-width="1" d="M6,0 H514 A6,6 0 0 1 520,6 V114 A6,6 0 0 1 514,120 H6 A6,6 0 0 1 0,114 V6 A6,6 0 0 1 6,0 Z" />
+      <text x="20" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">Tình trạng sao lưu hiện tại: Hằng ngày tự động vào lúc 02:00 sáng.</text>
+      <text x="20" y="55" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">Bản sao lưu gần nhất: <tspan font-family="Consolas" font-weight="700">db_backup_20260629_0200.bak</tspan> (Đã mã hóa AES-256)</text>
+      
+      
+      <path fill="#38A169" d="M24,75 H196 A4,4 0 0 1 200,79 V103 A4,4 0 0 1 196,107 H24 A4,4 0 0 1 20,103 V79 A4,4 0 0 1 24,75 Z" />
+      <text x="110" y="96" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Tạo bản sao lưu (.bak)</text>
+
+      <path fill="#3182CE" d="M224,75 H396 A4,4 0 0 1 400,79 V103 A4,4 0 0 1 396,107 H224 A4,4 0 0 1 220,103 V79 A4,4 0 0 1 224,75 Z" />
+      <text x="310" y="96" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Khôi phục dữ liệu</text>
+    </g>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">19</text>
+</svg>

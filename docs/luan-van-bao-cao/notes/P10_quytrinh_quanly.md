@@ -1,0 +1,1 @@
+Quy trình nghiệp vụ của Admin tập trung vào quản lý hệ thống. Admin có thể thực hiện quản lý tài khoản người dùng, phân vai trò chi tiết qua RoleClaim, quản lý danh mục y khoa, sao lưu và phục hồi dữ liệu y tế, kiểm tra nhật ký hệ thống.

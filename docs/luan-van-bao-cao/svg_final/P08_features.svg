@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE" />
+    <text x="84" y="88" font-family="Georgia, 'Microsoft YaHei', serif" font-size="34" font-weight="700" fill="#1A365D">Danh sách Chức năng</text>
+    <text x="84" y="118" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#718096" letter-spacing="1.5">DANH SÁCH CHỨC NĂNG HỆ THỐNG · FEATURES LIST</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 170)">
+    
+    <g transform="translate(0, 0)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H352 A8,8 0 0 1 360,8 V192 A8,8 0 0 1 352,200 H8 A8,8 0 0 1 0,192 V8 A8,8 0 0 1 8,0 Z" />
+      <path fill="#3182CE" d="M3,0 H357 A3,3 0 0 1 360,3 V3 A3,3 0 0 1 357,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="25" y="40" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#1A365D">1. Xác thực &amp; Phân quyền</text>
+      <text x="25" y="80" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Đăng nhập an toàn bằng JWT.</text>
+      <text x="25" y="110" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Mã hóa mật khẩu một chiều BCrypt.</text>
+      <text x="25" y="140" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Gán quyền Admin, Doctor, Reception.</text>
+    </g>
+
+    
+    <g transform="translate(400, 0)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H352 A8,8 0 0 1 360,8 V192 A8,8 0 0 1 352,200 H8 A8,8 0 0 1 0,192 V8 A8,8 0 0 1 8,0 Z" />
+      <path fill="#3182CE" d="M3,0 H357 A3,3 0 0 1 360,3 V3 A3,3 0 0 1 357,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="25" y="40" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#1A365D">2. Quản lý Bệnh nhân</text>
+      <text x="25" y="80" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Lưu trữ thông tin cá nhân cơ bản.</text>
+      <text x="25" y="110" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Mã hóa dữ liệu nhạy cảm AES-256.</text>
+      <text x="25" y="140" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Lọc và tìm kiếm nâng cao theo SĐT, CCCD.</text>
+    </g>
+
+    
+    <g transform="translate(800, 0)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H352 A8,8 0 0 1 360,8 V192 A8,8 0 0 1 352,200 H8 A8,8 0 0 1 0,192 V8 A8,8 0 0 1 8,0 Z" />
+      <path fill="#3182CE" d="M3,0 H357 A3,3 0 0 1 360,3 V3 A3,3 0 0 1 357,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="25" y="40" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#1A365D">3. Quản lý Lịch hẹn</text>
+      <text x="25" y="80" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Đặt lịch và chọn bác sĩ chuyên khoa.</text>
+      <text x="25" y="110" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Cập nhật trạng thái tự động thời gian thực.</text>
+      <text x="25" y="140" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Tránh trùng lặp khung giờ khám.</text>
+    </g>
+
+    
+    <g transform="translate(0, 240)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H352 A8,8 0 0 1 360,8 V192 A8,8 0 0 1 352,200 H8 A8,8 0 0 1 0,192 V8 A8,8 0 0 1 8,0 Z" />
+      <path fill="#3182CE" d="M3,0 H357 A3,3 0 0 1 360,3 V3 A3,3 0 0 1 357,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="25" y="40" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#1A365D">4. Hồ sơ bệnh án điện tử</text>
+      <text x="25" y="80" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Ghi chép bệnh án đầy đủ thông tin khám.</text>
+      <text x="25" y="110" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Lưu trữ mã chuẩn hóa bệnh lý ICD-10.</text>
+      <text x="25" y="140" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Quản lý đơn thuốc liên kết hồ sơ.</text>
+    </g>
+
+    
+    <g transform="translate(400, 240)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H352 A8,8 0 0 1 360,8 V192 A8,8 0 0 1 352,200 H8 A8,8 0 0 1 0,192 V8 A8,8 0 0 1 8,0 Z" />
+      <path fill="#3182CE" d="M3,0 H357 A3,3 0 0 1 360,3 V3 A3,3 0 0 1 357,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="25" y="40" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#1A365D">5. Trợ lý chẩn đoán AI</text>
+      <text x="25" y="80" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Ensemble offline đưa gợi ý chẩn đoán sơ bộ.</text>
+      <text x="25" y="110" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Gemini 3.1 Flash giải thích chuyên sâu.</text>
+      <text x="25" y="140" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Tích hợp RAG tra cứu từ điển y học.</text>
+    </g>
+
+    
+    <g transform="translate(800, 240)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H352 A8,8 0 0 1 360,8 V192 A8,8 0 0 1 352,200 H8 A8,8 0 0 1 0,192 V8 A8,8 0 0 1 8,0 Z" />
+      <path fill="#3182CE" d="M3,0 H357 A3,3 0 0 1 360,3 V3 A3,3 0 0 1 357,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="25" y="40" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#1A365D">6. Nhật ký hệ thống &amp; Backup</text>
+      <text x="25" y="80" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Ghi nhật ký thao tác (Audit logs) an toàn.</text>
+      <text x="25" y="110" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Hỗ trợ Sao lưu &amp; Phục hồi dữ liệu.</text>
+      <text x="25" y="140" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">• Quản lý người dùng và vai trò hệ thống.</text>
+    </g>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#A0AEC0">8</text>
+</svg>

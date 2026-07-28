@@ -33,4 +33,6 @@ public class SendChatMessageRequestDto
 {
     public string Content { get; set; } = string.Empty;
     public string? ContextJson { get; set; }
+    public string Pipeline { get; set; } = "rag_llm";
+    public bool DisableRag { get; set; } = false;
 }

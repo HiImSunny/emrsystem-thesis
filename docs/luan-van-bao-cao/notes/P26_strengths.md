@@ -1,0 +1,1 @@
+EMRSystem sở hữu 8 điểm mạnh nổi bật: Số hóa lâm sàng khép kín; Trợ lý AI độ chính xác cao 95.3%; Bảo mật mạnh mẽ AES-256; Kiến trúc 3 lớp dễ bảo trì; Tuân thủ ICD-10; Trợ lý hỏi đáp chuyên môn Chatbot AI; Hỗ trợ offline; Giao diện chuyên biệt y tế.

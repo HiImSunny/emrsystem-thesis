@@ -1,0 +1,101 @@
+case_id,ground_truth,disease,retriever_top1,llm_selected,is_correct,latency_ms
+1,G30.9,Alzheimer,G30.9,G30.9,True,6382.1
+2,G30.9,Alzheimer,G30.9,G30.9,True,3003.4
+3,G30.9,Alzheimer,H91,F00*,False,3009.0
+4,G30.9,Alzheimer,G30.9,G30.9,True,3013.9
+5,E28.2,Buồng Trứng Đa Nang,E28.2,E28.2,True,2919.3
+6,E28.2,Buồng Trứng Đa Nang,G40,F32.9,False,3119.4
+7,E28.2,Buồng Trứng Đa Nang,E28.2,E28.2,True,2807.0
+8,E28.2,Buồng Trứng Đa Nang,E34,E28.2,True,2887.9
+9,E28.2,Buồng Trứng Đa Nang,K70.0,E28.2,True,3035.3
+10,E28.2,Buồng Trứng Đa Nang,E28.2,E28.2,True,2833.6
+29,E04.0,Bướu Cổ Lành Tính,E04.1,E04.2,False,2925.5
+30,E04.0,Bướu Cổ Lành Tính,J02.9,E04.2,False,3092.2
+31,C73,Bướu Cổ Ác Tính,C44.4,E03.4,False,2990.1
+32,C73,Bướu Cổ Ác Tính,C44.4,R07,False,3059.3
+33,C73,Bướu Cổ Ác Tính,C44.4,C73,True,2960.8
+34,C73,Bướu Cổ Ác Tính,C44.4,E04.2,False,2934.9
+35,E04.1,Bướu Giáp Keo,K25.9,E04.1,True,3050.3
+36,E04.0,Bướu Giáp Lan Tỏa,E04.0,E05.5,False,3035.5
+41,E05.0,Bệnh Basedow,K83.0,E05.5,False,2986.2
+42,E05.0,Bệnh Basedow,G47.0,F41.1,False,2859.1
+43,E05.0,Bệnh Basedow,N95,N95,False,3093.1
+44,E05.0,Bệnh Basedow,H52.2,H57.1,False,3093.6
+45,A36.9,Bệnh Bạch Hầu,J02,A36.9,True,2940.7
+46,A36.9,Bệnh Bạch Hầu,D02.0,J04,False,2987.7
+47,A36.9,Bệnh Bạch Hầu,H82,R51,False,2999.0
+57,K50.9,Bệnh Crohn,K70.0,K61.0,False,2952.6
+58,K50.9,Bệnh Crohn,N64.4,K50.9,True,3086.7
+59,K50.9,Bệnh Crohn,M48.5,K50.9,True,2892.2
+60,K50.9,Bệnh Crohn,M32,E34,False,2823.1
+61,K50.9,Bệnh Crohn,L29,B17.1,False,3079.9
+62,K50.9,Bệnh Crohn,B75,K35,False,2916.1
+78,A82,Bệnh Dại,A82,A82,True,2948.3
+79,A82,Bệnh Dại,A82,A82,True,3052.7
+80,A82,Bệnh Dại,J09,J09,False,3029.3
+81,A82,Bệnh Dại,A82,A82,True,2959.7
+85,B78,Bệnh Giun Lươn,E70.2,E55.0,False,3045.5
+86,B78,Bệnh Giun Lươn,B18.2,B06,False,3173.5
+87,B78,Bệnh Giun Lươn,A15.0,J12.3,False,2959.0
+88,B72,Bệnh Giun Rồng,H83.1,B72,True,3071.2
+89,B72,Bệnh Giun Rồng,B72,B78,False,3250.5
+90,B72,Bệnh Giun Rồng,B72,L20,False,3144.0
+91,B72,Bệnh Giun Rồng,H83.1,B72,True,6324.4
+92,B72,Bệnh Giun Rồng,B72,M10.0,False,3252.9
+93,B72,Bệnh Giun Rồng,H83.1,B72,True,2945.6
+94,B77,Bệnh Giun Đũa,J12.3,J45.9,False,2908.0
+95,B77,Bệnh Giun Đũa,N83.2,K58,False,3296.3
+96,B77,Bệnh Giun Đũa,K31.7,K21,False,2948.7
+97,B77,Bệnh Giun Đũa,B50,D46.0,False,3204.7
+98,B83.1,Bệnh Giun Đầu Gai,H34,H57.1,False,2900.3
+99,B83.1,Bệnh Giun Đầu Gai,I67,I67,False,3041.7
+100,B83.1,Bệnh Giun Đầu Gai,A15.0,A15.0,False,2976.0
+101,B83.1,Bệnh Giun Đầu Gai,A02,K85,False,3127.8
+102,H18.6,Bệnh Giác Mạc Hình Chóp,H52.2,H52.1,False,2831.7
+103,H18.6,Bệnh Giác Mạc Hình Chóp,H52.6,H52.6,False,3067.1
+104,M10.0,Bệnh Gout Cấp Tính,M32,M32,False,2983.2
+105,M10.0,Bệnh Gout Cấp Tính,M10.0,M25.5,False,2945.2
+106,M10.0,Bệnh Gout Cấp Tính,M10.0,M25.5,False,3001.4
+107,M10.0,Bệnh Gout Cấp Tính,M10.0,M10.0,True,2975.6
+108,M10.0,Bệnh Gout,M25.5,M10.0,True,2928.3
+109,M10.0,Bệnh Gout,M77.2,M10.0,True,2918.5
+110,M10.0,Bệnh Gout,M10.0,M10.0,True,2925.8
+111,M10.0,Bệnh Gout,M77.2,M25.5,False,3060.7
+112,M10.0,Bệnh Gout,M10.0,M10.0,True,3119.1
+113,M10.0,Bệnh Gout,M10.0,M10.0,True,2925.8
+114,M10.0,Bệnh Gout,M25.5,M25.5,False,3040.2
+115,R05,Bệnh Ho,B05.3†,B05.3†,False,2950.1
+116,R05,Bệnh Ho,J09,R51,False,3000.1
+117,R05,Bệnh Ho,J01.3,J01,False,2934.1
+118,R05,Bệnh Ho,J20,J45.9,False,2966.5
+119,I51.9,Bệnh Hở Van Tim,I42,I42,False,2885.2
+120,I51.9,Bệnh Hở Van Tim,I07.1,I42,False,2894.6
+128,H59.0,Bệnh Lý Ống Phúc Tinh Mạc,H59.0,K40,False,2938.9
+129,H59.0,Bệnh Lý Ống Phúc Tinh Mạc,H59.0,N81.6,False,3210.7
+130,H59.0,Bệnh Lý Ống Phúc Tinh Mạc,I87.1,N44,False,2971.1
+134,I67.5,Bệnh Moyamoya,H82,F00*,False,3040.7
+135,I67.5,Bệnh Moyamoya,H82,H81.1,False,2917.4
+139,B66.2,Bệnh Nhiễm Sán Chó,K61.0,L29.0,False,2952.9
+140,G70.0,Bệnh Nhược Cơ,H01.0,H57.1,False,3067.7
+141,G70.0,Bệnh Nhược Cơ,G70.0,G70.0,True,2970.9
+142,G70.0,Bệnh Nhược Cơ,R49.1,R49.1,False,3076.1
+143,G70.0,Bệnh Nhược Cơ,G70.0,G70.0,True,2993.5
+144,G70.0,Bệnh Nhược Cơ,E11.9,F06.4,False,6352.0
+145,G70.0,Bệnh Nhược Cơ,G70.0,G70.0,True,3058.3
+146,G20,Bệnh Parkinson,M24.5,G20,True,2913.2
+147,G20,Bệnh Parkinson,G47.0,G47.0,False,2938.0
+148,G20,Bệnh Parkinson,K59.0,K59.0,False,2910.6
+149,G20,Bệnh Parkinson,F06.5,F06.5,False,2980.9
+150,G20,Bệnh Parkinson,G70.0,G20,True,2909.4
+151,G20,Bệnh Parkinson,I10,G20,True,2926.7
+154,A36.1,Bệnh Polyp Mũi,J01.2,J01,False,2886.1
+155,A36.1,Bệnh Polyp Mũi,A36.1,J32,False,2906.1
+156,B26,Bệnh Quai Bị,N18.2,B26,True,3093.6
+157,B26,Bệnh Quai Bị,B26,B26,True,2925.4
+158,B26,Bệnh Quai Bị,M32,B26.0†,False,2957.5
+159,B26,Bệnh Quai Bị,B26,B26,True,2972.6
+160,B26,Bệnh Quai Bị,B26,B26,True,2843.5
+163,B85.3,Bệnh Rận Mu,B85.3,B85.3,True,2846.0
+164,B85.3,Bệnh Rận Mu,B85.3,B85.3,True,2923.6
+165,B85.3,Bệnh Rận Mu,J09,L50,False,3077.9
+166,B85.3,Bệnh Rận Mu,B85.3,A60,False,2951.5

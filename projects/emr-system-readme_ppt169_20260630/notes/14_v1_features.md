@@ -1,0 +1,3 @@
+- 88 features co ban: 40 symptom, 2 demographic, 14 vitals, 32 clinical notes
+- 745 features engineered: symptom_count, severity_score, 9 group_ratios, chronicity_score, co-occurrence pairs
+- 5 models: XGBoost, LightGBM, Random Forest, MLP, Stacking Ensemble

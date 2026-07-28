@@ -1,0 +1,2 @@
+- Bai trinh bay gom 6 phan chinh
+- Chung ta se di qua tong quan he thong, cac phan he chinh, kien truc AI voi 3 pipeline, LLM clinical assistant, ket qua danh gia va cai dat trien khai

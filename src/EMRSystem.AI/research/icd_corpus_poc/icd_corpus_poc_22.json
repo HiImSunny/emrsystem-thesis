@@ -1,0 +1,416 @@
+[
+  {
+    "icd_vi_code": "E11",
+    "title_vi": "Đái tháo đường không phụ thuộc insulin",
+    "title_en": "Type 2 diabetes mellitus",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Đái tháo đường type 2 là rối loạn chuyển hóa mạn tính đặc trưng bởi tăng đường huyết do kháng insulin và/hoặc thiếu hụt insulin tương đối. Thường khởi phát ở người trưởng thành, liên quan đến béo phì, ít vận động.",
+    "clinical_description_en": "Type 2 diabetes mellitus is a chronic metabolic disorder characterized by hyperglycemia due to insulin resistance and/or relative insulin deficiency. Typically adult-onset, associated with obesity and physical inactivity.",
+    "key_symptoms_vi": ["tiểu nhiều", "khát nước nhiều", "mệt mỏi", "sụt cân không rõ nguyên nhân", "ăn nhiều", "vết thương lâu lành", "nhìn mờ", "tê bì chân tay"],
+    "key_symptoms_en": ["polyuria", "polydipsia", "fatigue", "unexplained weight loss", "polyphagia", "slow wound healing", "blurred vision", "peripheral neuropathy"],
+    "tests_vi": ["đường huyết đói", "HbA1c", "nghiệm pháp dung nạp glucose", "đường huyết ngẫu nhiên"],
+    "red_flags_vi": ["hôn mê tăng áp lực thẩm thấu", "nhiễm toan ceton", "loét bàn chân", "suy thận"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (E11)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/E00-E89/E08-E13"],
+      "guideline": ["data/medical_guidelines.json — Đái tháo đường tuýp 2"]
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "E10",
+    "title_vi": "Đái tháo đường phụ thuộc insulin",
+    "title_en": "Type 1 diabetes mellitus",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Đái tháo đường type 1 là bệnh tự miễn đặc trưng bởi phá hủy tế bào beta tụy dẫn đến thiếu hụt insulin tuyệt đối. Khởi phát cấp tính, thường ở trẻ em và người trẻ.",
+    "clinical_description_en": "Type 1 diabetes mellitus is an autoimmune disease characterized by pancreatic beta-cell destruction leading to absolute insulin deficiency. Acute onset, typically in children and young adults.",
+    "key_symptoms_vi": ["tiểu nhiều", "khát nước nhiều", "sụt cân nhanh", "mệt mỏi", "đau bụng", "buồn nôn", "thở nhanh (Kussmaul)"],
+    "key_symptoms_en": ["polyuria", "polydipsia", "rapid weight loss", "fatigue", "abdominal pain", "nausea", "Kussmaul breathing"],
+    "tests_vi": ["đường huyết đói", "HbA1c", "ceton niệu", "C-peptide", "kháng thể tự miễn (GAD, IA2)"],
+    "red_flags_vi": ["nhiễm toan ceton", "hạ đường huyết nặng", "hôn mê"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (E10)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/E00-E89/E08-E13"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "K85",
+    "title_vi": "Viêm tụy cấp",
+    "title_en": "Acute pancreatitis",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Viêm tụy cấp là tình trạng viêm cấp tính của tuyến tụy, thường do sỏi mật hoặc rượu. Đặc trưng bởi đau bụng trên dữ dội và tăng men tụy trong máu.",
+    "clinical_description_en": "Acute pancreatitis is an acute inflammatory condition of the pancreas, commonly caused by gallstones or alcohol. Characterized by severe upper abdominal pain and elevated pancreatic enzymes.",
+    "key_symptoms_vi": ["đau bụng trên dữ dội", "đau lan ra sau lưng", "buồn nôn", "nôn", "sốt", "bụng chướng"],
+    "key_symptoms_en": ["severe upper abdominal pain", "pain radiating to back", "nausea", "vomiting", "fever", "abdominal distension"],
+    "tests_vi": ["amylase máu", "lipase máu", "siêu âm bụng", "CT scan bụng"],
+    "red_flags_vi": ["sốc", "suy đa tạng", "hoại tử tụy", "giảm canxi máu"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (K85)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/K80-K87/K85-K87"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "J06",
+    "title_vi": "Nhiễm khuẩn hô hấp cấp tính của đường hô hấp trên đa vị trí không đặc hiệu",
+    "title_en": "Acute upper respiratory infections of multiple and unspecified sites",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Nhiễm trùng cấp tính đường hô hấp trên, thường do virus, không xác định được vị trí cụ thể. Bao gồm viêm mũi họng cấp, cảm lạnh thông thường.",
+    "clinical_description_en": "Acute infection of the upper respiratory tract, usually viral, without identification of a specific site. Includes acute nasopharyngitis, common cold.",
+    "key_symptoms_vi": ["sổ mũi", "nghẹt mũi", "đau họng", "ho", "hắt hơi", "sốt nhẹ", "đau đầu"],
+    "key_symptoms_en": ["runny nose", "nasal congestion", "sore throat", "cough", "sneezing", "mild fever", "headache"],
+    "tests_vi": ["thường không cần xét nghiệm", "công thức máu nếu sốt cao"],
+    "red_flags_vi": ["sốt cao kéo dài", "khó thở", "đau ngực", "co giật"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (J06)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/J00-J99/J00-J06"],
+      "guideline": ["data/medical_guidelines.json — Nhiễm khuẩn hô hấp cấp tính"]
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "J18",
+    "title_vi": "Viêm phổi, không đặc hiệu",
+    "title_en": "Pneumonia, unspecified organism",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Viêm phổi là tình trạng viêm nhu mô phổi do nhiễm trùng, không xác định được tác nhân gây bệnh cụ thể.",
+    "clinical_description_en": "Pneumonia is an inflammatory condition of the lung parenchyma caused by infection, without specification of the causative organism.",
+    "key_symptoms_vi": ["ho có đờm", "sốt", "khó thở", "đau ngực", "mệt mỏi"],
+    "key_symptoms_en": ["productive cough", "fever", "dyspnea", "chest pain", "fatigue"],
+    "tests_vi": ["X-quang phổi", "công thức máu", "CRP", "cấy đờm"],
+    "red_flags_vi": ["suy hô hấp", "nhiễm trùng huyết", "tràn dịch màng phổi", "áp xe phổi"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (J18)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/J00-J99/J09-J18"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "A90",
+    "title_vi": "Sốt xuất huyết do virus Dengue",
+    "title_en": "Dengue fever [classical dengue]",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Bệnh sốt xuất huyết do virus Dengue gây ra, lây truyền qua muỗi Aedes. Biểu hiện từ sốt nhẹ đến sốc xuất huyết đe dọa tính mạng.",
+    "clinical_description_en": "Dengue fever is caused by dengue virus, transmitted by Aedes mosquitoes. Ranges from mild fever to life-threatening hemorrhagic shock.",
+    "key_symptoms_vi": ["sốt cao đột ngột", "đau đầu dữ dội", "đau sau hốc mắt", "đau cơ khớp", "phát ban", "xuất huyết dưới da"],
+    "key_symptoms_en": ["sudden high fever", "severe headache", "retro-orbital pain", "myalgia/arthralgia", "rash", "petechiae"],
+    "tests_vi": ["NS1 antigen", "IgM/IgG dengue", "công thức máu (tiểu cầu, hematocrit)"],
+    "red_flags_vi": ["sốc", "xuất huyết nặng", "thoát huyết tương", "suy tạng"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (A90)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/A00-B99/A90-A99"],
+      "guideline": ["data/medical_guidelines.json — Sốt xuất huyết Dengue"]
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "I10",
+    "title_vi": "Tăng huyết áp vô căn",
+    "title_en": "Essential (primary) hypertension",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Tăng huyết áp vô căn là tình trạng tăng huyết áp không rõ nguyên nhân, chiếm đa số các trường hợp tăng huyết áp. Yếu tố nguy cơ bao gồm di truyền, béo phì, ăn mặn.",
+    "clinical_description_en": "Essential hypertension is elevated blood pressure without identifiable cause, accounting for the majority of hypertension cases. Risk factors include genetics, obesity, high sodium intake.",
+    "key_symptoms_vi": ["thường không triệu chứng", "đau đầu", "chóng mặt", "mệt mỏi", "hồi hộp", "chảy máu cam"],
+    "key_symptoms_en": ["often asymptomatic", "headache", "dizziness", "fatigue", "palpitations", "epistaxis"],
+    "tests_vi": ["đo huyết áp nhiều lần", "Holter huyết áp", "tổng phân tích nước tiểu", "ion đồ", "creatinine máu", "ECG"],
+    "red_flags_vi": ["tăng huyết áp ác tính", "đột quỵ", "nhồi máu cơ tim", "suy thận", "phù phổi"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (I10)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/I00-I99/I10-I16"],
+      "guideline": ["data/medical_guidelines.json — Tăng huyết áp vô căn"]
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "N39",
+    "title_vi": "Rối loạn khác của hệ tiết niệu",
+    "title_en": "Other disorders of urinary system",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Bao gồm nhiễm trùng đường tiết niệu không xác định vị trí và các rối loạn khác của hệ tiết niệu.",
+    "clinical_description_en": "Includes urinary tract infection of unspecified site and other disorders of the urinary system.",
+    "key_symptoms_vi": ["tiểu buốt", "tiểu rắt", "tiểu đục", "đau hạ vị", "sốt", "tiểu máu"],
+    "key_symptoms_en": ["dysuria", "urinary frequency", "cloudy urine", "suprapubic pain", "fever", "hematuria"],
+    "tests_vi": ["tổng phân tích nước tiểu", "cấy nước tiểu", "siêu âm bụng"],
+    "red_flags_vi": ["viêm thận bể thận cấp", "sốc nhiễm trùng", "suy thận cấp"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (N39)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/N00-N99/N30-N39"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "R51",
+    "title_vi": "Đau đầu",
+    "title_en": "Headache",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Triệu chứng đau đầu không đặc hiệu, có thể do nhiều nguyên nhân: căng thẳng, mệt mỏi, thiếu ngủ, hoặc bệnh lý nền.",
+    "clinical_description_en": "Nonspecific headache symptom, may be caused by various etiologies including stress, fatigue, sleep deprivation, or underlying pathology.",
+    "key_symptoms_vi": ["đau đầu", "căng vùng trán/thái dương/gáy", "nhạy cảm với ánh sáng/âm thanh"],
+    "key_symptoms_en": ["headache", "tension in forehead/temples/neck", "photophobia/phonophobia"],
+    "tests_vi": ["thường không cần xét nghiệm", "CT/MRI sọ não nếu có dấu hiệu báo động"],
+    "red_flags_vi": ["đau đầu dữ dội đột ngột", "sốt cao", "cứng cổ", "rối loạn ý thức", "dấu hiệu thần kinh khu trú"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (R51)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/R00-R99/R50-R69"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "R42",
+    "title_vi": "Chóng mặt và rối loạn thăng bằng",
+    "title_en": "Dizziness and giddiness",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Cảm giác chóng mặt, choáng váng, mất thăng bằng. Có thể do nguyên nhân tiền đình, thần kinh, tim mạch hoặc chuyển hóa.",
+    "clinical_description_en": "Sensation of dizziness, lightheadedness, or loss of balance. May be due to vestibular, neurological, cardiovascular, or metabolic causes.",
+    "key_symptoms_vi": ["chóng mặt", "hoa mắt", "choáng váng", "mất thăng bằng", "buồn nôn"],
+    "key_symptoms_en": ["dizziness", "lightheadedness", "vertigo", "loss of balance", "nausea"],
+    "tests_vi": ["thăm khám thần kinh", "xét nghiệm máu cơ bản", "CT/MRI nếu nghi ngờ"],
+    "red_flags_vi": ["chóng mặt kèm yếu liệt", "nói khó", "mất thị lực", "đau đầu dữ dội"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (R42)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/R00-R99/R40-R46"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "K29",
+    "title_vi": "Viêm dạ dày và tá tràng",
+    "title_en": "Gastritis and duodenitis",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Viêm niêm mạc dạ dày và/hoặc tá tràng, thường do H. pylori, NSAIDs, hoặc stress. Có thể cấp hoặc mạn tính.",
+    "clinical_description_en": "Inflammation of the gastric and/or duodenal mucosa, commonly caused by H. pylori, NSAIDs, or stress. May be acute or chronic.",
+    "key_symptoms_vi": ["đau thượng vị", "ợ nóng", "ợ chua", "đầy bụng", "buồn nôn", "nôn"],
+    "key_symptoms_en": ["epigastric pain", "heartburn", "acid reflux", "bloating", "nausea", "vomiting"],
+    "tests_vi": ["nội soi dạ dày", "test H. pylori", "siêu âm bụng"],
+    "red_flags_vi": ["xuất huyết tiêu hóa", "thủng dạ dày", "hẹp môn vị", "ung thư hóa"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (K29)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/K00-K95/K20-K31"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "E05",
+    "title_vi": "Cường giáp (nhiễm độc giáp)",
+    "title_en": "Thyrotoxicosis [hyperthyroidism]",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Tình trạng tuyến giáp hoạt động quá mức, sản xuất quá nhiều hormone giáp. Nguyên nhân thường gặp nhất là bệnh Basedow (Graves).",
+    "clinical_description_en": "Condition of thyroid overactivity producing excess thyroid hormone. Most common cause is Graves' disease.",
+    "key_symptoms_vi": ["hồi hộp", "đánh trống ngực", "sụt cân", "ra mồ hôi nhiều", "run tay", "bướu cổ", "lồi mắt"],
+    "key_symptoms_en": ["palpitations", "tachycardia", "weight loss", "excessive sweating", "tremor", "goiter", "exophthalmos"],
+    "tests_vi": ["TSH", "FT4", "FT3", "siêu âm tuyến giáp", "xạ hình tuyến giáp"],
+    "red_flags_vi": ["cơn bão giáp", "rung nhĩ", "suy tim"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (E05)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/E00-E89/E00-E07"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "E23",
+    "title_vi": "Rối loạn chức năng tuyến yên",
+    "title_en": "Hypofunction and other disorders of pituitary gland",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Suy giảm chức năng tuyến yên hoặc các rối loạn khác của tuyến yên, có thể ảnh hưởng đến nhiều tuyến nội tiết khác.",
+    "clinical_description_en": "Hypofunction or other disorders of the pituitary gland, potentially affecting multiple other endocrine glands.",
+    "key_symptoms_vi": ["mệt mỏi", "yếu cơ", "giảm ham muốn tình dục", "vô kinh", "chậm phát triển", "đau đầu", "rối loạn thị trường"],
+    "key_symptoms_en": ["fatigue", "muscle weakness", "decreased libido", "amenorrhea", "growth retardation", "headache", "visual field defects"],
+    "tests_vi": ["hormone tuyến yên (ACTH, GH, TSH, FSH, LH)", "MRI sọ não"],
+    "red_flags_vi": ["suy thượng thận cấp", "mất thị lực đột ngột"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (E23)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/E00-E89/E20-E35"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "G30",
+    "title_vi": "Bệnh Alzheimer",
+    "title_en": "Alzheimer's disease",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Bệnh thoái hóa thần kinh tiến triển, nguyên nhân phổ biến nhất của sa sút trí tuệ. Đặc trưng bởi mất dần trí nhớ và các chức năng nhận thức.",
+    "clinical_description_en": "Progressive neurodegenerative disease, the most common cause of dementia. Characterized by gradual loss of memory and cognitive functions.",
+    "key_symptoms_vi": ["hay quên", "khó tập trung", "lú lẫn", "mất định hướng thời gian/không gian", "khó khăn trong giao tiếp", "thay đổi tính cách"],
+    "key_symptoms_en": ["forgetfulness", "poor concentration", "confusion", "disorientation", "communication difficulty", "personality changes"],
+    "tests_vi": ["đánh giá tâm thần kinh (MMSE)", "MRI sọ não", "CT sọ não"],
+    "red_flags_vi": ["kích động mạnh", "ảo giác", "sụt cân nặng", "loét do nằm lâu"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (G30)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/G00-G99/G30-G32"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "I50",
+    "title_vi": "Suy tim",
+    "title_en": "Heart failure",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Hội chứng lâm sàng do tim bơm máu không đủ đáp ứng nhu cầu chuyển hóa của cơ thể. Có thể là suy tim tâm thu hoặc tâm trương.",
+    "clinical_description_en": "Clinical syndrome where the heart cannot pump enough blood to meet the body's metabolic demands. May be systolic or diastolic heart failure.",
+    "key_symptoms_vi": ["khó thở", "phù chân", "mệt mỏi", "khó thở khi nằm", "tiểu đêm", "ho về đêm"],
+    "key_symptoms_en": ["dyspnea", "leg edema", "fatigue", "orthopnea", "nocturia", "nocturnal cough"],
+    "tests_vi": ["BNP/NT-proBNP", "siêu âm tim", "ECG", "X-quang ngực"],
+    "red_flags_vi": ["phù phổi cấp", "sốc tim", "rối loạn nhịp nguy hiểm"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (I50)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/I00-I99/I50-I53"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "J45",
+    "title_vi": "Hen phế quản",
+    "title_en": "Asthma",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Bệnh viêm mạn tính đường thở, đặc trưng bởi tắc nghẽn đường thở có hồi phục và tăng phản ứng đường thở.",
+    "clinical_description_en": "Chronic inflammatory airway disease characterized by reversible airway obstruction and airway hyperresponsiveness.",
+    "key_symptoms_vi": ["khó thở từng cơn", "khò khè", "nặng ngực", "ho về đêm hoặc sáng sớm"],
+    "key_symptoms_en": ["episodic dyspnea", "wheezing", "chest tightness", "nocturnal/early morning cough"],
+    "tests_vi": ["đo chức năng hô hấp (FEV1/FVC)", "test phục hồi phế quản", "đo peak flow"],
+    "red_flags_vi": ["cơn hen ác tính", "suy hô hấp", "ngừng thở"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (J45)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/J00-J99/J40-J4A"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "K50",
+    "title_vi": "Bệnh Crohn [viêm ruột vùng]",
+    "title_en": "Crohn's disease [regional enteritis]",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Bệnh viêm ruột mạn tính không rõ nguyên nhân, có thể ảnh hưởng bất kỳ phần nào của ống tiêu hóa từ miệng đến hậu môn. Đặc trưng bởi viêm xuyên thành từng vùng.",
+    "clinical_description_en": "Chronic inflammatory bowel disease of unknown etiology, can affect any part of the GI tract from mouth to anus. Characterized by transmural, skip-lesion inflammation.",
+    "key_symptoms_vi": ["đau bụng", "tiêu chảy mạn tính", "sụt cân", "mệt mỏi", "sốt", "phân có máu"],
+    "key_symptoms_en": ["abdominal pain", "chronic diarrhea", "weight loss", "fatigue", "fever", "bloody stool"],
+    "tests_vi": ["nội soi đại tràng", "MRI ruột", "calprotectin phân", "CT scan bụng"],
+    "red_flags_vi": ["tắc ruột", "thủng ruột", "áp xe ổ bụng", "suy dinh dưỡng nặng"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (K50)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/K00-K95/K50-K52"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "M81",
+    "title_vi": "Loãng xương, không có gãy xương bệnh lý",
+    "title_en": "Osteoporosis without current pathological fracture",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Bệnh xương chuyển hóa đặc trưng bởi giảm mật độ xương và suy giảm cấu trúc vi mô xương, làm tăng nguy cơ gãy xương.",
+    "clinical_description_en": "Metabolic bone disease characterized by decreased bone density and deterioration of bone microarchitecture, increasing fracture risk.",
+    "key_symptoms_vi": ["thường không triệu chứng", "đau lưng", "giảm chiều cao", "gù cột sống", "gãy xương sau chấn thương nhẹ"],
+    "key_symptoms_en": ["often asymptomatic", "back pain", "height loss", "kyphosis", "fragility fractures"],
+    "tests_vi": ["đo mật độ xương (DEXA)", "X-quang cột sống", "canxi máu", "vitamin D"],
+    "red_flags_vi": ["gãy xương liên tục", "gãy cổ xương đùi", "gãy xẹp đốt sống"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (M81)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/M00-M99/M80-M85"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "B18",
+    "title_vi": "Viêm gan siêu vi B mạn tính",
+    "title_en": "Chronic viral hepatitis",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Viêm gan kéo dài trên 6 tháng do virus viêm gan B. Có thể tiến triển thành xơ gan và ung thư gan.",
+    "clinical_description_en": "Hepatitis lasting more than 6 months caused by hepatitis B virus. May progress to cirrhosis and hepatocellular carcinoma.",
+    "key_symptoms_vi": ["mệt mỏi", "chán ăn", "vàng da", "đau hạ sườn phải", "buồn nôn"],
+    "key_symptoms_en": ["fatigue", "anorexia", "jaundice", "right upper quadrant pain", "nausea"],
+    "tests_vi": ["HBsAg", "HBV DNA", "men gan (ALT/AST)", "siêu âm gan"],
+    "red_flags_vi": ["xơ gan mất bù", "ung thư biểu mô tế bào gan", "suy gan cấp"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (B18)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/A00-B99/B15-B19"],
+      "guideline": []
+    },
+    "mapping_safety": "broader"
+  },
+  {
+    "icd_vi_code": "A15",
+    "title_vi": "Lao hô hấp, đã xác nhận về vi khuẩn học và mô bệnh học",
+    "title_en": "Respiratory tuberculosis, bacteriologically and histologically confirmed",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Bệnh lao ảnh hưởng đến hệ hô hấp (chủ yếu phổi), đã được xác nhận bằng xét nghiệm vi khuẩn học hoặc mô bệnh học.",
+    "clinical_description_en": "Tuberculosis affecting the respiratory system (primarily lungs), confirmed by bacteriological or histological examination.",
+    "key_symptoms_vi": ["ho kéo dài trên 2 tuần", "ho ra máu", "sốt nhẹ về chiều", "ra mồ hôi đêm", "sụt cân", "đau ngực"],
+    "key_symptoms_en": ["persistent cough >2 weeks", "hemoptysis", "low-grade afternoon fever", "night sweats", "weight loss", "chest pain"],
+    "tests_vi": ["X-quang phổi", "AFB đờm", "GeneXpert MTB/RIF", "cấy đờm", "Mantoux"],
+    "red_flags_vi": ["ho ra máu nặng", "tràn khí màng phổi", "lao màng não", "lao kháng thuốc"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (A15)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/A00-B99/A15-A19"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "I51.9",
+    "title_vi": "Bệnh tim, không đặc hiệu",
+    "title_en": "Heart disease, unspecified",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Chẩn đoán bệnh tim không xác định rõ loại bệnh cụ thể. Mã dùng khi có bằng chứng bệnh tim nhưng không đủ thông tin để xác định chính xác.",
+    "clinical_description_en": "Unspecified heart disease diagnosis. Used when there is evidence of heart disease but insufficient information for precise classification.",
+    "key_symptoms_vi": ["đau ngực", "khó thở", "mệt mỏi", "phù", "hồi hộp"],
+    "key_symptoms_en": ["chest pain", "dyspnea", "fatigue", "edema", "palpitations"],
+    "tests_vi": ["ECG", "siêu âm tim", "men tim", "X-quang ngực"],
+    "red_flags_vi": ["đau thắt ngực không ổn định", "sốc tim", "ngừng tim"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (I51.9)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/I00-I99/I50-I53"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "M48.9",
+    "title_vi": "Bệnh cột sống, không đặc hiệu",
+    "title_en": "Spondylopathy, unspecified",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Bệnh lý cột sống không xác định loại cụ thể. Có thể bao gồm thoái hóa, viêm, hoặc các bệnh lý khác của cột sống.",
+    "clinical_description_en": "Unspecified spinal disorder. May include degenerative, inflammatory, or other conditions of the spine.",
+    "key_symptoms_vi": ["đau lưng", "cứng cột sống", "hạn chế vận động", "đau lan xuống chân"],
+    "key_symptoms_en": ["back pain", "spinal stiffness", "limited mobility", "radiating leg pain"],
+    "tests_vi": ["X-quang cột sống", "MRI cột sống", "CT scan"],
+    "red_flags_vi": ["hội chứng chùm đuôi ngựa", "yếu liệt tiến triển", "gãy cột sống bệnh lý"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (M48.9)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/M00-M99/M45-M49"],
+      "guideline": []
+    },
+    "mapping_safety": "exact"
+  },
+  {
+    "icd_vi_code": "G43",
+    "title_vi": "Đau nửa đầu Migraine",
+    "title_en": "Migraine",
+    "official_vi_source_url": "https://icd.kcb.vn/",
+    "clinical_description_vi": "Đau đầu từng cơn, thường một bên, kèm theo buồn nôn, nôn, nhạy cảm với ánh sáng và âm thanh. Có thể có hoặc không có hào quang (aura).",
+    "clinical_description_en": "Episodic headache, typically unilateral, accompanied by nausea, vomiting, photophobia, and phonophobia. May occur with or without aura.",
+    "key_symptoms_vi": ["đau đầu một bên", "đau nhói", "buồn nôn", "nôn", "sợ ánh sáng", "sợ âm thanh", "hào quang (rối loạn thị giác)"],
+    "key_symptoms_en": ["unilateral headache", "pulsating pain", "nausea", "vomiting", "photophobia", "phonophobia", "aura (visual disturbances)"],
+    "tests_vi": ["khám lâm sàng là chính", "CT/MRI sọ não nếu loại trừ nguyên nhân khác"],
+    "red_flags_vi": ["đau đầu dữ dội đột ngột", "liệt nửa người", "rối loạn ý thức", "sốt cao"],
+    "source_provenance": {
+      "official_vietnamese": ["icd.kcb.vn (G43)", "4469/QĐ-BYT danh mục ICD-10"],
+      "icd10data": ["https://www.icd10data.com/ICD10CM/Codes/G00-G99/G40-G47"],
+      "guideline": ["data/medical_guidelines.json — Đau đầu Migraine"]
+    },
+    "mapping_safety": "exact"
+  }
+]

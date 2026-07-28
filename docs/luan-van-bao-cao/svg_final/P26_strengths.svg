@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#38A169" />
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">Điểm mạnh của hệ thống EMRSystem</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">NHỮNG ƯU ĐIỂM VÀ LỢI THẾ CỦA HỆ THỐNG KHI ĐƯA VÀO VẬN HÀNH THỰC TẾ</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 170)">
+    
+    
+    <g transform="translate(0, 0)">
+      
+      
+      <g transform="translate(0, 0)" filter="url(#subtleShadow)">
+        <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M6,0 H534 A6,6 0 0 1 540,6 V94 A6,6 0 0 1 534,100 H6 A6,6 0 0 1 0,94 V6 A6,6 0 0 1 6,0 Z" />
+        <path fill="#3182CE" d="M3,0 H3 A3,3 0 0 1 6,3 V97 A3,3 0 0 1 3,100 H3 A3,3 0 0 1 0,97 V3 A3,3 0 0 1 3,0 Z" />
+        <text x="25" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">Số hóa quy trình bệnh án điện tử</text>
+        <text x="25" y="60" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Chuyển đổi toàn diện từ bệnh án giấy truyền thống sang điện tử,</text>
+        <text x="25" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">tiết kiệm không gian lưu trữ và tối ưu hóa thời gian tra cứu hồ sơ.</text>
+      </g>
+
+      
+      <g transform="translate(0, 115)" filter="url(#subtleShadow)">
+        <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M6,0 H534 A6,6 0 0 1 540,6 V94 A6,6 0 0 1 534,100 H6 A6,6 0 0 1 0,94 V6 A6,6 0 0 1 6,0 Z" />
+        <path fill="#3182CE" d="M3,0 H3 A3,3 0 0 1 6,3 V97 A3,3 0 0 1 3,100 H3 A3,3 0 0 1 0,97 V3 A3,3 0 0 1 3,0 Z" />
+        <text x="25" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">Độ chính xác chẩn đoán AI vượt trội</text>
+        <text x="25" y="60" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Mô hình AI kết hợp RAG đạt độ chính xác Hit@1 = 95.3% và</text>
+        <text x="25" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">đạt tối đa Hit@3 = 100.0% trên tập dữ liệu thử nghiệm.</text>
+      </g>
+
+      
+      <g transform="translate(0, 230)" filter="url(#subtleShadow)">
+        <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M6,0 H534 A6,6 0 0 1 540,6 V94 A6,6 0 0 1 534,100 H6 A6,6 0 0 1 0,94 V6 A6,6 0 0 1 6,0 Z" />
+        <path fill="#3182CE" d="M3,0 H3 A3,3 0 0 1 6,3 V97 A3,3 0 0 1 3,100 H3 A3,3 0 0 1 0,97 V3 A3,3 0 0 1 3,0 Z" />
+        <text x="25" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">Mã hóa bảo mật thông tin cá nhân (PHI)</text>
+        <text x="25" y="60" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Áp dụng thuật toán đối xứng AES-256 mã hóa số định danh và</text>
+        <text x="25" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">số điện thoại bệnh nhân ngay tại cơ sở dữ liệu.</text>
+      </g>
+
+      
+      <g transform="translate(0, 345)" filter="url(#subtleShadow)">
+        <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1" d="M6,0 H534 A6,6 0 0 1 540,6 V94 A6,6 0 0 1 534,100 H6 A6,6 0 0 1 0,94 V6 A6,6 0 0 1 6,0 Z" />
+        <path fill="#3182CE" d="M3,0 H3 A3,3 0 0 1 6,3 V97 A3,3 0 0 1 3,100 H3 A3,3 0 0 1 0,97 V3 A3,3 0 0 1 3,0 Z" />
+        <text x="25" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">Kiến trúc 3 lớp (3-tier) chuẩn hóa</text>
+        <text x="25" y="60" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Đảm bảo tính tách biệt, dễ bảo trì, dễ kiểm thử và mở rộng</text>
+        <text x="25" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">giữa các phân hệ Core, Infrastructure và Web Presentation.</text>
+      </g>
+
+    </g>
+
+    
+    <g transform="translate(620, 0)">
+      
+      
+      <g transform="translate(0, 0)" filter="url(#subtleShadow)">
+        <path fill="#F0F4F8" stroke="#90CDF4" stroke-width="1" d="M6,0 H534 A6,6 0 0 1 540,6 V94 A6,6 0 0 1 534,100 H6 A6,6 0 0 1 0,94 V6 A6,6 0 0 1 6,0 Z" />
+        <path fill="#3182CE" d="M3,0 H3 A3,3 0 0 1 6,3 V97 A3,3 0 0 1 3,100 H3 A3,3 0 0 1 0,97 V3 A3,3 0 0 1 3,0 Z" />
+        <text x="25" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">Chuẩn hóa dữ liệu bệnh y khoa ICD-10</text>
+        <text x="25" y="60" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2B6CB0">Tất cả các danh mục bệnh lý đều được ánh xạ chuẩn xác</text>
+        <text x="25" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2B6CB0">theo mã phân loại quốc tế ICD-10 (Thông tư 46 của Bộ Y tế).</text>
+      </g>
+
+      
+      <g transform="translate(0, 115)" filter="url(#subtleShadow)">
+        <path fill="#F0F4F8" stroke="#90CDF4" stroke-width="1" d="M6,0 H534 A6,6 0 0 1 540,6 V94 A6,6 0 0 1 534,100 H6 A6,6 0 0 1 0,94 V6 A6,6 0 0 1 6,0 Z" />
+        <path fill="#3182CE" d="M3,0 H3 A3,3 0 0 1 6,3 V97 A3,3 0 0 1 3,100 H3 A3,3 0 0 1 0,97 V3 A3,3 0 0 1 3,0 Z" />
+        <text x="25" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">Khả năng tự động học hỏi (Feedback Loop)</text>
+        <text x="25" y="60" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2B6CB0">Tích hợp API phản hồi từ bác sĩ điều trị giúp cải thiện độ chính</text>
+        <text x="25" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2B6CB0">xác và tái huấn luyện mô hình AI tự động theo thời gian.</text>
+      </g>
+
+      
+      <g transform="translate(0, 230)" filter="url(#subtleShadow)">
+        <path fill="#F0F4F8" stroke="#90CDF4" stroke-width="1" d="M6,0 H534 A6,6 0 0 1 540,6 V94 A6,6 0 0 1 534,100 H6 A6,6 0 0 1 0,94 V6 A6,6 0 0 1 6,0 Z" />
+        <path fill="#3182CE" d="M3,0 H3 A3,3 0 0 1 6,3 V97 A3,3 0 0 1 3,100 H3 A3,3 0 0 1 0,97 V3 A3,3 0 0 1 3,0 Z" />
+        <text x="25" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">Dự phòng ngoại tuyến (Offline fallback)</text>
+        <text x="25" y="60" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2B6CB0">Mô hình cục bộ Qwen 2.5 local đảm bảo hệ thống không bị</text>
+        <text x="25" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2B6CB0">tê liệt hoàn toàn khi xảy ra sự cố gián đoạn đường truyền mạng.</text>
+      </g>
+
+      
+      <g transform="translate(0, 345)" filter="url(#subtleShadow)">
+        <path fill="#F0F4F8" stroke="#90CDF4" stroke-width="1" d="M6,0 H534 A6,6 0 0 1 540,6 V94 A6,6 0 0 1 534,100 H6 A6,6 0 0 1 0,94 V6 A6,6 0 0 1 6,0 Z" />
+        <path fill="#3182CE" d="M3,0 H3 A3,3 0 0 1 6,3 V97 A3,3 0 0 1 3,100 H3 A3,3 0 0 1 0,97 V3 A3,3 0 0 1 3,0 Z" />
+        <text x="25" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">Thiết kế UI tinh gọn Clinical Clarity</text>
+        <text x="25" y="60" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2B6CB0">Tập trung tối đa vào độ hiển thị rõ nét của thông số lâm sàng,</text>
+        <text x="25" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2B6CB0">giảm tải thông tin thừa và tăng cường khả năng trải nghiệm.</text>
+      </g>
+
+    </g>
+
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">26</text>
+</svg>

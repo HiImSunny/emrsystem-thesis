@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3" />
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35" />
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">05 So sanh tong the 3 Pipeline AI</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA" />
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B" />
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Moi pipeline phuc vu muc dich khac nhau: V1 nhanh/symptom, V2/V3 NLP coverage rong, LLM clinical reasoning</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M48,140 H1232 A8,8 0 0 1 1240,148 V492 A8,8 0 0 1 1232,500 H48 A8,8 0 0 1 40,492 V148 A8,8 0 0 1 48,140 Z" />
+  <text x="640" y="175" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">So sanh day du V1 vs V2/V3 vs LLM Services</text>
+  <path fill="#0066B3" d="M63,195 H1237 A3,3 0 0 1 1240,198 V220 A3,3 0 0 1 1237,223 H63 A3,3 0 0 1 60,220 V198 A3,3 0 0 1 63,195 Z" />
+  <text x="80" y="214" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Tieu chi</text>
+  <text x="320" y="214" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">V1 (Classic ML)</text>
+  <text x="720" y="214" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">V2/V3 (NLP)</text>
+  <text x="1100" y="214" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">LLM Services</text>
+  <rect x="60" y="224" width="1180" height="24" fill="#EBF4FA" />
+  <text x="80" y="241" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Phuong phap</text>
+  <text x="320" y="241" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Ensemble ML (5 models)</text>
+  <text x="720" y="241" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Deep NLP + Semantic Search</text>
+  <text x="1100" y="241" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">LLM + RAG</text>
+  <rect x="60" y="248" width="1180" height="24" fill="#FFFFFF" />
+  <text x="80" y="265" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Input</text>
+  <text x="320" y="265" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">symptom IDs + vitals + notes</text>
+  <text x="720" y="265" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">clinical text (textify)</text>
+  <text x="1100" y="265" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">full patient data</text>
+  <rect x="60" y="272" width="1180" height="24" fill="#EBF4FA" />
+  <text x="80" y="289" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Coverage</text>
+  <text x="320" y="289" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">66 benh Kaggle</text>
+  <text x="720" y="289" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">603 benh -&gt; 12.219 ICD-10</text>
+  <text x="1100" y="289" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Open-ended (LLM)</text>
+  <rect x="60" y="296" width="1180" height="24" fill="#FFFFFF" />
+  <text x="80" y="313" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Output</text>
+  <text x="320" y="313" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">ICD-10 + confidence</text>
+  <text x="720" y="313" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">nhom -&gt; benh -&gt; ICD-10</text>
+  <text x="1100" y="313" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">diagnosis + reasoning + tests</text>
+  <rect x="60" y="320" width="1180" height="24" fill="#EBF4FA" />
+  <text x="80" y="337" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Explanability</text>
+  <text x="320" y="337" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Thap (black-box ML)</text>
+  <text x="720" y="337" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Trung binh (group + similarity)</text>
+  <text x="1100" y="337" text-anchor="middle" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold">Cao (lap luan tu nhien)</text>
+  <rect x="60" y="344" width="1180" height="24" fill="#FFFFFF" />
+  <text x="80" y="361" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Latency</text>
+  <text x="320" y="361" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">&lt;100ms (fastest)</text>
+  <text x="720" y="361" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">&lt;2s</text>
+  <text x="1100" y="361" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">45-60s (slowest)</text>
+  <rect x="60" y="368" width="1180" height="24" fill="#EBF4FA" />
+  <text x="80" y="385" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Training</text>
+  <text x="320" y="385" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Local CPU</text>
+  <text x="720" y="385" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Lightning.ai GPU</text>
+  <text x="1100" y="385" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Khong can train (API)</text>
+  <rect x="60" y="392" width="1180" height="24" fill="#FFFFFF" />
+  <text x="80" y="409" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Use case</text>
+  <text x="320" y="409" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Goi y nhanh tu trieu chung</text>
+  <text x="720" y="409" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Coverage rong, ICD-10 chinh xac</text>
+  <text x="1100" y="409" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Chan doan co lap luan + chatbot</text>
+  <path fill="#E8F5EE" d="M46,530 H1234 A6,6 0 0 1 1240,536 V574 A6,6 0 0 1 1234,580 H46 A6,6 0 0 1 40,574 V536 A6,6 0 0 1 46,530 Z" />
+  <text x="640" y="561" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">3 pipeline bo sung cho nhau: V1 nhanh cho screening, V2/V3 chinh xac ICD-10, LLM cho clinical reasoning</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1" />
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Ket qua &amp; Danh gia</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">27</text>
+</svg>

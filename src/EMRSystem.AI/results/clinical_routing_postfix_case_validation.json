@@ -1,0 +1,156 @@
+{
+  "A_raw_old": {
+    "text": "Dau bung vung ho chau phai 2 ngay. Buon non. Chan an. Dau bung duoi. Sot nhe",
+    "desc": "pre-fix raw format (complaint + symptom names only)",
+    "group": "Trieu chung",
+    "confidence": 0.1497,
+    "confidence_level": "low",
+    "show_suggestion": false,
+    "top3": [
+      [
+        "Trieu chung",
+        0.14965637028217316
+      ],
+      [
+        "Tam than",
+        0.11745163798332214
+      ],
+      [
+        "Tim mach",
+        0.11476410180330276
+      ]
+    ]
+  },
+  "B_complaint": {
+    "text": "Dau bung vung ho chau phai 2 ngay",
+    "desc": "complaint only",
+    "group": "Trieu chung",
+    "confidence": 0.3946,
+    "confidence_level": "low",
+    "show_suggestion": false,
+    "top3": [
+      [
+        "Trieu chung",
+        0.39457690715789795
+      ],
+      [
+        "Tam than",
+        0.16279910504817963
+      ],
+      [
+        "Da lieu",
+        0.06588025391101837
+      ]
+    ]
+  },
+  "C_symptoms": {
+    "text": "Buon non, Chan an, Dau bung duoi, Sot nhe",
+    "desc": "symptom tags only",
+    "group": "Tim mach",
+    "confidence": 0.2258,
+    "confidence_level": "low",
+    "show_suggestion": false,
+    "top3": [
+      [
+        "Tim mach",
+        0.22578081488609314
+      ],
+      [
+        "Tieu hoa",
+        0.19795742630958557
+      ],
+      [
+        "Khac",
+        0.09764636307954788
+      ]
+    ]
+  },
+  "D_plus_note": {
+    "text": "Ly do kham: Dau bung vung ho chau phai 2 ngay. Trieu chung: Buon non, Chan an, Dau bung duoi, Sot nhe. Ghi chu lam sang: Bach cau 13.500/mm3 (bach cau trung tinh 82%). Sieu am bung: ruot thua to, duong kinh 9mm, thanh day, ep khong xep.",
+    "desc": "complaint + symptoms + clinical note (post-fix, no vitals)",
+    "group": "Trieu chung",
+    "confidence": 0.1908,
+    "confidence_level": "low",
+    "show_suggestion": false,
+    "top3": [
+      [
+        "Trieu chung",
+        0.19075067341327667
+      ],
+      [
+        "Tieu hoa",
+        0.1250254064798355
+      ],
+      [
+        "Co xuong khop",
+        0.12101045250892639
+      ]
+    ]
+  },
+  "E_full": {
+    "text": "Ly do kham: Dau bung vung ho chau phai 2 ngay. Trieu chung: Buon non, Chan an, Dau bung duoi, Sot nhe. Ghi chu lam sang: Bach cau 13.500/mm3 (bach cau trung tinh 82%). Sieu am bung: ruot thua to, duong kinh 9mm, thanh day, ep khong xep.. Sinh hieu: Nhiet do 38.2 do C, Huyet ap 118/76, Nhip tim 96 l/p, Nhip tho 20 l/p",
+    "desc": "full post-fix clinical_text incl vitals",
+    "group": "Trieu chung",
+    "confidence": 0.1509,
+    "confidence_level": "low",
+    "show_suggestion": false,
+    "top3": [
+      [
+        "Trieu chung",
+        0.1509215533733368
+      ],
+      [
+        "Tieu hoa",
+        0.1198807805776596
+      ],
+      [
+        "Co xuong khop",
+        0.10575622320175171
+      ]
+    ]
+  },
+  "E_full_256": {
+    "text": "Ly do kham: Dau bung vung ho chau phai 2 ngay. Trieu chung: Buon non, Chan an, Dau bung duoi, Sot nhe. Ghi chu lam sang: Bach cau 13.500/mm3 (bach cau trung tinh 82%). Sieu am bung: ruot thua to, duong kinh 9mm, thanh day, ep khong xep.. Sinh hieu: Nhiet do 38.2 do C, Huyet ap 118/76, Nhip tim 96 l/p, Nhip tho 20 l/p",
+    "desc": "E_full with max_length=256",
+    "group": "Trieu chung",
+    "confidence": 0.1509,
+    "confidence_level": "low",
+    "show_suggestion": false,
+    "top3": [
+      [
+        "Trieu chung",
+        0.1509215533733368
+      ],
+      [
+        "Tieu hoa",
+        0.1198807805776596
+      ],
+      [
+        "Co xuong khop",
+        0.10575622320175171
+      ]
+    ]
+  },
+  "E_accented": {
+    "text": "Ly do kham: Dau bung vung ho chau phai 2 ngay. Trieu chung: Buon non, Chan an, Dau bung duoi, Sot nhe. Ghi chu lam sang: Bach cau 13.500/mm3 (bach cau trung tinh 82%). Sieu am bung: ruot thua to, duong kinh 9mm, thanh day, ep khong xep.. Sinh hieu: Nhiet do 38.2 do C, Huyet ap 118/76, Nhip tim 96 l/p, Nhip tho 20 l/p",
+    "desc": "E full with Vietnamese diacritics",
+    "group": "Trieu chung",
+    "confidence": 0.1509,
+    "confidence_level": "low",
+    "show_suggestion": false,
+    "top3": [
+      [
+        "Trieu chung",
+        0.1509215533733368
+      ],
+      [
+        "Tieu hoa",
+        0.1198807805776596
+      ],
+      [
+        "Co xuong khop",
+        0.10575622320175171
+      ]
+    ]
+  }
+}

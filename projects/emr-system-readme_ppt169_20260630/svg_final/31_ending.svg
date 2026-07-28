@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1280" height="100" fill="#0066B3" />
+  <rect x="0" y="0" width="6" height="100" fill="#FF6B35" />
+  <path d="M40 50 L100 50 L120 20 L140 80 L160 40 L180 60 L200 50 L280 50" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.3" fill="none" />
+  <text x="1200" y="58" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <text x="640" y="280" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="52" font-weight="bold">Cam on!</text>
+  <text x="640" y="340" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22">EMRSystem - He thong quan ly benh an dien tu tich hop AI</text>
+  <line x1="460" y1="380" x2="820" y2="380" stroke="#0066B3" stroke-width="2" />
+  <circle cx="640" cy="380" r="6" fill="#00A86B" />
+  <circle cx="460" cy="380" r="4" fill="#0066B3" />
+  <circle cx="820" cy="380" r="4" fill="#0066B3" />
+  <path fill="#F7FAFC" d="M348,420 H932 A8,8 0 0 1 940,428 V552 A8,8 0 0 1 932,560 H348 A8,8 0 0 1 340,552 V428 A8,8 0 0 1 348,420 Z" />
+  <path fill="#0066B3" d="M343,420 H343 A3,3 0 0 1 346,423 V557 A3,3 0 0 1 343,560 H343 A3,3 0 0 1 340,557 V423 A3,3 0 0 1 343,420 Z" />
+  <text x="640" y="465" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">DH22TIN01</text>
+  <text x="640" y="500" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Truong Dai hoc Cong nghe Thong tin</text>
+  <text x="640" y="535" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Luan van tot nghiep 2026</text>
+  <path fill="#00A86B" fill-opacity="0.15" d="M123,380 H177 A3,3 0 0 1 180,383 V392 A3,3 0 0 1 177,395 H123 A3,3 0 0 1 120,392 V383 A3,3 0 0 1 123,380 Z" />
+  <path fill="#00A86B" fill-opacity="0.15" d="M145,358 H154 A3,3 0 0 1 157,361 V415 A3,3 0 0 1 154,418 H145 A3,3 0 0 1 142,415 V361 A3,3 0 0 1 145,358 Z" />
+  <path fill="#00A86B" fill-opacity="0.15" d="M1103,380 H1157 A3,3 0 0 1 1160,383 V392 A3,3 0 0 1 1157,395 H1103 A3,3 0 0 1 1100,392 V383 A3,3 0 0 1 1103,380 Z" />
+  <path fill="#00A86B" fill-opacity="0.15" d="M1125,358 H1134 A3,3 0 0 1 1137,361 V415 A3,3 0 0 1 1134,418 H1125 A3,3 0 0 1 1122,415 V361 A3,3 0 0 1 1125,358 Z" />
+  <rect x="0" y="665" width="1280" height="55" fill="#F7FAFC" />
+  <rect x="0" y="665" width="1280" height="3" fill="#0066B3" />
+  <text x="640" y="700" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Thang 6 / 2026</text>
+  <text x="1220" y="700" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">31</text>
+</svg>

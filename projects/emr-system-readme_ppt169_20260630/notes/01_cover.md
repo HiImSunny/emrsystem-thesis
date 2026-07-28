@@ -1,0 +1,3 @@
+- Chao mung quy thay co va cac ban den voi bao cao luan van EMRSystem
+- He thong quan ly benh an dien tu tich hop AI danh cho phong kham vua va nho
+- Du an duoc xay dung tren kien truc 3 tang .NET + Flask AI microservice

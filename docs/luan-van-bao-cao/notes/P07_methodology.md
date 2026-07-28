@@ -1,0 +1,1 @@
+Quy trình nghiên cứu gồm 5 bước tuần tự từ khảo sát thực tế phòng khám, phân tích sơ đồ tác nhân, thiết kế kiến trúc 3 lớp, lập trình ứng dụng trên nền ASP.NET Core 8 & Flask AI Service, đến kiểm thử đánh giá bằng thống kê y học.

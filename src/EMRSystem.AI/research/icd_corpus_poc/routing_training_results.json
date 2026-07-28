@@ -1,0 +1,636 @@
+{
+  "random_seed": 42,
+  "dataset": "ViMedical_Disease (12,060 samples, 15 groups)",
+  "split": "Train=9648 Val=1206 Test=1206",
+  "B0_TFIDF_LR": {
+    "Accuracy": 0.6625,
+    "Macro_F1": 0.6455,
+    "Weighted_F1": 0.6647,
+    "Macro_Precision": 0.6401,
+    "Macro_Recall": 0.6634,
+    "latency_ms": 16.2
+  },
+  "B1_Frozen_ViHealthBERT": {
+    "Accuracy": 0.4196,
+    "Macro_F1": 0.4077,
+    "Weighted_F1": 0.4113,
+    "Macro_Precision": 0.4076,
+    "Macro_Recall": 0.4612,
+    "latency_ms": 3.1,
+    "train_time_s": 355.4
+  },
+  "B2_FineTuned_ViHealthBERT": {
+    "Accuracy": 0.6915,
+    "Macro_F1": 0.6785,
+    "Weighted_F1": 0.691,
+    "Macro_Precision": 0.6785,
+    "Macro_Recall": 0.6875,
+    "latency_ms": 3.1,
+    "train_time_s": 986.9,
+    "best_val_f1": 0.6877,
+    "Top2_Accuracy": 0.8093,
+    "Top3_Accuracy": 0.8789,
+    "per_class": {
+      "Cơ xương khớp": {
+        "F1": 0.7482,
+        "Precision": 0.7324,
+        "Recall": 0.7647,
+        "support": 0
+      },
+      "Da liễu": {
+        "F1": 0.9231,
+        "Precision": 0.8889,
+        "Recall": 0.96,
+        "support": 0
+      },
+      "Hô hấp": {
+        "F1": 0.4746,
+        "Precision": 0.4242,
+        "Recall": 0.5385,
+        "support": 0
+      },
+      "Khác": {
+        "F1": 0.6537,
+        "Precision": 0.8272,
+        "Recall": 0.5403,
+        "support": 0
+      },
+      "Mắt Tai": {
+        "F1": 0.8435,
+        "Precision": 0.822,
+        "Recall": 0.8661,
+        "support": 0
+      },
+      "Nhiễm trùng": {
+        "F1": 0.5689,
+        "Precision": 0.5664,
+        "Recall": 0.5714,
+        "support": 0
+      },
+      "Nội tiết": {
+        "F1": 0.5546,
+        "Precision": 0.5789,
+        "Recall": 0.5323,
+        "support": 0
+      },
+      "Sản phụ": {
+        "F1": 0.6916,
+        "Precision": 0.7872,
+        "Recall": 0.6167,
+        "support": 0
+      },
+      "Thần kinh": {
+        "F1": 0.6346,
+        "Precision": 0.569,
+        "Recall": 0.7174,
+        "support": 0
+      },
+      "Tim mạch": {
+        "F1": 0.6298,
+        "Precision": 0.6129,
+        "Recall": 0.6477,
+        "support": 0
+      },
+      "Tiêu hóa": {
+        "F1": 0.6445,
+        "Precision": 0.6126,
+        "Recall": 0.68,
+        "support": 0
+      },
+      "Tiết niệu Sinh dục": {
+        "F1": 0.7128,
+        "Precision": 0.7203,
+        "Recall": 0.7055,
+        "support": 0
+      },
+      "Triệu chứng": {
+        "F1": 0.7463,
+        "Precision": 0.7576,
+        "Recall": 0.7353,
+        "support": 0
+      },
+      "Tâm thần": {
+        "F1": 0.5965,
+        "Precision": 0.5484,
+        "Recall": 0.6538,
+        "support": 0
+      },
+      "Ung bướu": {
+        "F1": 0.7556,
+        "Precision": 0.7301,
+        "Recall": 0.7829,
+        "support": 0
+      }
+    },
+    "confusion_matrix": [
+      [
+        52,
+        0,
+        0,
+        1,
+        0,
+        4,
+        2,
+        2,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        48,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        14,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      [
+        4,
+        0,
+        2,
+        67,
+        9,
+        8,
+        4,
+        2,
+        2,
+        8,
+        6,
+        5,
+        0,
+        0,
+        7
+      ],
+      [
+        1,
+        2,
+        0,
+        2,
+        97,
+        3,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        2
+      ],
+      [
+        6,
+        0,
+        2,
+        1,
+        5,
+        64,
+        0,
+        0,
+        2,
+        3,
+        15,
+        8,
+        1,
+        0,
+        5
+      ],
+      [
+        2,
+        1,
+        0,
+        2,
+        2,
+        1,
+        33,
+        0,
+        3,
+        3,
+        5,
+        2,
+        0,
+        3,
+        5
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        0,
+        37,
+        1,
+        6,
+        2,
+        4,
+        3,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        33,
+        1,
+        0,
+        5,
+        0,
+        2,
+        1
+      ],
+      [
+        0,
+        0,
+        11,
+        0,
+        0,
+        8,
+        2,
+        0,
+        1,
+        57,
+        1,
+        4,
+        0,
+        2,
+        2
+      ],
+      [
+        2,
+        0,
+        0,
+        4,
+        0,
+        12,
+        3,
+        3,
+        1,
+        1,
+        68,
+        1,
+        0,
+        1,
+        4
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        1,
+        4,
+        5,
+        1,
+        4,
+        8,
+        3,
+        103,
+        0,
+        1,
+        13
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        25,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        4,
+        1,
+        0,
+        0,
+        1,
+        17,
+        0
+      ],
+      [
+        2,
+        0,
+        2,
+        0,
+        1,
+        2,
+        4,
+        1,
+        5,
+        3,
+        9,
+        3,
+        1,
+        0,
+        119
+      ]
+    ],
+    "classes": [
+      "Cơ xương khớp",
+      "Da liễu",
+      "Hô hấp",
+      "Khác",
+      "Mắt Tai",
+      "Nhiễm trùng",
+      "Nội tiết",
+      "Sản phụ",
+      "Thần kinh",
+      "Tim mạch",
+      "Tiêu hóa",
+      "Tiết niệu Sinh dục",
+      "Triệu chứng",
+      "Tâm thần",
+      "Ung bướu"
+    ],
+    "error_examples": [
+      {
+        "index": 1,
+        "text": "Tôi hiện đang có các triệu chứng như giảm thị lực. Tôi có thể đang bị bệnh gì?",
+        "true": "Mắt Tai",
+        "pred": "Nhiễm trùng",
+        "confidence": 0.6360058188438416
+      },
+      {
+        "index": 2,
+        "text": "Tôi hiện đang có các triệu chứng như mệt mỏi và sốt trên 38 độ. Tôi có thể đang bị bệnh gì?",
+        "true": "Tiêu hóa",
+        "pred": "Nhiễm trùng",
+        "confidence": 0.6732782125473022
+      },
+      {
+        "index": 8,
+        "text": "Tôi hay bị đau bụng và vàng da. Tôi có thể đang bị bệnh gì?",
+        "true": "Ung bướu",
+        "pred": "Tiêu hóa",
+        "confidence": 0.7608269453048706
+      },
+      {
+        "index": 12,
+        "text": "Tôi hay bị đau đầu và khó ngủ. Tôi có thể đang bị bệnh gì?",
+        "true": "Tim mạch",
+        "pred": "Nhiễm trùng",
+        "confidence": 0.4347006380558014
+      },
+      {
+        "index": 13,
+        "text": "Tôi đang cảm thấy khàn giọng, ho kéo dài và đau tai. Tôi có thể đang bị bệnh gì?",
+        "true": "Ung bướu",
+        "pred": "Mắt Tai",
+        "confidence": 0.5567139983177185
+      },
+      {
+        "index": 15,
+        "text": "Tôi đang cảm thấy đau nhức xương khớp. Tôi có thể đang bị bệnh gì?",
+        "true": "Tiêu hóa",
+        "pred": "Nội tiết",
+        "confidence": 0.26464924216270447
+      },
+      {
+        "index": 18,
+        "text": "Tôi hiện đang có các triệu chứng như đau xương khớp, khó khăn trong vận động. Tôi có thể đang bị bện",
+        "true": "Tiết niệu Sinh dục",
+        "pred": "Cơ xương khớp",
+        "confidence": 0.44994136691093445
+      },
+      {
+        "index": 19,
+        "text": "Tôi hiện đang có các triệu chứng như tăng cân và thay đổi về da. Tôi có thể đang bị bệnh gì?",
+        "true": "Tiết niệu Sinh dục",
+        "pred": "Ung bướu",
+        "confidence": 0.8527167439460754
+      },
+      {
+        "index": 20,
+        "text": "Tôi đang cảm thấy buồn nôn, nôn và đau bụng. Tôi có thể đang bị bệnh gì?",
+        "true": "Tiêu hóa",
+        "pred": "Nhiễm trùng",
+        "confidence": 0.675061047077179
+      },
+      {
+        "index": 23,
+        "text": "Tôi hiện đang có các triệu chứng như tăng cân đột ngột, sưng phù mặt và tay chân. Tôi có thể đang bị",
+        "true": "Sản phụ",
+        "pred": "Tim mạch",
+        "confidence": 0.5512438416481018
+      },
+      {
+        "index": 28,
+        "text": "Tôi bị đau đầu và chóng mặt khi đứng dậy. Tôi có thể đang bị bệnh gì?",
+        "true": "Tim mạch",
+        "pred": "Tâm thần",
+        "confidence": 0.4011742174625397
+      },
+      {
+        "index": 31,
+        "text": "Tôi đang cảm thấy mất thị lực đột ngột và không thể nhìn thấy gì. Tôi có thể đang bị bệnh gì?",
+        "true": "Ung bướu",
+        "pred": "Thần kinh",
+        "confidence": 0.6707310676574707
+      },
+      {
+        "index": 37,
+        "text": "Tôi ngáy to và có tiếng thở hổn hển khi ngủ. Tôi có thể đang bị bệnh gì?",
+        "true": "Hô hấp",
+        "pred": "Tâm thần",
+        "confidence": 0.9727174043655396
+      },
+      {
+        "index": 41,
+        "text": "Tôi đang cảm thấy thay đổi tính cách. Tôi có thể đang bị bệnh gì?",
+        "true": "Tiêu hóa",
+        "pred": "Nhiễm trùng",
+        "confidence": 0.35208380222320557
+      },
+      {
+        "index": 42,
+        "text": "Tôi hay bị đau bụng, đi ngoài ra máu và có cảm giác mót rặn. Tôi có thể đang bị bệnh gì?",
+        "true": "Nhiễm trùng",
+        "pred": "Tiêu hóa",
+        "confidence": 0.7315595149993896
+      },
+      {
+        "index": 46,
+        "text": "Tôi hay quên, trí nhớ bị ảnh hưởng nghiêm trọng. Tôi có thể đang bị bệnh gì?",
+        "true": "Thần kinh",
+        "pred": "Tâm thần",
+        "confidence": 0.8825106620788574
+      },
+      {
+        "index": 47,
+        "text": "Tôi hay bị sốt nhẹ, khàn tiếng, ho và có giả mạc tại thanh quản. Tôi có thể đang bị bệnh gì?",
+        "true": "Nhiễm trùng",
+        "pred": "Ung bướu",
+        "confidence": 0.689909040927887
+      },
+      {
+        "index": 56,
+        "text": "Tôi hiện đang có các triệu chứng như đầy bụng, khó tiêu và tiêu chảy ra máu. Tôi có thể đang bị bệnh",
+        "true": "Nhiễm trùng",
+        "pred": "Tiêu hóa",
+        "confidence": 0.38344690203666687
+      },
+      {
+        "index": 57,
+        "text": "Tôi hiện đang bị khàn tiếng và mất tiếng, đôi khi có cảm giác vướng víu ở cổ họng. Tôi có thể đang b",
+        "true": "Khác",
+        "pred": "Mắt Tai",
+        "confidence": 0.9319740533828735
+      },
+      {
+        "index": 65,
+        "text": "Tôi hay bị rối loạn giấc ngủ, ngủ ngáy. Tôi có thể đang bị bệnh gì?",
+        "true": "Nội tiết",
+        "pred": "Tiêu hóa",
+        "confidence": 0.40050750970840454
+      }
+    ],
+    "confidence_stats": {
+      "mean": 0.7788411974906921,
+      "median": 0.8752936124801636,
+      "std": 0.20712409913539886,
+      "buckets": {
+        "0.3": {
+          "coverage": 0.9809286898839138,
+          "accuracy": 0.6991,
+          "n": 1183
+        },
+        "0.5": {
+          "coverage": 0.8507462686567164,
+          "accuracy": 0.7554,
+          "n": 1026
+        },
+        "0.7": {
+          "coverage": 0.693200663349917,
+          "accuracy": 0.8254,
+          "n": 836
+        },
+        "0.9": {
+          "coverage": 0.4502487562189055,
+          "accuracy": 0.9006,
+          "n": 543
+        }
+      }
+    },
+    "leakage_audit": {
+      "n_test_questions_in_train": 89,
+      "n_train_questions": 9233,
+      "n_test_questions": 1206,
+      "leakage_ratio": 7.38,
+      "all_labels_from_deterministic_mapping": true
+    },
+    "hyperparameters": {
+      "model": "demdecuong/vihealthbert-base-syllable",
+      "batch_size": 32,
+      "learning_rate": 2e-05,
+      "epochs": 10,
+      "max_seq_length": 128,
+      "optimizer": "AdamW",
+      "scheduler": "CosineAnnealingLR",
+      "loss": "CrossEntropyLoss (balanced weights)",
+      "gradient_clip": 1.0,
+      "dropout": 0.3,
+      "random_seed": 42,
+      "trainable_params": 135009807,
+      "total_params": 135009807,
+      "gpu": "NVIDIA L4",
+      "gpu_vram_gb": 22.0
+    },
+    "train_val_curves": {
+      "train_loss": [
+        2.1129,
+        1.4743,
+        1.1809,
+        0.9726,
+        0.8141,
+        0.6885,
+        0.5938,
+        0.5338,
+        0.4974,
+        0.4734
+      ],
+      "val_f1": [
+        0.4601,
+        0.5663,
+        0.6241,
+        0.6544,
+        0.6708,
+        0.6765,
+        0.684,
+        0.686,
+        0.6877,
+        0.6877
+      ]
+    },
+    "class_distribution": {
+      "Cơ xương khớp": 544,
+      "Da liễu": 400,
+      "Hô hấp": 208,
+      "Khác": 992,
+      "Mắt Tai": 896,
+      "Nhiễm trùng": 896,
+      "Nội tiết": 496,
+      "Sản phụ": 480,
+      "Thần kinh": 368,
+      "Tim mạch": 704,
+      "Tiêu hóa": 800,
+      "Tiết niệu Sinh dục": 1168,
+      "Triệu chứng": 272,
+      "Tâm thần": 208,
+      "Ung bướu": 1216
+    }
+  }
+}

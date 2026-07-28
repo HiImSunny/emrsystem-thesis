@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">06 API Endpoints - 50+ Endpoints</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">.NET (Auth, Users, Patients, MedicalRecords, AIChat, AISettings...) + Flask AI (predict, predict-v2, predict-v3, diagnose, chat, summary)</text>
+  <rect x="40" y="135" width="395" height="220" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="135" width="395" height="5" fill="#0066B3" rx="2"/>
+  <text x="237" y="165" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">.NET Core Controllers</text>
+  <text x="60" y="195" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Auth: login, refresh, logout</text>
+  <text x="60" y="218" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Users/Roles: CRUD + status</text>
+  <text x="60" y="241" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Patients: CRUD + search</text>
+  <text x="60" y="264" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Appointments: CRUD + status</text>
+  <text x="60" y="287" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">MedicalRecords: CRUD + AI</text>
+  <text x="60" y="310" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">AIChat: sessions + messages</text>
+  <text x="60" y="333" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">AISettings: config + test</text>
+  <text x="60" y="350" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">+ Departments, Doctors, Symptoms, Medicines, Prescriptions, ICD-10, Logs, System, Dashboard</text>
+  <rect x="445" y="135" width="395" height="220" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="445" y="135" width="395" height="5" fill="#00A86B" rx="2"/>
+  <text x="642" y="165" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">MedicalRecords AI</text>
+  <text x="465" y="195" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">POST /ai-predict (V1 ML)</text>
+  <text x="465" y="220" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">POST /ai-diagnose (AI #1)</text>
+  <text x="465" y="245" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">POST /ai-summary (AI #3)</text>
+  <text x="465" y="270" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">POST /ai-feedback</text>
+  <text x="465" y="295" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">+ vitals, diagnosis, treatment</text>
+  <text x="465" y="320" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">MedicalRecordService (1571 lines)</text>
+  <text x="465" y="345" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Bridge .NET -> Flask AI</text>
+  <rect x="850" y="135" width="390" height="220" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="850" y="135" width="390" height="5" fill="#FF6B35" rx="2"/>
+  <text x="1045" y="165" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Flask AI Service</text>
+  <text x="870" y="195" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">GET /health</text>
+  <text x="870" y="218" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">POST /api/predict (V1)</text>
+  <text x="870" y="241" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">POST /api/predict-v2 (V2)</text>
+  <text x="870" y="264" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">POST /api/predict-v3 (V3)</text>
+  <text x="870" y="287" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">POST /api/diagnose</text>
+  <text x="870" y="310" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">POST /api/chat</text>
+  <text x="870" y="333" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">POST /api/summary</text>
+  <text x="870" y="350" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">+ gemini/test, ollama/status, ollama/pull</text>
+  <rect x="40" y="385" width="1200" height="170" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640" y="415" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Cong nghe &amp; Cong cu</text>
+  <text x="160" y="450" text-anchor="middle" fill="#0066B3" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">.NET 8 + EF Core 8</text>
+  <text x="480" y="450" text-anchor="middle" fill="#0066B3" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">SQL Server</text>
+  <text x="800" y="450" text-anchor="middle" fill="#0066B3" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">Python Flask</text>
+  <text x="1100" y="450" text-anchor="middle" fill="#0066B3" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">Docker (tuong lai)</text>
+  <text x="160" y="480" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">20 Controllers</text>
+  <text x="480" y="480" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">22 Entities</text>
+  <text x="800" y="480" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">12 Service Modules</text>
+  <text x="1100" y="480" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Deployment</text>
+  <text x="640" y="535" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Dev: dotnet run + python app.py | Prod: HTTPS + env variables (JWT_SECRET_KEY, AES_ENCRYPTION_KEY, CONNECTION_STRING)</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Cai dat &amp; Trien khai</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">29</text>
+</svg>

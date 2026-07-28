@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="100" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="100" fill="#FF6B35"/>
+  <path d="M40 50 L100 50 L120 20 L140 80 L160 40 L180 60 L200 50 L280 50" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.3" fill="none"/>
+  <text x="1080" y="30" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" stroke-opacity="0">DH22TIN01</text>
+  <text x="640" y="330" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="56" font-weight="bold">EMRSystem</text>
+  <text x="640" y="400" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="26">He thong quan ly benh an dien tu tich hop AI</text>
+  <line x1="400" y1="440" x2="880" y2="440" stroke="#0066B3" stroke-width="2"/>
+  <circle cx="640" cy="440" r="6" fill="#00A86B"/>
+  <circle cx="400" cy="440" r="4" fill="#0066B3"/>
+  <circle cx="880" cy="440" r="4" fill="#0066B3"/>
+  <text x="640" y="510" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22">Luan van tot nghiep</text>
+  <text x="640" y="550" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">DH22TIN01 - Truong Dai hoc Cong nghe Thong tin</text>
+  <rect x="0" y="665" width="1280" height="55" fill="#F7FAFC"/>
+  <rect x="0" y="665" width="1280" height="3" fill="#0066B3"/>
+  <text x="640" y="700" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Thang 6 / 2026</text>
+</svg>

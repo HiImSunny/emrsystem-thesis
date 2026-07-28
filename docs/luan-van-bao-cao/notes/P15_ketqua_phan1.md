@@ -1,0 +1,1 @@
+Kết quả triển khai giao diện Đăng nhập bảo mật cao bằng JWT và phân quyền chi tiết. Giao diện quản lý bệnh nhân hỗ trợ tìm kiếm nhanh, lưu trữ thông tin nhạy cảm như CCCD, số điện thoại dưới dạng mã hóa AES-256 an toàn.

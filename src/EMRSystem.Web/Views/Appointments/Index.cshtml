@@ -206,7 +206,7 @@
 
             const options = scopedDoctors
                 .filter((doctor) => doctor.isActive)
-                .map((doctor) => `<option value="${doctor.doctorId}">${doctor.doctorCode} - ${doctor.fullName}</option>`)
+                .map((doctor) => `<option value="${doctor.doctorId}">${doctor.doctorCode} - ${doctor.fullName} (${doctor.departmentName})</option>`)
                 .join('');
 
             document.getElementById('doctorFilter').innerHTML = '<option value="">Tất cả bác sĩ</option>' + options;

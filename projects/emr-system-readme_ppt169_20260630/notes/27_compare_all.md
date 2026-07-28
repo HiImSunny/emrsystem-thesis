@@ -1,0 +1,4 @@
+- 3 pipeline bo sung cho nhau
+- V1: nhanh (<100ms), symptom-based, goi y nhanh
+- V2/V3: coverage rong (12.219 ICD-10), clinical text input
+- LLM: clinical reasoning, co lap luan, chatbot

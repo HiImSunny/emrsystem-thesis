@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2"/>
+      <feFlood flood-color="#1A365D" flood-opacity="0.06"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    
+    <!-- Arrow Marker for Pipeline -->
+    <marker id="flowArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 2 L 8 5 L 0 8 z" fill="#3182CE" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE"/>
+    <text x="84" y="88" font-family="Georgia, 'Microsoft YaHei', serif" font-size="34" font-weight="700" fill="#1A365D">Quy trình Nghiệp vụ Tổng quan</text>
+    <text x="84" y="118" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#718096" letter-spacing="1.5">QUY TRÌNH NGHIỆP VỤ TỔNG QUAN · GENERAL WORKFLOW</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Horizontal Flowchart -->
+  <g transform="translate(60, 200)">
+    <!-- Main flow line -->
+    <line x1="40" y1="150" x2="1120" y2="150" stroke="#CBD5E0" stroke-width="3" stroke-dasharray="6,4"/>
+
+    <!-- Step 1: Đăng nhập -->
+    <g transform="translate(40, 70)" filter="url(#subtleShadow)">
+      <rect x="-35" y="45" width="90" height="70" fill="#F8FAFC" rx="6" stroke="#CBD5E0" stroke-width="1.5"/>
+      <text x="10" y="85" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Đăng nhập</text>
+      <text x="10" y="102" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096" text-anchor="middle">JWT Auth</text>
+    </g>
+    <path d="M 105, 150 L 145, 150" fill="none" stroke="#3182CE" stroke-width="2" marker-end="url(#flowArrow)"/>
+
+    <!-- Step 2: Tiếp nhận -->
+    <g transform="translate(160, 70)" filter="url(#subtleShadow)">
+      <rect x="-35" y="45" width="90" height="70" fill="#F8FAFC" rx="6" stroke="#CBD5E0" stroke-width="1.5"/>
+      <text x="10" y="85" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Tiếp nhận</text>
+      <text x="10" y="102" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096" text-anchor="middle">CCCD, SĐT</text>
+    </g>
+    <path d="M 225, 150 L 265, 150" fill="none" stroke="#3182CE" stroke-width="2" marker-end="url(#flowArrow)"/>
+
+    <!-- Step 3: Đặt lịch -->
+    <g transform="translate(280, 70)" filter="url(#subtleShadow)">
+      <rect x="-35" y="45" width="90" height="70" fill="#F8FAFC" rx="6" stroke="#CBD5E0" stroke-width="1.5"/>
+      <text x="10" y="85" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Đặt lịch</text>
+      <text x="10" y="102" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096" text-anchor="middle">Khung giờ</text>
+    </g>
+    <path d="M 345, 150 L 385, 150" fill="none" stroke="#3182CE" stroke-width="2" marker-end="url(#flowArrow)"/>
+
+    <!-- Step 4: Tạo hồ sơ -->
+    <g transform="translate(400, 70)" filter="url(#subtleShadow)">
+      <rect x="-35" y="45" width="90" height="70" fill="#F8FAFC" rx="6" stroke="#CBD5E0" stroke-width="1.5"/>
+      <text x="10" y="85" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Tạo HS</text>
+      <text x="10" y="102" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096" text-anchor="middle">Mở bệnh án</text>
+    </g>
+    <path d="M 465, 150 L 505, 150" fill="none" stroke="#3182CE" stroke-width="2" marker-end="url(#flowArrow)"/>
+
+    <!-- Step 5: Khám bệnh -->
+    <g transform="translate(520, 70)" filter="url(#subtleShadow)">
+      <rect x="-35" y="45" width="90" height="70" fill="#F8FAFC" rx="6" stroke="#CBD5E0" stroke-width="1.5"/>
+      <text x="10" y="85" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Khám bệnh</text>
+      <text x="10" y="102" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096" text-anchor="middle">Triệu chứng</text>
+    </g>
+    <path d="M 585, 150 L 625, 150" fill="none" stroke="#3182CE" stroke-width="2" marker-end="url(#flowArrow)"/>
+
+    <!-- Step 6: AI gợi ý -->
+    <g transform="translate(640, 70)" filter="url(#subtleShadow)">
+      <rect x="-35" y="45" width="90" height="70" fill="#EBF8FF" rx="6" stroke="#90CDF4" stroke-width="1.5"/>
+      <text x="10" y="85" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#2B6CB0" text-anchor="middle">AI gợi ý</text>
+      <text x="10" y="102" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#3182CE" text-anchor="middle">Song song</text>
+    </g>
+    <path d="M 705, 150 L 745, 150" fill="none" stroke="#3182CE" stroke-width="2" marker-end="url(#flowArrow)"/>
+
+    <!-- Step 7: Chẩn đoán -->
+    <g transform="translate(760, 70)" filter="url(#subtleShadow)">
+      <rect x="-35" y="45" width="90" height="70" fill="#F8FAFC" rx="6" stroke="#CBD5E0" stroke-width="1.5"/>
+      <text x="10" y="85" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Chẩn đoán</text>
+      <text x="10" y="102" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096" text-anchor="middle">Bác sĩ quyết</text>
+    </g>
+    <path d="M 825, 150 L 865, 150" fill="none" stroke="#3182CE" stroke-width="2" marker-end="url(#flowArrow)"/>
+
+    <!-- Step 8: Kê đơn -->
+    <g transform="translate(880, 70)" filter="url(#subtleShadow)">
+      <rect x="-35" y="45" width="90" height="70" fill="#F8FAFC" rx="6" stroke="#CBD5E0" stroke-width="1.5"/>
+      <text x="10" y="85" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Kê đơn</text>
+      <text x="10" y="102" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096" text-anchor="middle">Thuốc y khoa</text>
+    </g>
+    <path d="M 945, 150 L 985, 150" fill="none" stroke="#3182CE" stroke-width="2" marker-end="url(#flowArrow)"/>
+
+    <!-- Step 9: Hoàn thành -->
+    <g transform="translate(1000, 70)" filter="url(#subtleShadow)">
+      <rect x="-35" y="45" width="90" height="70" fill="#F0FFF4" rx="6" stroke="#9AE6B4" stroke-width="1.5"/>
+      <text x="10" y="85" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#22543D" text-anchor="middle">Hoàn thành</text>
+      <text x="10" y="102" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#38A169" text-anchor="middle">Đóng hồ sơ</text>
+    </g>
+  </g>
+
+  <!-- Bottom Panel: Advisory Note -->
+  <g transform="translate(60, 480)" filter="url(#subtleShadow)">
+    <rect width="1160" height="120" fill="#FFFDF5" rx="8" stroke="#FEEBC8" stroke-width="1.5"/>
+    <rect width="8" height="120" fill="#DD6B20" rx="4"/>
+    <text x="40" y="40" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#C05621">LƯU Ý QUAN TRỌNG VỀ QUY TRÌNH LÂM SÀNG</text>
+    <text x="40" y="75" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#7B341E">Trợ lý AI đóng vai trò tham vấn chẩn đoán song song. Bác sĩ luôn là người chịu trách nhiệm tối cao</text>
+    <text x="40" y="95" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#7B341E">trong việc quyết định chẩn đoán cuối cùng, lựa chọn mã ICD-10 và kê đơn thuốc cho bệnh nhân.</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#A0AEC0">9</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3" />
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35" />
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">03 So sanh 3 Pipeline AI</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA" />
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B" />
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">V1 (Classic ML, 833 features), V2 (NLP hierarchical, ViHealthBERT L1-&gt;L2-&gt;Retriever), V3 (L1 + Retriever)</text>
+  <path fill="#0066B3" d="M44,135 H1236 A4,4 0 0 1 1240,139 V161 A4,4 0 0 1 1236,165 H44 A4,4 0 0 1 40,161 V139 A4,4 0 0 1 44,135 Z" />
+  <text x="60" y="156" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Tieu chi</text>
+  <text x="340" y="156" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">V1 (Classic ML)</text>
+  <text x="720" y="156" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">V2 (Hierarchical NLP)</text>
+  <text x="1100" y="156" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">V3 (L1 + Retriever)</text>
+  <rect x="40" y="165" width="1200" height="26" fill="#EBF4FA" />
+  <text x="55" y="183" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Input</text>
+  <text x="340" y="183" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">symptom_ids + vitals + age/gender</text>
+  <text x="720" y="183" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">symptoms text[] + clinical_data</text>
+  <text x="1100" y="183" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">symptoms text[] + clinical_data</text>
+  <rect x="40" y="191" width="1200" height="26" fill="#FFFFFF" />
+  <text x="55" y="209" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Model</text>
+  <text x="340" y="209" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">XGBoost, LGBM, RF, MLP, Stacking</text>
+  <text x="720" y="209" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">ViHealthBERT L1 + 10 L2 classifiers</text>
+  <text x="1100" y="209" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">ViHealthBERT L1 + Retriever</text>
+  <rect x="40" y="217" width="1200" height="26" fill="#EBF4FA" />
+  <text x="55" y="235" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">So class</text>
+  <text x="340" y="235" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">66 diseases (Kaggle mapping)</text>
+  <text x="720" y="235" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">L1: 10 nhom, L2: 15-170 benh/nhom</text>
+  <text x="1100" y="235" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">L1: 10 nhom -&gt; 12.219 ICD-10</text>
+  <rect x="40" y="243" width="1200" height="26" fill="#FFFFFF" />
+  <text x="55" y="261" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Features</text>
+  <text x="340" y="261" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">833 features (engineered)</text>
+  <text x="720" y="261" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Clinical text (128 tokens)</text>
+  <text x="1100" y="261" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Clinical text (128 tokens)</text>
+  <rect x="40" y="269" width="1200" height="26" fill="#EBF4FA" />
+  <text x="55" y="287" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Output</text>
+  <text x="340" y="287" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">1 disease + confidence + top-3</text>
+  <text x="720" y="287" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Nhom -&gt; Top-10 benh -&gt; Top-3 ICD-10</text>
+  <text x="1100" y="287" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Top-N ICD-10 codes + similarity</text>
+  <rect x="40" y="295" width="1200" height="26" fill="#FFFFFF" />
+  <text x="55" y="313" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Endpoint</text>
+  <text x="340" y="313" text-anchor="middle" fill="#0066B3" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">POST /api/predict</text>
+  <text x="720" y="313" text-anchor="middle" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">POST /api/predict-v2</text>
+  <text x="1100" y="313" text-anchor="middle" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">POST /api/predict-v3</text>
+  <rect x="40" y="321" width="1200" height="26" fill="#EBF4FA" />
+  <text x="55" y="339" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Training</text>
+  <text x="340" y="339" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Local CPU: train_models.py</text>
+  <text x="720" y="339" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Lightning.ai GPU: ViHealthBERT</text>
+  <text x="1100" y="339" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Lightning.ai GPU</text>
+  <rect x="40" y="347" width="1200" height="26" fill="#FFFFFF" />
+  <text x="55" y="365" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Accuracy</text>
+  <text x="340" y="365" text-anchor="middle" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">~80% (V1 syn 36-class)</text>
+  <text x="720" y="365" text-anchor="middle" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">L1: ~75-85% (expected)</text>
+  <text x="1100" y="365" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">N/A (retrieval-based)</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M48,400 H1232 A8,8 0 0 1 1240,408 V532 A8,8 0 0 1 1232,540 H48 A8,8 0 0 1 40,532 V408 A8,8 0 0 1 48,400 Z" />
+  <text x="640" y="435" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">3 LLM Services so sanh</text>
+  <text x="280" y="475" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">AI #1: Diagnosis</text>
+  <text x="640" y="475" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">AI #2: Chat</text>
+  <text x="1000" y="475" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">AI #3: Summary</text>
+  <text x="280" y="505" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">JSON: diagnosis + reasoning + tests</text>
+  <text x="640" y="505" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Markdown multi-turn chat</text>
+  <text x="1000" y="505" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Markdown 6-section</text>
+  <text x="280" y="525" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">RAG + Gemini/Ollama</text>
+  <text x="640" y="525" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">RAG + LLM Router</text>
+  <text x="1000" y="525" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">LLM Router</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1" />
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Kien truc AI</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">12</text>
+</svg>

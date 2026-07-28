@@ -1,0 +1,51 @@
+{
+  "format_comparison": {
+    "vimedical_style": {
+      "desc": "ViMedical Q&A style (natural Vietnamese question)",
+      "group": "Triệu chứng",
+      "confidence": 0.1608,
+      "confidence_level": "low",
+      "show_suggestion": false,
+      "disclaimer": "Nội dung do AI tạo, chỉ mang tính hỗ trợ phân luồng ban đầu; không thay thế quyết định chuyên môn của bác sĩ."
+    },
+    "production_structured": {
+      "desc": "Production structured format (post-fix)",
+      "group": "Triệu chứng",
+      "confidence": 0.155,
+      "confidence_level": "low",
+      "show_suggestion": false,
+      "disclaimer": "Nội dung do AI tạo, chỉ mang tính hỗ trợ phân luồng ban đầu; không thay thế quyết định chuyên môn của bác sĩ."
+    },
+    "vimedical_compact": {
+      "desc": "ViMedical compact (symptoms only, no question wrapper)",
+      "group": "Cơ xương khớp",
+      "confidence": 0.1218,
+      "confidence_level": "low",
+      "show_suggestion": false,
+      "disclaimer": "Nội dung do AI tạo, chỉ mang tính hỗ trợ phân luồng ban đầu; không thay thế quyết định chuyên môn của bác sĩ."
+    },
+    "production_no_labels": {
+      "desc": "Production data without structured labels (natural prose)",
+      "group": "Triệu chứng",
+      "confidence": 0.195,
+      "confidence_level": "low",
+      "show_suggestion": false,
+      "disclaimer": "Nội dung do AI tạo, chỉ mang tính hỗ trợ phân luồng ban đầu; không thay thế quyết định chuyên môn của bác sĩ."
+    }
+  },
+  "artifact_checksums": {
+    "bert_weights.pt": "9b325a7f291f094e0efce87f62b05c9a3bd7b661024cb457029bdf312af3d9b2",
+    "classifier_head.pt": "49ae1fdfe57136b3fe85901006e0a7a467eff8b987d70ffd65075d782a731cbd",
+    "label_encoder.pkl": "e923c8495d216a3b1fdf867b251f0184706bea8ec7649b67c084961c171f19eb"
+  },
+  "label_match": true,
+  "head_shape": {
+    "weight": [
+      15,
+      768
+    ],
+    "bias": [
+      15
+    ]
+  }
+}

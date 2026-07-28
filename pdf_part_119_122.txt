@@ -1,0 +1,284 @@
+
+===== PAGE 119 =====
+117 
+ 
+PHỤ LỤC A 
+PDM CHI TIẾT 14 BẢNG CÒN LẠI 
+Phụ lục này trình bày PDM chi tiết cho 14 bảng còn lại của hệ thống 
+EMRSystem (5 bảng tiêu biểu đã trình bày trong mục 4.5.3.1 của chương chính). Bao 
+gồm đầy đủ tên cột, kiểu dữ liệu SQL Server, ràng buộc và mô tả. 
+Bảng 6.2 Bảng Roles - Danh mục vai trò 
+Tên cột 
+Kiểu dữ liệu 
+Ràng buộc 
+Mô tả 
+RoleId 
+INT 
+PK, 
+IDENTITY(1,1) 
+Khóa chính tự tăng 
+RoleName 
+NVARCHAR(50) 
+NOT NULL, 
+UNIQUE 
+Tên vai trò (Admin, 
+Doctor, 
+Receptionist) 
+Description 
+NVARCHAR(255) 
+NULL 
+Mô tả quyền hạn 
+của vai trò 
+CreatedAt 
+DATETIME 
+DEFAULT 
+GETDATE() 
+Thời điểm tạo bản 
+ghi 
+ 
+Bảng 6.3 Bảng Departments - Danh mục khoa/phòng ban 
+Tên cột 
+Kiểu dữ liệu 
+Ràng buộc 
+Mô tả 
+DepartmentId 
+INT 
+PK, 
+IDENTITY(1,1) 
+Khóa chính tự 
+tăng 
+DepartmentName 
+NVARCHAR(100) 
+NOT NULL, 
+UNIQUE 
+Tên khoa (Nội, 
+Ngoại, Tim 
+mạch...) 
+Description 
+NVARCHAR(500) 
+NULL 
+Mô tả khoa 
+IsActive 
+BIT 
+DEFAULT 1 
+Trạng thái hoạt 
+động 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 120 =====
+118 
+ 
+Bảng 6.4 Bảng Users - Tài khoản người dùng 
+Tên cột 
+Kiểu dữ liệu 
+Ràng buộc 
+Mô tả 
+UserId 
+INT 
+PK, IDENTITY(1,1) Khóa chính tự 
+tăng 
+Username 
+VARCHAR(50) 
+NOT NULL, 
+UNIQUE 
+Tên đăng nhập 
+PasswordHash 
+VARCHAR(255) 
+NOT NULL 
+Mật khẩu mã hóa 
+bcrypt 
+FullName 
+NVARCHAR(100) 
+NOT NULL 
+Họ tên đầy đủ 
+Email 
+VARCHAR(100) 
+UNIQUE, NULL 
+Địa chỉ email 
+RoleId 
+INT 
+FK -> Roles, NOT 
+NULL 
+Vai trò của người 
+dùng 
+IsActive 
+BIT 
+DEFAULT 1 
+Trạng thái tài 
+khoản 
+CreatedAt 
+DATETIME 
+DEFAULT 
+GETDATE() 
+Thời điểm tạo tài 
+khoản 
+LastLoginAt 
+DATETIME 
+NULL 
+Thời điểm đăng 
+nhập gần nhất 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 121 =====
+119 
+ 
+Bảng 6.5 PDM Doctors - Thông tin bác sĩ 
+Tên cột 
+Kiểu dữ liệu 
+Ràng buộc 
+Mô tả 
+DoctorId 
+INT 
+PK, 
+IDENTITY(1,1) 
+Khóa chính tự tăng 
+DoctorCode 
+VARCHAR(10) 
+NOT NULL, 
+UNIQUE 
+Mã bác sĩ tự động 
+(BS000001) 
+Specialty 
+NVARCHAR(100) 
+NOT NULL 
+Chuyên khoa 
+LicenseNumber 
+VARCHAR(50) 
+UNIQUE, NULL 
+Số giấy phép hành 
+nghề 
+DepartmentId 
+INT 
+FK -> Departments, 
+NOT NULL 
+Khoa trực thuộc 
+UserId 
+INT 
+FK -> Users, 
+UNIQUE, NULL 
+Tài khoản người 
+dùng liên kết 
+IsActive 
+BIT 
+DEFAULT 1 
+Trạng thái hoạt 
+động 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 122 =====
+120 
+ 
+Bảng 6.6 PDM Appointments - Lịch hẹn khám 
+Tên cột 
+Kiểu dữ liệu 
+Ràng buộc 
+Mô tả 
+AppointmentId 
+INT 
+PK, IDENTITY(1,1) 
+Khóa chính tự 
+tăng 
+PatientId 
+INT 
+FK -> Patients, NOT 
+NULL 
+Bệnh nhân đặt 
+hẹn 
+DoctorId 
+INT 
+FK -> Doctors, NOT 
+NULL 
+Bác sĩ tiếp nhận 
+AppointmentDate 
+DATETIME 
+NOT NULL 
+Ngày giờ hẹn 
+khám 
+StatusId 
+INT 
+FK -> 
+AppointmentStatuses, 
+NOT NULL, 
+DEFAULT 1 
+FK tham chiếu 
+trạng thái lịch 
+hẹn 
+Reason 
+NVARCHAR(500) 
+NULL 
+Lý do khám 
+Note 
+NVARCHAR(500) 
+NULL 
+Ghi chú thêm 
+CreatedAt 
+DATETIME 
+DEFAULT 
+GETDATE() 
+Thời điểm tạo 
+lịch hẹn 
+ 
+Bảng 6.7 PDM Symptoms - Danh mục triệu chứng 
+Tên cột 
+Kiểu dữ liệu 
+Ràng buộc 
+Mô tả 
+SymptomId 
+INT 
+PK, IDENTITY(1,1) Khóa chính tự 
+tăng 
+SymptomName 
+NVARCHAR(200) 
+NOT NULL, 
+UNIQUE 
+Tên triệu chứng 
+SymptomCode 
+VARCHAR(20) 
+UNIQUE, NULL 
+Mã triệu chứng 
+chuẩn hóa 
+Description 
+NVARCHAR(500) 
+NULL 
+Mô tả triệu chứng 
+ 
+ 
+ 
+ 
+ 
+

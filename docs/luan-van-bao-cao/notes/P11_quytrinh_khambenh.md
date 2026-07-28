@@ -1,0 +1,1 @@
+Quy trình khám bệnh của bác sĩ có sự tích hợp sâu của AI. Khi bác sĩ nhập các triệu chứng lâm sàng, hệ thống sẽ tự động gọi AI Service để hiển thị gợi ý chẩn đoán, giúp bác sĩ tham khảo trực quan trước khi ra quyết định kê đơn thuốc.

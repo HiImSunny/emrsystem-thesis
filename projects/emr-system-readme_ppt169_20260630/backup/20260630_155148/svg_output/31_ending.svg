@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="100" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="100" fill="#FF6B35"/>
+  <path d="M40 50 L100 50 L120 20 L140 80 L160 40 L180 60 L200 50 L280 50" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.3" fill="none"/>
+  <text x="1200" y="58" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <text x="640" y="280" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="52" font-weight="bold">Cam on!</text>
+  <text x="640" y="340" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22">EMRSystem - He thong quan ly benh an dien tu tich hop AI</text>
+  <line x1="460" y1="380" x2="820" y2="380" stroke="#0066B3" stroke-width="2"/>
+  <circle cx="640" cy="380" r="6" fill="#00A86B"/>
+  <circle cx="460" cy="380" r="4" fill="#0066B3"/>
+  <circle cx="820" cy="380" r="4" fill="#0066B3"/>
+  <rect x="340" y="420" width="600" height="140" fill="#F7FAFC" rx="8"/>
+  <rect x="340" y="420" width="6" height="140" fill="#0066B3" rx="3"/>
+  <text x="640" y="465" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">DH22TIN01</text>
+  <text x="640" y="500" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Truong Dai hoc Cong nghe Thong tin</text>
+  <text x="640" y="535" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Luan van tot nghiep 2026</text>
+  <rect x="120" y="380" width="60" height="15" fill="#00A86B" fill-opacity="0.15" rx="3"/>
+  <rect x="142" y="358" width="15" height="60" fill="#00A86B" fill-opacity="0.15" rx="3"/>
+  <rect x="1100" y="380" width="60" height="15" fill="#00A86B" fill-opacity="0.15" rx="3"/>
+  <rect x="1122" y="358" width="15" height="60" fill="#00A86B" fill-opacity="0.15" rx="3"/>
+  <rect x="0" y="665" width="1280" height="55" fill="#F7FAFC"/>
+  <rect x="0" y="665" width="1280" height="3" fill="#0066B3"/>
+  <text x="640" y="700" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Thang 6 / 2026</text>
+  <text x="1220" y="700" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">31</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE" />
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">Kết luận</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">TỔNG KẾT ĐÁNH GIÁ VÀ ĐÓNG GÓP CHÍNH CỦA ĐỀ TÀI NGHIÊN CỨU</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 160)" filter="url(#subtleShadow)">
+    <path fill="#F0F4F8" stroke="#3182CE" stroke-width="2" d="M8,0 H1152 A8,8 0 0 1 1160,8 V142 A8,8 0 0 1 1152,150 H8 A8,8 0 0 1 0,142 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#3182CE" d="M4,0 H4 A4,4 0 0 1 8,4 V146 A4,4 0 0 1 4,150 H4 A4,4 0 0 1 0,146 V4 A4,4 0 0 1 4,0 Z" />
+    <text x="35" y="40" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="20" font-weight="700" fill="#1A365D">TÓM TẮT THÀNH TỰU ĐẠT ĐƯỢC</text>
+    <text x="35" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" fill="#2D3748">Đề tài đã nghiên cứu và hiện thực hóa thành công một hệ sinh thái phần mềm bệnh án điện tử (EMR) hoàn chỉnh,</text>
+    <text x="35" y="110" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" fill="#2D3748">tích hợp thành công Trí tuệ nhân tạo (AI) giúp tối ưu hóa nghiệp vụ khám bệnh thực tế của đội ngũ y bác sĩ.</text>
+  </g>
+
+  
+  <g transform="translate(60, 335)">
+    
+    <g transform="translate(0, 0)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M6,0 H264 A6,6 0 0 1 270,6 V174 A6,6 0 0 1 264,180 H6 A6,6 0 0 1 0,174 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#4A5568" d="M3,0 H267 A3,3 0 0 1 270,3 V3 A3,3 0 0 1 267,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="20" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="16" font-weight="700" fill="#1A365D">Ứng dụng EMR Web</text>
+      <text x="20" y="65" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Quản lý hồ sơ bệnh án.</text>
+      <text x="20" y="90" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Đặt lịch hẹn khám bệnh.</text>
+      <text x="20" y="115" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Quản trị nhân viên y khoa.</text>
+      <text x="20" y="140" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Dashboard trực quan hóa.</text>
+    </g>
+
+    
+    <g transform="translate(295, 0)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M6,0 H264 A6,6 0 0 1 270,6 V174 A6,6 0 0 1 264,180 H6 A6,6 0 0 1 0,174 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#4A5568" d="M3,0 H267 A3,3 0 0 1 270,3 V3 A3,3 0 0 1 267,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="20" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="16" font-weight="700" fill="#1A365D">Hệ thống mô hình AI</text>
+      <text x="20" y="65" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Trích xuất ngữ nghĩa PhoBERT.</text>
+      <text x="20" y="90" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Soft Ensemble ML (Acc=81.5%).</text>
+      <text x="20" y="115" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Gemini 3.1 RAG (Hit@1=95.3%).</text>
+      <text x="20" y="140" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Qwen 2.5 local dự phòng.</text>
+    </g>
+
+    
+    <g transform="translate(590, 0)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M6,0 H264 A6,6 0 0 1 270,6 V174 A6,6 0 0 1 264,180 H6 A6,6 0 0 1 0,174 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#4A5568" d="M3,0 H267 A3,3 0 0 1 270,3 V3 A3,3 0 0 1 267,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="20" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="16" font-weight="700" fill="#1A365D">Bảo mật nâng cao</text>
+      <text x="20" y="65" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Mã hóa AES-256 đối xứng.</text>
+      <text x="20" y="90" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Bảo vệ thông tin nhạy cảm PHI.</text>
+      <text x="20" y="115" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Cơ chế mã hóa khóa lưu môi trường.</text>
+      <text x="20" y="140" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Sao lưu mã hóa an toàn .bak.</text>
+    </g>
+
+    
+    <g transform="translate(885, 0)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M6,0 H269 A6,6 0 0 1 275,6 V174 A6,6 0 0 1 269,180 H6 A6,6 0 0 1 0,174 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#3182CE" d="M3,0 H272 A3,3 0 0 1 275,3 V3 A3,3 0 0 1 272,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="20" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="16" font-weight="700" fill="#1A365D">Phản hồi lâm sàng</text>
+      <text x="20" y="65" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• API thu thập phản hồi chẩn đoán.</text>
+      <text x="20" y="90" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Tích hợp chấm điểm của bác sĩ.</text>
+      <text x="20" y="115" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">• Lưu trữ dữ liệu thực tế tại CSDL.</text>
+      <text x="20" y="140" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#3182CE" font-weight="700">• Thúc đẩy tối ưu hóa AI tự động.</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(60, 530)">
+    <text x="580" y="40" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="22" font-style="italic" font-weight="700" fill="#3182CE" text-anchor="middle">"EMRSystem thông minh — Không chỉ là hồ sơ, mà còn là trí tuệ"</text>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">27</text>
+</svg>

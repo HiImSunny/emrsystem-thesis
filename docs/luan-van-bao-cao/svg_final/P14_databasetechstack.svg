@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+
+    
+    <marker id="dbArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 2 L 7 5 L 0 8 z" fill="#718096" />
+    </marker>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE" />
+    <text x="84" y="88" font-family="Georgia, 'Microsoft YaHei', serif" font-size="34" font-weight="700" fill="#1A365D">Cơ sở dữ liệu &amp; Công nghệ</text>
+    <text x="84" y="118" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#718096" letter-spacing="1.5">SƠ ĐỒ THỰC THỂ CƠ SỞ DỮ LIỆU &amp; DANH MỤC · DATABASE SCHEMA</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 180)">
+    <text x="0" y="20" font-family="Georgia, 'Microsoft YaHei', serif" font-size="22" font-weight="700" fill="#1A365D">Sơ đồ thực thể chính (ERD)</text>
+    
+    
+    <g transform="translate(0, 50)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#CBD5E0" stroke-width="1.5" d="M6,0 H154 A6,6 0 0 1 160,6 V74 A6,6 0 0 1 154,80 H6 A6,6 0 0 1 0,74 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#4A5568" d="M3,0 H157 A3,3 0 0 1 160,3 V3 A3,3 0 0 1 157,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="80" y="28" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Users</text>
+      <text x="15" y="50" font-family="Consolas, monospace" font-size="11" fill="#4A5568">PK | UserId</text>
+      <text x="15" y="65" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096">RoleId, Username</text>
+    </g>
+
+    
+    <g transform="translate(200, 50)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#CBD5E0" stroke-width="1.5" d="M6,0 H154 A6,6 0 0 1 160,6 V74 A6,6 0 0 1 154,80 H6 A6,6 0 0 1 0,74 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#4A5568" d="M3,0 H157 A3,3 0 0 1 160,3 V3 A3,3 0 0 1 157,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="80" y="28" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Roles</text>
+      <text x="15" y="50" font-family="Consolas, monospace" font-size="11" fill="#4A5568">PK | RoleId</text>
+      <text x="15" y="65" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096">RoleName</text>
+    </g>
+    <path d="M 200, 90 L 165, 90" fill="none" stroke="#718096" stroke-width="1.5" marker-end="url(#dbArrow)" />
+
+    
+    <g transform="translate(0, 190)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#CBD5E0" stroke-width="1.5" d="M6,0 H154 A6,6 0 0 1 160,6 V89 A6,6 0 0 1 154,95 H6 A6,6 0 0 1 0,89 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#4A5568" d="M3,0 H157 A3,3 0 0 1 160,3 V3 A3,3 0 0 1 157,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="80" y="28" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Patients</text>
+      <text x="15" y="50" font-family="Consolas, monospace" font-size="11" fill="#4A5568">PK | PatientId</text>
+      <text x="15" y="68" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#E53E3E" font-weight="bold">IdCard (AES encrypted)</text>
+      <text x="15" y="82" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#E53E3E" font-weight="bold">Phone (AES encrypted)</text>
+    </g>
+
+    
+    <g transform="translate(200, 190)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#CBD5E0" stroke-width="1.5" d="M6,0 H154 A6,6 0 0 1 160,6 V89 A6,6 0 0 1 154,95 H6 A6,6 0 0 1 0,89 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#4A5568" d="M3,0 H157 A3,3 0 0 1 160,3 V3 A3,3 0 0 1 157,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="80" y="28" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Appointments</text>
+      <text x="15" y="50" font-family="Consolas, monospace" font-size="11" fill="#4A5568">PK | AppointmentId</text>
+      <text x="15" y="68" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096">PatientId, DoctorId</text>
+      <text x="15" y="82" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096">AppointmentDate, Status</text>
+    </g>
+    <path d="M 200, 235 L 165, 235" fill="none" stroke="#718096" stroke-width="1.5" marker-end="url(#dbArrow)" />
+
+    
+    <g transform="translate(400, 190)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#CBD5E0" stroke-width="1.5" d="M6,0 H154 A6,6 0 0 1 160,6 V89 A6,6 0 0 1 154,95 H6 A6,6 0 0 1 0,89 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#4A5568" d="M3,0 H157 A3,3 0 0 1 160,3 V3 A3,3 0 0 1 157,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="80" y="28" font-family="Georgia, 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">MedicalRecords</text>
+      <text x="15" y="50" font-family="Consolas, monospace" font-size="11" fill="#4A5568">PK | RecordId</text>
+      <text x="15" y="68" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096">PatientId, DoctorId</text>
+      <text x="15" y="82" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#718096">ICD10Code, Symptoms</text>
+    </g>
+    <path d="M 400, 235 L 365, 235" fill="none" stroke="#718096" stroke-width="1.5" marker-end="url(#dbArrow)" />
+    <path d="M 480, 185 L 480, 125 L 80, 125 L 80, 185" fill="none" stroke="#718096" stroke-width="1.5" stroke-dasharray="4,2" />
+  </g>
+
+  
+  <g transform="translate(620, 180)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M12,0 H588 A12,12 0 0 1 600,12 V418 A12,12 0 0 1 588,430 H12 A12,12 0 0 1 0,418 V12 A12,12 0 0 1 12,0 Z" />
+    <path fill="#3182CE" d="M5,0 H595 A5,5 0 0 1 600,5 V5 A5,5 0 0 1 595,10 H5 A5,5 0 0 1 0,5 V5 A5,5 0 0 1 5,0 Z" />
+    
+    <text x="40" y="50" font-family="Georgia, 'Microsoft YaHei', serif" font-size="22" font-weight="700" fill="#1A365D">Danh mục Chuẩn hóa &amp; Công nghệ DB</text>
+    <line x1="40" y1="65" x2="560" y2="65" stroke="#CBD5E0" stroke-width="1" />
+
+    
+    <g transform="translate(40, 95)">
+      
+      <g transform="translate(0, 0)">
+        <text x="0" y="15" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#2B6CB0">Danh mục ICD-10 tiêu chuẩn Bộ Y Tế (12.219 mã)</text>
+        <text x="0" y="35" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">Hỗ trợ tra cứu nhanh chóng theo mã bệnh y học lâm sàng Việt Nam.</text>
+      </g>
+
+      
+      <g transform="translate(0, 75)">
+        <text x="0" y="15" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#2B6CB0">Từ điển định nghĩa Triệu chứng (SymptomDefinitions)</text>
+        <text x="0" y="35" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">Chứa các ánh xạ từ khóa triệu chứng phục vụ thuật toán AI.</text>
+      </g>
+
+      
+      <g transform="translate(0, 150)">
+        <text x="0" y="15" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#2B6CB0">Danh mục thuốc &amp; Biệt dược thương mại</text>
+        <text x="0" y="35" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">Thông tin nhà sản xuất, hoạt chất, hàm lượng dùng kê đơn thuốc.</text>
+      </g>
+
+      
+      <g transform="translate(0, 225)">
+        <path fill="#FFF5F5" stroke="#FEB2B2" stroke-width="1.5" d="M8,0 H512 A8,8 0 0 1 520,8 V82 A8,8 0 0 1 512,90 H8 A8,8 0 0 1 0,82 V8 A8,8 0 0 1 8,0 Z" />
+        <path fill="#E53E3E" d="M4,0 H4 A4,4 0 0 1 8,4 V86 A4,4 0 0 1 4,90 H4 A4,4 0 0 1 0,86 V4 A4,4 0 0 1 4,0 Z" />
+        <text x="25" y="30" font-family="Georgia, 'Microsoft YaHei', serif" font-size="15" font-weight="700" fill="#9B2C2C">Giải pháp An toàn Bảo mật mức CSDL</text>
+        <text x="25" y="55" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" fill="#7B341E">• Thuật toán mã hóa AES-256 đối với CCCD và SĐT.</text>
+        <text x="25" y="73" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" fill="#7B341E">• Ràng buộc khóa ngoại nghiêm ngặt tránh mâu thuẫn dữ liệu.</text>
+      </g>
+    </g>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#A0AEC0">14</text>
+</svg>

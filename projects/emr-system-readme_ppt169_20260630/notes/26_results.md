@@ -1,0 +1,3 @@
+- V1 da train: XGBoost 80.93% tot nhat
+- V2 du kien: L1 75-85%, E2E 60-75%
+- Gioi han: V1 synthetic data, V2/V3 chua train du, LLM phu thuoc API, chua load test

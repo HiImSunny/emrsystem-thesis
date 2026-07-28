@@ -1,0 +1,1 @@
+Hệ thống cung cấp một trợ lý chatbot AI tư vấn y khoa (Medical Knowledge Chat) ngay tại màn hình khám bệnh. Bác sĩ có thể hỏi đáp các kiến thức chuyên môn hoặc phác đồ điều trị, hệ thống tự động chèn ngữ cảnh bệnh án thời gian thực để AI phản hồi chính xác.

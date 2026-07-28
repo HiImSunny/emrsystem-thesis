@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">01 Tong quan du an</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">He thong EMR 3-tier tich hop 3 pipeline AI chan doan cho phong kham vua va nho</text>
+  <rect x="40" y="145" width="580" height="230" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="145" width="580" height="6" fill="#0066B3" rx="3"/>
+  <text x="70" y="185" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="24" font-weight="bold">Muc tieu</text>
+  <text x="70" y="220" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">So hoa quy trinh kham chua benh co ban</text>
+  <text x="70" y="250" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Cung cap cong cu AI ho tro bac si chan doan</text>
+  <text x="70" y="280" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">3 pipeline AI + 3 dich vu LLM</text>
+  <text x="70" y="310" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Pham vi: phong kham quy mo nho va vua</text>
+  <text x="70" y="350" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Muc tieu chinh la so hoa quy trinh kham chua benh co ban + AI ho tro</text>
+  <rect x="660" y="145" width="580" height="230" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="660" y="145" width="580" height="6" fill="#00A86B" rx="3"/>
+  <text x="690" y="185" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="24" font-weight="bold">Kien truc 3 tang</text>
+  <text x="690" y="220" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Presentation: EMRSystem.Web (ASP.NET Core 8)</text>
+  <text x="690" y="250" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Business Logic: EMRSystem.Core (DTOs, Interfaces)</text>
+  <text x="690" y="280" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Data Access: EMRSystem.Infrastructure (EF Core, Entities)</text>
+  <text x="690" y="310" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">AI Service: EMRSystem.AI (Flask Python)</text>
+  <text x="690" y="350" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Tang AI tach doc lap thanh Flask microservice</text>
+  <rect x="40" y="400" width="1200" height="130" fill="#E8F5EE" rx="8"/>
+  <text x="640" y="440" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">3 Pipeline AI Song Song</text>
+  <text x="280" y="480" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">V1: Classic ML Ensemble</text>
+  <text x="640" y="480" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">V2/V3: NLP Hierarchical</text>
+  <text x="1000" y="480" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">LLM: Clinical Assistant</text>
+  <text x="280" y="510" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">XGBoost, LightGBM, RF, MLP, Stacking</text>
+  <text x="640" y="510" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">ViHealthBERT, ICD-10 Retriever</text>
+  <text x="1000" y="510" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Gemini + Ollama + RAG</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Tong quan he thong</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">04</text>
+</svg>

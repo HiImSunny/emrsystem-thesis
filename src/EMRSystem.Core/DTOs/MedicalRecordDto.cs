@@ -186,6 +186,40 @@ public class PrescriptionSummaryDto
     public DateTime CreatedAt { get; set; }
 }
 
+public class ClinicalSupportRequestDto
+{
+    public string? SelectedIcd { get; set; }
+    public List<AIDiagnosisCandidateDto>? TopCandidates { get; set; }
+}
+
+public class ClinicalSupportResponseDto
+{
+    public bool Success { get; set; } = true;
+    public string? Reasoning { get; set; }
+    public List<string>? RecommendedTests { get; set; }
+    public List<string>? Warnings { get; set; }
+    public string? ProviderUsed { get; set; }
+    public string? Error { get; set; }
+}
+
+public class ClinicalRoutingResponseDto
+{
+    public string Group { get; set; } = string.Empty;
+    public double? Confidence { get; set; }
+    public string ConfidenceLevel { get; set; } = "low";
+    public bool ShowSuggestion { get; set; }
+    public string Disclaimer { get; set; } = string.Empty;
+    public string RoutingSource { get; set; } = "vihealthbert";
+    public string DisplayMode { get; set; } = "high_confidence";
+    public int? RetrievedIcdCount { get; set; }
+    public string? AggregatedGroupScores { get; set; }
+}
+
+public class ClinicalRoutingRequestDto
+{
+    public string ClinicalText { get; set; } = string.Empty;
+}
+
 public class MedicalRecordPrintDto
 {
     public string RecordCode { get; set; } = string.Empty;

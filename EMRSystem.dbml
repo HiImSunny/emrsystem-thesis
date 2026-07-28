@@ -1,0 +1,279 @@
+Table Roles {
+  RoleId int [pk, increment]
+  RoleName nvarchar(50) [not null, unique]
+  Description nvarchar(255)
+  CreatedAt datetime2 [not null]
+}
+
+Table Users {
+  UserId int [pk, increment]
+  Username varchar(50) [not null, unique]
+  PasswordHash varchar(255) [not null]
+  FullName nvarchar(100) [not null]
+  Email varchar(100) [unique]
+  RoleId int [not null]
+  IsActive bit [not null]
+  CreatedAt datetime [not null]
+  LastLoginAt datetime
+}
+
+Table RefreshTokens {
+  TokenId int [pk, increment]
+  UserId int [not null]
+  Token nvarchar(500) [not null, unique]
+  ExpiresAt datetime2 [not null]
+  CreatedAt datetime2 [not null]
+  IsRevoked bit [not null]
+  RevokedAt datetime2
+}
+
+Table LogActions {
+  ActionId int [pk, increment]
+  ActionCode nvarchar(50) [not null, unique]
+  ActionName nvarchar(100) [not null]
+  Description nvarchar(255)
+}
+
+Table SystemLogs {
+  LogId bigint [pk, increment]
+  UserId int
+  ActionId int [not null]
+  TableName nvarchar(100)
+  RecordId int
+  OldValue nvarchar
+  NewValue nvarchar
+  IpAddress varchar(50)
+  CreatedAt datetime [not null]
+}
+
+Table Departments {
+  DepartmentId int [pk, increment]
+  DepartmentName nvarchar(100) [not null, unique]
+  Description nvarchar(500)
+  IsActive bit [not null]
+}
+
+Table Doctors {
+  DoctorId int [pk, increment]
+  UserId int [unique]
+  DepartmentId int [not null]
+  LicenseNumber varchar(50) [unique]
+  IsActive bit [not null]
+  DoctorCode varchar(10) [not null, unique]
+  Specialty nvarchar(100) [not null]
+}
+
+Table Patients {
+  PatientId int [pk, increment]
+  PatientCode varchar(10) [not null, unique]
+  FullName nvarchar(100) [not null]
+  DateOfBirth date [not null]
+  Gender nvarchar(10) [not null]
+  IdCard varchar(255) [unique]
+  Phone varchar(255)
+  Address nvarchar(255)
+  MedicalHistory nvarchar
+  Allergies nvarchar(500)
+  IsActive bit [not null]
+  CreatedAt datetime [not null]
+}
+
+Table AppointmentStatuses {
+  StatusId int [pk, increment]
+  StatusCode varchar(30) [not null, unique]
+  StatusName nvarchar(50) [not null]
+  SortOrder int [not null, default: 0]
+}
+
+Table Appointments {
+  AppointmentId int [pk, increment]
+  PatientId int [not null]
+  DoctorId int [not null]
+  StatusId int [not null]
+  AppointmentDate datetime [not null]
+  Reason nvarchar(500)
+  Note nvarchar(500)
+  CreatedAt datetime [not null]
+}
+
+Table MedicalRecordStatuses {
+  StatusId int [pk, increment]
+  StatusCode nvarchar(30) [not null, unique]
+  StatusName nvarchar(50) [not null]
+  SortOrder int [not null]
+}
+
+Table Symptoms {
+  SymptomId int [pk, increment]
+  SymptomName nvarchar(200) [not null, unique]
+  SymptomCode nvarchar(20) [unique]
+  Description nvarchar(500)
+}
+
+Table Diseases {
+  DiseaseId int [pk, increment]
+  Icd10Code nvarchar(10) [not null, unique]
+  DiseaseName nvarchar(300) [not null]
+  DiseaseNameEn nvarchar(250)
+  Category nvarchar(250)
+  Description nvarchar
+}
+
+Table MedicalRecords {
+  RecordId int [pk, increment]
+  RecordCode nvarchar(20) [not null, unique]
+  PatientId int [not null]
+  DoctorId int [not null]
+  UserId int [not null]
+  VisitDate datetime2 [not null]
+  ChiefComplaint nvarchar(500) [not null]
+  VitalSigns nvarchar
+  ClinicalNotes nvarchar
+  DiseaseId int
+  DiagnosisText nvarchar(500)
+  TreatmentPlan nvarchar
+  HistoryOfPresentIllness nvarchar
+  PhysicalExamination nvarchar
+  DifferentialDiagnoses nvarchar
+  FollowUpPlan nvarchar
+  StatusId int [not null]
+  CreatedAt datetime2 [not null]
+}
+
+Table RecordSymptoms {
+  Id int [pk, increment]
+  RecordId int [not null]
+  SymptomId int [not null]
+  Note nvarchar(255)
+  AddedAt datetime2 [not null]
+}
+
+Table AISuggestions {
+  SuggestionId int [pk, increment]
+  RecordId int [not null, unique]
+  SuggestedDiagnosis nvarchar [not null]
+  ModelVersion nvarchar(50) [not null]
+  Confidence float
+  CandidatesJson nvarchar
+  ClinicalSummary nvarchar
+  ProviderUsed nvarchar(50)
+  ReasoningJson nvarchar
+  RecommendedTests nvarchar
+  Warnings nvarchar
+  CreatedAt datetime2 [not null]
+}
+
+Table AIFeedbacks {
+  FeedbackId int [pk, increment]
+  SuggestionId int [not null, unique]
+  DoctorId int [not null]
+  IsAccepted bit
+  ActualDiseaseId int
+  Comment nvarchar(500)
+  FeedbackAt datetime2 [not null]
+}
+
+Table Medicines {
+  MedicineId int [pk, increment]
+  MedicineCode nvarchar(20) [not null, unique]
+  MedicineName nvarchar(200) [not null]
+  ActiveIngredient nvarchar(200)
+  Unit nvarchar(50) [not null]
+  Manufacturer nvarchar(200)
+  IsActive bit [not null]
+}
+
+Table Prescriptions {
+  PrescriptionId int [pk, increment]
+  PrescriptionCode nvarchar(20) [not null, unique]
+  RecordId int [not null, unique]
+  DoctorId int [not null]
+  Notes nvarchar
+  CreatedAt datetime2 [not null]
+}
+
+Table PrescriptionDetails {
+  DetailId int [pk, increment]
+  PrescriptionId int [not null]
+  MedicineId int [not null]
+  Dosage nvarchar(100) [not null]
+  Frequency nvarchar(100) [not null]
+  Duration nvarchar(100) [not null]
+  Note nvarchar(255)
+}
+
+// ============ NEW AI TABLES ============
+
+Table AISettings {
+  SettingId int [pk, increment]
+  SettingKey varchar(100) [not null, unique]
+  SettingValue nvarchar [not null]
+  IsEncrypted bit [not null, default: false]
+  Description nvarchar(500)
+  UpdatedAt datetime2 [not null]
+  UpdatedBy int
+}
+
+Table AIChatSessions {
+  SessionId int [pk, increment]
+  RecordId int
+  DoctorId int [not null]
+  SessionTitle nvarchar(200) [not null, default: 'Phien tu van moi']
+  ProviderUsed nvarchar(50) [not null, default: 'gemini']
+  CreatedAt datetime2 [not null]
+  LastMessageAt datetime2 [not null]
+  IsActive bit [not null, default: true]
+}
+
+Table AIChatMessages {
+  MessageId int [pk, increment]
+  SessionId int [not null]
+  Role nvarchar(20) [not null]
+  Content nvarchar [not null]
+  ContextJson nvarchar
+  CreatedAt datetime2 [not null]
+}
+
+// ============ RELATIONSHIPS ============
+
+Ref: Users.RoleId > Roles.RoleId
+
+Ref: RefreshTokens.UserId > Users.UserId
+
+Ref: SystemLogs.UserId > Users.UserId
+Ref: SystemLogs.ActionId > LogActions.ActionId
+
+Ref: Doctors.UserId > Users.UserId
+Ref: Doctors.DepartmentId > Departments.DepartmentId
+
+Ref: Appointments.PatientId > Patients.PatientId
+Ref: Appointments.DoctorId > Doctors.DoctorId
+Ref: Appointments.StatusId > AppointmentStatuses.StatusId
+
+Ref: MedicalRecords.PatientId > Patients.PatientId
+Ref: MedicalRecords.DoctorId > Doctors.DoctorId
+Ref: MedicalRecords.UserId > Users.UserId
+Ref: MedicalRecords.DiseaseId > Diseases.DiseaseId
+Ref: MedicalRecords.StatusId > MedicalRecordStatuses.StatusId
+
+Ref: RecordSymptoms.RecordId > MedicalRecords.RecordId
+Ref: RecordSymptoms.SymptomId > Symptoms.SymptomId
+
+Ref: AISuggestions.RecordId - MedicalRecords.RecordId
+
+Ref: AIFeedbacks.SuggestionId - AISuggestions.SuggestionId
+Ref: AIFeedbacks.DoctorId > Doctors.DoctorId
+Ref: AIFeedbacks.ActualDiseaseId > Diseases.DiseaseId
+
+Ref: Prescriptions.RecordId - MedicalRecords.RecordId
+Ref: Prescriptions.DoctorId > Doctors.DoctorId
+
+Ref: PrescriptionDetails.PrescriptionId > Prescriptions.PrescriptionId
+Ref: PrescriptionDetails.MedicineId > Medicines.MedicineId
+
+Ref: AISettings.UpdatedBy > Users.UserId
+
+Ref: AIChatSessions.RecordId > MedicalRecords.RecordId
+Ref: AIChatSessions.DoctorId > Doctors.DoctorId
+
+Ref: AIChatMessages.SessionId > AIChatSessions.SessionId

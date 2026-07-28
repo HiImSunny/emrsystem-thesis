@@ -1,0 +1,341 @@
+{
+  "results": {
+    "M0_V5_Prototype": {
+      "method": "M0_V5_Prototype",
+      "n": 260,
+      "Hit@1": 26.5,
+      "Hit@3": 43.1,
+      "Hit@5": 48.5,
+      "Hit@10": 59.2,
+      "MRR": 0.3638,
+      "latency_ms": 15.4
+    },
+    "M1_EN_Description": {
+      "method": "M1_EN_Description",
+      "n": 260,
+      "Hit@1": 18.5,
+      "Hit@3": 33.1,
+      "Hit@5": 39.2,
+      "Hit@10": 55.4,
+      "MRR": 0.2822,
+      "latency_ms": 30.5
+    },
+    "M2_VI_MT_Description": {
+      "method": "M2_VI_MT_Description",
+      "n": 260,
+      "Hit@1": 31.2,
+      "Hit@3": 53.1,
+      "Hit@5": 60.0,
+      "Hit@10": 69.6,
+      "MRR": 0.4351,
+      "latency_ms": 30.9
+    },
+    "M3_VI_Guideline": {
+      "method": "M3_VI_Guideline",
+      "n": 260,
+      "Hit@1": 36.9,
+      "Hit@3": 54.2,
+      "Hit@5": 61.2,
+      "Hit@10": 68.1,
+      "MRR": 0.474,
+      "latency_ms": 32.0
+    },
+    "M4_Hybrid_MT_Guideline": {
+      "method": "M4_Hybrid_MT_Guideline",
+      "n": 260,
+      "Hit@1": 32.7,
+      "Hit@3": 53.1,
+      "Hit@5": 61.5,
+      "Hit@10": 70.8,
+      "MRR": 0.447,
+      "latency_ms": 31.5
+    }
+  },
+  "per_code_results": {
+    "E28.2": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 6
+    },
+    "C73": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 10
+    },
+    "M10.0": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 11
+    },
+    "R05": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 35
+    },
+    "I51.9": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 10
+    },
+    "G20": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 6
+    },
+    "I73": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 6
+    },
+    "H34": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 6
+    },
+    "B18.1": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 6
+    },
+    "J02.9": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 12
+    },
+    "K85": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 2
+    },
+    "G40": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 9
+    },
+    "K60.3": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 7
+    },
+    "K58": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 7
+    },
+    "G47.0": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 10
+    },
+    "E34": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 15
+    },
+    "I49.9": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 10
+    },
+    "O26.3": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 8
+    },
+    "F32.9": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 11
+    },
+    "I67": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 7
+    },
+    "E79.0": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 7
+    },
+    "I10": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 17
+    },
+    "N30": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 11
+    },
+    "N41.1": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 7
+    },
+    "N76.0": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 7
+    },
+    "R51": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0,
+      "n": 17
+    }
+  },
+  "n_subset_test": 260,
+  "n_concepts": 42,
+  "n_translated": 42,
+  "terminology_check": {
+    "polyuria": {
+      "expected_vi": "tiểu nhiều / đa niệu",
+      "found_in": [
+        "E11",
+        "E10",
+        "N30"
+      ],
+      "consistent": true
+    },
+    "polydipsia": {
+      "expected_vi": "khát nhiều",
+      "found_in": [],
+      "consistent": true
+    },
+    "blurred vision": {
+      "expected_vi": "nhìn mờ",
+      "found_in": [
+        "E11"
+      ],
+      "consistent": false
+    },
+    "weight loss": {
+      "expected_vi": "sụt cân / giảm cân",
+      "found_in": [
+        "E11",
+        "E10",
+        "E05",
+        "K50",
+        "A15"
+      ],
+      "consistent": true
+    },
+    "acute pancreatitis": {
+      "expected_vi": "viêm tụy cấp",
+      "found_in": [
+        "K85"
+      ],
+      "consistent": true
+    },
+    "respiratory infection": {
+      "expected_vi": "nhiễm trùng hô hấp / viêm đường hô hấp",
+      "found_in": [],
+      "consistent": true
+    },
+    "hypertension": {
+      "expected_vi": "tăng huyết áp",
+      "found_in": [
+        "I10",
+        "H34"
+      ],
+      "consistent": true
+    },
+    "dizziness": {
+      "expected_vi": "chóng mặt / hoa mắt",
+      "found_in": [
+        "I10",
+        "R42"
+      ],
+      "consistent": true
+    },
+    "headache": {
+      "expected_vi": "đau đầu",
+      "found_in": [
+        "I10",
+        "R51",
+        "A90",
+        "G43",
+        "J06",
+        "I73"
+      ],
+      "consistent": true
+    }
+  }
+}

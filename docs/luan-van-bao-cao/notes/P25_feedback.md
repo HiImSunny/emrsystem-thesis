@@ -1,0 +1,1 @@
+Hệ thống tích hợp Feedback API để thu thập đánh giá thực tế từ bác sĩ đối với các gợi ý của AI. Dữ liệu phản hồi gồm mã bệnh thực tế và phản hồi đúng/sai, được lưu vào DB để làm dữ liệu huấn luyện cải tiến mô hình trong tương lai.

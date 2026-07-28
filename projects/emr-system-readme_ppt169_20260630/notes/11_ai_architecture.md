@@ -1,0 +1,4 @@
+- ASP.NET Core goi Flask AI microservice qua HTTP
+- Flask chua 3 pipeline: V1 Classic ML, V2/V3 NLP, LLM Services
+- Moi pipeline co API endpoint rieng
+- 3 LLM services: Diagnosis, Chat, Summary

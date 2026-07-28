@@ -1,0 +1,170 @@
+[
+  {
+    "code": "E11",
+    "status": "ok"
+  },
+  {
+    "code": "E10",
+    "status": "ok"
+  },
+  {
+    "code": "I10",
+    "status": "ok"
+  },
+  {
+    "code": "R51",
+    "status": "ok"
+  },
+  {
+    "code": "I51.9",
+    "status": "ok"
+  },
+  {
+    "code": "K85",
+    "status": "ok"
+  },
+  {
+    "code": "J18",
+    "status": "ok"
+  },
+  {
+    "code": "A90",
+    "status": "ok"
+  },
+  {
+    "code": "N39",
+    "status": "ok"
+  },
+  {
+    "code": "R42",
+    "status": "ok"
+  },
+  {
+    "code": "K29",
+    "status": "ok"
+  },
+  {
+    "code": "E05",
+    "status": "ok"
+  },
+  {
+    "code": "G30",
+    "status": "ok"
+  },
+  {
+    "code": "I50",
+    "status": "ok"
+  },
+  {
+    "code": "J45",
+    "status": "ok"
+  },
+  {
+    "code": "K50",
+    "status": "ok"
+  },
+  {
+    "code": "M81",
+    "status": "ok"
+  },
+  {
+    "code": "A15",
+    "status": "ok"
+  },
+  {
+    "code": "G43",
+    "status": "ok"
+  },
+  {
+    "code": "J06",
+    "status": "ok"
+  },
+  {
+    "code": "R05",
+    "status": "ok"
+  },
+  {
+    "code": "J02.9",
+    "status": "ok"
+  },
+  {
+    "code": "F32.9",
+    "status": "ok"
+  },
+  {
+    "code": "M10.0",
+    "status": "ok"
+  },
+  {
+    "code": "N30",
+    "status": "ok"
+  },
+  {
+    "code": "G47.0",
+    "status": "ok"
+  },
+  {
+    "code": "G40",
+    "status": "ok"
+  },
+  {
+    "code": "G20",
+    "status": "ok"
+  },
+  {
+    "code": "K58",
+    "status": "ok"
+  },
+  {
+    "code": "E28.2",
+    "status": "ok"
+  },
+  {
+    "code": "B18.1",
+    "status": "ok"
+  },
+  {
+    "code": "C73",
+    "status": "ok"
+  },
+  {
+    "code": "I49.9",
+    "status": "ok"
+  },
+  {
+    "code": "E79.0",
+    "status": "ok"
+  },
+  {
+    "code": "I67",
+    "status": "ok"
+  },
+  {
+    "code": "H34",
+    "status": "ok"
+  },
+  {
+    "code": "I73",
+    "status": "ok"
+  },
+  {
+    "code": "K60.3",
+    "status": "ok"
+  },
+  {
+    "code": "N41.1",
+    "status": "ok"
+  },
+  {
+    "code": "N76.0",
+    "status": "ok"
+  },
+  {
+    "code": "E34",
+    "status": "ok"
+  },
+  {
+    "code": "O26.3",
+    "status": "ok"
+  }
+]

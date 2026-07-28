@@ -1,0 +1,3 @@
+- 4 buoc: Init DB -> Cai AI deps -> Train models -> Run
+- Tai khoan mac dinh: admin_khang / Password123
+- Huong phat trien: du lieu thuc te, mo rong RAG guidelines, NLP tu do, SHAP/LIME

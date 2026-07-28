@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2"/>
+      <feFlood flood-color="#1A365D" flood-opacity="0.06"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE"/>
+    <text x="84" y="88" font-family="Georgia, 'Microsoft YaHei', serif" font-size="34" font-weight="700" fill="#1A365D">Kết quả ứng dụng — Phần 1</text>
+    <text x="84" y="118" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#718096" letter-spacing="1.5">XÁC THỰC NGƯỜI DÙNG &amp; QUẢN LÝ BỆNH NHÂN · AUTH &amp; PATIENTS DEMO</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left Side: Clean Login UI Mockup -->
+  <g transform="translate(60, 180)" filter="url(#subtleShadow)">
+    <rect width="530" height="430" fill="#F8FAFC" rx="12" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect width="530" height="10" fill="#1A365D" rx="5"/>
+    
+    <text x="40" y="50" font-family="Georgia, 'Microsoft YaHei', serif" font-size="22" font-weight="700" fill="#1A365D">Giao diện Đăng nhập Hệ thống</text>
+    <line x1="40" y1="65" x2="490" y2="65" stroke="#CBD5E0" stroke-width="1"/>
+    
+    <!-- Login Input Fields Mockup -->
+    <g transform="translate(40, 90)">
+      <text x="0" y="20" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#4A5568">Tên tài khoản (Username):</text>
+      <rect x="0" y="30" width="450" height="40" fill="#FFFFFF" rx="6" stroke="#CBD5E0" stroke-width="1.5"/>
+      <text x="15" y="55" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#2D3748">doctor_nguyenan</text>
+
+      <text x="0" y="110" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" font-weight="bold" fill="#4A5568">Mật khẩu (Password):</text>
+      <rect x="0" y="120" width="450" height="40" fill="#FFFFFF" rx="6" stroke="#CBD5E0" stroke-width="1.5"/>
+      <text x="15" y="145" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#A0AEC0">••••••••••••••••</text>
+
+      <!-- Submit Button -->
+      <rect x="0" y="190" width="450" height="45" fill="#3182CE" rx="6"/>
+      <text x="225" y="218" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Đăng nhập</text>
+      
+      <!-- Tech specs inside login card -->
+      <g transform="translate(0, 265)">
+        <rect width="450" height="50" fill="#EBF8FF" rx="6" stroke="#BEE3F8" stroke-width="1"/>
+        <text x="15" y="30" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="12" fill="#2B6CB0" font-weight="bold">JWT Authentication Token:</text>
+        <text x="175" y="30" font-family="Consolas, monospace" font-size="11" fill="#4A5568">HS256 signature algorithm with Role Claims.</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Right Side: Patient Management Mockup (AES encrypted fields) -->
+  <g transform="translate(620, 180)" filter="url(#subtleShadow)">
+    <rect width="600" height="430" fill="#F8FAFC" rx="12" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect width="600" height="10" fill="#38A169" rx="5"/>
+
+    <text x="40" y="50" font-family="Georgia, 'Microsoft YaHei', serif" font-size="22" font-weight="700" fill="#1A365D">Quản lý &amp; Mã hóa Bệnh nhân</text>
+    <line x1="40" y1="65" x2="560" y2="65" stroke="#CBD5E0" stroke-width="1"/>
+
+    <!-- Search box mockup -->
+    <g transform="translate(40, 80)">
+      <rect width="520" height="40" fill="#FFFFFF" rx="6" stroke="#38A169" stroke-width="1.5"/>
+      <text x="15" y="25" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#A0AEC0">Tìm kiếm bệnh nhân theo tên, CCCD hoặc SĐT...</text>
+    </g>
+
+    <!-- Patient registration details with AES-256 -->
+    <g transform="translate(40, 140)">
+      <text x="0" y="20" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#22543D">Mô tả cơ chế mã hóa AES-256 (Dữ liệu PHI):</text>
+      
+      <!-- Table mockup showing decrypted vs encrypted -->
+      <g transform="translate(0, 40)">
+        <rect width="520" height="180" fill="#FFFFFF" rx="6" stroke="#CBD5E0" stroke-width="1"/>
+        
+        <!-- Header row -->
+        <rect width="520" height="35" fill="#EDF2F7" rx="6"/>
+        <text x="15" y="22" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#4A5568">Trường dữ liệu</text>
+        <text x="160" y="22" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#4A5568">Hiển thị giải mã</text>
+        <text x="320" y="22" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#4A5568">Lưu trữ trong CSDL (Encrypted)</text>
+
+        <!-- Row 1: CCCD -->
+        <text x="15" y="70" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#2D3748">Số CCCD</text>
+        <text x="160" y="70" font-family="Consolas, monospace" font-size="13" fill="#2D3748">038096001234</text>
+        <text x="320" y="70" font-family="Consolas, monospace" font-size="12" fill="#E53E3E">gA8jK1h9pQ... (AES-256)</text>
+
+        <!-- Row 2: Phone -->
+        <text x="15" y="120" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#2D3748">Số điện thoại</text>
+        <text x="160" y="120" font-family="Consolas, monospace" font-size="13" fill="#2D3748">0912345678</text>
+        <text x="320" y="120" font-family="Consolas, monospace" font-size="12" fill="#E53E3E">8Xm2tYzP9s... (AES-256)</text>
+      </g>
+      
+      <text x="0" y="250" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" fill="#718096" font-style="italic">• Key mã hóa được lưu ở biến môi trường máy chủ (Environment Variable), tránh lộ lọt.</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#A0AEC0">15</text>
+</svg>

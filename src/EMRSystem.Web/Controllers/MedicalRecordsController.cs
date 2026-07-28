@@ -263,24 +263,12 @@ public class MedicalRecordsController : ControllerBase
         });
     }
 
-    [HttpPost("{id}/ai-predict")]
+    [HttpPost("{id}/ai-diagnose-v5")]
     [Authorize(Roles = "Doctor")]
-    public async Task<IActionResult> RequestAIPrediction(int id, [FromBody] AIPredictRequestDto dto)
+    public async Task<IActionResult> RequestAIDiagnosisV5(int id)
     {
-        if (!ModelState.IsValid)
-        {
-            return BadRequest(new ApiErrorResponse
-            {
-                Error = new ErrorDetail
-                {
-                    Code = "INVALID_REQUEST",
-                    Details = "Invalid prediction request data"
-                }
-            });
-        }
-
         var (userId, roleName) = GetCurrentUserContext(required: true);
-        var result = await _medicalRecordService.RequestAIPredictionAsync(id, dto, userId.Value, roleName!);
+        var result = await _medicalRecordService.RequestAIDiagnosisV5Async(id, userId.Value, roleName!);
         if (result == null)
         {
             return NotFound(new ApiErrorResponse
@@ -298,36 +286,8 @@ public class MedicalRecordsController : ControllerBase
             Success = true,
             Data = result,
             Message = result.IsAvailable
-                ? "AI prediction generated successfully"
-                : result.StatusMessage ?? "AI prediction unavailable"
-        });
-    }
-
-    [HttpPost("{id}/ai-diagnose")]
-    [Authorize(Roles = "Doctor")]
-    public async Task<IActionResult> RequestAIDiagnosis(int id)
-    {
-        var (userId, roleName) = GetCurrentUserContext(required: true);
-        var result = await _medicalRecordService.RequestAIDiagnosisAsync(id, userId.Value, roleName!);
-        if (result == null)
-        {
-            return NotFound(new ApiErrorResponse
-            {
-                Error = new ErrorDetail
-                {
-                    Code = "NOT_FOUND",
-                    Details = "Medical record not found"
-                }
-            });
-        }
-
-        return Ok(new ApiResponse<AISuggestionDto>
-        {
-            Success = true,
-            Data = result,
-            Message = result.IsAvailable
-                ? $"Kết quả gợi ý chẩn đoán sơ bộ bằng trợ lý AI ({result.ProviderUsed})"
-                : result.StatusMessage ?? "AI diagnosis unavailable"
+                ? $"ICD-10 candidates retrieved by V5 (Prototype ICD model)"
+                : result.StatusMessage ?? "V5 unavailable"
         });
     }
 
@@ -354,6 +314,58 @@ public class MedicalRecordsController : ControllerBase
             Success = true,
             Data = result,
             Message = "Đã tạo tóm tắt bệnh án lâm sàng thành công"
+        });
+    }
+
+    [HttpPost("{id}/ai-clinical-support")]
+    [Authorize(Roles = "Doctor")]
+    public async Task<IActionResult> RequestClinicalSupport(int id, [FromBody] ClinicalSupportRequestDto dto)
+    {
+        var (userId, roleName) = GetCurrentUserContext(required: true);
+        if (!userId.HasValue)
+        {
+            return Unauthorized(new ApiErrorResponse
+            {
+                Error = new ErrorDetail { Code = "UNAUTHORIZED", Details = "User not authenticated" }
+            });
+        }
+
+        var result = await _medicalRecordService.RequestClinicalSupportAsync(id, userId.Value, roleName!, dto);
+        if (result == null)
+        {
+            return NotFound(new ApiErrorResponse
+            {
+                Error = new ErrorDetail { Code = "NOT_FOUND", Details = "Medical record not found" }
+            });
+        }
+
+        return Ok(new ApiResponse<ClinicalSupportResponseDto>
+        {
+            Success = true,
+            Data = result,
+            Message = result.Success
+                ? $"Phân tích hỗ trợ AI (provider: {result.ProviderUsed})"
+                : result.Error ?? "Advisory service unavailable"
+        });
+    }
+
+    [HttpGet("{id}/clinical-routing")]
+    [Authorize(Roles = "Doctor,Receptionist")]
+    public async Task<IActionResult> GetClinicalRouting(int id)
+    {
+        var (userId, roleName) = GetCurrentUserContext(required: true);
+        if (!userId.HasValue)
+            return Unauthorized(new ApiErrorResponse { Error = new ErrorDetail { Code = "UNAUTHORIZED", Details = "User not authenticated" } });
+
+        var result = await _medicalRecordService.GetClinicalRoutingAsync(id, userId.Value, roleName!);
+        if (result == null)
+            return NotFound(new ApiErrorResponse { Error = new ErrorDetail { Code = "NOT_FOUND", Details = "Medical record not found or insufficient symptoms" } });
+
+        return Ok(new ApiResponse<ClinicalRoutingResponseDto>
+        {
+            Success = true,
+            Data = result,
+            Message = "Phân luồng lâm sàng gợi ý từ mô hình AI"
         });
     }
 

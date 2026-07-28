@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3" />
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35" />
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">03 V2 Pipeline: Hierarchical NLP (3-stage)</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA" />
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B" />
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">textify() -&gt; Level 1 (10 nhom ICD-10) -&gt; Level 2 (603 benh/nhom) -&gt; Retriever (12.219 ma)</text>
+  <path fill="#0066B3" d="M88,145 H412 A8,8 0 0 1 420,153 V217 A8,8 0 0 1 412,225 H88 A8,8 0 0 1 80,217 V153 A8,8 0 0 1 88,145 Z" />
+  <text x="250" y="180" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">INPUT</text>
+  <text x="250" y="205" text-anchor="middle" fill="#E6F3FA" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">symptoms + clinical_data</text>
+  <line x1="420" y1="185" x2="470" y2="185" stroke="#0066B3" stroke-width="2" marker-end="url(#a)" />
+  <path fill="#00A86B" d="M488,145 H722 A8,8 0 0 1 730,153 V217 A8,8 0 0 1 722,225 H488 A8,8 0 0 1 480,217 V153 A8,8 0 0 1 488,145 Z" />
+  <text x="605" y="180" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">textify()</text>
+  <text x="605" y="205" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.8" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">clinical text VN</text>
+  <line x1="730" y1="185" x2="780" y2="185" stroke="#0066B3" stroke-width="2" marker-end="url(#b)" />
+  <path fill="#004080" d="M796,135 H964 A6,6 0 0 1 970,141 V179 A6,6 0 0 1 964,185 H796 A6,6 0 0 1 790,179 V141 A6,6 0 0 1 796,135 Z" />
+  <text x="880" y="166" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Level 1</text>
+  <text x="880" y="180" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.7" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">ViHealthBERT 10-class</text>
+  <text x="880" y="205" text-anchor="middle" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13" font-weight="bold">"Ho hap" (0.87)</text>
+  <line x1="880" y1="215" x2="880" y2="255" stroke="#00A86B" stroke-width="2" marker-end="url(#g)" />
+  <path fill="#0066B3" d="M796,260 H964 A6,6 0 0 1 970,266 V304 A6,6 0 0 1 964,310 H796 A6,6 0 0 1 790,304 V266 A6,6 0 0 1 796,260 Z" />
+  <text x="880" y="291" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Level 2</text>
+  <text x="880" y="305" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.7" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">10 per-group classifiers</text>
+  <text x="880" y="330" text-anchor="middle" fill="#E6F3FA" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">[Viem phe quan:0.89, Viem phoi:0.76...]</text>
+  <line x1="880" y1="340" x2="880" y2="380" stroke="#0066B3" stroke-width="2" marker-end="url(#g)" />
+  <path fill="#FF6B35" d="M796,385 H964 A6,6 0 0 1 970,391 V429 A6,6 0 0 1 964,435 H796 A6,6 0 0 1 790,429 V391 A6,6 0 0 1 796,385 Z" />
+  <text x="880" y="415" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Retriever</text>
+  <text x="880" y="430" text-anchor="middle" fill="#FFFFFF" fill-opacity="0.7" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">12.219 ICD-10 codes</text>
+  <text x="880" y="455" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">-&gt; Top-3 ICD-10</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M48,470 H1232 A8,8 0 0 1 1240,478 V542 A8,8 0 0 1 1232,550 H48 A8,8 0 0 1 40,542 V478 A8,8 0 0 1 48,470 Z" />
+  <text x="70" y="500" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Combined Score = Level 2 confidence x retriever similarity -&gt; Rerank -&gt; Top-3 ICD-10 codes</text>
+  <text x="70" y="530" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Endpoint: POST /api/predict-v2 | Data: ViMedical_Disease (12.060 samples, 603 diseases, 10 groups)</text>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0066B3" /></marker>
+    <marker id="b" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#0066B3" /></marker>
+    <marker id="g" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0,0 8,3 0,6" fill="#00A86B" /></marker>
+  </defs>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1" />
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Kien truc AI - V2</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">16</text>
+</svg>

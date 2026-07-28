@@ -17,10 +17,16 @@
 </div>
 
 <div class="emr-card mb-lg">
-    <div style="display:grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end;">
+    <div style="display:grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: end;">
         <div class="emr-form-group" style="margin-bottom: 0;">
             <label class="emr-form-label">Tìm kiếm</label>
             <input type="text" id="catalogSearch" class="emr-form-input" placeholder="Tìm theo mã, tên Việt hoặc tên Anh...">
+        </div>
+        <div class="emr-form-group" style="margin-bottom: 0;">
+            <label class="emr-form-label">Chương</label>
+            <select id="chapterFilter" class="emr-form-input" style="width: 200px;">
+                <option value="">Tất cả chương</option>
+            </select>
         </div>
         <label style="display:flex; align-items:center; gap:8px; padding-bottom: 12px;">
             <input type="checkbox" id="primaryOnly">
@@ -52,10 +58,29 @@
 @section Scripts {
     <script>
         let catalogSearchTimer = null;
+        let chaptersLoaded = false;
+
+        function populateChapters(entries) {
+            if (chaptersLoaded) return;
+            const chapterSet = new Set();
+            entries.forEach(entry => {
+                if (entry.chapterNameVi) chapterSet.add(entry.chapterNameVi);
+            });
+            const chapterSelect = document.getElementById('chapterFilter');
+            const sorted = Array.from(chapterSet).sort();
+            sorted.forEach(ch => {
+                const opt = document.createElement('option');
+                opt.value = ch;
+                opt.textContent = ch;
+                chapterSelect.appendChild(opt);
+            });
+            chaptersLoaded = true;
+        }
 
         async function loadCatalog() {
             const search = document.getElementById('catalogSearch').value.trim();
             const primaryOnly = document.getElementById('primaryOnly').checked;
+            const chapter = document.getElementById('chapterFilter').value;
             const params = new URLSearchParams();
 
             if (search) {
@@ -64,6 +89,9 @@
             if (primaryOnly) {
                 params.set('primaryOnly', 'true');
             }
+            if (chapter) {
+                params.set('chapter', chapter);
+            }
 
             const url = params.size ? `/icd10-catalog?${params.toString()}` : '/icd10-catalog';
 
@@ -71,6 +99,8 @@
                 const response = await API.get(url);
                 const entries = response.data || [];
                 const tbody = document.getElementById('catalogBody');
+
+                populateChapters(entries);
 
                 if (!entries.length) {
                     tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:32px;">Không có mã ICD-10 phù hợp.</td></tr>';
@@ -124,6 +154,7 @@
                 catalogSearchTimer = setTimeout(loadCatalog, 250);
             });
             document.getElementById('primaryOnly').addEventListener('change', loadCatalog);
+            document.getElementById('chapterFilter').addEventListener('change', loadCatalog);
         });
     </script>
 }

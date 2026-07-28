@@ -29,7 +29,7 @@ public class DashboardController : ControllerBase
         {
             var userIdStr = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
             if (int.TryParse(userIdStr, out var uid))
-                doctorId = uid;
+                doctorId = await _dashboardService.GetDoctorIdByUserIdAsync(uid);
         }
 
         var stats = await _dashboardService.GetDashboardStatsAsync(doctorId);
@@ -67,7 +67,7 @@ public class DashboardController : ControllerBase
         {
             var userIdStr = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
             if (int.TryParse(userIdStr, out var uid))
-                doctorId = uid;
+                doctorId = await _dashboardService.GetDoctorIdByUserIdAsync(uid);
         }
 
         var diseases = await _dashboardService.GetTopDiseasesAsync(range, doctorId);

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3" />
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35" />
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">03 V1 Feature Engineering - 833 Features</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA" />
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B" />
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">88 features co ban + 745 features engineered = 833 tong</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M48,140 H412 A8,8 0 0 1 420,148 V352 A8,8 0 0 1 412,360 H48 A8,8 0 0 1 40,352 V148 A8,8 0 0 1 48,140 Z" />
+  <path fill="#0066B3" d="M43,140 H417 A3,3 0 0 1 420,143 V143 A3,3 0 0 1 417,146 H43 A3,3 0 0 1 40,143 V143 A3,3 0 0 1 43,140 Z" />
+  <text x="230" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Features co ban (88 dims)</text>
+  <text x="70" y="215" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">40 symptom binary (MultiLabelBinarizer)</text>
+  <text x="70" y="240" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">2 demographic (age norm, gender encode)</text>
+  <text x="70" y="265" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">14 vital signs (temp, BP, HR, RR, BMI, flags)</text>
+  <text x="70" y="290" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">32 clinical notes (term detection, length)</text>
+  <text x="70" y="330" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Fever, hypertension flags; aliases: "sot", "ho"...</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M458,140 H1232 A8,8 0 0 1 1240,148 V352 A8,8 0 0 1 1232,360 H458 A8,8 0 0 1 450,352 V148 A8,8 0 0 1 458,140 Z" />
+  <path fill="#00A86B" d="M453,140 H1237 A3,3 0 0 1 1240,143 V143 A3,3 0 0 1 1237,146 H453 A3,3 0 0 1 450,143 V143 A3,3 0 0 1 453,140 Z" />
+  <text x="845" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Features mo rong (745 dims)</text>
+  <text x="480" y="215" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">symptom_count_normalized: so trieu chung duoc chon / 40</text>
+  <text x="480" y="240" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">severity_score: diem muc do nang (kho tho, dau nguc, tieu mau...)</text>
+  <text x="480" y="265" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">9 group_ratios: ti le trieu chung trong moi he co quan</text>
+  <text x="480" y="290" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">chronicity_score: diem benh man tinh</text>
+  <text x="480" y="315" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Symptom co-occurrence pairs + triple interactions</text>
+  <text x="480" y="345" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">9 he co quan: ho hap, tim mach, tieu hoa, than kinh, da lieu, co xuong khop, tiet nieu, noi tiet, toan than</text>
+  <path fill="#E8F5EE" d="M48,400 H1232 A8,8 0 0 1 1240,408 V532 A8,8 0 0 1 1232,540 H48 A8,8 0 0 1 40,532 V408 A8,8 0 0 1 48,400 Z" />
+  <text x="640" y="440" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">5 Ensemble Models - Majority Voting</text>
+  <text x="180" y="480" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">XGBoost (best)</text>
+  <text x="410" y="480" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">LightGBM</text>
+  <text x="640" y="480" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Random Forest</text>
+  <text x="870" y="480" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">MLP (Neural Net)</text>
+  <text x="1100" y="480" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Stacking Ensemble</text>
+  <text x="180" y="515" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">gradient boosting</text>
+  <text x="410" y="515" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">gradient boosting</text>
+  <text x="640" y="515" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">tree ensemble</text>
+  <text x="870" y="515" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">neural network</text>
+  <text x="1100" y="515" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">meta-learner</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1" />
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Kien truc AI - V1</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">14</text>
+</svg>

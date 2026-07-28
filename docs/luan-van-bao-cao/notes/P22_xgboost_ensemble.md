@@ -1,0 +1,1 @@
+Kết quả kiểm thử các mô hình học máy truyền thống cho thấy XGBoost đạt độ chính xác cao nhất với 80.93%. Khi kết hợp Soft Ensemble với trọng số tối ưu (XGB=0.35, RF=0.25, SVM=0.20, LR=0.20), độ chính xác chung tăng lên 81.50%.

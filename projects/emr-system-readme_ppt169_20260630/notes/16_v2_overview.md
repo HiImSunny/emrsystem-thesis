@@ -1,0 +1,3 @@
+- 3 giai doan: textify -> Level 1 -> Level 2 -> Retriever
+- Combined score = L2_confidence x retriever_similarity
+- Data: ViMedical Disease (12.060 samples, 603 diseases, 10 groups)

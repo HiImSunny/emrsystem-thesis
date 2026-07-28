@@ -1,0 +1,1 @@
+Mô hình Gemini 3.1 Flash Lite kết hợp RAG là cốt lõi của trợ lý chẩn đoán, đạt Hit@1 95.3% và Hit@3 100%. Hệ thống hỗ trợ mô hình nhúng da ngôn ngữ text2vec và hỗ trợ local fallback bằng mô hình Qwen-2.5 3B chạy ngoại tuyến (offline).

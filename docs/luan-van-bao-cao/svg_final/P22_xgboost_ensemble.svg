@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE" />
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">XGBoost &amp; Ensemble</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">SO SÁNH CÁC MÔ HÌNH HỌC MÁY TRUYỀN THỐNG VÀ CƠ CHẾ BIỂU QUYẾT MỀM</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 170)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H542 A8,8 0 0 1 550,8 V472 A8,8 0 0 1 542,480 H8 A8,8 0 0 1 0,472 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#1A365D" d="M8,0 H542 A8,8 0 0 1 550,8 V32 A8,8 0 0 1 542,40 H8 A8,8 0 0 1 0,32 V8 A8,8 0 0 1 8,0 Z" />
+    <rect x="0" y="20" width="550" height="20" fill="#1A365D" />
+    <text x="20" y="26" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">KẾT QUẢ HUẤN LUYỆN MÔ HÌNH ĐƠN LẺ</text>
+
+    
+    <g transform="translate(20, 60)">
+      <text x="0" y="18" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#718096">Thuật toán phân loại</text>
+      <text x="280" y="18" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#718096">Trọng số (Weight)</text>
+      <text x="440" y="18" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#718096">Độ chính xác</text>
+      <line x1="0" y1="28" x2="510" y2="28" stroke="#CBD5E0" stroke-width="1.5" />
+    </g>
+
+    
+    <g transform="translate(20, 110)">
+      <path fill="#EBF8FF" stroke="#90CDF4" stroke-width="1" d="M-6,-8 H516 A4,4 0 0 1 520,-4 V33 A4,4 0 0 1 516,37 H-6 A4,4 0 0 1 -10,33 V-4 A4,4 0 0 1 -6,-8 Z" />
+      <text x="10" y="22" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#2B6CB0">XGBoost (Top performer)</text>
+      <text x="280" y="22" font-family="Consolas" font-size="15" fill="#2B6CB0" font-weight="700">0.35</text>
+      <text x="440" y="22" font-family="Consolas" font-size="16" font-weight="700" fill="#3182CE">80.93%</text>
+    </g>
+
+    
+    <g transform="translate(20, 175)">
+      <text x="10" y="22" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#4A5568">Random Forest</text>
+      <text x="280" y="22" font-family="Consolas" font-size="14" fill="#4A5568">0.25</text>
+      <text x="440" y="22" font-family="Consolas" font-size="14" fill="#4A5568">77.12%</text>
+      <line x1="0" y1="36" x2="510" y2="36" stroke="#E2E8F0" stroke-width="1" />
+    </g>
+
+    
+    <g transform="translate(20, 235)">
+      <text x="10" y="22" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#4A5568">Support Vector Machine (SVM)</text>
+      <text x="280" y="22" font-family="Consolas" font-size="14" fill="#4A5568">0.20</text>
+      <text x="440" y="22" font-family="Consolas" font-size="14" fill="#4A5568">73.45%</text>
+      <line x1="0" y1="36" x2="510" y2="36" stroke="#E2E8F0" stroke-width="1" />
+    </g>
+
+    
+    <g transform="translate(20, 295)">
+      <text x="10" y="22" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#4A5568">Logistic Regression</text>
+      <text x="280" y="22" font-family="Consolas" font-size="14" fill="#4A5568">0.20</text>
+      <text x="440" y="22" font-family="Consolas" font-size="14" fill="#4A5568">71.89%</text>
+      <line x1="0" y1="36" x2="510" y2="36" stroke="#E2E8F0" stroke-width="1" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(640, 170)" filter="url(#subtleShadow)">
+    <path fill="#F0F4F8" stroke="#3182CE" stroke-width="1.5" d="M8,0 H572 A8,8 0 0 1 580,8 V472 A8,8 0 0 1 572,480 H8 A8,8 0 0 1 0,472 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#3182CE" d="M8,0 H572 A8,8 0 0 1 580,8 V32 A8,8 0 0 1 572,40 H8 A8,8 0 0 1 0,32 V8 A8,8 0 0 1 8,0 Z" />
+    <rect x="0" y="20" width="580" height="20" fill="#3182CE" />
+    <text x="20" y="26" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">CƠ CHẾ BIỂU QUYẾT MỀM (SOFT ENSEMBLE VOTING)</text>
+
+    
+    <g transform="translate(30, 70)">
+      <path fill="#E6FFFA" stroke="#319795" stroke-width="1.5" d="M6,0 H514 A6,6 0 0 1 520,6 V94 A6,6 0 0 1 514,100 H6 A6,6 0 0 1 0,94 V6 A6,6 0 0 1 6,0 Z" />
+      <text x="20" y="35" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#00695C">Độ chính xác tổng hợp sau khi kết hợp Ensemble:</text>
+      <text x="20" y="80" font-family="Consolas" font-size="40" font-weight="700" fill="#004D40">81.50%</text>
+      <text x="240" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#00796B" font-style="italic">(Tăng đáng kể so với mô hình đơn lẻ tốt nhất)</text>
+    </g>
+
+    
+    <text x="30" y="210" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#2B6CB0">Tại sao sử dụng Soft Ensemble?</text>
+    
+    <text x="30" y="245" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2D3748">• Tận dụng độ chắc chắn (probabilities) thay vì chỉ lấy nhãn dự báo có xác suất lớn nhất.</text>
+    <text x="30" y="275" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2D3748">• Các mô hình đơn lẻ có các ưu nhược điểm bổ sung cho nhau trên tập dữ liệu.</text>
+    <text x="30" y="305" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2D3748">• Hạn chế tối đa hiện tượng Overfitting đối với các lớp bệnh ít dữ liệu mẫu.</text>
+    
+    <line x1="30" y1="340" x2="550" y2="340" stroke="#CBD5E0" stroke-width="1" />
+
+    
+    <text x="30" y="375" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#2B6CB0">Công thức biểu quyết xác suất lớp bệnh c:</text>
+    <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1" d="M36,390 H544 A6,6 0 0 1 550,396 V434 A6,6 0 0 1 544,440 H36 A6,6 0 0 1 30,434 V396 A6,6 0 0 1 36,390 Z" />
+    <text x="260" y="420" font-family="Consolas" font-size="16" font-weight="700" fill="#1A365D" text-anchor="middle">P(c) = ∑ (w_i * P_i(c)) / ∑ w_i</text>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">22</text>
+</svg>

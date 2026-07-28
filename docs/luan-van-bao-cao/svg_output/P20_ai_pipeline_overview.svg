@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2"/>
+      <feFlood flood-color="#1A365D" flood-opacity="0.06"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE"/>
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">AI Pipeline — Tổng quan</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">SƠ ĐỒ LUỒNG DỮ LIỆU VÀ CÁC PHÂN HỆ MÔ HÌNH AI HỖ TRỢ</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Flowchart Diagram -->
+  <g transform="translate(60, 160)" filter="url(#subtleShadow)">
+    <rect width="1160" height="240" fill="#F8FAFC" rx="8" stroke="#E2E8F0" stroke-width="1.5"/>
+    <text x="25" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#4A5568">SƠ ĐỒ KIẾN TRÚC MÔ HÌNH HỖ TRỢ QUYẾT ĐỊNH Y KHOA</text>
+
+    <!-- Node 1: Input -->
+    <g transform="translate(30, 80)">
+      <rect width="180" height="80" fill="#FFFFFF" rx="6" stroke="#CBD5E0" stroke-width="1.5"/>
+      <text x="90" y="35" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#1A365D" text-anchor="middle">Triệu chứng nhập</text>
+      <text x="90" y="55" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#718096" text-anchor="middle">"sốt, ho, khó thở..."</text>
+    </g>
+
+    <!-- Arrow 1 -->
+    <path d="M220,120 L270,120" stroke="#3182CE" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="245" y="110" font-family="Arial, sans-serif" font-size="12" fill="#718096" text-anchor="middle">Raw Text</text>
+
+    <!-- Node 2: Embedding -->
+    <g transform="translate(280, 80)">
+      <rect width="200" height="80" fill="#FFFFFF" rx="6" stroke="#3182CE" stroke-width="2"/>
+      <rect width="200" height="6" fill="#3182CE" rx="3"/>
+      <text x="100" y="35" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#1A365D" text-anchor="middle">PhoBERT / text2vec</text>
+      <text x="100" y="55" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#718096" text-anchor="middle">Trích xuất Vector nhúng</text>
+    </g>
+
+    <!-- Arrow 2 (Splits into 2 paths) -->
+    <path d="M490,120 L540,90" stroke="#3182CE" stroke-width="2"/>
+    <path d="M490,120 L540,150" stroke="#3182CE" stroke-width="2"/>
+
+    <!-- Node 3: Model 1 (Soft Ensemble) -->
+    <g transform="translate(550, 50)">
+      <rect width="240" height="60" fill="#FFFFFF" rx="6" stroke="#4A5568" stroke-width="1.5"/>
+      <text x="120" y="27" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Phân hệ Soft Ensemble ML</text>
+      <text x="120" y="47" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#718096" text-anchor="middle">XGB, RF, SVM, LR kết hợp</text>
+    </g>
+
+    <!-- Node 4: Model 2 (LLM RAG) -->
+    <g transform="translate(550, 130)">
+      <rect width="240" height="60" fill="#FFFFFF" rx="6" stroke="#4A5568" stroke-width="1.5"/>
+      <text x="120" y="27" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">Phân hệ RAG + LLM</text>
+      <text x="120" y="47" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#718096" text-anchor="middle">Gemini 3.1 + Hướng dẫn Bộ Y tế</text>
+    </g>
+
+    <!-- Arrow 3 (Merge) -->
+    <path d="M800,80 L850,110" stroke="#3182CE" stroke-width="2"/>
+    <path d="M800,160 L850,130" stroke="#3182CE" stroke-width="2"/>
+
+    <!-- Node 5: Output -->
+    <g transform="translate(860, 80)">
+      <rect width="270" height="80" fill="#E6FFFA" rx="6" stroke="#319795" stroke-width="2"/>
+      <rect width="270" height="6" fill="#319795" rx="3"/>
+      <text x="135" y="35" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#004D40" text-anchor="middle">Gợi ý chẩn đoán (Top-N)</text>
+      <text x="135" y="55" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#00796B" text-anchor="middle">Danh mục mã ICD-10 tiêu chuẩn</text>
+    </g>
+  </g>
+
+  <!-- Markers for flowchart arrows -->
+  <svg>
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#3182CE" />
+      </marker>
+    </defs>
+  </svg>
+
+  <!-- Bottom: Model Breakdown Columns -->
+  <g transform="translate(60, 420)">
+    <!-- Column 1: Soft Ensemble Details -->
+    <g transform="translate(0, 0)" filter="url(#subtleShadow)">
+      <rect width="560" height="210" fill="#F8FAFC" rx="8" stroke="#E2E8F0" stroke-width="1.5"/>
+      <rect width="8" height="210" fill="#4A5568" rx="4"/>
+      <text x="30" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">Phân hệ Soft Ensemble (Học máy truyền thống)</text>
+      
+      <text x="30" y="70" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Thuật toán tích hợp: XGBoost (0.35) + Random Forest (0.25) + SVM (0.20) + LR (0.20)</text>
+      <text x="30" y="95" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Cơ chế: Biểu quyết mềm theo xác suất trọng số sau khi tối ưu hóa lưới hyperparameters.</text>
+      
+      <rect x="30" y="125" width="220" height="60" fill="#EDF2F7" rx="6"/>
+      <text x="45" y="148" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">Độ chính xác (Accuracy):</text>
+      <text x="45" y="173" font-family="Consolas" font-size="20" font-weight="700" fill="#2D3748">81.50%</text>
+
+      <rect x="270" y="125" width="260" height="60" fill="#EDF2F7" rx="6"/>
+      <text x="285" y="148" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">Số lượng nhãn bệnh học:</text>
+      <text x="285" y="173" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#2D3748">35 lớp bệnh ICD-10 chính</text>
+    </g>
+
+    <!-- Column 2: LLM RAG Details -->
+    <g transform="translate(600, 0)" filter="url(#subtleShadow)">
+      <rect width="560" height="210" fill="#F0F4F8" rx="8" stroke="#BEE3F8" stroke-width="1.5"/>
+      <rect width="8" height="210" fill="#3182CE" rx="4"/>
+      <text x="30" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">Phân hệ LLM + RAG (Trí tuệ nhân tạo tạo sinh)</text>
+      
+      <text x="30" y="70" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2B6CB0">• Mô hình: Gemini 3.1 Flash Lite API (Kết nối trực tuyến, an toàn dữ liệu)</text>
+      <text x="30" y="95" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2B6CB0">• Tri thức y học bổ trợ: Văn bản Hướng dẫn điều trị lâm sàng Bộ Y tế</text>
+      
+      <rect x="30" y="125" width="220" height="60" fill="#EBF8FF" rx="6"/>
+      <text x="45" y="148" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#2B6CB0">Độ chính xác Hit@1:</text>
+      <text x="45" y="173" font-family="Consolas" font-size="20" font-weight="700" fill="#2B6CB0">95.30%</text>
+
+      <rect x="270" y="125" width="260" height="60" fill="#EBF8FF" rx="6"/>
+      <text x="285" y="148" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#2B6CB0">Độ chính xác Hit@3:</text>
+      <text x="285" y="173" font-family="Consolas" font-size="20" font-weight="700" fill="#2B6CB0">100.00%</text>
+    </g>
+  </g>
+
+  <!-- Page Number -->
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">20</text>
+</svg>

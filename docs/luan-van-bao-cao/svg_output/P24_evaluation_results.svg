@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2"/>
+      <feFlood flood-color="#1A365D" flood-opacity="0.06"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE"/>
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">Đánh giá và Kiểm định hiệu năng</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">SO SÁNH ĐỘ CHÍNH XÁC VÀ PHÂN TÍCH THỐNG KÊ MCNEMAR TEST</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Three Columns of Evaluation Results -->
+  <g transform="translate(60, 170)">
+    <!-- Column 1: LLM RAG Pipeline -->
+    <g transform="translate(0, 0)" filter="url(#subtleShadow)">
+      <rect width="360" height="300" fill="#F0F4F8" rx="8" stroke="#3182CE" stroke-width="2"/>
+      <rect width="360" height="8" fill="#3182CE" rx="4"/>
+      
+      <text x="25" y="45" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">1. Gemini 3.1 + RAG</text>
+      
+      <!-- Large Stat -->
+      <rect x="25" y="65" width="310" height="90" fill="#FFFFFF" rx="6" stroke="#90CDF4" stroke-width="1"/>
+      <text x="40" y="105" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#2B6CB0" font-weight="700">Độ chính xác chẩn đoán Hit@1</text>
+      <text x="40" y="140" font-family="Consolas" font-size="34" font-weight="700" fill="#2B6CB0">95.30%</text>
+
+      <text x="25" y="185" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568" font-weight="700">• Phương thức tiếp cận:</text>
+      <text x="45" y="210" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Sử dụng mô hình ngôn ngữ lớn</text>
+      <text x="45" y="235" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">với tài liệu ngữ cảnh y khoa.</text>
+      <text x="45" y="260" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Hit@3 đạt tuyệt đối 100.0%.</text>
+    </g>
+
+    <!-- Column 2: Ensemble XGBoost -->
+    <g transform="translate(400, 0)" filter="url(#subtleShadow)">
+      <rect width="360" height="300" fill="#F8FAFC" rx="8" stroke="#E2E8F0" stroke-width="1.5"/>
+      <rect width="360" height="8" fill="#4A5568" rx="4"/>
+      
+      <text x="25" y="45" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">2. Ensemble XGBoost</text>
+      
+      <!-- Large Stat -->
+      <rect x="25" y="65" width="310" height="90" fill="#FFFFFF" rx="6" stroke="#CBD5E0" stroke-width="1"/>
+      <text x="40" y="105" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568" font-weight="700">Độ chính xác phân loại bệnh lý</text>
+      <text x="40" y="140" font-family="Consolas" font-size="34" font-weight="700" fill="#2D3748">81.50%</text>
+
+      <text x="25" y="185" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568" font-weight="700">• Phương thức tiếp cận:</text>
+      <text x="45" y="210" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Mô hình biểu quyết mềm kết hợp</text>
+      <text x="45" y="235" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">4 thuật toán ML truyền thống.</text>
+      <text x="45" y="260" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Phục vụ dự phòng offline.</text>
+    </g>
+
+    <!-- Column 3: McNemar Test -->
+    <g transform="translate(800, 0)" filter="url(#subtleShadow)">
+      <rect width="360" height="300" fill="#FFFDF5" rx="8" stroke="#FEEBC8" stroke-width="1.5"/>
+      <rect width="360" height="8" fill="#DD6B20" rx="4"/>
+      
+      <text x="25" y="45" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#7B341E">3. Phân tích McNemar Test</text>
+      
+      <!-- Large Stat -->
+      <rect x="25" y="65" width="310" height="90" fill="#FFFFFF" rx="6" stroke="#FEEBC8" stroke-width="1"/>
+      <text x="40" y="105" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#DD6B20" font-weight="700">Giá trị p-value thống kê</text>
+      <text x="40" y="140" font-family="Consolas" font-size="34" font-weight="700" fill="#DD6B20">p = 0.69</text>
+
+      <text x="25" y="185" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568" font-weight="700">• Ý nghĩa kiểm định:</text>
+      <text x="45" y="210" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">p &gt; 0.05: Sự khác biệt về mặt thống</text>
+      <text x="45" y="235" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">kê không có ý nghĩa lớn. Tuy nhiên,</text>
+      <text x="45" y="260" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#3182CE">RAG được giữ lại để tra cứu nguồn.</text>
+    </g>
+  </g>
+
+  <!-- Bottom Detailed Note Box -->
+  <g transform="translate(60, 495)" filter="url(#subtleShadow)">
+    <rect width="1160" height="120" fill="#EDF2F7" rx="8" stroke="#CBD5E0" stroke-width="1.5"/>
+    <rect width="8" height="120" fill="#4A5568" rx="4"/>
+    <text x="35" y="40" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">KẾT LUẬN ĐÁNH GIÁ</text>
+    <text x="35" y="75" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#2D3748">Mô hình AI RAG chứng minh tính khả thi cao khi vừa cung cấp chẩn đoán có độ chính xác xuất sắc, vừa trích xuất nguồn văn bản pháp lý hướng dẫn tương ứng giúp tăng tính minh bạch và độ tin cậy trong thực tiễn chẩn đoán lâm sàng của bác sĩ.</text>
+  </g>
+
+  <!-- Page Number -->
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">24</text>
+</svg>

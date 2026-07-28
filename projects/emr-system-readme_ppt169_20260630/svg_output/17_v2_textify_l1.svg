@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">03 Textify &amp; Level 1 - 10 Nhom ICD-10</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">textify() chuyen form UI -> clinical text; Level 1 phan loai vao 10 nhom ICD-10</text>
+  <rect x="40" y="140" width="590" height="160" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="140" width="590" height="6" fill="#0066B3" rx="3"/>
+  <text x="335" y="175" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">textify() - Structured -> Clinical Text</text>
+  <text x="65" y="205" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Input: chief_complaint + symptom_ids + clinical_notes + vitals + age + gender</text>
+  <text x="65" y="230" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Output: "Ly do kham: ho, sot. Trieu chung: Ho, Sot, Kho tho.</text>
+  <text x="65" y="255" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Tuoi: 30. Gioi tinh: Nam. Sinh hieu: Nhiet do 38.5C..."</text>
+  <text x="65" y="280" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Dung cho tat ca model NLP: ViHealthBERT, PhoBERT, XLM-RoBERTa</text>
+  <rect x="660" y="140" width="580" height="160" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="660" y="140" width="580" height="6" fill="#00A86B" rx="3"/>
+  <text x="950" y="175" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Level 1: ViHealthBERT 10-class Group</text>
+  <text x="690" y="205" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Model: ViHealthBERT fine-tuned 10-class</text>
+  <text x="690" y="230" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Input: clinical text (max 128 tokens)</text>
+  <text x="690" y="255" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Output: predicted_group + confidence</text>
+  <text x="690" y="280" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Expected accuracy: 75-85%</text>
+  <rect x="40" y="320" width="180" height="55" fill="#EBF4FA" rx="6"/>
+  <text x="130" y="350" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Benh truyen nhiem</text>
+  <text x="130" y="368" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">~80 benh</text>
+  <rect x="235" y="320" width="180" height="55" fill="#EBF4FA" rx="6"/>
+  <text x="325" y="350" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Co xuong khop</text>
+  <text x="325" y="368" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">~60 benh</text>
+  <rect x="430" y="320" width="180" height="55" fill="#E8F5EE" rx="6"/>
+  <text x="520" y="350" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Ho hap</text>
+  <text x="520" y="368" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">~50 benh</text>
+  <rect x="625" y="320" width="180" height="55" fill="#EBF4FA" rx="6"/>
+  <text x="715" y="350" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Khac</text>
+  <text x="715" y="368" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">~170 benh</text>
+  <rect x="820" y="320" width="180" height="55" fill="#EBF4FA" rx="6"/>
+  <text x="910" y="350" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Noi tiet</text>
+  <text x="910" y="368" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">~40 benh</text>
+  <rect x="1015" y="320" width="220" height="55" fill="#EBF4FA" rx="6"/>
+  <text x="1125" y="350" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Than kinh</text>
+  <text x="1125" y="368" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">~40 benh</text>
+  <rect x="40" y="390" width="180" height="55" fill="#EBF4FA" rx="6"/>
+  <text x="130" y="420" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Tieu hoa</text>
+  <text x="130" y="438" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">~60 benh</text>
+  <rect x="235" y="390" width="180" height="55" fill="#E8F5EE" rx="6"/>
+  <text x="325" y="420" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Tuan hoan</text>
+  <text x="325" y="438" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">~50 benh</text>
+  <rect x="430" y="390" width="180" height="55" fill="#EBF4FA" rx="6"/>
+  <text x="520" y="420" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Tam than</text>
+  <text x="520" y="438" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">~40 benh</text>
+  <rect x="625" y="390" width="180" height="55" fill="#EBF4FA" rx="6"/>
+  <text x="715" y="420" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Ung buou</text>
+  <text x="715" y="438" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="11">~30 benh</text>
+  <rect x="40" y="480" width="1200" height="75" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640" y="510" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Tong cong: 10 nhom, 603 benh</text>
+  <text x="640" y="538" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Data: ViMedical_Disease (12.060 samples, 10 ICD-10 chapter groups) | Merge: "Khac" gom Tiet nieu/Sinh duc/Da lieu/Chan thuong</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Kien truc AI - V2</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">17</text>
+</svg>

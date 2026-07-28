@@ -20,9 +20,15 @@ public class MedicinesController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetMedicines([FromQuery] string? search = null)
+    public async Task<IActionResult> GetMedicines([FromQuery] string? search = null, [FromQuery] bool? isActive = null)
     {
         var query = _context.Medicines.AsQueryable();
+
+        if (isActive.HasValue)
+        {
+            query = query.Where(m => m.IsActive == isActive.Value);
+        }
+
         if (!string.IsNullOrWhiteSpace(search))
         {
             query = query.Where(m =>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2"/>
+      <feFlood flood-color="#1A365D" flood-opacity="0.06"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE"/>
+    <text x="84" y="88" font-family="Georgia, 'Microsoft YaHei', serif" font-size="34" font-weight="700" fill="#1A365D">Mục tiêu Đề tài</text>
+    <text x="84" y="118" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#718096" letter-spacing="1.5">MỤC TIÊU ĐỀ TÀI · PROJECT OBJECTIVES</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Top: Global Goal Formula Box -->
+  <g transform="translate(60, 160)" filter="url(#subtleShadow)">
+    <rect width="1160" height="110" fill="#EBF8FF" rx="8" stroke="#BEE3F8" stroke-width="1.5"/>
+    <rect width="8" height="110" fill="#3182CE" rx="4"/>
+    <text x="40" y="35" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#2B6CB0">CÔNG THỨC MỤC TIÊU TỔNG QUÁT</text>
+    <text x="40" y="75" font-family="Georgia, 'Microsoft YaHei', serif" font-size="28" font-weight="700" fill="#2B6CB0">EMRSystem = Web-based + AI Decision Support + Security Layer</text>
+  </g>
+
+  <!-- Bottom: 3 Columns of Specific Goals -->
+  <g transform="translate(60, 300)">
+    <!-- Column 1: Nghiệp vụ lâm sàng -->
+    <g transform="translate(0, 0)" filter="url(#subtleShadow)">
+      <rect width="360" height="320" fill="#F8FAFC" rx="8" stroke="#E2E8F0" stroke-width="1.5"/>
+      <rect width="360" height="8" fill="#3182CE" rx="4"/>
+      <text x="30" y="45" font-family="Georgia, 'Microsoft YaHei', serif" font-size="20" font-weight="700" fill="#1A365D">1. Nghiệp vụ lâm sàng</text>
+      
+      <circle cx="45" cy="95" r="5" fill="#3182CE"/>
+      <text x="65" y="100" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">Tiếp nhận bệnh nhân:</text>
+      <text x="65" y="122" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#718096">Đăng ký thông tin, xếp số.</text>
+
+      <circle cx="45" cy="165" r="5" fill="#3182CE"/>
+      <text x="65" y="170" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">Quản lý lịch hẹn:</text>
+      <text x="65" y="192" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#718096">Đặt lịch khám trực tuyến.</text>
+
+      <circle cx="45" cy="235" r="5" fill="#3182CE"/>
+      <text x="65" y="240" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">Hồ sơ EMR &amp; Kê đơn:</text>
+      <text x="65" y="262" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#718096">Lịch sử khám, đơn thuốc điện tử.</text>
+    </g>
+
+    <!-- Column 2: Trợ lý chẩn đoán AI -->
+    <g transform="translate(400, 0)" filter="url(#subtleShadow)">
+      <rect width="360" height="320" fill="#F8FAFC" rx="8" stroke="#E2E8F0" stroke-width="1.5"/>
+      <rect width="360" height="8" fill="#3182CE" rx="4"/>
+      <text x="30" y="45" font-family="Georgia, 'Microsoft YaHei', serif" font-size="20" font-weight="700" fill="#1A365D">2. Trợ lý chẩn đoán AI</text>
+      
+      <circle cx="45" cy="95" r="5" fill="#3182CE"/>
+      <text x="65" y="100" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">Ensemble offline:</text>
+      <text x="65" y="122" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#718096">Chẩn đoán nhanh 35 bệnh.</text>
+
+      <circle cx="45" cy="165" r="5" fill="#3182CE"/>
+      <text x="65" y="170" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">Gemini RAG online:</text>
+      <text x="65" y="192" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#718096">Giải thích cơ chế, tra cứu tài liệu.</text>
+
+      <circle cx="45" cy="235" r="5" fill="#3182CE"/>
+      <text x="65" y="240" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">Phản hồi từ bác sĩ:</text>
+      <text x="65" y="262" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#718096">Hệ thống học liên tục từ phản hồi.</text>
+    </g>
+
+    <!-- Column 3: An toàn & Tiêu chuẩn -->
+    <g transform="translate(800, 0)" filter="url(#subtleShadow)">
+      <rect width="360" height="320" fill="#F8FAFC" rx="8" stroke="#E2E8F0" stroke-width="1.5"/>
+      <rect width="360" height="8" fill="#3182CE" rx="4"/>
+      <text x="30" y="45" font-family="Georgia, 'Microsoft YaHei', serif" font-size="20" font-weight="700" fill="#1A365D">3. An toàn &amp; Tiêu chuẩn</text>
+      
+      <circle cx="45" cy="95" r="5" fill="#3182CE"/>
+      <text x="65" y="100" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">Bảo mật thông tin:</text>
+      <text x="65" y="122" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#718096">Mã hóa AES-256 cho CCCD &amp; SĐT.</text>
+
+      <circle cx="45" cy="165" r="5" fill="#3182CE"/>
+      <text x="65" y="170" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">Mã hóa y khoa chuẩn:</text>
+      <text x="65" y="192" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#718096">Chuẩn hóa dữ liệu theo ICD-10.</text>
+
+      <circle cx="45" cy="235" r="5" fill="#3182CE"/>
+      <text x="65" y="240" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">Tính tin cậy cao:</text>
+      <text x="65" y="262" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#718096">Quy định bảo mật của Bộ Y Tế.</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#A0AEC0">5</text>
+</svg>

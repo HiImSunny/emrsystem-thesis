@@ -1,0 +1,1 @@
+Giao diện Dashboard trực quan hiển thị biểu đồ thống kê bệnh nhân theo tháng và phân bố theo khoa phòng bằng Chart.js. Module quản lý người dùng của Admin hiển thị danh sách người dùng kèm các vai trò và trạng thái hoạt động chi tiết.

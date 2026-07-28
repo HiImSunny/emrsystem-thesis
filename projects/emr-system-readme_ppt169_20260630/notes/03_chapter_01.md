@@ -1,0 +1,2 @@
+- Phan nay gioi thieu ve kien truc tong the cua EMRSystem
+- Cong nghe su dung va cau truc du an

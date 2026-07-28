@@ -126,6 +126,39 @@ class RAGEngine:
         matched.sort(key=lambda x: x[0], reverse=True)
         return [g for score, g in matched[:2]] # Return top 2 matching guidelines
 
+    def build_rag_context_raw(self, symptoms: List[str], chief_complaint: str,
+                              clinical_notes: Optional[str] = None) -> Dict[str, Any]:
+        """Retrieve all assets and return as a raw dict (for structured JSON consumption)."""
+        search_query = chief_complaint
+        if symptoms:
+            search_query += " " + " ".join(symptoms)
+        if clinical_notes:
+            search_query += " " + clinical_notes
+
+        icd10_results = self.retrieve_icd10(search_query, top_k=5)
+        guideline_results = self.retrieve_guidelines(symptoms, chief_complaint)
+
+        return {
+            "icd10_matches": [
+                {
+                    "icd10_code": r["icd10_code"],
+                    "disease_name_vi": r["disease_name_vi"],
+                    "similarity": r["similarity"],
+                }
+                for r in icd10_results
+            ],
+            "guidelines": [
+                {
+                    "disease": g["disease"],
+                    "icd10": g["icd10"],
+                    "diagnosis_criteria": g["diagnosis_criteria"],
+                    "treatment_principles": g["treatment_principles"],
+                    "tests": g["tests"],
+                }
+                for g in guideline_results
+            ],
+        }
+
     def build_rag_context(self, symptoms: List[str], chief_complaint: str, 
                           clinical_notes: Optional[str] = None) -> str:
         """Retrieve all assets and format them into a context block for the LLM prompt"""

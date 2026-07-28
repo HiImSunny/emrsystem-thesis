@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">05 Ket qua thuc nghiem</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">V1: XGBoost 80.93% (synthetic 36-class). V2: du kien L1 75-85%, E2E 60-75%</text>
+  <rect x="40" y="135" width="580" height="220" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="135" width="580" height="6" fill="#0066B3" rx="3"/>
+  <text x="330" y="170" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">V1: Da train (synthetic)</text>
+  <text x="65" y="205" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Model | Accuracy | Macro-F1</text>
+  <text x="65" y="230" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">XGBoost | 80.93% | 80.64%</text>
+  <text x="65" y="252" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Stacking | 79.54% | 79.31%</text>
+  <text x="65" y="274" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Random Forest | 78.94% | 78.55%</text>
+  <text x="65" y="296" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Logistic Regression | 78.56% | 78.37%</text>
+  <text x="65" y="318" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">MLP | 76.25% | 75.97%</text>
+  <text x="65" y="345" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Samples: 10,800 | Classes: 36 | Features: 833</text>
+  <rect x="660" y="135" width="580" height="220" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="660" y="135" width="580" height="6" fill="#00A86B" rx="3"/>
+  <text x="950" y="170" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">V2: Du kien (chua train day du)</text>
+  <text x="690" y="205" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Giai doan | Chi so | Du kien</text>
+  <text x="690" y="230" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Level 1 (10 nhom) | Accuracy | 75-85%</text>
+  <text x="690" y="255" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Level 2 (TB 10 nhom) | Accuracy TB | 60-75%</text>
+  <text x="690" y="280" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Retriever | MRR | >0.80</text>
+  <text x="690" y="305" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Retriever | Precision@3 | >85%</text>
+  <text x="690" y="330" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">End-to-End | Top-3 Acc | 60-75%</text>
+  <rect x="40" y="390" width="1200" height="155" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="390" width="6" height="155" fill="#FF6B35" rx="3"/>
+  <text x="80" y="430" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Gioi han hien tai</text>
+  <text x="80" y="465" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- V1: Du lieu synthetic, 66 benh Kaggle mapping, chua day du ICD-10</text>
+  <text x="80" y="490" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- V2/V3: Can GPU train ViHealthBERT, Level 2 chua du 10 classifiers</text>
+  <text x="80" y="515" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- LLM: Phu thuoc API key Gemini hoac Ollama, guidelines con han che (5 benh)</text>
+  <text x="80" y="535" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Chung: Chua load test, chua rate limiting, chua toi uu batch inference</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Ket qua &amp; Danh gia</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">26</text>
+</svg>

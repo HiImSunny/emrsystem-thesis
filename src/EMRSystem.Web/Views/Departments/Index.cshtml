@@ -4,9 +4,24 @@
 }
 
 <div class="emr-card mb-lg">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-        <h2 class="emr-card-title" style="margin: 0;">Danh sách khoa</h2>
-        <button class="emr-btn emr-btn-primary" onclick="openCreateModal()" id="addDepartmentBtn">Thêm khoa</button>
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <div style="display: flex; gap: 12px; align-items: center; flex: 1;">
+            <h2 class="emr-card-title" style="margin: 0;">Danh sách khoa</h2>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <div class="emr-search" style="min-width: 220px;">
+                <svg class="emr-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+                <input type="text" class="emr-search-input" placeholder="Tìm tên khoa..." id="searchInput">
+            </div>
+            <select id="statusFilter" class="emr-form-input" style="width: 150px;">
+                <option value="">Trạng thái</option>
+                <option value="true">Hoạt động</option>
+                <option value="false">Ngừng hoạt động</option>
+            </select>
+            <button class="emr-btn emr-btn-primary" onclick="openCreateModal()" id="addDepartmentBtn">Thêm khoa</button>
+        </div>
     </div>
 </div>
 
@@ -66,6 +81,7 @@
 @section Scripts {
     <script>
         let currentUserRole = null;
+        let searchTimer = null;
 
         function resolveRole() {
             const token = API.getToken();
@@ -79,7 +95,13 @@
 
         async function loadDepartments() {
             try {
-                const response = await API.get('/departments');
+                const search = document.getElementById('searchInput').value.trim();
+                const statusVal = document.getElementById('statusFilter').value;
+                const params = new URLSearchParams();
+                if (search) params.set('search', search);
+                if (statusVal) params.set('isActive', statusVal);
+                const qs = params.toString();
+                const response = await API.get(`/departments${qs ? '?' + qs : ''}`);
                 const departments = response.data || [];
                 const tbody = document.getElementById('departmentsBody');
 
@@ -178,6 +200,11 @@
         document.addEventListener('DOMContentLoaded', () => {
             resolveRole();
             loadDepartments();
+            document.getElementById('searchInput').addEventListener('input', () => {
+                clearTimeout(searchTimer);
+                searchTimer = setTimeout(loadDepartments, 250);
+            });
+            document.getElementById('statusFilter').addEventListener('change', loadDepartments);
         });
     </script>
 }

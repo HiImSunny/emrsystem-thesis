@@ -1,0 +1,34 @@
+{
+  "model": "demdecuong/vihealthbert-base-syllable",
+  "num_classes": 15,
+  "classes": [
+    "Cơ xương khớp",
+    "Da liễu",
+    "Hô hấp",
+    "Khác",
+    "Mắt Tai",
+    "Nhiễm trùng",
+    "Nội tiết",
+    "Sản phụ",
+    "Thần kinh",
+    "Tim mạch",
+    "Tiêu hóa",
+    "Tiết niệu Sinh dục",
+    "Triệu chứng",
+    "Tâm thần",
+    "Ung bướu"
+  ],
+  "training": "GPU fine-tuned (NVIDIA L4, 10 epochs, lr=2e-5, bs=32, max_len=128)",
+  "data": "11448 unique ViMedical questions (612 duplicates removed), 15 groups, zero leakage verified",
+  "val_f1": 0.665,
+  "test_acc": 0.6865,
+  "test_f1": 0.6791,
+  "test_f1_macro": 0.6791,
+  "seed": 42,
+  "deployed_artifacts": {
+    "bert_weights.pt": "sha256:9b325a7f291f094e0efce87f62b05c9a3bd7b661024cb457029bdf312af3d9b2",
+    "classifier_head.pt": "sha256:49ae1fdfe57136b3fe85901006e0a7a467eff8b987d70ffd65075d782a731cbd",
+    "label_encoder.pkl": "sha256:e923c8495d216a3b1fdf867b251f0184706bea8ec7649b67c084961c171f19eb"
+  },
+  "note": "Prior frozen-head config.json was overwritten. This config reflects GPU fine-tuned deployment."
+}

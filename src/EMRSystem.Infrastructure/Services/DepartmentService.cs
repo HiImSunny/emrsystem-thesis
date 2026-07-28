@@ -15,10 +15,25 @@ public class DepartmentService : IDepartmentService
         _context = context;
     }
 
-    public async Task<IEnumerable<DepartmentDto>> GetDepartmentsAsync()
+    public async Task<IEnumerable<DepartmentDto>> GetDepartmentsAsync(string? search = null, bool? isActive = null)
     {
-        return await _context.Departments
-            .Where(d => d.IsActive)
+        var query = _context.Departments.AsQueryable();
+
+        if (isActive.HasValue)
+        {
+            query = query.Where(d => d.IsActive == isActive.Value);
+        }
+        else
+        {
+            query = query.Where(d => d.IsActive);
+        }
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            query = query.Where(d => d.DepartmentName.Contains(search));
+        }
+
+        return await query
             .OrderBy(d => d.DepartmentName)
             .Select(d => new DepartmentDto
             {

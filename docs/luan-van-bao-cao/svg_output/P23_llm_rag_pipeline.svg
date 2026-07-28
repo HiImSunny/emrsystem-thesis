@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2"/>
+      <feFlood flood-color="#1A365D" flood-opacity="0.06"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE"/>
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">LLM + RAG Pipeline</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">TỔNG HỢP TRI THỨC Y KHOA VÀ PHÂN HỆ PHỤC VỤ NGOẠI TUYẾN</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: Gemini 3.1 & text2vec Card -->
+  <g transform="translate(60, 170)" filter="url(#subtleShadow)">
+    <rect width="550" height="280" fill="#F0F4F8" rx="8" stroke="#3182CE" stroke-width="1.5"/>
+    <rect width="550" height="8" fill="#3182CE" rx="4"/>
+    <text x="30" y="40" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="20" font-weight="700" fill="#1A365D">1. Gemini 3.1 Flash Lite + RAG</text>
+    
+    <text x="30" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#2D3748" font-weight="700">Thông số cấu hình API:</text>
+    <text x="50" y="110" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Temperature: 0.2 (Giảm thiểu ảo tưởng sinh từ, tăng độ nhất quán)</text>
+    <text x="50" y="135" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Embedding model: text2vec-base-multilingual (Nhúng đa ngữ cảnh)</text>
+
+    <!-- Metrics Block -->
+    <g transform="translate(30, 160)">
+      <rect width="230" height="90" fill="#FFFFFF" rx="6" stroke="#BEE3F8" stroke-width="1"/>
+      <text x="15" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#2B6CB0" font-weight="700">Độ chính xác chẩn đoán Hit@1</text>
+      <text x="15" y="70" font-family="Consolas" font-size="32" font-weight="700" fill="#2B6CB0">95.3%</text>
+      
+      <rect x="260" y="0" width="230" height="90" fill="#FFFFFF" rx="6" stroke="#BEE3F8" stroke-width="1"/>
+      <text x="15" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#2B6CB0" font-weight="700">Độ chính xác chẩn đoán Hit@3</text>
+      <text x="15" y="70" font-family="Consolas" font-size="32" font-weight="700" fill="#38A169">100.0%</text>
+    </g>
+  </g>
+
+  <!-- Right: RAG Context & Database search -->
+  <g transform="translate(640, 170)" filter="url(#subtleShadow)">
+    <rect width="580" height="280" fill="#F8FAFC" rx="8" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect width="580" height="8" fill="#4A5568" rx="4"/>
+    <text x="30" y="40" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="20" font-weight="700" fill="#1A365D">2. Cơ chế RAG (Retrieval-Augmented Generation)</text>
+    
+    <text x="30" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Tri thức được lưu trữ dưới dạng Vector Embeddings trong cơ sở dữ liệu.</text>
+    <text x="30" y="110" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Khi bác sĩ nhập mô tả triệu chứng, hệ thống thực hiện tìm kiếm ngữ nghĩa.</text>
+    <text x="30" y="140" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Truy xuất các đoạn tài liệu tương ứng từ Hướng dẫn điều trị của Bộ Y tế.</text>
+    <text x="30" y="170" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Đóng vai trò là ngữ cảnh (context) đưa kèm vào câu lệnh nhắc (prompt) gửi đến LLM.</text>
+
+    <!-- Context retrieval flow visual -->
+    <g transform="translate(30, 200)">
+      <rect width="520" height="55" fill="#EDF2F7" rx="6"/>
+      <text x="15" y="32" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#2D3748" font-weight="700">Prompt = Triệu chứng bệnh nhân + Dữ liệu hướng dẫn Bộ Y tế tương ứng</text>
+    </g>
+  </g>
+
+  <!-- Bottom: Offline Support via Qwen-2.5 Local Fallback -->
+  <g transform="translate(60, 480)" filter="url(#subtleShadow)">
+    <rect width="1160" height="150" fill="#FFFDF5" rx="8" stroke="#FEEBC8" stroke-width="1.5"/>
+    <rect width="8" height="150" fill="#DD6B20" rx="4"/>
+    <text x="35" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#7B341E">3. Hỗ trợ dự phòng ngoại tuyến (Offline Local Support)</text>
+    
+    <text x="35" y="70" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#7B341E">Để đảm bảo hệ thống hoạt động ổn định ngay cả khi mất kết nối Internet toàn bộ bệnh viện:</text>
+
+    <g transform="translate(35, 90)">
+      <rect width="520" height="45" fill="#FFFFFF" rx="4" stroke="#CBD5E0" stroke-width="1"/>
+      <text x="15" y="27" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#2D3748">Mô hình cục bộ: Qwen-2.5 3B Instruct</text>
+      <text x="505" y="27" font-family="Consolas" font-size="14" fill="#718096" text-anchor="end">Ollama Local</text>
+    </g>
+
+    <g transform="translate(600, 90)">
+      <rect width="525" height="45" fill="#FFFFFF" rx="4" stroke="#CBD5E0" stroke-width="1"/>
+      <text x="15" y="27" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#7B341E" font-weight="700">Đặc tính: Tự động phát hiện mất mạng &amp; Chuyển đổi luồng tức thời (Hot-fallback)</text>
+    </g>
+  </g>
+
+  <!-- Page Number -->
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">23</text>
+</svg>

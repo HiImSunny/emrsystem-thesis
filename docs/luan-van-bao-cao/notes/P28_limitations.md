@@ -1,0 +1,1 @@
+Hạn chế hiện tại là tập dữ liệu thử nghiệm còn nhỏ (2.000 mẫu), giới hạn ở 35 bệnh nội khoa và chưa kiểm thử lâm sàng diện rộng. Hướng phát triển là mở rộng quy mô dữ liệu, hỗ trợ phân loại đa nhãn (multi-label) và tích hợp kết quả cận lâm sàng.

@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMRSystem - Tài liệu Kỹ thuật Hệ thống</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#002596;--primary-light:#e8edf9;--primary-dark:#001a6e;--accent:#10d981;--accent-light:#d4fce8;--text:#1f2937;--text2:#4b5563;--text3:#6b7280;--border:#e5e7eb;--bg:#f8fafc;--card:#fff;--shadow:0 1px 3px rgba(0,0,0,.08);--radius:8px;--sidebar-w:260px;--font:'Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:15px}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.7;display:flex;min-height:100vh}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+/* Sidebar */
+.sidebar{position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;background:var(--primary);color:#fff;overflow-y:auto;z-index:100;transition:transform .3s}
+.sidebar h2{padding:1.2rem 1rem;font-size:1rem;font-weight:700;border-bottom:1px solid rgba(255,255,255,.15);display:flex;align-items:center;gap:.5rem}
+.sidebar h2 small{display:block;font-size:.65rem;font-weight:400;opacity:.7;line-height:1.2}
+.sidebar nav{padding:.5rem 0}
+.sidebar nav a{display:flex;align-items:center;gap:.4rem;padding:.5rem 1rem;color:rgba(255,255,255,.8);font-size:.8rem;font-weight:400;transition:all .15s;border-left:3px solid transparent}
+.sidebar nav a:hover,.sidebar nav a.active{color:#fff;background:rgba(255,255,255,.12);border-left-color:var(--accent);text-decoration:none}
+.sidebar nav a .num{display:inline-flex;align-items:center;justify-content:center;width:1.3rem;height:1.3rem;border-radius:50%;background:rgba(255,255,255,.15);font-size:.65rem;font-weight:600;flex-shrink:0}
+.sidebar nav a .sub{display:block;font-size:.7rem;opacity:.6;font-weight:300}
+/* Toggle */
+.sidebar-toggle{display:none;position:fixed;top:.5rem;left:.5rem;z-index:101;background:var(--primary);color:#fff;border:none;border-radius:6px;width:38px;height:38px;cursor:pointer;align-items:center;justify-content:center;font-size:1.2rem}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:99}
+/* Main */
+.main{margin-left:var(--sidebar-w);flex:1;min-width:0;padding:2rem 2.5rem;max-width:1024px}
+.main h1{font-size:1.8rem;font-weight:800;margin-bottom:.3rem;color:var(--primary)}
+.main .subtitle{color:var(--text3);margin-bottom:1.5rem;line-height:1.5}
+/* Search */
+.search-wrap{position:relative;margin-bottom:1.5rem}
+.search-wrap input{width:100%;padding:.7rem 1rem .7rem 2.5rem;border:1px solid var(--border);border-radius:var(--radius);font-size:.85rem;background:var(--card);outline:none;transition:border-color .2s;font-family:var(--font)}
+.search-wrap input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,37,150,.1)}
+.search-wrap .ico{position:absolute;left:.8rem;top:50%;transform:translateY(-50%);color:var(--text3)}
+.search-wrap .clear{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text3);cursor:pointer;display:none;padding:.2rem}
+.search-wrap .clear.show{display:block}
+/* Sections */
+.section{display:none;animation:fadeIn .3s}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.section h2{font-size:1.5rem;font-weight:700;margin:1.5rem 0 1rem;color:var(--primary);padding-bottom:.5rem;border-bottom:2px solid var(--primary-light)}
+.section h3{font-size:1.15rem;font-weight:600;margin:1.2rem 0 .6rem;color:var(--text)}
+.section h4{font-size:.95rem;font-weight:600;margin:.8rem 0 .4rem;color:var(--text2)}
+.section p,.section li{color:var(--text2);font-size:.88rem;line-height:1.8}
+.section ul,.section ol{padding-left:1.2rem;margin:.4rem 0 .8rem}
+.section li{margin-bottom:.2rem}
+.tag{display:inline-block;padding:.1rem .5rem;border-radius:4px;font-size:.7rem;font-weight:500;margin-right:.3rem}
+.tag-blue{background:var(--primary-light);color:var(--primary)}
+.tag-green{background:var(--accent-light);color:#0b8a53}
+.tag-red{background:#fee2e2;color:#b91c1c}
+.tag-yellow{background:#fef3c7;color:#92400e}
+.tag-purple{background:#ede9fe;color:#5b21b6}
+.tag-orange{background:#fff7ed;color:#c2410c}
+.tag-gray{background:#f3f4f6;color:#4b5563}
+/* Cards */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin:.5rem 0 1rem;box-shadow:var(--shadow)}
+.card-title{font-weight:600;font-size:.88rem;margin-bottom:.4rem;color:var(--text)}
+.card p{font-size:.82rem;color:var(--text2)}
+/* Tables */
+.table-wrap{overflow-x:auto;margin:.6rem 0 1rem;border-radius:var(--radius);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:.8rem}
+thead{background:var(--primary-light)}
+th{padding:.55rem .6rem;text-align:left;font-weight:600;color:var(--primary);font-size:.78rem;white-space:nowrap;border-bottom:2px solid var(--border)}
+td{padding:.5rem .6rem;border-bottom:1px solid var(--border);color:var(--text2);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f9fafb}
+td code{font-size:.75rem}
+/* Code blocks */
+pre{background:#1e293b;color:#e2e8f0;padding:.8rem 1rem;border-radius:var(--radius);overflow-x:auto;font-size:.78rem;line-height:1.6;margin:.4rem 0 .8rem;position:relative}
+code{font-family:'JetBrains Mono','Fira Code',monospace;font-size:.8rem}
+p code,li code{background:#f1f5f9;padding:.1rem .3rem;border-radius:3px;color:var(--primary);font-size:.78rem}
+.copy-btn{position:absolute;top:.3rem;right:.3rem;background:rgba(255,255,255,.12);color:#94a3b8;border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:.15rem .4rem;font-size:.65rem;cursor:pointer;transition:all .15s}
+.copy-btn:hover{background:rgba(255,255,255,.2);color:#fff}
+/* Info boxes */
+.info-box{padding:.7rem 1rem;border-radius:var(--radius);margin:.5rem 0 1rem;font-size:.82rem;border-left:4px solid}
+.info-info{background:var(--primary-light);border-color:var(--primary)}
+.info-warn{background:#fef3c7;border-color:#f59e0b}
+.info-danger{background:#fee2e2;border-color:#ef4444}
+.info-success{background:var(--accent-light);border-color:#10b981}
+.info-box strong{display:block;margin-bottom:.2rem}
+/* Definition lists */
+dl{margin:.5rem 0 1rem}
+dt{font-weight:600;color:var(--text);margin-top:.6rem;font-size:.85rem}
+dd{margin-left:0;color:var(--text2);font-size:.83rem;padding-left:.5rem}
+/* Badge */
+.badge{display:inline-block;padding:.15rem .5rem;border-radius:20px;font-size:.7rem;font-weight:500}
+.badge-implemented{background:var(--accent-light);color:#065f46}
+.badge-partial{background:#fef3c7;color:#92400e}
+.badge-proposed{background:#f3f4f6;color:#6b7280}
+/* Home hero */
+.hero{text-align:center;padding:2rem 0 1.5rem}
+.hero h1{font-size:2.2rem}
+.hero p{color:var(--text3);max-width:600px;margin:.5rem auto 0}
+.hero .meta{margin-top:1rem;font-size:.78rem;color:var(--text3)}
+.hero .meta span{display:inline-block;margin:0 .6rem}
+/* Stats grid */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.6rem;margin:1rem 0}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.7rem;text-align:center;box-shadow:var(--shadow)}
+.stat-card .num{font-size:1.4rem;font-weight:700;color:var(--primary)}
+.stat-card .label{font-size:.72rem;color:var(--text3);margin-top:.15rem}
+/* Tree */
+.tree{font-family:monospace;font-size:.8rem;line-height:1.7;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem 1rem;overflow-x:auto}
+.tree .folder{color:var(--primary);font-weight:600}
+.tree .file{color:var(--text2)}
+.tree .comment{color:var(--text3);font-style:italic}
+.tree .highlight{background:#fff7ed;padding:.1rem .2rem;border-radius:2px}
+/* Flow chart */
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;margin:.5rem 0 1rem;font-size:.8rem}
+.flow .step{background:var(--primary-light);color:var(--primary);padding:.3rem .6rem;border-radius:4px;font-weight:500;white-space:nowrap}
+.flow .arrow{color:var(--text3);font-size:1rem}
+.flow .step.highlight{background:var(--accent-light);color:#065f46}
+/* Responsive */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .sidebar-toggle{display:flex}
+  .sidebar-overlay.show{display:block}
+  .main{margin-left:0;padding:3rem 1rem 1rem}
+  .main h1{font-size:1.4rem}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:1.5rem}
+}
+@media(max-width:480px){
+  .main{padding:2.8rem .75rem .75rem}
+  .main h1{font-size:1.2rem}
+  .main .subtitle{font-size:.82rem}
+  .section h2{font-size:1.2rem}
+  .section h3{font-size:1rem}
+  .section p,.section li{font-size:.82rem}
+  .hero h1{font-size:1.25rem}
+  .hero p{font-size:.85rem}
+  .stats-grid{grid-template-columns:1fr;gap:.4rem}
+  .stat-card{padding:.5rem}
+  .stat-card .num{font-size:1.1rem}
+  table,td,th{font-size:.72rem;word-break:break-word}
+  td code{font-size:.68rem}
+  pre{font-size:.7rem;padding:.6rem .7rem}
+  .flow{font-size:.72rem;gap:.3rem}
+  .flow .step{padding:.2rem .45rem}
+  .tag{font-size:.6rem;padding:.05rem .35rem}
+  .tree{font-size:.7rem}
+  .tree .folder,.tree .file{font-size:.7rem}
+}
+/* Print */
+@media print{
+  .sidebar,.sidebar-toggle,.sidebar-overlay,.search-wrap{display:none!important}
+  .main{margin-left:0;padding:.5in}
+  .section{display:block!important}
+}
+</style>
+</head>
+<body>
+
+<button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">☰</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<aside class="sidebar" id="sidebar">
+  <h2>
+    EMRSystem
+    <small>Tài liệu kỹ thuật hệ thống<br>Sinh từ mã nguồn • 02/07/2026</small>
+  </h2>
+  <nav>
+    <a href="#" data-section="home" class="active" onclick="showSection('home')"><span class="num">⌂</span> Trang chủ</a>
+    <a href="#" data-section="s1" onclick="showSection('s1')"><span class="num">1</span> Tổng quan hệ thống</a>
+    <a href="#" data-section="s2" onclick="showSection('s2')"><span class="num">2</span> Cấu trúc mã nguồn</a>
+    <a href="#" data-section="s3" onclick="showSection('s3')"><span class="num">3</span> Cơ sở dữ liệu</a>
+    <a href="#" data-section="s4" onclick="showSection('s4')"><span class="num">4</span> API &amp; Luồng xử lý</a>
+    <a href="#" data-section="s5" onclick="showSection('s5')"><span class="num">5</span> AI Modules</a>
+    <a href="#" data-section="s6" onclick="showSection('s6')"><span class="num">6</span> Bảo mật</a>
+    <a href="#" data-section="s7" onclick="showSection('s7')"><span class="num">7</span> Giao diện người dùng</a>
+    <a href="#" data-section="s8" onclick="showSection('s8')"><span class="num">8</span> Cài đặt &amp; Vận hành</a>
+    <a href="#" data-section="s9" onclick="showSection('s9')"><span class="num">9</span> Hỏi đáp bảo vệ</a>
+    <a href="#" data-section="s10" onclick="showSection('s10')"><span class="num">10</span> Tra cứu mã nguồn</a>
+  </nav>
+</aside>
+
+<main class="main" id="mainContent">
+
+<div class="search-wrap">
+  <span class="ico">🔍</span>
+  <input type="text" id="searchBox" placeholder="Tìm kiếm tài liệu..." oninput="filterContent(this.value)" autocomplete="off">
+  <button class="clear" id="searchClear" onclick="clearSearch()">✕</button>
+</div>
+
+<!-- HOME -->
+<div class="section active" id="sec-home">
+  <div class="hero">
+    <h1>📋 EMRSystem — Tài liệu Kỹ thuật</h1>
+    <p>Hệ thống Quản lý Bệnh án Điện tử tích hợp AI hỗ trợ chẩn đoán ban đầu</p>
+    <div class="meta">
+      <span>📅 Tạo lúc: 02/07/2026 12:00 UTC+7</span>
+      <span>📁 Dựa trên mã nguồn thực tế</span>
+      <span>🔒 Đã ẩn danh dữ liệu nhạy cảm</span>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="num">23</div><div class="label">Bảng CSDL</div></div>
+    <div class="stat-card"><div class="num">21</div><div class="label">API Controllers</div></div>
+    <div class="stat-card"><div class="num">22</div><div class="label">Services</div></div>
+    <div class="stat-card"><div class="num">15</div><div class="label">Nhóm lâm sàng AI</div></div>
+    <div class="stat-card"><div class="num">3</div><div class="label">Vai trò người dùng</div></div>
+    <div class="stat-card"><div class="num">5</div><div class="label">Pipeline AI</div></div>
+  </div>
+
+  <div class="info-box info-info">
+    <strong>⚠️ Giới hạn của tài liệu này</strong>
+    <ul>
+      <li>Tài liệu được sinh từ mã nguồn thực tế — mọi tuyên bố đều có thể truy xuất đến code.</li>
+      <li>Một số AI model (V4, V2 hierarchical Level 2) có thể chưa được train đầy đủ hoặc chưa deploy.</li>
+      <li>Hệ thống <strong>không phải thiết bị y tế</strong> — AI chỉ hỗ trợ tham khảo, bác sĩ quyết định cuối cùng.</li>
+      <li>Chưa có triển khai thực tế tại bệnh viện — đây là đồ án tốt nghiệp.</li>
+    </ul>
+  </div>
+
+  <div class="info-box info-success">
+    <strong>✅ Đã triển khai từ mã nguồn</strong>
+    <p>Toàn bộ backend .NET, database 23 bảng, authentication JWT + Cookie, RBAC 3 vai trò, mã hóa AES-256 cho dữ liệu nhạy cảm, audit log, backup/restore, 6 pipeline AI (Routing, V2, V3, V4, V5, Chatbot, Summary), Flask service, giao diện MVC.</p>
+  </div>
+</div>
+
+<!-- SECTION 1: TỔNG QUAN HỆ THỐNG -->
+<div class="section" id="sec-s1">
+<h2>1. Tổng quan hệ thống</h2>
+
+<h3>Mục đích</h3>
+<p>EMRSystem (Electronic Medical Record System) là hệ thống quản lý bệnh án điện tử tích hợp trí tuệ nhân tạo (AI) hỗ trợ chẩn đoán ban đầu. Hệ thống được xây dựng với mục tiêu giúp các cơ sở y tế nhỏ và vừa (phòng khám đa khoa, trạm y tế) số hóa quy trình khám chữa bệnh, đồng thời hỗ trợ bác sĩ trong việc phân luồng lâm sàng, tra cứu ICD-10 và tạo tóm tắt bệnh án.</p>
+
+<h3>Người dùng mục tiêu</h3>
+<ul>
+<li><strong>Admin</strong> — Quản trị viên hệ thống: quản lý người dùng, sao lưu, cấu hình.</li>
+<li><strong>Doctor</strong> — Bác sĩ: khám bệnh, tạo hồ sơ bệnh án, kê đơn, sử dụng AI hỗ trợ.</li>
+<li><strong>Receptionist</strong> — Lễ tân: tiếp nhận bệnh nhân, tạo lịch hẹn, nhập thông tin cơ bản.</li>
+</ul>
+
+<h3>Công nghệ chính</h3>
+<table>
+<thead><tr><th>Thành phần</th><th>Công nghệ</th><th>Phiên bản</th><th>Vai trò</th></tr></thead>
+<tbody>
+<tr><td>Backend Web</td><td>ASP.NET Core 8</td><td>net8.0</td><td>API REST + MVC Views</td></tr>
+<tr><td>ORM</td><td>Entity Framework Core</td><td>8.x</td><td>Truy vấn CSDL</td></tr>
+<tr><td>CSDL</td><td>SQL Server</td><td>-</td><td>Lưu trữ dữ liệu</td></tr>
+<tr><td>Authentication</td><td>JWT + Cookie</td><td>-</td><td>Xác thực API và View</td></tr>
+<tr><td>AI Service</td><td>Flask (Python)</td><td>3.x</td><td>ML inference + LLM</td></tr>
+<tr><td>AI Model</td><td>ViHealthBERT</td><td>-</td><td>Vietnamese medical NLP</td></tr>
+<tr><td>LLM</td><td>Gemini API / Qwen (Ollama)</td><td>-</td><td>Chat + Summary + Advisory</td></tr>
+</tbody>
+</table>
+
+<h3>Kiến trúc tổng quan</h3>
+<div class="flow">
+  <span class="step">Trình duyệt</span>
+  <span class="arrow">→</span>
+  <span class="step">ASP.NET Core MVC</span>
+  <span class="arrow">→</span>
+  <span class="step">Controllers</span>
+  <span class="arrow">→</span>
+  <span class="step">Services Layer</span>
+  <span class="arrow">→</span>
+  <span class="step">EF Core → SQL Server</span>
+</div>
+<div class="flow">
+  <span class="step">Services Layer</span>
+  <span class="arrow">→</span>
+  <span class="step highlight">Flask AI Service</span>
+  <span class="arrow">→</span>
+  <span class="step">ViHealthBERT / Prototype / LLM</span>
+</div>
+
+<h3>Giải thích kiến trúc</h3>
+<dl>
+<dt>Tại sao dùng ASP.NET Core?</dt>
+<dd>.NET Core là nền tảng backend mạnh mẽ của Microsoft, hỗ trợ MVC pattern, dependency injection tích hợp, Entity Framework giúp thao tác CSDL dễ dàng. Phù hợp cho hệ thống quản lý doanh nghiệp (ERP/EMR).</dd>
+<dt>Tại sao dùng Flask riêng?</dt>
+<dd>AI/ML ecosystem của Python vượt trội hơn .NET: PyTorch, Transformers, scikit-learn. Flask là micro-framework nhẹ, chạy như service riêng, .NET gọi qua HTTP.</dd>
+<dt>Tại sao tách riêng AI service?</dt>
+<dd>Cho phép scale độc lập, deploy AI trên máy có GPU riêng, không làm chậm backend chính, dễ dàng thay thế model mà không ảnh hưởng .NET.</dd>
+<dt>Gemini và Qwen là gì?</dt>
+<dd>Gemini là API LLM của Google. Qwen là model ngôn ngữ lớn của Alibaba, chạy local qua Ollama. Hệ thống hỗ trợ cả hai, ưu tiên Gemini, fallback sang Qwen nếu Gemini lỗi.</dd>
+</dl>
+
+<h3>Các module chính</h3>
+<ol>
+<li><strong>Quản lý bệnh nhân</strong> — CRUD bệnh nhân, tìm kiếm, mã hóa CCCD/SĐT</li>
+<li><strong>Quản lý lịch hẹn</strong> — Đặt lịch, xác nhận, hủy, check-in</li>
+<li><strong>Hồ sơ khám bệnh</strong> — Tạo hồ sơ, nhập triệu chứng, chẩn đoán, ICD-10</li>
+<li><strong>Kê đơn thuốc</strong> — Tạo đơn thuốc với danh mục thuốc</li>
+<li><strong>AI Clinical Routing</strong> — Phân luồng 15 nhóm lâm sàng</li>
+<li><strong>AI Prototype ICD Retrieval (V5)</strong> — Tra cứu ICD-10 dựa trên prototype embedding</li>
+<li><strong>AI Chatbot</strong> — Hội thoại y khoa với RAG + LLM</li>
+<li><strong>AI Clinical Summary</strong> — Tạo tóm tắt bệnh án tự động</li>
+<li><strong>Audit Log</strong> — Ghi nhật ký mọi thao tác</li>
+<li><strong>Backup/Restore</strong> — Sao lưu database</li>
+<li><strong>RBAC</strong> — Phân quyền 3 vai trò</li>
+</ol>
+
+<h3>Trạng thái triển khai</h3>
+<table>
+<thead><tr><th>Module</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td>Backend .NET (CRUD)</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>Đầy đủ controller, service, entity</td></tr>
+<tr><td>Database &amp; Migration</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>23 entities, seed data</td></tr>
+<tr><td>Auth (JWT + Cookie)</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>SmartScheme: Cookie cho View, JWT cho API</td></tr>
+<tr><td>Clinical Routing</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>ViHealthBERT fine-tuned 15 groups</td></tr>
+<tr><td>V5 Prototype Retrieval</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>Default pipeline, train-only index</td></tr>
+<tr><td>AI Chatbot</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>RAG + LLM, lưu session DB</td></tr>
+<tr><td>AI Summary</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>LLM tạo tóm tắt, không sửa ICD</td></tr>
+<tr><td>V2 Hierarchical</td><td><span class="badge badge-partial">Có triển khai</span></td><td>Level 1 loaded, Level 2 có thể chưa train đủ</td></tr>
+<tr><td>V3 Pipeline</td><td><span class="badge badge-partial">Có triển khai</span></td><td>Cần retriever, có thể chưa deploy</td></tr>
+<tr><td>V4 Pipeline</td><td><span class="badge badge-partial">Thử nghiệm</span></td><td>V3 + LLM enrichment</td></tr>
+<tr><td>Giao diện MVC</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>Views trong Web/Views/</td></tr>
+<tr><td>UI Design System</td><td><span class="badge badge-partial">Có triển khai</span></td><td>Clinical Clarity, sidebar Navy</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- SECTION 2: CẤU TRÚC MÃ NGUỒN -->
+<div class="section" id="sec-s2">
+<h2>2. Cấu trúc mã nguồn</h2>
+
+<h3>Sơ đồ cây thư mục</h3>
+<div class="tree">
+<pre>EMRSystem/
+├── <span class="folder">src/</span>                              # Mã nguồn chính
+│   ├── <span class="folder">EMRSystem.Web/</span>               # <span class="comment">Lớp Presentation (Frontend + API)</span>
+│   │   ├── Controllers/                # <span class="comment">21 API controllers</span>
+│   │   ├── Views/                      # <span class="comment">Razor views (MVC)</span>
+│   │   ├── Middleware/                  # <span class="comment">MaintenanceModeMiddleware</span>
+│   │   ├── Models/                     # <span class="comment">ViewModels (ErrorViewModel)</span>
+│   │   ├── wwwroot/                    # <span class="comment">Static files: css/, js/, lib/</span>
+│   │   ├── Program.cs                  # <span class="comment">Cấu hình app chính</span>
+│   │   └── appsettings.json            # <span class="comment">Cấu hình môi trường</span>
+│   │
+│   ├── <span class="folder">EMRSystem.Core/</span>              # <span class="comment">Lớp Business Logic</span>
+│   │   ├── Interfaces/                 # <span class="comment">17 service interfaces</span>
+│   │   ├── Services/                   # <span class="comment">JwtService (thuần logic)</span>
+│   │   ├── DTOs/                       # <span class="comment">Data Transfer Objects</span>
+│   │   └── Helpers/                    # <span class="comment">(future)</span>
+│   │
+│   ├── <span class="folder">EMRSystem.Infrastructure/</span>     # <span class="comment">Lớp Data Access</span>
+│   │   ├── Data/                       # <span class="comment">ApplicationDbContext + Seed data</span>
+│   │   ├── Entities/                   # <span class="comment">23 entity classes</span>
+│   │   ├── Migrations/                 # <span class="comment">EF Core migrations</span>
+│   │   ├── Services/                   # <span class="comment">22 data services</span>
+│   │   └── Configuration/             # <span class="comment">SystemSettingsStore</span>
+│   │
+│   └── <span class="folder">EMRSystem.AI/</span>                 # <span class="comment">Flask AI Service (Python)</span>
+│       ├── app.py                      # <span class="comment">Flask app, 18 endpoints</span>
+│       ├── config.py                   # <span class="comment">Config model paths, API keys</span>
+│       ├── services/                   # <span class="comment">15+ AI service modules</span>
+│       ├── models/                     # <span class="comment">Saved ML models</span>
+│       ├── data/                       # <span class="comment">ICD-10 embeddings, guidelines</span>
+│       ├── scripts/                    # <span class="comment">Training scripts</span>
+│       ├── research/                   # <span class="comment">Research notebooks</span>
+│       ├── evaluation/                 # <span class="comment">Evaluation scripts</span>
+│       ├── tests/                      # <span class="comment">Python tests</span>
+│       ├── tools/                      # <span class="comment">Data building tools</span>
+│       └── requirements.txt            # <span class="comment">Python dependencies</span>
+│
+├── <span class="folder">tests/</span>                             # <span class="comment">Unit + Integration tests (.NET)</span>
+│   ├── EMRSystem.Tests.Unit/
+│   └── EMRSystem.Tests.Integration/
+│
+├── <span class="folder">config/</span>                           # <span class="comment">system-settings.json</span>
+├── <span class="folder">data/</span>                             # <span class="comment">vimedical dataset</span>
+├── <span class="folder">docs/</span>                             # <span class="comment">Documentation này + luận văn</span>
+├── <span class="folder">projects/</span>                        # <span class="comment">Project exports</span>
+├── <span class="folder">results/</span>                          # <span class="comment">Training results</span>
+├── <span class="folder">archived/</span>                        # <span class="comment">Code cũ, không dùng nữa</span>
+│
+├── EMRSystem.sln                      # <span class="comment">Solution file</span>
+├── EMRSystem.sql                      # <span class="comment">Full SQL schema dump</span>
+├── EMRSystem.BAK                      # <span class="comment">Backup file</span>
+├── CLAUDE.md                          # <span class="comment">Hướng dẫn cho AI coding assistant</span>
+├── start.bat / start.sh               # <span class="comment">Script khởi động</span>
+└── README.md                          # <span class="comment">Readme chính</span>
+</pre>
+</div>
+
+<h3>Thư mục quan trọng cho bảo vệ</h3>
+<table>
+<thead><tr><th>Thư mục</th><th>Tầm quan trọng</th><th>Giải thích</th></tr></thead>
+<tbody>
+<tr><td>Web/Program.cs</td><td><span class="tag tag-red">Cao</span></td><td>Cấu hình DI, Auth, Middleware — trái tim của ứng dụng</td></tr>
+<tr><td>Infrastructure/Data/ApplicationDbContext.cs</td><td><span class="tag tag-red">Cao</span></td><td>Định nghĩa toàn bộ CSDL + seed data</td></tr>
+<tr><td>Infrastructure/Entities/</td><td><span class="tag tag-red">Cao</span></td><td>23 entity classes tương ứng 23 bảng</td></tr>
+<tr><td>Web/Controllers/</td><td><span class="tag tag-red">Cao</span></td><td>API endpoints — giao tiếp giữa frontend và backend</td></tr>
+<tr><td>Infrastructure/Services/</td><td><span class="tag tag-red">Cao</span></td><td>Business logic xử lý nghiệp vụ</td></tr>
+<tr><td>Core/Interfaces/</td><td><span class="tag tag-orange">Trung bình</span></td><td>Contracts cho dependency injection</td></tr>
+<tr><td>AI/app.py</td><td><span class="tag tag-red">Cao</span></td><td>Flask AI service — toàn bộ endpoints AI</td></tr>
+<tr><td>AI/services/</td><td><span class="tag tag-red">Cao</span></td><td>15+ service AI: routing, retrieval, chat, summary</td></tr>
+<tr><td>AI/services/clinical_routing.py</td><td><span class="tag tag-red">Cao</span></td><td>Phân luồng lâm sàng 15 groups</td></tr>
+<tr><td>AI/services/prototype_retriever.py</td><td><span class="tag tag-red">Cao</span></td><td>ICD-10 prototype retrieval engine</td></tr>
+<tr><td>AI/services/llm_client.py</td><td><span class="tag tag-orange">Trung bình</span></td><td>LLM routing: Gemini → Qwen fallback</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- SECTION 3: CƠ SỞ DỮ LIỆU -->
+<div class="section" id="sec-s3">
+<h2>3. Cơ sở dữ liệu</h2>
+
+<p>Hệ thống sử dụng <strong>SQL Server</strong> với <strong>Entity Framework Core</strong> làm ORM. Toàn bộ schema được định nghĩa trong <code>ApplicationDbContext.cs</code> với 23 DbSet tương ứng 23 bảng. Migrations được tạo bằng EF Core CLI.</p>
+
+<h3>3.1. Danh sách bảng theo nhóm</h3>
+
+<h4>Nhóm 1: Hệ thống và bảo mật</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tên bảng</th><th>Mục đích</th><th>Khóa chính</th><th>Khóa ngoại</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td><code>Roles</code></td><td>Vai trò người dùng</td><td>RoleId (int)</td><td>-</td><td>Admin, Doctor, Receptionist</td></tr>
+<tr><td><code>Users</code></td><td>Tài khoản đăng nhập</td><td>UserId (int)</td><td>RoleId → Roles</td><td>Username unique, PasswordHash BCrypt</td></tr>
+<tr><td><code>RefreshTokens</code></td><td>JWT refresh token</td><td>TokenId (int)</td><td>UserId → Users</td><td>Có IsRevoked, ExpiresAt</td></tr>
+<tr><td><code>LogActions</code></td><td>Danh mục hành động</td><td>ActionId (int)</td><td>-</td><td>LOGIN, CREATE, UPDATE, DELETE, BACKUP, RESTORE</td></tr>
+<tr><td><code>SystemLogs</code></td><td>Nhật ký hệ thống</td><td>LogId (long)</td><td>UserId → Users, ActionId → LogActions</td><td>Ghi TableName + Old/NewValue + IP</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>Nhóm 2: Người dùng và phân quyền</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tên bảng</th><th>Mục đích</th><th>Khóa chính</th><th>Khóa ngoại</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td><code>Users</code></td><td>Đã liệt kê ở nhóm 1</td><td>UserId</td><td>RoleId</td><td>Có IsActive, LastLoginAt</td></tr>
+<tr><td><code>Roles</code></td><td>Đã liệt kê</td><td>RoleId</td><td>-</td><td>Navigation: ICollection&lt;User&gt;</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>Nhóm 3: Danh mục y tế</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tên bảng</th><th>Mục đích</th><th>Khóa chính</th><th>Khóa ngoại</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td><code>Departments</code></td><td>Khoa phòng</td><td>DepartmentId</td><td>-</td><td>5 khoa: Nội, Ngoại, Nhi, Tim mạch, Thần kinh</td></tr>
+<tr><td><code>Doctors</code></td><td>Bác sĩ</td><td>DoctorId</td><td>UserId → Users, DepartmentId → Departments</td><td>DoctorCode unique, LicenseNumber unique</td></tr>
+<tr><td><code>Symptoms</code></td><td>Triệu chứng</td><td>SymptomId</td><td>-</td><td>25 triệu chứng seed: Sốt, Ho, Khó thở...</td></tr>
+<tr><td><code>Diseases</code></td><td>Bệnh (ICD-10)</td><td>DiseaseId</td><td>-</td><td>10 bệnh seed: J06.9, I10, E11.9...</td></tr>
+<tr><td><code>Medicines</code></td><td>Thuốc</td><td>MedicineId</td><td>-</td><td>50 thuốc seed: Paracetamol, Amoxicillin...</td></tr>
+<tr><td><code>AppointmentStatuses</code></td><td>Trạng thái lịch hẹn</td><td>StatusId</td><td>-</td><td>PENDING, CONFIRMED, COMPLETED, CANCELLED, NO_SHOW</td></tr>
+<tr><td><code>MedicalRecordStatuses</code></td><td>Trạng thái hồ sơ</td><td>StatusId</td><td>-</td><td>DRAFT, IN_PROGRESS, COMPLETED, ARCHIVED</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>Nhóm 4: Bệnh nhân</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tên bảng</th><th>Mục đích</th><th>Khóa chính</th><th>Khóa ngoại</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td><code>Patients</code></td><td>Thông tin bệnh nhân</td><td>PatientId (int)</td><td>-</td><td><strong>Quan trọng nhất</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<h5>Chi tiết bảng Patients</h5>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Field</th><th>Kiểu</th><th>Null?</th><th>Ý nghĩa</th><th>Độ nhạy cảm</th></tr></thead>
+<tbody>
+<tr><td><code>PatientId</code></td><td>int</td><td>PK</td><td>ID tự tăng</td><td>Không nhạy cảm</td></tr>
+<tr><td><code>PatientCode</code></td><td>varchar(10)</td><td>Required</td><td>Mã bệnh nhân (BN20260001)</td><td>Không nhạy cảm</td></tr>
+<tr><td><code>FullName</code></td><td>nvarchar(100)</td><td>Required</td><td>Họ tên</td><td>Nhạy cảm</td></tr>
+<tr><td><code>DateOfBirth</code></td><td>date</td><td>Required</td><td>Ngày sinh</td><td>Nhạy cảm</td></tr>
+<tr><td><code>Gender</code></td><td>nvarchar(10)</td><td>Required</td><td>Giới tính</td><td>Không nhạy cảm</td></tr>
+<tr><td><code>IdCard</code></td><td>varchar(255)</td><td>Nullable</td><td>CCCD/CMND (đã mã hóa AES)</td><td><span class="tag tag-red">Cần mã hóa</span></td></tr>
+<tr><td><code>Phone</code></td><td>varchar(255)</td><td>Nullable</td><td>Số điện thoại (đã mã hóa AES)</td><td><span class="tag tag-red">Cần mã hóa</span></td></tr>
+<tr><td><code>Address</code></td><td>nvarchar(255)</td><td>Nullable</td><td>Địa chỉ</td><td>Nhạy cảm</td></tr>
+<tr><td><code>Allergies</code></td><td>nvarchar(500)</td><td>Nullable</td><td>Dị ứng</td><td>Nhạy cảm</td></tr>
+<tr><td><code>MedicalHistory</code></td><td>nvarchar(max)</td><td>Nullable</td><td>Tiền sử bệnh</td><td>Nhạy cảm</td></tr>
+<tr><td><code>IsActive</code></td><td>bit</td><td>Default true</td><td>Còn hoạt động?</td><td>Không nhạy cảm</td></tr>
+<tr><td><code>CreatedAt</code></td><td>datetime</td><td>Default now</td><td>Ngày tạo</td><td>Không nhạy cảm</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Navigation:</strong> Patients.Appointments → ICollection&lt;Appointment&gt;. Patients.MedicalRecords → ICollection&lt;MedicalRecord&gt;</p>
+
+<h4>Nhóm 5: Lịch hẹn</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tên bảng</th><th>Mục đích</th><th>Khóa chính</th><th>Khóa ngoại</th></tr></thead>
+<tbody>
+<tr><td><code>Appointments</code></td><td>Lịch hẹn khám</td><td>AppointmentId (int)</td><td>PatientId → Patients, DoctorId → Doctors, StatusId → AppointmentStatuses</td></tr>
+<tr><td><code>AppointmentStatuses</code></td><td>Danh mục trạng thái</td><td>StatusId (int)</td><td>-</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>Nhóm 6: Hồ sơ khám bệnh</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tên bảng</th><th>Mục đích</th><th>Khóa chính</th><th>Khóa ngoại</th></tr></thead>
+<tbody>
+<tr><td><code>MedicalRecords</code></td><td>Hồ sơ khám bệnh</td><td>RecordId (int)</td><td>PatientId, DoctorId, UserId, DiseaseId (nullable), StatusId</td></tr>
+<tr><td><code>MedicalRecordStatuses</code></td><td>Danh mục trạng thái HS</td><td>StatusId</td><td>-</td></tr>
+<tr><td><code>RecordSymptoms</code></td><td>Triệu chứng của hồ sơ</td><td>Id (int)</td><td>RecordId, SymptomId</td></tr>
+</tbody>
+</table>
+</div>
+
+<h5>Chi tiết bảng MedicalRecords</h5>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Field</th><th>Kiểu</th><th>Ý nghĩa</th></tr></thead>
+<tbody>
+<tr><td>RecordId</td><td>int (PK)</td><td>ID hồ sơ</td></tr>
+<tr><td>RecordCode</td><td>varchar(20)</td><td>Mã hồ sơ (MR202603010001)</td></tr>
+<tr><td>PatientId</td><td>int (FK)</td><td>Bệnh nhân</td></tr>
+<tr><td>DoctorId</td><td>int (FK)</td><td>Bác sĩ khám</td></tr>
+<tr><td>UserId</td><td>int (FK)</td><td>Người tạo hồ sơ</td></tr>
+<tr><td>VisitDate</td><td>datetime</td><td>Ngày khám</td></tr>
+<tr><td>ChiefComplaint</td><td>nvarchar(500)</td><td>Lý do khám</td></tr>
+<tr><td>VitalSigns</td><td>nvarchar(max)</td><td>Sinh hiệu (JSON string)</td></tr>
+<tr><td>ClinicalNotes</td><td>nvarchar(max)</td><td>Ghi chú lâm sàng</td></tr>
+<tr><td>DiseaseId</td><td>int? (FK)</td><td>Bệnh chẩn đoán cuối</td></tr>
+<tr><td>DiagnosisText</td><td>nvarchar(500)</td><td>Chẩn đoán text</td></tr>
+<tr><td>TreatmentPlan</td><td>nvarchar(max)</td><td>Phác đồ điều trị</td></tr>
+<tr><td>PhysicalExamination</td><td>nvarchar(max)</td><td>Khám thực thể</td></tr>
+<tr><td>HistoryOfPresentIllness</td><td>nvarchar(max)</td><td>Bệnh sử (HPI)</td></tr>
+<tr><td>DifferentialDiagnoses</td><td>nvarchar(max)</td><td>Chẩn đoán phân biệt</td></tr>
+<tr><td>FollowUpPlan</td><td>nvarchar(max)</td><td>Kế hoạch tái khám</td></tr>
+<tr><td>StatusId</td><td>int (FK)</td><td>Trạng thái (DRAFT=1)</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Mối quan hệ quan trọng:</strong> MedicalRecord 1-1 với AISuggestion, 1-1 với Prescription, 1-nhiều với RecordSymptoms.</p>
+
+<h4>Nhóm 7: Đơn thuốc</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tên bảng</th><th>Mục đích</th></tr></thead>
+<tbody>
+<tr><td><code>Prescriptions</code></td><td>Đơn thuốc (PrescriptionCode, RecordId, DoctorId, Notes)</td></tr>
+<tr><td><code>PrescriptionDetails</code></td><td>Chi tiết đơn (MedicineId, Dosage, Frequency, Duration, Note)</td></tr>
+<tr><td><code>Medicines</code></td><td>Danh mục thuốc (MedicineCode, Name, ActiveIngredient, Unit, Manufacturer)</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Quan hệ:</strong> Prescription 1-1 với MedicalRecord, 1-nhiều với PrescriptionDetail. PrescriptionDetail nhiều-1 với Medicine.</p>
+
+<h4>Nhóm 8: AI hỗ trợ</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tên bảng</th><th>Mục đích</th></tr></thead>
+<tbody>
+<tr><td><code>AISuggestions</code></td><td>Kết quả gợi ý chẩn đoán từ AI (1-1 với MedicalRecord)</td></tr>
+<tr><td><code>AIFeedbacks</code></td><td>Phản hồi bác sĩ về gợi ý AI (1-1 với AISuggestion)</td></tr>
+<tr><td><code>AIChatSessions</code></td><td>Phiên chat AI (DoctorId, RecordId, ProviderUsed)</td></tr>
+<tr><td><code>AIChatMessages</code></td><td>Tin nhắn trong phiên chat</td></tr>
+<tr><td><code>AISettings</code></td><td>Cấu hình AI (SettingKey, SettingValue, IsEncrypted)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h5>Chi tiết bảng AISuggestions</h5>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Field</th><th>Ý nghĩa</th></tr></thead>
+<tbody>
+<tr><td>SuggestionId</td><td>PK</td></tr>
+<tr><td>RecordId (FK)</td><td>Hồ sơ liên quan — unique, 1-1</td></tr>
+<tr><td>SuggestedDiagnosis</td><td>Chẩn đoán gợi ý (text)</td></tr>
+<tr><td>ModelVersion</td><td>Phiên bản model</td></tr>
+<tr><td>Confidence</td><td>Độ tin cậy (double?)</td></tr>
+<tr><td>CandidatesJson</td><td>ICD candidates JSON</td></tr>
+<tr><td>ReasoningJson</td><td>Lý do JSON</td></tr>
+<tr><td>RecommendedTests</td><td>Xét nghiệm đề xuất</td></tr>
+<tr><td>ClinicalSummary</td><td>Tóm tắt lâm sàng</td></tr>
+<tr><td>Warnings</td><td>Cảnh báo</td></tr>
+<tr><td>ProviderUsed</td><td>AI provider sử dụng</td></tr>
+</tbody>
+</table>
+</div>
+
+<h4>Nhóm 9: Audit log &amp; cấu hình</h4>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Tên bảng</th><th>Mục đích</th></tr></thead>
+<tbody>
+<tr><td><code>SystemLogs</code></td><td>Ghi log mọi thao tác (Login, CRUD, Backup)</td></tr>
+<tr><td><code>LogActions</code></td><td>6 loại hành động chuẩn</td></tr>
+<tr><td><code>AISettings</code></td><td>Cấu hình AI (API keys được mã hóa nếu IsEncrypted=true)</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>3.2. Sơ đồ quan hệ (ERD) dạng text</h3>
+<pre>Roles 1──* Users
+Users 1──* SystemLogs
+Users 1──* RefreshTokens
+LogActions 1──* SystemLogs
+
+Departments 1──* Doctors
+Users 1──1 Doctors (optional via UserId)
+
+Patients 1──* Appointments
+AppointmentStatuses 1──* Appointments
+Doctors 1──* Appointments
+
+Patients 1──* MedicalRecords
+Doctors 1──* MedicalRecords
+MedicalRecordStatuses 1──* MedicalRecords
+Diseases 1──* MedicalRecords
+
+MedicalRecords 1──* RecordSymptoms
+Symptoms 1──* RecordSymptoms
+
+MedicalRecords 1──1 AISuggestions
+AISuggestions 1──1 AIFeedbacks
+Doctors 1──* AIFeedbacks
+Diseases 1──* AIFeedbacks
+
+MedicalRecords 1──* AIChatSessions
+AIChatSessions 1──* AIChatMessages
+
+MedicalRecords 1──1 Prescriptions
+Prescriptions 1──* PrescriptionDetails
+Medicines 1──* PrescriptionDetails</pre>
+
+<h3>3.3. Vòng đời dữ liệu</h3>
+<div class="flow">
+  <span class="step">Đăng ký BN</span><span class="arrow">→</span>
+  <span class="step">Tạo lịch hẹn</span><span class="arrow">→</span>
+  <span class="step">Tạo hồ sơ</span><span class="arrow">→</span>
+  <span class="step">Chẩn đoán</span><span class="arrow">→</span>
+  <span class="step">Kê đơn</span><span class="arrow">→</span>
+  <span class="step">AI hỗ trợ</span><span class="arrow">→</span>
+  <span class="step">Audit log</span>
+</div>
+
+<h3>3.4. Các bảng quan trọng cần nhớ khi bảo vệ</h3>
+<ol>
+<li><strong>Users</strong> — Tài khoản, phân quyền, bảo mật (BCrypt, JWT)</li>
+<li><strong>Roles</strong> — 3 vai trò: Admin, Doctor, Receptionist</li>
+<li><strong>Patients</strong> — Trung tâm của hệ thống, có mã hóa CCCD/SĐT</li>
+<li><strong>MedicalRecords</strong> — Hồ sơ khám, quan hệ với hầu hết bảng khác</li>
+<li><strong>Appointments</strong> — Lịch hẹn, kết nối BN-Bác sĩ</li>
+<li><strong>Prescriptions</strong> — Đơn thuốc, 1-1 với MedicalRecord</li>
+<li><strong>PrescriptionDetails</strong> — Chi tiết thuốc trong đơn</li>
+<li><strong>Diseases</strong> — ICD-10 catalog</li>
+<li><strong>AISuggestions</strong> — Gợi ý AI, 1-1 với MedicalRecord</li>
+<li><strong>AIFeedbacks</strong> — Phản hồi của bác sĩ về AI</li>
+<li><strong>AIChatSessions / AIChatMessages</strong> — Hội thoại AI</li>
+<li><strong>SystemLogs</strong> — Audit trail</li>
+<li><strong>Doctors</strong> — Bác sĩ, kết nối User và Department</li>
+<li><strong>Departments</strong> — Khoa phòng</li>
+<li><strong>Medicines</strong> — Danh mục thuốc</li>
+</ol>
+</div>
+
+<!-- SECTION 4: API -->
+<div class="section" id="sec-s4">
+<h2>4. API, Controller và luồng xử lý</h2>
+
+<h3>4.1. Authentication</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Method</th><th>Route</th><th>Controller</th><th>Auth</th><th>Input</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>POST</td><td><code>/api/Auth/login</code></td><td>AuthController</td><td>Anonymous</td><td>LoginRequestDto</td><td>LoginResponseDto + Cookie</td></tr>
+<tr><td>POST</td><td><code>/api/Auth/refresh</code></td><td>AuthController</td><td>Anonymous</td><td>RefreshToken</td><td>New tokens</td></tr>
+<tr><td>POST</td><td><code>/api/Auth/logout</code></td><td>AuthController</td><td>Authenticated</td><td>RefreshToken</td><td>Revoke + clear cookie</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4.2. Patients</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Method</th><th>Route</th><th>Roles</th></tr></thead>
+<tbody>
+<tr><td>GET</td><td><code>/api/Patients</code></td><td>Doctor, Receptionist, Admin</td></tr>
+<tr><td>GET</td><td><code>/api/Patients/{id}</code></td><td>Doctor, Receptionist, Admin</td></tr>
+<tr><td>POST</td><td><code>/api/Patients</code></td><td>Doctor, Receptionist, Admin</td></tr>
+<tr><td>PATCH</td><td><code>/api/Patients/{id}</code></td><td>Doctor, Receptionist, Admin</td></tr>
+<tr><td>DELETE</td><td><code>/api/Patients/{id}</code></td><td>Admin</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4.3. Appointments</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Method</th><th>Route</th><th>Roles</th></tr></thead>
+<tbody>
+<tr><td>GET</td><td><code>/api/Appointments</code></td><td>All authenticated</td></tr>
+<tr><td>GET</td><td><code>/api/Appointments/{id}</code></td><td>All authenticated</td></tr>
+<tr><td>POST</td><td><code>/api/Appointments</code></td><td>Doctor, Receptionist</td></tr>
+<tr><td>PATCH</td><td><code>/api/Appointments/{id}</code></td><td>Doctor, Receptionist</td></tr>
+<tr><td>DELETE</td><td><code>/api/Appointments/{id}</code></td><td>Doctor, Receptionist</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4.4. Medical Records</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Method</th><th>Route</th><th>Roles</th></tr></thead>
+<tbody>
+<tr><td>POST</td><td><code>/api/medical-records</code></td><td>Doctor, Receptionist</td></tr>
+<tr><td>GET</td><td><code>/api/medical-records/by-patient/{patientId}</code></td><td>Doctor, Receptionist, Admin</td></tr>
+<tr><td>GET</td><td><code>/api/medical-records/{id}</code></td><td>Doctor, Receptionist, Admin</td></tr>
+<tr><td>PATCH</td><td><code>/api/medical-records/{id}/vital-signs</code></td><td>Doctor, Admin</td></tr>
+<tr><td>PATCH</td><td><code>/api/medical-records/{id}/symptoms</code></td><td>Doctor, Admin</td></tr>
+<tr><td>PATCH</td><td><code>/api/medical-records/{id}/diagnosis</code></td><td>Doctor, Admin</td></tr>
+<tr><td>PATCH</td><td><code>/api/medical-records/{id}/status</code></td><td>Doctor, Admin</td></tr>
+<tr><td>GET</td><td><code>/api/medical-records/{id}/print</code></td><td>Doctor, Receptionist, Admin</td></tr>
+<tr><td>POST</td><td><code>/api/medical-records/{id}/ai-diagnose-v5</code></td><td>Doctor</td></tr>
+<tr><td>POST</td><td><code>/api/medical-records/{id}/ai-summary</code></td><td>Doctor</td></tr>
+<tr><td>POST</td><td><code>/api/medical-records/{id}/ai-clinical-support</code></td><td>Doctor</td></tr>
+<tr><td>GET</td><td><code>/api/medical-records/{id}/clinical-routing</code></td><td>Doctor, Receptionist</td></tr>
+<tr><td>POST</td><td><code>/api/medical-records/{id}/ai-feedback</code></td><td>Doctor</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4.5. Prescriptions</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Method</th><th>Route</th><th>Roles</th></tr></thead>
+<tbody>
+<tr><td>GET</td><td><code>/api/Prescriptions</code></td><td>Doctor, Admin</td></tr>
+<tr><td>POST</td><td><code>/api/Prescriptions</code></td><td>Doctor</td></tr>
+<tr><td>GET</td><td><code>/api/Prescriptions/{id}</code></td><td>Doctor, Admin</td></tr>
+<tr><td>GET</td><td><code>/api/Prescriptions/by-record/{recordId}</code></td><td>Doctor, Admin</td></tr>
+<tr><td>GET</td><td><code>/api/Prescriptions/{id}/print</code></td><td>Doctor, Admin</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4.6. AI Chat</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Method</th><th>Route</th><th>Roles</th></tr></thead>
+<tbody>
+<tr><td>POST</td><td><code>/api/ai-chat/sessions</code></td><td>Doctor</td></tr>
+<tr><td>GET</td><td><code>/api/ai-chat/sessions</code></td><td>Doctor</td></tr>
+<tr><td>GET</td><td><code>/api/ai-chat/sessions/{id}/messages</code></td><td>Doctor</td></tr>
+<tr><td>POST</td><td><code>/api/ai-chat/sessions/{id}/messages</code></td><td>Doctor</td></tr>
+<tr><td>POST</td><td><code>/api/ai-chat/sessions/{id}/close</code></td><td>Doctor</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4.7. Doctors, Departments, Dashboard, Logs, System, ICD-10</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Controller</th><th>Route mẫu</th><th>Roles</th></tr></thead>
+<tbody>
+<tr><td>DoctorsController</td><td><code>/api/Doctors</code></td><td>All authenticated (CRUD: Admin)</td></tr>
+<tr><td>DepartmentsController</td><td><code>/api/Departments</code></td><td>All authenticated</td></tr>
+<tr><td>DashboardController</td><td><code>/api/Dashboard/stats</code></td><td>Admin, Doctor</td></tr>
+<tr><td>LogsController</td><td><code>/api/Logs</code></td><td>Admin</td></tr>
+<tr><td>SystemController</td><td><code>/api/System/backup</code></td><td>Admin</td></tr>
+<tr><td>Icd10CatalogController</td><td><code>/api/icd10-catalog</code></td><td>Admin</td></tr>
+<tr><td>RolesController</td><td><code>/api/Roles</code></td><td>Admin</td></tr>
+<tr><td>UsersController</td><td><code>/api/Users</code></td><td>Admin</td></tr>
+<tr><td>MedicinesController</td><td><code>/api/Medicines</code></td><td>Doctor, Admin</td></tr>
+<tr><td>AISettingsController</td><td><code>/api/ai-settings</code></td><td>Admin</td></tr>
+<tr><td>ReferenceDataController</td><td><code>/api/reference-data</code></td><td>Authenticated</td></tr>
+<tr><td>SymptomsController</td><td><code>/api/Symptoms</code></td><td>Authenticated</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>4.8. Luồng xử lý quan trọng</h3>
+
+<h4>Luồng đăng ký bệnh nhân</h4>
+<ol>
+<li>Lễ tân nhập thông tin form → gọi <code>POST /api/Patients</code></li>
+<li>PatientsController.CreatePatient → PatientService.CreatePatientAsync</li>
+<li>Service kiểm tra trùng PatientCode, mã hóa IdCard và Phone bằng AES-256</li>
+<li>Lưu vào bảng Patients → tạo SystemLog (Action: CREATE)</li>
+<li>Trả về PatientDto cho client</li>
+</ol>
+
+<h4>Luồng tạo lịch hẹn</h4>
+<ol>
+<li>Lễ tân chọn bệnh nhân, bác sĩ, ngày giờ → gọi <code>POST /api/Appointments</code></li>
+<li>AppointmentsController.CreateAppointment → AppointmentService.CreateAppointmentAsync</li>
+<li>Kiểm tra trùng lịch bác sĩ, tạo bản ghi Appointments với StatusId = 1 (PENDING)</li>
+<li>Ghi SystemLog</li>
+<li>Trả về AppointmentDto</li>
+</ol>
+
+<h4>Luồng tạo hồ sơ khám bệnh</h4>
+<ol>
+<li>Bác sĩ chọn bệnh nhân, nhập triệu chứng, chẩn đoán → <code>POST /api/medical-records</code></li>
+<li>MedicalRecordsController.Create → MedicalRecordService.CreateAsync</li>
+<li>Tạo MedicalRecord với Status = DRAFT, ghi RecordCode tự động</li>
+<li>Đồng thời tạo RecordSymptoms (nếu có triệu chứng)</li>
+<li>Ghi SystemLog</li>
+<li>Trả MedicalRecordDto</li>
+</ol>
+
+<h4>Luồng AI Diagnose V5</h4>
+<ol>
+<li>Bác sĩ nhấn "AI hỗ trợ chẩn đoán" → <code>POST /api/medical-records/{id}/ai-diagnose-v5</code></li>
+<li>MedicalRecordService.RequestAIDiagnosisV5Async gửi dữ liệu hồ sơ đến Flask: <code>POST /api/diagnose-v5</code></li>
+<li>Flask V5Pipeline dùng PrototypeICDRetriever để tìm Top-10 ICD candidates bằng cosine similarity</li>
+<li>Kết quả lưu vào AISuggestions (SuggestedDiagnosis, CandidatesJson, ProviderUsed = "v5_prototype_retriever")</li>
+<li>Trả về AISuggestionDto với danh sách ICD candidates</li>
+<li><strong>Quan trọng:</strong> V5 KHÔNG dùng LLM, KHÔNG tự động áp ICD vào hồ sơ</li>
+</ol>
+
+<h4>Luồng Clinical Routing</h4>
+<ol>
+<li>Bác sĩ gọi <code>GET /api/medical-records/{id}/clinical-routing</code></li>
+<li>Service lấy ChiefComplaint + triệu chứng từ MedicalRecord → gọi Flask <code>POST /api/clinical-routing</code></li>
+<li>Flask ClinicalRoutingService dùng ViHealthBERT fine-tuned → phân loại 1 trong 15 nhóm</li>
+<li>Nếu confidence &gt;= 0.7: hiển thị gợi ý phân luồng cho bác sĩ</li>
+<li>Nếu confidence &lt; 0.7: không hiển thị, show_suggestion = false</li>
+</ol>
+
+<h4>Luồng Chatbot</h4>
+<ol>
+<li>Bác sĩ mở phiên chat → <code>POST /api/ai-chat/sessions</code></li>
+<li>Tạo AIChatSession với provider mặc định "gemini"</li>
+<li>Gửi tin nhắn → <code>POST /api/ai-chat/sessions/{id}/messages</code></li>
+<li>AIChatService gửi lịch sử + context đến Flask <code>POST /api/chat</code></li>
+<li>Flask MedicalChatService: (1) RAG → tra guidelines, (2) build prompt với context, (3) LLMRouter → Gemini (ưu tiên) hoặc Qwen (fallback)</li>
+<li>Kết quả lưu vào AIChatMessages, trả về cho client</li>
+</ol>
+</div>
+
+<!-- SECTION 5: AI MODULES -->
+<div class="section" id="sec-s5">
+<h2>5. Các mô-đun AI</h2>
+
+<div class="info-box info-info">
+<strong>⚠️ Nguyên tắc an toàn AI</strong>
+<p>Toàn bộ AI trong hệ thống chỉ mang tính <strong>hỗ trợ tham khảo</strong>. Không có AI module nào tự động ghi ICD-10 vào hồ sơ bệnh án. Bác sĩ luôn là người quyết định cuối cùng.</p>
+</div>
+
+<h3>5.1. Clinical Routing Classifier</h3>
+<table>
+<thead><tr><th>Thuộc tính</th><th>Giá trị</th></tr></thead>
+<tbody>
+<tr><td>File</td><td><code>AI/services/clinical_routing.py</code></td></tr>
+<tr><td>Endpoint</td><td><code>POST /api/clinical-routing</code> (Flask), <code>GET /api/medical-records/{id}/clinical-routing</code> (.NET)</td></tr>
+<tr><td>Model</td><td>ViHealthBERT fine-tuned (demdecuong/vihealthbert-base-syllable)</td></tr>
+<tr><td>Số nhóm</td><td>15 groups</td></tr>
+<tr><td>Threshold</td><td>&gt;= 0.90: high (show), &gt;= 0.70: moderate (show), &lt; 0.70: low (hide)</td></tr>
+</tbody>
+</table>
+<p><strong>15 nhóm lâm sàng:</strong> Cơ xương khớp, Da liễu, Hô hấp, Khác, Mắt Tai, Nhiễm trùng, Nội tiết, Sản phụ, Thần kinh, Tim mạch, Tiêu hóa, Tiết niệu Sinh dục, Triệu chứng, Tâm thần, Ung bướu</p>
+<div class="info-box info-warn">
+<strong>⚠️ Lưu ý khi bảo vệ</strong>
+"Đây là mô hình phân luồng lâm sàng (clinical routing), không phải mô hình chẩn đoán bệnh hoặc sinh ICD-10. Mô hình chỉ gợi ý bệnh nhân nên được khám ở khoa nào, dựa trên triệu chứng nhập vào."
+</div>
+
+<h3>5.2. V5 Prototype ICD Retrieval</h3>
+<table>
+<thead><tr><th>Thuộc tính</th><th>Giá trị</th></tr></thead>
+<tbody>
+<tr><td>File</td><td><code>AI/services/prototype_retriever.py</code></td></tr>
+<tr><td>Endpoint</td><td><code>POST /api/predict-v5</code>, <code>POST /api/diagnose-v5</code></td></tr>
+<tr><td>Model</td><td>ViHealthBERT + centroid embeddings</td></tr>
+<tr><td>Index</td><td><code>prototype_index_train.json</code> (train-only, tránh data leakage)</td></tr>
+<tr><td>Top-K</td><td>10 candidates</td></tr>
+<tr><td>Similarity</td><td>Cosine similarity</td></tr>
+</tbody>
+</table>
+<div class="info-box info-warn">
+<strong>⚠️ Lưu ý khi bảo vệ</strong>
+<ul>
+<li>"V5 chỉ hỗ trợ tham khảo mã ICD-10, không được tự áp dụng vào hồ sơ."</li>
+<li>"Prototype được xây dựng từ ViMedical train split để tránh data leakage."</li>
+<li>"Mỗi ICD code là centroid embedding của tất cả câu hỏi ViMedical gán cho code đó."</li>
+<li><strong>Không có LLM (Gemini/Qwen) nào tham gia</strong> vào việc sinh hoặc xếp hạng ICD.</li>
+</ul>
+</div>
+
+<h3>5.3. AI Chatbot</h3>
+<table>
+<thead><tr><th>Thuộc tính</th><th>Giá trị</th></tr></thead>
+<tbody>
+<tr><td>File</td><td><code>AI/services/medical_chat.py</code></td></tr>
+<tr><td>Endpoint</td><td><code>POST /api/chat</code> (Flask)</td></tr>
+<tr><td>RAG Engine</td><td><code>AI/services/rag_engine.py</code></td></tr>
+<tr><td>LLM Primary</td><td>Gemini (gemini-3.1-flash-lite)</td></tr>
+<tr><td>LLM Fallback</td><td>Qwen 3:8b (Ollama local)</td></tr>
+</tbody>
+</table>
+<p><strong>Luồng xử lý:</strong></p>
+<ol>
+<li>Nhận history + context (bệnh án) + ai_settings</li>
+<li>Nếu disable_rag = false: RAG tra guidelines từ <code>medical_guidelines.json</code></li>
+<li>Build prompt: context lâm sàng + RAG + lịch sử chat</li>
+<li>System instruction: "Trợ lý Bác sĩ AI, trả lời tiếng Việt, đính kèm cảnh báo cuối"</li>
+<li>LLMRouter: thử Gemini trước, nếu lỗi → fallback Qwen (Ollama)</li>
+<li>Lưu toàn bộ vào DB (AIChatMessages) + trả về client</li>
+</ol>
+
+<h3>5.4. AI Clinical Summary</h3>
+<table>
+<thead><tr><th>Thuộc tính</th><th>Giá trị</th></tr></thead>
+<tbody>
+<tr><td>File</td><td><code>AI/services/clinical_summary.py</code></td></tr>
+<tr><td>Endpoint</td><td><code>POST /api/summary</code> (Flask)</td></tr>
+<tr><td>LLM</td><td>Gemini (primary) → Qwen (fallback)</td></tr>
+</tbody>
+</table>
+<p><strong>Payload đầu vào:</strong> patient_name, age, gender, visit_date, chief_complaint, symptoms, clinical_notes, history_of_present_illness, physical_examination, vitals (temperature, blood_pressure, heart_rate, respiratory_rate, weight, height), diagnosis_text, disease_name, icd10_code, differential_diagnoses, treatment_plan, follow_up_plan, prescriptions</p>
+<p><strong>Đầu ra:</strong> Tóm tắt bệnh án có cấu trúc Markdown (6 mục: I-VI), kèm cảnh báo.</p>
+<div class="info-box info-warn">
+<strong>⚠️ Giới hạn</strong>
+"AI Summary không tạo chẩn đoán hay ICD-10 mới. Nó chỉ tổng hợp lại thông tin bác sĩ đã nhập. System instruction yêu cầu: 'Tuyệt đối không tự suy diễn hoặc tự tiện thay đổi mã ICD-10 hay tên bệnh chính.'"
+</div>
+
+<h3>5.5. LLM Routing &amp; Fallback</h3>
+<table>
+<thead><tr><th>Thuộc tính</th><th>Giá trị</th></tr></thead>
+<tbody>
+<tr><td>File</td><td><code>AI/services/llm_client.py</code></td></tr>
+<tr><td>Primary</td><td>Gemini API (Google, model: gemini-3.1-flash-lite)</td></tr>
+<tr><td>Fallback</td><td>Ollama local (qwen3:8b)</td></tr>
+<tr><td>Priority modes</td><td>gemini_first, ollama_first, gemini_only, ollama_only</td></tr>
+</tbody>
+</table>
+<p><strong>Cơ chế fallback:</strong> Khi Gemini thất bại (rate limit, network error, 503), hệ thống tự động chuyển sang Ollama local.</p>
+
+<h3>5.6. V2 Hierarchical Pipeline</h3>
+<table>
+<thead><tr><th>Thuộc tính</th><th>Giá trị</th></tr></thead>
+<tbody>
+<tr><td>Level 1</td><td>ViHealthBERT fine-tuned → phân nhóm bệnh</td></tr>
+<tr><td>Level 2</td><td>Per-group disease classifiers (có thể chưa train đủ)</td></tr>
+<tr><td>Retriever</td><td>ICD-10 Semantic Retriever (12.219 codes, cosine similarity)</td></tr>
+<tr><td>Endpoint</td><td><code>POST /api/predict-v2</code></td></tr>
+</tbody>
+</table>
+
+<h3>5.7. V4 Pipeline (Experimental)</h3>
+<table>
+<thead><tr><th>Thuộc tính</th><th>Giá trị</th></tr></thead>
+<tbody>
+<tr><td>Base</td><td>V3 (Level 1 + Retriever)</td></tr>
+<tr><td>Enrichment</td><td>LLM enrichment (nếu V3 cần thêm ngữ cảnh)</td></tr>
+<tr><td>Status</td><td><strong>Thử nghiệm</strong>, cần cấu hình AI settings</td></tr>
+</tbody>
+</table>
+
+<h3>5.8. AI Logs và Feedback</h3>
+<p>Mọi gợi ý AI đều được lưu vào <code>AISuggestions</code>. Bác sĩ có thể gửi phản hồi qua <code>POST /api/medical-records/{id}/ai-feedback</code>, lưu vào <code>AIFeedbacks</code> (IsAccepted, ActualDiseaseId, Comment).</p>
+</div>
+
+<!-- SECTION 6: BẢO MẬT -->
+<div class="section" id="sec-s6">
+<h2>6. Bảo mật và bảo vệ dữ liệu</h2>
+
+<table>
+<thead><tr><th>Biện pháp</th><th>Trạng thái</th><th>Chi tiết</th></tr></thead>
+<tbody>
+<tr><td>Xác thực (Authentication)</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>JWT cho API, Cookie cho MVC views. SmartScheme tự động chọn.</td></tr>
+<tr><td>Phân quyền (RBAC)</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>3 roles: Admin, Doctor, Receptionist. [Authorize(Roles = "...")] trên controller.</td></tr>
+<tr><td>Mật khẩu</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>BCrypt (work factor 11). <code>BCrypt.Net.BCrypt.HashPassword()</code> và <code>Verify()</code>.</td></tr>
+<tr><td>JWT Token</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>Access token 60 phút, Refresh token 7 ngày (64-byte random, lưu DB). HS256.</td></tr>
+<tr><td>Mã hóa dữ liệu</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>AES-256 CBC cho IdCard và Phone. Key từ biến môi trường hoặc appsettings.</td></tr>
+<tr><td>Audit trail</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>SystemLogs ghi mọi action: LOGIN, CREATE, UPDATE, DELETE, BACKUP, RESTORE.</td></tr>
+<tr><td>Input validation</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>Data annotations trên DTO, ModelState.IsValid trong Controller.</td></tr>
+<tr><td>SQL Injection</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>EF Core sử dụng parameterized queries tự động.</td></tr>
+<tr><td>HTTPS</td><td><span class="badge badge-partial">Có triển khai</span></td><td>app.UseHttpsRedirection() trong Program.cs.</td></tr>
+<tr><td>CSRF</td><td><span class="badge badge-proposed">Chưa triển khai</span></td><td>Chưa có anti-forgery token. Cần bổ sung cho production.</td></tr>
+<tr><td>XSS</td><td><span class="badge badge-partial">Có triển khai</span></td><td>Razor tự động encode output. API trả JSON nên ít rủi ro.</td></tr>
+<tr><td>Session Management</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>Cookie SlidingExpiration, cookie secure flag (HTTPS).</td></tr>
+<tr><td>Backup mã hóa</td><td><span class="badge badge-partial">Có triển khai</span></td><td>FileEncryptionService (File level). File backup được mã hóa.</td></tr>
+<tr><td>Maintenance Mode</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>Middleware chặn request khi bảo trì, yêu cầu cho backup/restore.</td></tr>
+<tr><td>AI Data Safety</td><td><span class="badge badge-implemented">Đã triển khai</span></td><td>Không gửi raw patient data ra ngoài (chỉ clinical text). V5 không dùng LLM.</td></tr>
+</tbody>
+</table>
+
+<div class="info-box info-warn">
+<strong>⚠️ Lưu ý về HIPAA/GDPR</strong>
+<p>Hệ thống có một số biện pháp bảo vệ dữ liệu (mã hóa, audit log, RBAC), nhưng <strong>chưa đáp ứng đầy đủ</strong> các tiêu chuẩn HIPAA hoặc GDPR. Đây là đồ án tốt nghiệp, không phải hệ thống y tế sản xuất.</p>
+</div>
+</div>
+
+<!-- SECTION 7: UI -->
+<div class="section" id="sec-s7">
+<h2>7. Giao diện và trải nghiệm người dùng</h2>
+
+<p>Các View được xây dựng bằng Razor (ASP.NET Core MVC). Static files nằm trong <code>wwwroot/</code>.</p>
+
+<h3>7.1. Màn hình chính</h3>
+<table>
+<thead><tr><th>Màn hình</th><th>Mục đích</th><th>View/Routes</th><th>API gọi</th><th>Bảng CSDL</th></tr></thead>
+<tbody>
+<tr><td>Login</td><td>Đăng nhập hệ thống</td><td>/login</td><td>POST /api/Auth/login</td><td>Users, RefreshTokens, SystemLogs</td></tr>
+<tr><td>Dashboard</td><td>Thống kê tổng quan</td><td>/dashboard</td><td>GET /api/Dashboard/stats</td><td>MedicalRecords, Patients, Appointments</td></tr>
+<tr><td>Patient List</td><td>Danh sách bệnh nhân</td><td>/patients</td><td>GET /api/Patients</td><td>Patients</td></tr>
+<tr><td>Appointments</td><td>Quản lý lịch hẹn</td><td>/appointments</td><td>GET /api/Appointments</td><td>Appointments, Patients, Doctors</td></tr>
+<tr><td>Medical Record</td><td>Xem/tạo hồ sơ</td><td>/medical-records/{id}</td><td>GET /api/medical-records/{id}</td><td>MedicalRecords, RecordSymptoms, Diseases</td></tr>
+<tr><td>Prescription</td><td>Kê đơn thuốc</td><td>/prescriptions</td><td>POST /api/Prescriptions</td><td>Prescriptions, PrescriptionDetails, Medicines</td></tr>
+<tr><td>ICD Lookup</td><td>Tra cứu ICD-10</td><td>/icd10</td><td>GET /api/icd10-catalog</td><td>Diseases, icd10_catalog.json</td></tr>
+<tr><td>AI Chat</td><td>Chat với AI</td><td>/ai-chat</td><td>POST /api/ai-chat/sessions/{id}/messages</td><td>AIChatSessions, AIChatMessages</td></tr>
+<tr><td>AI Summary</td><td>Tóm tắt bệnh án</td><td>/medical-records/{id}</td><td>POST /api/medical-records/{id}/ai-summary</td><td>AISuggestions</td></tr>
+<tr><td>Admin Settings</td><td>Cấu hình hệ thống</td><td>/admin/settings</td><td>GET/PUT /api/System/settings</td><td>System settings (file)</td></tr>
+<tr><td>Audit Log</td><td>Xem nhật ký</td><td>/admin/logs</td><td>GET /api/Logs</td><td>SystemLogs, LogActions, Users</td></tr>
+<tr><td>Backup</td><td>Sao lưu/phục hồi</td><td>/admin/backup</td><td>POST /api/System/backup</td><td>Backup files (disk)</td></tr>
+</tbody>
+</table>
+
+<h3>7.2. UI Components (wwwroot)</h3>
+<ul>
+<li><strong>css/</strong> — Style sheets (Clinical Clarity theme)</li>
+<li><strong>js/</strong> — JavaScript (interactions, API calls)</li>
+<li><strong>lib/</strong> — Third-party libraries (Bootstrap, jQuery, etc.)</li>
+<li><strong>logo/</strong> — Logo hình ảnh</li>
+</ul>
+
+<h3>7.3. Thiết kế giao diện (Clinical Clarity)</h3>
+<ul>
+<li>Màu chính: #002596 (Navy Blue)</li>
+<li>Màu phụ: #E8FAFC (Light cyan), #10D981 (Green)</li>
+<li>Font: Inter</li>
+<li>Sidebar: 200px, Navy, active item màu xanh</li>
+<li>Responsive: có hỗ trợ mobile</li>
+</ul>
+</div>
+
+<!-- SECTION 8: CÀI ĐẶT -->
+<div class="section" id="sec-s8">
+<h2>8. Cài đặt và vận hành</h2>
+
+<h3>8.1. Yêu cầu hệ thống</h3>
+<ul>
+<li>.NET SDK 8.0</li>
+<li>SQL Server (Express / Developer / LocalDB)</li>
+<li>Python 3.10+ (cho AI service)</li>
+<li>Node.js (cho Vercel deploy)</li>
+</ul>
+
+<h3>8.2. Backend .NET</h3>
+<pre><code># Build solution
+dotnet build src/EMRSystem.sln
+
+# Chạy migration (tạo database)
+dotnet ef database update --project src/EMRSystem.Infrastructure --startup-project src/EMRSystem.Web
+
+# Chạy web
+dotnet run --project src/EMRSystem.Web</code></pre>
+
+<h3>8.3. Flask AI Service</h3>
+<pre><code># Cài đặt dependencies
+cd src/EMRSystem.AI
+pip install -r requirements.txt
+
+# Chạy AI service
+python app.py</code></pre>
+
+<h3>8.4. Các lệnh training</h3>
+<pre><code># Train Clinical Routing Classifier
+python _train_routing_classifier.py
+
+# Train V2 Hierarchical Level 1
+python train_stage1_603.py
+
+# Train V2 Hierarchical Level 2
+python train_hierarchical.py
+
+# Build prototype index cho V5
+python build_prototype_index.py
+
+# Precompute ICD-10 embeddings
+python precompute_embeddings.py</code></pre>
+
+<h3>8.5. Biến môi trường</h3>
+<table>
+<thead><tr><th>Biến</th><th>Mục đích</th><th>Bắt buộc</th></tr></thead>
+<tbody>
+<tr><td><code>CONNECTION_STRING</code></td><td>Kết nối SQL Server</td><td>Có</td></tr>
+<tr><td><code>JWT_SECRET_KEY</code></td><td>Khóa ký JWT (tối thiểu 32 ký tự)</td><td>Có</td></tr>
+<tr><td><code>AES_ENCRYPTION_KEY</code></td><td>Khóa mã hóa AES-256 (Base64)</td><td>Khuyến nghị</td></tr>
+<tr><td><code>GEMINI_API_KEY</code></td><td>API key cho Gemini LLM</td><td>Cho chat/summary</td></tr>
+<tr><td><code>OLLAMA_BASE_URL</code></td><td>URL Ollama server (mặc định http://localhost:11434)</td><td>Cho Qwen fallback</td></tr>
+<tr><td><code>CORS_ORIGINS</code></td><td>Allowed origins cho Flask CORS</td><td>Không</td></tr>
+<tr><td><code>ASPNETCORE_ENVIRONMENT</code></td><td>Môi trường ASP.NET (Development/Production)</td><td>Không</td></tr>
+</tbody>
+</table>
+
+<h3>8.6. Các lệnh evaluation</h3>
+<pre><code># Đánh giá V5
+python _eval_v5.py
+
+# Đánh giá binary classifiers
+python _eval_vimedical50.py
+
+# Benchmark
+python _benchmark_final.py
+
+# Test routing
+python _test_routing.py</code></pre>
+
+<h3>8.7. Triển khai Documentation lên Vercel</h3>
+<pre><code># Cách 1: Kéo thả thư mục docs/project-audit-site lên vercel.com
+# Cách 2: Dùng Vercel CLI
+cd docs/project-audit-site
+vercel --prod
+
+# Cấu hình:
+# - Framework Preset: Other
+# - Build Command: (trống)
+# - Output Directory: (trống, mặc định .)</code></pre>
+</div>
+
+<!-- SECTION 9: HỎI ĐÁP -->
+<div class="section" id="sec-s9">
+<h2>9. Hỏi đáp bảo vệ khóa luận</h2>
+
+<div class="info-box info-info">
+<strong>📌 Hướng dẫn sử dụng</strong>
+<p>Mỗi câu hỏi có 2 phiên bản trả lời: <strong>15 giây</strong> (ngắn gọn) và <strong>45 giây</strong> (chi tiết).</p>
+</div>
+
+<h3>9.1. Tổng quan hệ thống</h3>
+
+<div class="card"><div class="card-title">Câu 1: Hệ thống EMRSystem là gì? Mục tiêu của đồ án?</div>
+<p><strong>TL 15s:</strong> EMRSystem là hệ thống quản lý bệnh án điện tử tích hợp AI hỗ trợ chẩn đoán ban đầu, xây dựng cho phòng khám đa khoa vừa và nhỏ.</p>
+<p><strong>TL 45s:</strong> Đây là hệ thống quản lý bệnh án điện tử (Electronic Medical Record) tích hợp trí tuệ nhân tạo (AI) nhằm hỗ trợ bác sĩ trong quá trình chẩn đoán ban đầu. Hệ thống gồm ba phần: backend ASP.NET Core xử lý nghiệp vụ, CSDL SQL Server lưu trữ, và Flask AI service chạy các model ngôn ngữ. Mục tiêu là số hóa quy trình khám chữa bệnh tại các phòng khám nhỏ, giúp bác sĩ tiết kiệm thời gian qua AI phân luồng lâm sàng và tra cứu ICD-10.</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 2: Đây là hệ thống thương mại hay đồ án tốt nghiệp?</div>
+<p><strong>TL 15s:</strong> Đây là đồ án tốt nghiệp đại học, được xây dựng với mục tiêu nghiên cứu và học thuật.</p>
+<p><strong>TL 45s:</strong> Đây là đồ án tốt nghiệp của sinh viên ngành Công nghệ Thông tin. Hệ thống được phát triển đầy đủ các chức năng cơ bản của một EMR, tích hợp AI hỗ trợ. Tuy nhiên, hệ thống chưa được triển khai thực tế tại bệnh viện, chưa được chứng nhận y tế, và có một số module AI (ví dụ V4) vẫn đang ở giai đoạn thử nghiệm.</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 3: Công nghệ nào được sử dụng? Tại sao chọn?</div>
+<p><strong>TL 15s:</strong> ASP.NET Core cho backend, SQL Server cho CSDL, Flask + PyTorch cho AI. Chọn vì .NET mạnh về hệ thống doanh nghiệp, Python mạnh về AI.</p>
+<p><strong>TL 45s:</strong> Backend chính là ASP.NET Core 8 vì đây là framework mạnh mẽ của Microsoft với dependency injection tích hợp, Entity Framework giúp thao tác CSDL dễ dàng, và bảo mật tốt qua JWT/Cookie Authentication. CSDL là SQL Server với EF Core làm ORM, hỗ trợ migrations và seed data. AI service dùng Flask (Python) kết hợp PyTorch và Transformers (HuggingFace) vì hệ sinh thái AI/ML của Python vượt trội. Model ViHealthBERT được chọn vì là pre-trained Vietnamese medical BERT tốt nhất hiện nay. LLM dùng Gemini API làm chính và Qwen (Ollama) làm fallback.</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 4: Tại sao tách AI thành service riêng?</div>
+<p><strong>TL 15s:</strong> Để scale độc lập, deploy AI trên máy GPU riêng, không làm chậm backend, dễ thay model.</p>
+<p><strong>TL 45s:</strong> Có 4 lý do chính: (1) Hệ sinh thái AI/ML của Python tốt hơn .NET rất nhiều; (2) Cho phép deploy AI service lên máy chủ có GPU riêng, backend chạy trên CPU; (3) Nếu AI service bị lỗi hoặc quá tải, backend chính vẫn hoạt động bình thường; (4) Dễ dàng thay thế model AI mà không cần rebuild toàn bộ ứng dụng .NET. Hai service giao tiếp qua HTTP REST.</p>
+</div>
+
+<h3>9.2. Kiến trúc</h3>
+
+<div class="card"><div class="card-title">Câu 5: Giải thích kiến trúc 3-layer?</div>
+<p><strong>TL 15s:</strong> Web (Presentation) → Core (Business Logic) → Infrastructure (Data Access). Core không được reference Infrastructure.</p>
+<p><strong>TL 45s:</strong> Dự án tuân theo kiến trúc 3-layer: EMRSystem.Web là lớp Presentation (Controllers, Views, Middleware), EMRSystem.Core là Business Logic (Interfaces, DTOs, JwtService), EMRSystem.Infrastructure là Data Access (DbContext, Entities, Migrations, Services). Nguyên tắc quan trọng: Core không được tham chiếu Infrastructure, đảm bảo business logic không phụ thuộc vào cách lưu trữ dữ liệu. Infrastructure tham chiếu Core để implement interface. Web tham chiếu cả hai. Quy tắc này thể hiện trong file .csproj.</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 6: Dependency Injection hoạt động thế nào?</div>
+<p><strong>TL 15s:</strong> ASP.NET Core tích hợp DI container. Trong Program.cs, đăng ký interface-implementation bằng AddScoped, AddSingleton, AddTransient.</p>
+<p><strong>TL 45s:</strong> DI là pattern quản lý dependency. Trong Program.cs, mỗi service được đăng ký: AddScoped&lt;IInterface, Implementation&gt;(). AddScoped tạo instance mới mỗi request, AddSingleton tạo một instance duy nhất cho toàn ứng dụng. Khi controller cần service, .NET tự động inject qua constructor. Ví dụ: AuthController nhận IAuthService qua constructor, DI container tự động tạo AuthService (trong Infrastructure) và inject vào.</p>
+</div>
+
+<h3>9.3. Database</h3>
+
+<div class="card"><div class="card-title">Câu 7: Có bao nhiêu bảng? Kể tên các bảng quan trọng?</div>
+<p><strong>TL 15s:</strong> 23 bảng trong ApplicationDbContext. Quan trọng nhất: Users, Patients, MedicalRecords, Appointments, Prescriptions, AISuggestions.</p>
+<p><strong>TL 45s:</strong> Có 23 DbSet trong ApplicationDbContext, tương ứng 23 bảng CSDL. Nhóm hệ thống: Roles, Users, RefreshTokens, LogActions, SystemLogs. Nhóm danh mục: Departments, Doctors, Symptoms, Diseases, Medicines, AppointmentStatuses, MedicalRecordStatuses. Nhóm nghiệp vụ: Patients, Appointments, MedicalRecords, RecordSymptoms. Nhóm đơn thuốc: Prescriptions, PrescriptionDetails. Nhóm AI: AISuggestions, AIFeedbacks, AIChatSessions, AIChatMessages, AISettings. Quan trọng nhất là Patients (trung tâm), MedicalRecords (kết nối hầu hết), và AISuggestions (lưu kết quả AI).</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 8: Giải thích mối quan hệ giữa MedicalRecord và AISuggestion?</div>
+<p><strong>TL 15s:</strong> 1-1. Mỗi MedicalRecord có tối đa một AISuggestion, và ngược lại.</p>
+<p><strong>TL 45s:</strong> Đây là quan hệ một-một (1-1) được cấu hình trong OnModelCreating qua HasOne-WithOne. AISuggestion chứa SuggestedDiagnosis, CandidatesJson (danh sách ICD candidates dạng JSON), Confidence, ProviderUsed. Quan hệ này đảm bảo mỗi hồ sơ bệnh án chỉ có một kết quả AI gợi ý, tránh nhầm lẫn. Tương tự, MedicalRecord cũng có quan hệ 1-1 với Prescription.</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 9: Seed data dùng để làm gì?</div>
+<p><strong>TL 15s:</strong> Tạo dữ liệu mẫu để demo và test: 10 bệnh nhân, 11 users, 50 thuốc, 10 bệnh, 20 lịch hẹn, 50 hồ sơ.</p>
+<p><strong>TL 45s:</strong> Seed data được định nghĩa trong ApplicationDbContext.cs, phương thức SeedData(). Mục đích: (1) Có dữ liệu ngay sau khi chạy migration, không cần nhập tay; (2) Demo cho giảng viên thấy hệ thống hoạt động; (3) Test các chức năng CRUD. Seed gồm: 3 roles, 11 users (5 bác sĩ, 5 lễ tân, 1 admin), 5 departments, 25 symptoms, 10 diseases, 50 medicines, 20 patients, 20 appointments, 50 medical records, kèm AI suggestions và feedbacks. Lưu ý: mật khẩu và dữ liệu nhạy cảm trong seed là giả, không phải thật.</p>
+</div>
+
+<h3>9.4. ERD</h3>
+
+<div class="card"><div class="card-title">Câu 10: Vẽ sơ đồ ERD tổng quan?</div>
+<p><strong>TL 15s:</strong> Trung tâm là Patients, liên kết với Appointments và MedicalRecords. MedicalRecords liên kết Doctors, Diseases, AISuggestions, Prescriptions, RecordSymptoms.</p>
+<p><strong>TL 45s:</strong> Sơ đồ ERD có thể chia làm 4 cụm: (1) Authentication: Users - Roles - RefreshTokens, (2) Danh mục: Departments - Doctors - Symptoms - Diseases - Medicines, (3) Nghiệp vụ chính: Patients 1-n Appointments, Patients 1-n MedicalRecords (MedicalRecord 1-1 AISuggestion, 1-1 Prescription, 1-n RecordSymptoms), (4) AI: AISuggestions 1-1 AIFeedbacks, AIChatSessions 1-n AIChatMessages, (5) Audit: LogActions 1-n SystemLogs (Users 1-n SystemLogs). Xem chi tiết ở mục 3.2.</p>
+</div>
+
+<h3>9.5. Security</h3>
+
+<div class="card"><div class="card-title">Câu 11: Bảo mật được thực hiện thế nào?</div>
+<p><strong>TL 15s:</strong> JWT + Cookie authentication, BCrypt cho mật khẩu, AES-256 cho CCCD/SĐT, RBAC 3 vai trò, audit log.</p>
+<p><strong>TL 45s:</strong> Bảo mật gồm nhiều lớp: (1) Xác thực: JWT cho API, Cookie cho View, SmartScheme tự động chọn; (2) Phân quyền: [Authorize(Roles="Admin,Doctor")]; (3) Mật khẩu: BCrypt với work factor 11, không bao giờ lưu plaintext; (4) Mã hóa: AES-256 CBC cho IdCard và Phone của bệnh nhân; (5) Audit trail: SystemLogs ghi mọi thao tác (ai, lúc nào, IP, thay đổi gì); (6) Input validation: Data annotations + ModelState; (7) SQL Injection: EF Core dùng parameterized query tự động. Chưa có: CSRF token, rate limiting.</p>
+</div>
+
+<h3>9.6. Clinical Routing</h3>
+
+<div class="card"><div class="card-title">Câu 12: Clinical Routing là gì?</div>
+<p><strong>TL 15s:</strong> Là mô hình AI phân luồng lâm sàng 15 nhóm, gợi ý bệnh nhân nên khám khoa nào dựa trên triệu chứng.</p>
+<p><strong>TL 45s:</strong> Clinical Routing là module AI đầu tiên trong hệ thống. Nó sử dụng ViHealthBERT fine-tuned để phân loại triệu chứng của bệnh nhân vào một trong 15 nhóm lâm sàng (Hô hấp, Tim mạch, Tiêu hóa...). Mô hình trả về: group (tên nhóm), confidence (0-1), confidence_level (high/moderate/low), show_suggestion (true/false). Nếu confidence &gt;= 0.7, hiển thị gợi ý cho bác sĩ. Nếu &lt; 0.7, không hiển thị. Đây là mô hình phân luồng, không phải chẩn đoán bệnh.</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 13: 15 nhóm lâm sàng là gì?</div>
+<p><strong>TL 15s:</strong> Cơ xương khớp, Da liễu, Hô hấp, Khác, Mắt Tai, Nhiễm trùng, Nội tiết, Sản phụ, Thần kinh, Tim mạch, Tiêu hóa, Tiết niệu, Triệu chứng, Tâm thần, Ung bướu.</p>
+</div>
+
+<h3>9.7. V5 Retrieval</h3>
+
+<div class="card"><div class="card-title">Câu 14: V5 Prototype Retrieval là gì?</div>
+<p><strong>TL 15s:</strong> Module tra cứu ICD-10 dùng ViHealthBERT và centroid embeddings. Mỗi mã ICD là embedding trung bình của các câu hỏi ViMedical.</p>
+<p><strong>TL 45s:</strong> V5 là pipeline mặc định của hệ thống. Nó sử dụng ViHealthBERT để embedding câu hỏi của bác sĩ, sau đó tính cosine similarity với các prototype ICD (mỗi prototype là centroid embedding của tất cả câu hỏi ViMedical gán cho ICD code đó). Trả về Top-10 ICD candidates. Quan trọng: V5 <strong>không dùng LLM</strong>, index được xây từ train split để tránh data leakage. V5 chỉ hỗ trợ tham khảo, không tự động áp ICD vào hồ sơ.</p>
+</div>
+
+<h3>9.8. Chatbot &amp; Summary</h3>
+
+<div class="card"><div class="card-title">Câu 15: Chatbot AI dùng model gì?</div>
+<p><strong>TL 15s:</strong> Dùng Gemini API (mặc định) và Qwen 3:8b (fallback) qua Ollama. Có RAG tra guidelines.</p>
+<p><strong>TL 45s:</strong> Chatbot có kiến trúc: user message → RAG Engine tra guidelines → build prompt với context bệnh án → LLMRouter → Gemini (ưu tiên) hoặc Qwen (fallback). RAG sử dụng medical_guidelines.json chứa phác đồ điều trị cho 5 bệnh phổ biến. Mỗi câu trả lời đều có cảnh báo "Kết quả chỉ mang tính tham khảo".</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 16: AI Summary có tự tạo ICD-10 không?</div>
+<p><strong>TL 15s:</strong> Không. AI Summary chỉ tổng hợp thông tin bác sĩ đã nhập, không tự tạo hay sửa ICD-10.</p>
+</div>
+
+<h3>9.9. Evaluation</h3>
+
+<div class="card"><div class="card-title">Câu 17: Hệ thống được đánh giá thế nào?</div>
+<p><strong>TL 15s:</strong> Có các tập script evaluation trong AI/evaluation/: _eval_v5.py, _benchmark_final.py, _test_routing.py, test với ViMedical dataset.</p>
+<p><strong>TL 45s:</strong> Đánh giá được thực hiện qua nhiều tập script Python trong thư mục AI/evaluation/ và các file _eval_*.py ở thư mục gốc AI. Bao gồm: (1) Đánh giá V5 prototype retrieval accuracy; (2) Đánh giá binary classifiers (ViMedical50); (3) Benchmark hiệu năng; (4) Test routing classifier; (5) End-to-end test với dữ liệu thực. Tất cả evaluation đều là đánh giá kỹ thuật nội bộ (internal technical evaluation).</p>
+</div>
+
+<h3>9.10. Limitations</h3>
+
+<div class="card"><div class="card-title">Câu 18: Hạn chế của hệ thống là gì?</div>
+<p><strong>TL 15s:</strong> Chưa có CSRF, rate limiting, chưa deploy thực tế, V4 pipeline còn thử nghiệm, chưa kiểm thử bảo mật đầy đủ.</p>
+<p><strong>TL 45s:</strong> Hạn chế chính: (1) Bảo mật: chưa có CSRF token, rate limiting, chưa kiểm thử penetration; (2) AI: V4 còn thử nghiệm, Level 2 hierarchical có thể chưa train đủ, model chỉ đánh giá nội bộ; (3) Y tế: chưa được chứng nhận thiết bị y tế, không thể dùng thực tế lâm sàng; (4) UI: giao diện còn cơ bản; (5) Scale: chưa test với dữ liệu lớn; (6) Chưa có CI/CD production-ready.</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 19: Hướng phát triển tương lai?</div>
+<p><strong>TL 15s:</strong> Hoàn thiện bảo mật, triển khai thực tế, cải thiện độ chính xác AI, thêm tính năng cảnh báo tương tác thuốc.</p>
+</div>
+
+<h3>9.11. Các câu hỏi khác</h3>
+
+<div class="card"><div class="card-title">Câu 20: Entity Framework Migration hoạt động thế nào?</div>
+<p><strong>TL 15s:</strong> EF Core so sánh model (entities) với database hiện tại, tạo file migration C# chứa các thay đổi, áp dụng lên database.</p>
+<p><strong>TL 45s:</strong> Khi thay đổi entity, chạy 'dotnet ef migrations add TênMigration'. EF Core tạo file trong Migrations/ chứa Up() và Down() method. Sau đó chạy 'dotnet ef database update' để áp dụng. Seed data được thêm trong OnModelCreating. Workflow đầy đủ: thay đổi code → migration add → kiểm tra file migration → database update. Có thể rollback bằng 'dotnet ef database update PreviousName'.</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 21: Mã hóa AES-256 trong hệ thống này?</div>
+<p><strong>TL 15s:</strong> Dùng AES-256 CBC để mã hóa IdCard và Phone của bệnh nhân. Key lấy từ biến môi trường hoặc config.</p>
+<p><strong>TL 45s:</strong> EncryptionService trong Infrastructure/Services/ dùng AES (System.Security.Cryptography) với chế độ CBC, padding PKCS7. Key 32 bytes (256 bit), IV 16 bytes (lấy từ 16 bytes đầu của key — deterministic để hỗ trợ tìm kiếm dữ liệu mã hóa). Plaintext → UTF8 bytes → AES encrypt → Base64 string. Giải mã: Base64 → AES decrypt → UTF8 string. Seed data dùng key mẫu, production cần set biến môi trường AES_ENCRYPTION_KEY.</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 22: JWT hoạt động thế nào?</div>
+<p><strong>TL 15s:</strong> JwtService tạo token với claims (userId, username, role), ký HMAC-SHA256, hết hạn sau 60 phút. Refresh token 64-byte random, lưu DB, hết hạn 7 ngày.</p>
+<p><strong>TL 45s:</strong> Chi tiết: JwtService.GenerateAccessToken tạo JWT với 4 claims (NameIdentifier, Name, Role, Jti), ký bằng SymmetricSecurityKey với HMACSHA256, hết hạn 60 phút. RefreshToken là 64 bytes random, lưu trong bảng RefreshTokens với ExpiresAt = 7 ngày. Khi refresh, token cũ bị revoke (IsRevoked = true), tạo token mới. AuthService ghi login action vào SystemLogs. Cấu hình trong appsettings.json (Jwt:SecretKey tối thiểu 32 ký tự cho HS256).</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 23: Audit log (SystemLogs) ghi lại những gì?</div>
+<p><strong>TL 15s:</strong> Ghi UserId, ActionId (LOGIN/CREATE/UPDATE/DELETE/BACKUP/RESTORE), TableName, RecordId, OldValue, NewValue, IP, timestamp.</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 24: BCrypt là gì? Tại sao dùng work factor 11?</div>
+<p><strong>TL 15s:</strong> BCrypt là thuật toán hash mật khẩu có salt. Work factor 11 có nghĩa 2^11 rounds, cân bằng giữa bảo mật và hiệu năng.</p>
+</div>
+
+<div class="card"><div class="card-title">Câu 25: Tại sao chọn ViHealthBERT?</div>
+<p><strong>TL 15s:</strong> Vì là pre-trained BERT cho tiếng Việt y khoa tốt nhất trên HuggingFace (demdecuong/vihealthbert-base-syllable).</p>
+</div>
+</div>
+
+<!-- SECTION 10: TRA CỨU -->
+<div class="section" id="sec-s10">
+<h2>10. Tra cứu mã nguồn</h2>
+
+<h3>Bảng tra cứu đầy đủ</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Chức năng</th><th>Controller</th><th>Service (.NET)</th><th>Bảng CSDL</th><th>Flask/File AI</th><th>UI</th></tr></thead>
+<tbody>
+<tr><td>Auth</td><td>AuthController.cs</td><td>AuthService.cs, JwtService.cs</td><td>Users, Roles, RefreshTokens</td><td>-</td><td>/login</td></tr>
+<tr><td>Patient CRUD</td><td>PatientsController.cs</td><td>PatientService.cs</td><td>Patients</td><td>-</td><td>/patients</td></tr>
+<tr><td>Appointments</td><td>AppointmentsController.cs</td><td>AppointmentService.cs</td><td>Appointments, AppointmentStatuses</td><td>-</td><td>/appointments</td></tr>
+<tr><td>Medical Records</td><td>MedicalRecordsController.cs</td><td>MedicalRecordService.cs</td><td>MedicalRecords, RecordSymptoms, Diseases</td><td>-</td><td>/medical-records</td></tr>
+<tr><td>Prescription</td><td>PrescriptionsController.cs</td><td>PrescriptionService.cs</td><td>Prescriptions, PrescriptionDetails, Medicines</td><td>-</td><td>/prescriptions</td></tr>
+<tr><td>ICD-10 Lookup</td><td>Icd10CatalogController.cs</td><td>DiseaseCatalogSyncService.cs</td><td>Diseases, icd10_catalog.json</td><td>-</td><td>/icd10</td></tr>
+<tr><td>Clinical Routing</td><td>MedicalRecordsController.cs</td><td>MedicalRecordService.cs</td><td>MedicalRecords → Clinical Text</td><td>clinical_routing.py</td><td>Trong hồ sơ</td></tr>
+<tr><td>AI Diagnose V5</td><td>MedicalRecordsController.cs</td><td>MedicalRecordService.cs</td><td>AISuggestions, MedicalRecords</td><td>prototype_retriever.py, pipeline_v5.py</td><td>Trong hồ sơ</td></tr>
+<tr><td>AI Chatbot</td><td>AIChatController.cs</td><td>AIChatService.cs</td><td>AIChatSessions, AIChatMessages</td><td>medical_chat.py, llm_client.py, rag_engine.py</td><td>/ai-chat</td></tr>
+<tr><td>AI Summary</td><td>MedicalRecordsController.cs</td><td>MedicalRecordService.cs</td><td>AISuggestions</td><td>clinical_summary.py</td><td>Trong hồ sơ</td></tr>
+<tr><td>Dashboard</td><td>DashboardController.cs</td><td>DashboardService.cs</td><td>MedicalRecords, Patients (thống kê)</td><td>-</td><td>/dashboard</td></tr>
+<tr><td>Audit Log</td><td>LogsController.cs</td><td>SystemLogService.cs</td><td>SystemLogs, LogActions</td><td>-</td><td>/admin/logs</td></tr>
+<tr><td>Backup/Restore</td><td>SystemController.cs</td><td>SystemService.cs, FileEncryptionService.cs</td><td>Backup files (disk)</td><td>-</td><td>/admin/backup</td></tr>
+<tr><td>RBAC</td><td>RolesController.cs, UsersController.cs</td><td>RoleService.cs, UserService.cs</td><td>Roles, Users</td><td>-</td><td>/admin/users</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>File quan trọng</h3>
+<table>
+<thead><tr><th>File</th><th>Đường dẫn</th><th>Vai trò</th></tr></thead>
+<tbody>
+<tr><td>DbContext</td><td><code>Infrastructure/Data/ApplicationDbContext.cs</code></td><td>Định nghĩa 23 bảng + seed data</td></tr>
+<tr><td>Program.cs</td><td><code>Web/Program.cs</code></td><td>Cấu hình toàn bộ ứng dụng</td></tr>
+<tr><td>Flask App</td><td><code>AI/app.py</code></td><td>18 endpoints AI</td></tr>
+<tr><td>Config</td><td><code>AI/config.py</code></td><td>Cấu hình model paths</td></tr>
+<tr><td>JwtService</td><td><code>Core/Services/JwtService.cs</code></td><td>Tạo/validate JWT</td></tr>
+<tr><td>Encryption</td><td><code>Infrastructure/Services/EncryptionService.cs</code></td><td>AES-256 mã hóa</td></tr>
+<tr><td>AuthService</td><td><code>Infrastructure/Services/AuthService.cs</code></td><td>Login/logout/refresh logic</td></tr>
+<tr><td>LLMRouter</td><td><code>AI/services/llm_client.py</code></td><td>Gemini → Qwen routing</td></tr>
+<tr><td>ClinicalRouting</td><td><code>AI/services/clinical_routing.py</code></td><td>15-group classifier</td></tr>
+<tr><td>PrototypeRetriever</td><td><code>AI/services/prototype_retriever.py</code></td><td>ICD prototype retrieval</td></tr>
+</tbody>
+</table>
+
+<h3>File dễ bị hỏi nhất khi bảo vệ</h3>
+<ol>
+<li><code>src/EMRSystem.Infrastructure/Data/ApplicationDbContext.cs</code> — Toàn bộ schema + seed</li>
+<li><code>src/EMRSystem.AI/app.py</code> — Tất cả endpoints AI</li>
+<li><code>src/EMRSystem.Web/Program.cs</code> — Cấu hình DI, Auth, Pipeline</li>
+<li><code>src/EMRSystem.Infrastructure/Services/AuthService.cs</code> — Luồng login quan trọng</li>
+<li><code>src/EMRSystem.AI/services/clinical_routing.py</code> — Module AI chính</li>
+<li><code>src/EMRSystem.Core/Services/JwtService.cs</code> — JWT implementation</li>
+<li><code>src/EMRSystem.Infrastructure/Services/MedicalRecordService.cs</code> — Xử lý hồ sơ bệnh án</li>
+<li><code>src/EMRSystem.Web/Controllers/MedicalRecordsController.cs</code> — Nhiều endpoints AI nhất</li>
+<li><code>src/EMRSystem.AI/services/prototype_retriever.py</code> — V5 engine</li>
+<li><code>src/EMRSystem.AI/services/llm_client.py</code> — LLM routing và fallback</li>
+</ol>
+</div>
+
+</main>
+
+<script>
+// Sidebar
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('show');
+}
+// Touch swipe to close sidebar on mobile
+(function(){
+  const sb = document.getElementById('sidebar');
+  let sx = 0;
+  sb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  sb.addEventListener('touchend',function(e){
+    const dx = e.changedTouches[0].clientX - sx;
+    if(dx < -60) toggleSidebar();
+  },{passive:true});
+})();
+
+// Section switching
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.sidebar nav a').forEach(a=>a.classList.remove('active'));
+  const sec = document.getElementById('sec-'+id);
+  if(sec) sec.classList.add('active');
+  const link = document.querySelector('[data-section="'+id+'"]');
+  if(link) link.classList.add('active');
+  if(window.innerWidth<=768) toggleSidebar();
+  document.getElementById('searchBox').value='';
+  document.getElementById('searchClear').classList.remove('show');
+  // Scroll to top
+  window.scrollTo({top:0,behavior:'smooth'});
+  return false;
+}
+
+// Search
+function filterContent(q){
+  const clearBtn = document.getElementById('searchClear');
+  if(q.trim()){
+    clearBtn.classList.add('show');
+  } else {
+    clearBtn.classList.remove('show');
+    // Show all sections
+    document.querySelectorAll('.section').forEach(s=>s.style.display='');
+    return;
+  }
+  const ql = q.toLowerCase();
+  // Hide/show sections based on content match
+  document.querySelectorAll('.section').forEach(s=>{
+    const txt = s.textContent.toLowerCase();
+    if(txt.includes(ql)){
+      s.style.display = 'block';
+      // Highlight matching text in cards
+      s.querySelectorAll('.card, p, li, td').forEach(el=>{
+        // Simple: just show if parent matches
+      });
+    } else {
+      s.style.display = 'none';
+    }
+  });
+}
+
+function clearSearch(){
+  document.getElementById('searchBox').value='';
+  document.getElementById('searchClear').classList.remove('show');
+  document.querySelectorAll('.section').forEach(s=>s.style.display='');
+}
+
+// Copy buttons
+document.addEventListener('DOMContentLoaded', function(){
+  document.querySelectorAll('pre').forEach(pre=>{
+    const btn = document.createElement('button');
+    btn.className='copy-btn';
+    btn.textContent='Copy';
+    btn.onclick=function(){
+      const code = pre.querySelector('code');
+      const text = code ? code.textContent : pre.textContent;
+      navigator.clipboard.writeText(text).then(()=>{
+        btn.textContent='Copied!';
+        setTimeout(()=>btn.textContent='Copy',2000);
+      });
+    };
+    pre.style.position='relative';
+    pre.appendChild(btn);
+  });
+});
+</script>
+</body>
+</html>

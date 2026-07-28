@@ -1,0 +1,1 @@
+Mục tiêu cốt lõi của đề tài là xây dựng thành công một hệ thống EMR hoàn chỉnh về nghiệp vụ lâm sàng, thông minh nhờ sự trợ giúp của AI (đạt tỷ lệ Hit@1 95.3%), và an toàn thông tin theo chuẩn y tế của Bộ Y tế và danh mục ICD-10.

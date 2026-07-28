@@ -15,16 +15,31 @@ public class DoctorService : IDoctorService
         _context = context;
     }
 
-    public async Task<(IEnumerable<DoctorListDto> Doctors, int TotalCount)> GetDoctorsAsync(int page, int pageSize, int? departmentId = null)
+    public async Task<(IEnumerable<DoctorListDto> Doctors, int TotalCount)> GetDoctorsAsync(int page, int pageSize, int? departmentId = null, string? search = null, bool? isActive = null)
     {
-        var query = _context.Doctors
+        IQueryable<Doctor> query = _context.Doctors
             .Include(d => d.User)
-            .Include(d => d.Department)
-            .Where(d => d.IsActive);
+            .Include(d => d.Department);
+
+        if (isActive.HasValue)
+        {
+            query = query.Where(d => d.IsActive == isActive.Value);
+        }
+        else
+        {
+            query = query.Where(d => d.IsActive);
+        }
 
         if (departmentId.HasValue)
         {
             query = query.Where(d => d.DepartmentId == departmentId.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            query = query.Where(d =>
+                d.DoctorCode.Contains(search) ||
+                (d.User != null && d.User.FullName.Contains(search)));
         }
 
         var totalCount = await query.CountAsync();

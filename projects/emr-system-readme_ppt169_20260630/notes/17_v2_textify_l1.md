@@ -1,0 +1,4 @@
+- textify() chuyen structured form data -> clinical text tieng Viet
+- Level 1: ViHealthBERT 10-class phan loai nhom ICD-10
+- 10 nhom: Benh truyen nhiem, Co xuong khop, Ho hap, Khac, Noi tiet, Than kinh, Tieu hoa, Tuan hoan, Tam than, Ung buou
+- Tong cong 603 benh

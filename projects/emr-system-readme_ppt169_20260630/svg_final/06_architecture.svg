@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3" />
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35" />
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">01 Cau truc du an - Kien truc 3 tang</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA" />
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B" />
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Tach biet Presentation, Business Logic, Data Access + Flask AI microservice</text>
+  <path fill="#0066B3" d="M88,155 H252 A8,8 0 0 1 260,163 V227 A8,8 0 0 1 252,235 H88 A8,8 0 0 1 80,227 V163 A8,8 0 0 1 88,155 Z" />
+  <text x="170" y="200" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Web</text>
+  <path fill="#EBF4FA" d="M88,255 H252 A8,8 0 0 1 260,263 V297 A8,8 0 0 1 252,305 H88 A8,8 0 0 1 80,297 V263 A8,8 0 0 1 88,255 Z" />
+  <text x="170" y="286" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Controllers</text>
+  <path fill="#EBF4FA" d="M88,315 H252 A8,8 0 0 1 260,323 V357 A8,8 0 0 1 252,365 H88 A8,8 0 0 1 80,357 V323 A8,8 0 0 1 88,315 Z" />
+  <text x="170" y="346" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Views + wwwroot</text>
+  <line x1="280" y1="195" x2="350" y2="195" stroke="#0066B3" stroke-width="2" marker-end="url(#arrow)" />
+  <path fill="#0066B3" d="M368,155 H532 A8,8 0 0 1 540,163 V227 A8,8 0 0 1 532,235 H368 A8,8 0 0 1 360,227 V163 A8,8 0 0 1 368,155 Z" />
+  <text x="450" y="200" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Core</text>
+  <path fill="#EBF4FA" d="M368,255 H532 A8,8 0 0 1 540,263 V297 A8,8 0 0 1 532,305 H368 A8,8 0 0 1 360,297 V263 A8,8 0 0 1 368,255 Z" />
+  <text x="450" y="286" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">DTOs + Interfaces</text>
+  <path fill="#EBF4FA" d="M368,315 H532 A8,8 0 0 1 540,323 V357 A8,8 0 0 1 532,365 H368 A8,8 0 0 1 360,357 V323 A8,8 0 0 1 368,315 Z" />
+  <text x="450" y="346" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Helpers + Validators</text>
+  <line x1="560" y1="195" x2="630" y2="195" stroke="#0066B3" stroke-width="2" marker-end="url(#arrow)" />
+  <path fill="#0066B3" d="M648,155 H812 A8,8 0 0 1 820,163 V227 A8,8 0 0 1 812,235 H648 A8,8 0 0 1 640,227 V163 A8,8 0 0 1 648,155 Z" />
+  <text x="730" y="200" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Infrastructure</text>
+  <path fill="#EBF4FA" d="M648,255 H812 A8,8 0 0 1 820,263 V297 A8,8 0 0 1 812,305 H648 A8,8 0 0 1 640,297 V263 A8,8 0 0 1 648,255 Z" />
+  <text x="730" y="286" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">EF Core + Entities</text>
+  <path fill="#EBF4FA" d="M648,315 H812 A8,8 0 0 1 820,323 V357 A8,8 0 0 1 812,365 H648 A8,8 0 0 1 640,357 V323 A8,8 0 0 1 648,315 Z" />
+  <text x="730" y="346" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Migrations + Services</text>
+  <line x1="640" y1="355" x2="640" y2="420" stroke="#00A86B" stroke-width="2" />
+  <path fill="#00A86B" d="M558,420 H722 A8,8 0 0 1 730,428 V492 A8,8 0 0 1 722,500 H558 A8,8 0 0 1 550,492 V428 A8,8 0 0 1 558,420 Z" />
+  <text x="640" y="465" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Flask AI</text>
+  <line x1="850" y1="195" x2="920" y2="195" stroke="#A0AEC0" stroke-width="2" stroke-dasharray="6,4" />
+  <path fill="#E8F5EE" d="M938,155 H1202 A8,8 0 0 1 1210,163 V247 A8,8 0 0 1 1202,255 H938 A8,8 0 0 1 930,247 V163 A8,8 0 0 1 938,155 Z" />
+  <text x="1070" y="190" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Khach hang</text>
+  <text x="1070" y="225" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Browser / Postman / Swagger</text>
+  <path fill="#EBF4FA" d="M88,460 H252 A8,8 0 0 1 260,468 V512 A8,8 0 0 1 252,520 H88 A8,8 0 0 1 80,512 V468 A8,8 0 0 1 88,460 Z" />
+  <text x="170" y="496" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">20 Controllers</text>
+  <path fill="#EBF4FA" d="M368,460 H532 A8,8 0 0 1 540,468 V512 A8,8 0 0 1 532,520 H368 A8,8 0 0 1 360,512 V468 A8,8 0 0 1 368,460 Z" />
+  <text x="450" y="496" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">DTOs + Contracts</text>
+  <path fill="#EBF4FA" d="M648,460 H812 A8,8 0 0 1 820,468 V512 A8,8 0 0 1 812,520 H648 A8,8 0 0 1 640,512 V468 A8,8 0 0 1 648,460 Z" />
+  <text x="730" y="496" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">22 Entities + Seed</text>
+  <path fill="#E8F5EE" d="M558,460 H722 A8,8 0 0 1 730,468 V512 A8,8 0 0 1 722,520 H558 A8,8 0 0 1 550,512 V468 A8,8 0 0 1 558,460 Z" />
+  <text x="640" y="496" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">12 Service Modules</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0,0 8,3 0,6" fill="#0066B3" />
+    </marker>
+  </defs>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1" />
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Tong quan he thong</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">06</text>
+</svg>

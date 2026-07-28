@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-b" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#002596"/>
+    </marker>
+    <marker id="arrow-g" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#10D981"/>
+    </marker>
+    <marker id="arrow-p" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#8B5CF6"/>
+    </marker>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#002596"/>
+      <stop offset="100%" stop-color="#001A6B"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10D981"/>
+      <stop offset="100%" stop-color="#0BA868"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="600" fill="#F8FAFC" rx="12"/>
+
+  <!-- Title -->
+  <text x="450" y="35" text-anchor="middle" font-size="18" font-weight="700" fill="#0F172A">AI Clinical Summary</text>
+  <line x1="350" y1="45" x2="550" y2="45" stroke="#10D981" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- ==================== MAIN FLOW (horizontal) ==================== -->
+
+  <!-- Box 1: Client -->
+  <rect x="40" y="100" width="130" height="60" rx="10" fill="#1E293B" filter="url(#shadow)"/>
+  <text x="105" y="125" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Client</text>
+  <text x="105" y="145" text-anchor="middle" font-size="10" fill="#94A3B8">POST /ai-summary</text>
+
+  <!-- Arrow 1 -->
+  <line x1="170" y1="130" x2="205" y2="130" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 1 -->
+  <circle cx="225" cy="90" r="12" fill="#002596"/>
+  <text x="225" y="95" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+
+  <!-- Box 2: .NET Controller -->
+  <rect x="210" y="100" width="150" height="60" rx="10" fill="url(#g1)" filter="url(#shadow)"/>
+  <text x="285" y="123" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">MedicalRecordsController</text>
+  <text x="285" y="143" text-anchor="middle" font-size="10" fill="#93C5FD">GenerateClinicalSummary()</text>
+
+  <!-- Arrow 2 -->
+  <line x1="285" y1="160" x2="285" y2="190" stroke="#002596" stroke-width="2" marker-end="url(#arrow-b)"/>
+
+  <!-- Step 2 -->
+  <circle cx="225" cy="195" r="12" fill="#002596"/>
+  <text x="225" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+
+  <!-- Box 3: MedicalRecordService + DB -->
+  <rect x="210" y="195" width="336" height="60" rx="10" fill="#EFF6FF" stroke="#002596" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="378" y="216" text-anchor="middle" font-size="12" font-weight="600" fill="#002596">MedicalRecordService</text>
+  <text x="378" y="236" text-anchor="middle" font-size="10" fill="#475569">Lấy dữ liệu: Bệnh nhân, Triệu chứng, Thuốc, Sinh hiệu</text>
+
+  <!-- DB icon inside box 3 -->
+  <ellipse cx="520" cy="215" rx="18" ry="12" fill="#DBEAFE" stroke="#002596" stroke-width="1"/>
+  <text x="520" y="219" text-anchor="middle" font-size="8" font-weight="600" fill="#002596">DB</text>
+
+  <!-- Arrow 3 -->
+  <line x1="546" y1="225" x2="575" y2="225" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <circle cx="590" cy="205" r="12" fill="#10D981"/>
+  <text x="590" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+
+  <!-- Box 4: Build payload -->
+  <rect x="580" y="195" width="150" height="60" rx="10" fill="#F0FDF4" stroke="#10D981" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="655" y="217" text-anchor="middle" font-size="12" font-weight="600" fill="#065F46">Build Payload</text>
+  <text x="655" y="236" text-anchor="middle" font-size="10" fill="#475569">{ record_data }</text>
+
+  <!-- Arrow 4: HTTP POST -->
+  <line x1="655" y1="255" x2="655" y2="290" stroke="#10D981" stroke-width="2" marker-end="url(#arrow-g)"/>
+
+  <rect x="590" y="280" width="130" height="24" rx="6" fill="#FEF2F2" stroke="#EF4444" stroke-width="1"/>
+  <text x="655" y="296" text-anchor="middle" font-size="9" font-weight="600" fill="#EF4444">HTTP POST /api/summary</text>
+
+  <!-- Step 4 -->
+  <circle cx="420" cy="300" r="12" fill="#10D981"/>
+  <text x="420" y="305" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+
+  <!-- Arrow to Flask -->
+  <line x1="655" y1="304" x2="655" y2="335" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Box 5: Flask -->
+  <rect x="580" y="340" width="150" height="60" rx="10" fill="url(#g2)" filter="url(#shadow)"/>
+  <text x="655" y="362" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Flask AI Service</text>
+  <text x="655" y="382" text-anchor="middle" font-size="10" fill="#064E3B">ClinicalSummaryService</text>
+
+  <!-- Step 5 -->
+  <circle cx="590" cy="330" r="12" fill="#10D981"/>
+  <text x="590" y="335" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text>
+
+  <!-- Box 6: Build Prompt -->
+  <rect x="580" y="420" width="150" height="50" rx="10" fill="#F0FDF4" stroke="#10D981" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="655" y="443" text-anchor="middle" font-size="12" font-weight="600" fill="#065F46">Build Prompt</text>
+  <text x="655" y="458" text-anchor="middle" font-size="9" fill="#475569">System Instruction + Patient Data</text>
+
+  <line x1="655" y1="400" x2="655" y2="420" stroke="#10D981" stroke-width="1.5" marker-end="url(#arrow-g)"/>
+
+  <!-- Step 6 -->
+  <circle cx="590" cy="435" r="12" fill="#10D981"/>
+  <text x="590" y="440" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">6</text>
+
+  <!-- Arrow to LLM -->
+  <line x1="730" y1="445" x2="765" y2="445" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 7 -->
+  <circle cx="775" cy="420" r="12" fill="#8B5CF6"/>
+  <text x="775" y="425" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">7</text>
+
+  <!-- Box 7: LLM Router -->
+  <rect x="770" y="430" width="120" height="50" rx="10" fill="url(#g3)" filter="url(#shadow)"/>
+  <text x="830" y="452" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">LLM Router</text>
+  <text x="830" y="468" text-anchor="middle" font-size="10" fill="#DDD6FE">Gemini / Ollama</text>
+
+  <!-- Arrow back -->
+  <line x1="830" y1="480" x2="830" y2="510" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrow-p)"/>
+
+  <!-- Step 8 -->
+  <circle cx="775" cy="510" r="12" fill="#8B5CF6"/>
+  <text x="775" y="515" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">8</text>
+
+  <!-- Box 8: Return Markdown -->
+  <rect x="760" y="515" width="140" height="40" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="830" y="535" text-anchor="middle" font-size="11" font-weight="600" fill="#7C3AED">Trả về Markdown</text>
+  <text x="830" y="549" text-anchor="middle" font-size="9" fill="#475569">6 mục lâm sàng</text>
+
+  <!-- Arrow back to Flask -->
+  <line x1="760" y1="535" x2="730" y2="535" stroke="#64748B" stroke-width="2"/>
+
+  <!-- Arrow down and left -->
+  <line x1="730" y1="535" x2="730" y2="555" stroke="#64748B" stroke-width="2"/>
+  <line x1="730" y1="555" x2="380" y2="555" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 9 -->
+  <circle cx="420" cy="555" r="12" fill="#10D981"/>
+  <text x="420" y="560" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">9</text>
+
+  <!-- Box 9: Response -->
+  <rect x="40" y="520" width="280" height="50" rx="10" fill="#1E293B" filter="url(#shadow)"/>
+  <text x="180" y="540" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">Client nhận Markdown</text>
+  <text x="180" y="558" text-anchor="middle" font-size="10" fill="#94A3B8">Hiển thị tóm tắt bệnh án lâm sàng</text>
+
+  <line x1="105" y1="160" x2="105" y2="520" stroke="#1E293B" stroke-width="1.5" stroke-dasharray="6,3"/>
+  <line x1="285" y1="255" x2="285" y2="555" stroke="#002596" stroke-width="1.5" stroke-dasharray="6,3"/>
+
+  <!-- ==================== OUTPUT FORMAT ==================== -->
+  <rect x="40" y="380" width="280" height="120" rx="10" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="180" y="402" text-anchor="middle" font-size="11" font-weight="700" fill="#9A3412">Đầu ra Markdown (6 mục)</text>
+  <line x1="60" y1="410" x2="300" y2="410" stroke="#FDBA74" stroke-width="1"/>
+
+  <text x="55" y="428" font-size="9.5" fill="#431407">I. THÔNG TIN CHUNG</text>
+  <text x="55" y="444" font-size="9.5" fill="#431407">II. TÌNH TRẠNG VÀO VIỆN</text>
+  <text x="55" y="460" font-size="9.5" fill="#431407">III. KẾT QUẢ KHÁM LÂM SÀNG</text>
+  <text x="55" y="476" font-size="9.5" fill="#431407">IV. CHẨN ĐOÁN LÂM SÀNG</text>
+  <text x="55" y="492" font-size="9.5" fill="#431407">V. PHƯƠNG HƯỚNG ĐIỀU TRỊ</text>
+  <text x="55" y="508" font-size="9.5" fill="#431407">VI. LỜI KHUYÊN &amp; TÁI KHÁM</text>
+</svg>

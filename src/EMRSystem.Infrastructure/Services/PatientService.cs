@@ -20,9 +20,33 @@ public class PatientService : IPatientService
         _logger = logger;
     }
 
-    public async Task<(IEnumerable<PatientListDto> Patients, int TotalCount)> GetPatientsAsync(int page, int pageSize, string? search, int? requesterUserId = null, string? requesterRole = null)
+    public async Task<(IEnumerable<PatientListDto> Patients, int TotalCount)> GetPatientsAsync(int page, int pageSize, string? search = null, string? gender = null, bool? isActive = null, DateTime? dateFrom = null, DateTime? dateTo = null, int? requesterUserId = null, string? requesterRole = null)
     {
-        var query = _context.Patients.Where(p => p.IsActive);
+        var query = _context.Patients.AsQueryable();
+
+        if (isActive.HasValue)
+        {
+            query = query.Where(p => p.IsActive == isActive.Value);
+        }
+        else
+        {
+            query = query.Where(p => p.IsActive);
+        }
+
+        if (!string.IsNullOrWhiteSpace(gender))
+        {
+            query = query.Where(p => p.Gender == gender);
+        }
+
+        if (dateFrom.HasValue)
+        {
+            query = query.Where(p => p.CreatedAt >= dateFrom.Value);
+        }
+
+        if (dateTo.HasValue)
+        {
+            query = query.Where(p => p.CreatedAt <= dateTo.Value);
+        }
         var scopedDoctorId = await ResolveScopedDoctorIdAsync(requesterUserId, requesterRole);
         _logger.LogInformation("GetPatientsAsync: role={Role}, requesterUserId={RequesterUserId}, scopedDoctorId={ScopedDoctorId}, search={Search}, page={Page}, pageSize={PageSize}",
             requesterRole, requesterUserId, scopedDoctorId, search, page, pageSize);

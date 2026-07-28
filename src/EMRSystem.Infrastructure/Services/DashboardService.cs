@@ -175,6 +175,12 @@ public class DashboardService : IDashboardService
     }
 
 
+    public async Task<int?> GetDoctorIdByUserIdAsync(int userId)
+    {
+        var doctor = await _context.Doctors.FirstOrDefaultAsync(d => d.UserId == userId);
+        return doctor?.DoctorId;
+    }
+
     public async Task<List<DashboardDiseaseStatDto>> GetTopDiseasesAsync(string range, int? doctorId = null)
     {
         var today = DateTime.Today;

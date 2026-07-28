@@ -103,6 +103,12 @@
                     <small style="display: block; font-size: 12px; margin-top: 4px; color: var(--color-text-muted);">API Key được lưu trữ mã hóa an toàn bằng AES-256 trong cơ sở dữ liệu.</small>
                 </div>
                 
+                <div class="emr-form-group">
+                    <label class="emr-form-label">Gemini Proxy URL (Tùy chọn — OpenAI-compatible endpoint)</label>
+                    <input type="text" id="geminiBaseUrl" class="emr-form-input" placeholder="http://localhost:20128/v1 — Để trống nếu dùng API trực tiếp của Google" />
+                    <small style="display: block; font-size: 12px; margin-top: 4px; color: var(--color-text-muted);">Dùng khi kết nối qua proxy LiteLLM hoặc OpenAI-compatible endpoint. Để trống để gọi trực tiếp Google Gemini API.</small>
+                </div>
+                
                 <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: flex-end;">
                     <div class="emr-form-group" style="margin-bottom: 0;">
                         <label class="emr-form-label">Model Gemini sử dụng</label>
@@ -242,6 +248,35 @@
             </div>
         </div>
 
+        <!-- 4. Chat AI Pipeline -->
+        <div class="emr-card mb-lg">
+            <div class="emr-card-header">
+                <h3 class="emr-card-title" style="color: var(--color-accent); display: flex; align-items: center; gap: 8px;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Pipeline Trò chuyện AI (Chatbot)
+                </h3>
+            </div>
+            <div class="emr-card-body">
+                <div style="display: flex; flex-direction: column; gap: 16px;">
+                    <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; padding: 12px; border-radius: var(--radius-md); border: 1.5px solid var(--color-border); background: var(--color-surface-2); transition: all var(--transition-fast);" class="provider-priority-label">
+                        <input type="radio" name="chatPipeline" id="pipelineVihealthbert" value="rag_vihealthbert_llm" checked style="margin-top: 4px;" />
+                        <div>
+                            <strong style="color: var(--color-text); font-size: 14px;">RAG + ViHealthBERT + LLM (Khuyên dùng)</strong>
+                            <span style="display: block; font-size: 12px; color: var(--color-text-muted); margin-top: 4px; line-height: 1.4;">Pipeline 3 bước: (1) RAG truy xuất ICD-10 và hướng dẫn lâm sàng, (2) ViHealthBERT phân tích lâm sàng (phân nhóm chuyên khoa 15 nhóm + gợi ý mã ICD-10 prototype), (3) LLM định dạng kết quả thành văn bản tiếng Việt. LLM CHỈ định dạng, không tự thêm kiến thức y khoa.</span>
+                        </div>
+                    </label>
+                    
+                    <label style="display: flex; align-items: flex-start; gap: 12px; cursor: pointer; padding: 12px; border-radius: var(--radius-md); border: 1.5px solid var(--color-border); background: var(--color-surface-2); transition: all var(--transition-fast);" class="provider-priority-label">
+                        <input type="radio" name="chatPipeline" id="pipelineStandard" value="rag_llm" style="margin-top: 4px;" />
+                        <div>
+                            <strong style="color: var(--color-text); font-size: 14px;">RAG + LLM (Tiêu chuẩn)</strong>
+                            <span style="display: block; font-size: 12px; color: var(--color-text-muted); margin-top: 4px; line-height: 1.4;">Pipeline 2 bước cổ điển: RAG truy xuất ICD-10 và hướng dẫn lâm sàng, sau đó LLM tự sinh câu trả lời (gồm cả kiến thức y khoa từ LLM). Phù hợp để so sánh đối chứng.</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
         <div style="display: flex; justify-content: flex-end; margin-top: 24px; margin-bottom: 40px;">
             <button type="submit" class="emr-btn emr-btn-primary emr-btn-lg" style="display: inline-flex; align-items: center; gap: 8px;">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -305,10 +340,12 @@
                     const data = result.data;
                     $('#geminiApiKey').val(data.geminiApiKey);
                     $('#geminiModel').val(data.geminiModel);
+                    $('#geminiBaseUrl').val(data.geminiBaseUrl || '');
                     $('#ollamaBaseUrl').val(data.ollamaBaseUrl);
                     $('#ollamaModel').val(data.ollamaModel);
                     
                     $(`input[name="providerPriority"][value="${data.providerPriority}"]`).prop('checked', true);
+                    $(`input[name="chatPipeline"][value="${data.chatPipeline || 'rag_vihealthbert_llm'}"]`).prop('checked', true);
                     
                     // Trigger Ollama check
                     checkOllamaStatus();
@@ -323,9 +360,11 @@
             const data = {
                 geminiApiKey: $('#geminiApiKey').val(),
                 geminiModel: $('#geminiModel').val(),
+                geminiBaseUrl: $('#geminiBaseUrl').val() || null,
                 ollamaBaseUrl: $('#ollamaBaseUrl').val() || "http://localhost:11434",
                 ollamaModel: $('#ollamaModel').val(),
-                providerPriority: $('input[name="providerPriority"]:checked').val()
+                providerPriority: $('input[name="providerPriority"]:checked').val(),
+                chatPipeline: $('input[name="chatPipeline"]:checked').val()
             };
 
             try {

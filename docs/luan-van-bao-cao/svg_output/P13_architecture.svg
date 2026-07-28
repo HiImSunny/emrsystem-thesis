@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2"/>
+      <feFlood flood-color="#1A365D" flood-opacity="0.06"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Arrow Marker -->
+    <marker id="archArrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#3182CE" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE"/>
+    <text x="84" y="88" font-family="Georgia, 'Microsoft YaHei', serif" font-size="34" font-weight="700" fill="#1A365D">Kiến trúc Hệ thống (Architecture)</text>
+    <text x="84" y="118" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#718096" letter-spacing="1.5">KIẾN TRÚC 3 LỚP VÀ KẾT NỐI DỊCH VỤ AI · SYSTEM ARCHITECTURE</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Left: 3-Layer Block Diagram -->
+  <g transform="translate(60, 170)">
+    <text x="0" y="20" font-family="Georgia, 'Microsoft YaHei', serif" font-size="22" font-weight="700" fill="#1A365D">Kiến trúc EMRSystem Web (3-Tier)</text>
+    
+    <!-- Presentation Layer -->
+    <g transform="translate(0, 50)" filter="url(#subtleShadow)">
+      <rect width="480" height="85" fill="#F8FAFC" rx="8" stroke="#3182CE" stroke-width="2"/>
+      <rect width="8" height="85" fill="#3182CE" rx="4"/>
+      <text x="30" y="30" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#1A365D">Presentation Layer (EMRSystem.Web)</text>
+      <text x="30" y="55" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">Giao diện Razor Views (MVC), Controllers điều hướng nghiệp vụ,</text>
+      <text x="30" y="73" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">chứa file tĩnh wwwroot, tích hợp gọi HttpClient sang AI service.</text>
+    </g>
+
+    <!-- Bi-directional Arrow between Presentation and Core -->
+    <path d="M 240, 138 L 240, 168" fill="none" stroke="#A0AEC0" stroke-width="2" marker-end="url(#archArrow)"/>
+
+    <!-- Business Logic Layer -->
+    <g transform="translate(0, 170)" filter="url(#subtleShadow)">
+      <rect width="480" height="85" fill="#F8FAFC" rx="8" stroke="#3182CE" stroke-width="2"/>
+      <rect width="8" height="85" fill="#3182CE" rx="4"/>
+      <text x="30" y="30" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#1A365D">Business Logic Layer (EMRSystem.Core)</text>
+      <text x="30" y="55" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">Chứa logic nghiệp vụ độc lập DB, JwtService xử lý token,</text>
+      <text x="30" y="73" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">khai báo các Interfaces, DTOs truyền tin và Validators.</text>
+    </g>
+
+    <!-- Bi-directional Arrow between Core and Infrastructure -->
+    <path d="M 240, 258 L 240, 288" fill="none" stroke="#A0AEC0" stroke-width="2" marker-end="url(#archArrow)"/>
+
+    <!-- Data Access Layer -->
+    <g transform="translate(0, 290)" filter="url(#subtleShadow)">
+      <rect width="480" height="85" fill="#F8FAFC" rx="8" stroke="#3182CE" stroke-width="2"/>
+      <rect width="8" height="85" fill="#3182CE" rx="4"/>
+      <text x="30" y="30" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#1A365D">Data Access Layer (EMRSystem.Infrastructure)</text>
+      <text x="30" y="55" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">DbContext kết nối SQL Server, chứa thực thể (Entities),</text>
+      <text x="30" y="73" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">các dịch vụ phụ thuộc DB như AuthService mã hóa AES-256.</text>
+    </g>
+  </g>
+
+  <!-- Connection line to Flask AI Service -->
+  <path d="M 540, 260 L 670, 260" fill="none" stroke="#3182CE" stroke-width="3" stroke-dasharray="6,4" marker-end="url(#archArrow)"/>
+  <text x="605" y="245" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#3182CE" text-anchor="middle">HTTP REST API</text>
+
+  <!-- Right: Flask AI Microservice Card -->
+  <g transform="translate(680, 170)" filter="url(#subtleShadow)">
+    <rect width="500" height="450" fill="#F0FFF4" rx="12" stroke="#C6F6D5" stroke-width="2"/>
+    <rect width="500" height="10" fill="#38A169" rx="5"/>
+    
+    <text x="40" y="50" font-family="Georgia, 'Microsoft YaHei', serif" font-size="22" font-weight="700" fill="#22543D">AI Prediction Microservice</text>
+    <text x="40" y="75" font-family="Consolas, monospace" font-size="14" fill="#276749">Flask API Service · Python Flask 3.x</text>
+    <line x1="40" y1="90" x2="460" y2="90" stroke="#CBD5E0" stroke-width="1"/>
+
+    <!-- AI Components -->
+    <g transform="translate(40, 120)">
+      <text x="0" y="15" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#22543D">1. Xử lý ngôn ngữ tự nhiên tiếng Việt</text>
+      <text x="20" y="40" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">Tách từ y học tiếng Việt bằng thư viện Underthesea,</text>
+      <text x="20" y="58" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">chuẩn hóa text, nhúng từ bằng PhoBERT/ViHealthBERT.</text>
+
+      <text x="0" y="110" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#22543D">2. Mô hình dự báo Offline (Soft Ensemble)</text>
+      <text x="20" y="135" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">Kết hợp Logistic Regression, SVM và Random Forest,</text>
+      <text x="20" y="153" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">trung bình trọng số xác suất dự báo của 35 bệnh lý.</text>
+
+      <text x="0" y="210" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#22543D">3. Trợ lý RAG &amp; LLM Online (Gemini/Qwen)</text>
+      <text x="20" y="235" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">Gọi trực tiếp API Gemini 3.1 Flash Lite trực tuyến,</text>
+      <text x="20" y="253" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">kết hợp dữ liệu RAG nội bộ để phản hồi giải thích cơ chế bệnh.</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#A0AEC0">13</text>
+</svg>

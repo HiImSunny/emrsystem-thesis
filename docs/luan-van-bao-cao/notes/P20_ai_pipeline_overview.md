@@ -1,0 +1,1 @@
+Luồng xử lý AI gồm 2 luồng chính: Luồng truyền thống sử dụng TF-IDF và Soft Ensemble (XGB, RF, SVM, LR) đạt độ chính xác 81.5%; Luồng thông minh sử dụng PhoBERT / text2vec tạo embedding đưa vào Gemini 3.1 Flash Lite với RAG đạt Hit@1 95.3%.

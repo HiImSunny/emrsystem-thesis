@@ -97,7 +97,7 @@ public class PrescriptionService : IPrescriptionService
         return (await GetPrescriptionByIdAsync(prescription.PrescriptionId, requesterUserId, requesterRole))!;
     }
 
-    public async Task<(IEnumerable<PrescriptionListDto> Prescriptions, int TotalCount)> GetPrescriptionsAsync(int page, int pageSize, string? search = null, int? requesterUserId = null, string? requesterRole = null)
+    public async Task<(IEnumerable<PrescriptionListDto> Prescriptions, int TotalCount)> GetPrescriptionsAsync(int page, int pageSize, string? search = null, DateTime? dateFrom = null, DateTime? dateTo = null, int? requesterUserId = null, string? requesterRole = null)
     {
         var scopedDoctorId = await ResolveScopedDoctorIdAsync(requesterUserId, requesterRole);
         var query = _context.Prescriptions
@@ -124,6 +124,16 @@ public class PrescriptionService : IPrescriptionService
                 p.PrescriptionCode.Contains(search) ||
                 p.MedicalRecord.Patient.FullName.Contains(search) ||
                 p.Doctor.User != null && p.Doctor.User.FullName.Contains(search));
+        }
+
+        if (dateFrom.HasValue)
+        {
+            query = query.Where(p => p.CreatedAt >= dateFrom.Value);
+        }
+
+        if (dateTo.HasValue)
+        {
+            query = query.Where(p => p.CreatedAt <= dateTo.Value);
         }
 
         var totalCount = await query.CountAsync();

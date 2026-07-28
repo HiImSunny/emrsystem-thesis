@@ -11,6 +11,11 @@
         </div>
         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <input type="text" id="medicineSearch" class="emr-form-input" placeholder="Tìm theo mã, tên hoặc hoạt chất..." style="min-width: 320px;">
+            <select id="medicineStatusFilter" class="emr-form-input" style="width: 150px;">
+                <option value="">Trạng thái</option>
+                <option value="true">Hoạt động</option>
+                <option value="false">Ngừng dùng</option>
+            </select>
             <button class="emr-btn emr-btn-primary" onclick="openCreateModal()">Thêm thuốc</button>
         </div>
     </div>
@@ -105,7 +110,12 @@
 
         async function loadMedicines() {
             const search = document.getElementById('medicineSearch').value.trim();
-            const url = search ? `/medicines?search=${encodeURIComponent(search)}` : '/medicines';
+            const statusVal = document.getElementById('medicineStatusFilter').value;
+            const params = new URLSearchParams();
+            if (search) params.set('search', search);
+            if (statusVal) params.set('isActive', statusVal);
+            const qs = params.toString();
+            const url = qs ? `/medicines?${qs}` : '/medicines';
 
             try {
                 const response = await API.get(url);
@@ -237,6 +247,7 @@
                 clearTimeout(medicineSearchTimer);
                 medicineSearchTimer = setTimeout(loadMedicines, 250);
             });
+            document.getElementById('medicineStatusFilter').addEventListener('change', loadMedicines);
         });
     </script>
 }

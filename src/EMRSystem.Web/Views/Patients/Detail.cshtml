@@ -121,7 +121,9 @@
         const patientId = @patientId;
 
         function formatGender(value) {
-            return value === 'Male' ? 'Nam' : value === 'Female' ? 'Nữ' : 'Khác';
+            if (value === 'Male' || value === 'Nam') return 'Nam';
+            if (value === 'Female' || value === 'Nữ' || value === 'Nu') return 'Nữ';
+            return 'Khác';
         }
 
         async function loadPatientDetail() {

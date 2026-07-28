@@ -1,0 +1,3 @@
+- LLM Router: 4 priority modes (gemini_first, ollama_first, gemini_only, ollama_only)
+- Default: Gemini gemini-3.1-flash-lite -> fallback Ollama qwen3:8b
+- RAG Engine: ICD-10 semantic search + clinical guidelines -> prompt augmentation

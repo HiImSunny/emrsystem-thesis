@@ -243,7 +243,7 @@ The models were evaluated using three key performance indicators:
 \text{SemanticCompleteness} = \frac{1}{N} \sum_{i=1}^{N} \text{F}_{\text{BERT}}\!\left(T_{\text{suggested},i},\; T_{\text{expected},i}\right)
 \end{equation}
 where $\text{F}_{\text{BERT}}$ is computed using the \texttt{bert-base-multilingual-cased} checkpoint.
-\item \textbf{RAG Retrieval Latency}: The average overhead time in seconds added by the RAG pipeline (ICD-10 vector search + guideline keyword matching) per case. This metric measures only the retrieval component, not total end-to-end LLM inference time; consequently, no-RAG conditions produce a latency of $0.00$s by definition, as no retrieval step is performed.
+\item \textbf{RAG Retrieval Latency}: The average overhead time in seconds added by the RAG pipeline (ICD-10 vector search + guideline keyword matching) per case. This metric measures only the retrieval component, not total end-to-end LLM inference time; consequently, no-RAG conditions report N/A as no retrieval step is performed. A detailed breakdown of the retrieval components ($t_{\text{embed}}$, $t_{\text{search}}$, $t_{\text{fetch}}$) is provided in Table~\ref{tab:retrieval_breakdown}.$^\ddagger$
 \end{itemize}
 
 Diagnostic accuracy is evaluated at the 3-character ICD-10 code level (e.g., A90 for Dengue fever) for clinical precision. Standard 95\% confidence intervals (CIs) are computed using the Wilson score interval method.
@@ -276,7 +276,7 @@ Primary Diagnosis (Hit@1) & 95.3\% & 84.0\% & 96.3\% & 68.3\% \\
 Top-3 Diagnosis (Hit@3) & 100.0\% & 100.0\% & 100.0\% & 95.7\% \\
 (95\% Confidence Interval) & (98.7\%--100.0\%) & (98.7\%--100.0\%) & (98.7\%--100.0\%) & (92.7\%--97.5\%) \\ \hline
 Semantic Completeness & 72.5\% & 69.6\% & 72.1\% & 72.1\% \\ \hline
-RAG Retrieval Latency (Avg) & 0.11s & 0.00s & 0.11s & 0.00s \\ \hline
+RAG Retrieval Latency (Avg) & 0.067s & N/A & 0.067s & N/A \\ \hline
 Expected Calibration Error (ECE) & 0.044 & 0.065 & 0.170 & 0.119 \\ \hline
 \hline
 TF-IDF Closed-Set Baseline$^\dagger$ & \multicolumn{4}{c|}{Hit@1: 100.0\% (98.7\%--100.0\%), Hit@3: 100.0\%, Hit@5: 100.0\%} \\ \hline
@@ -286,6 +286,32 @@ TF-IDF Closed-Set Baseline$^\dagger$ & \multicolumn{4}{c|}{Hit@1: 100.0\% (98.7\
 \noindent\small\textit{Note: Hit@3 approaches the ceiling of the 3-candidate output window. The model outputs exactly 3 differentials per case, so Hit@3 measures whether the correct diagnosis appears anywhere in the output---a weaker criterion. Hit@1 (primary diagnosis accuracy) is the clinically actionable metric.}
 
 \noindent\small$^\dagger$\textit{The TF-IDF baseline is fitted on the same 10-disease label set and measures closed-set pattern matching; it cannot generalise to unseen diagnoses or produce differential lists, test recommendations, or clinical summaries. It is not comparable to the zero-shot LLM pipeline as a CDSS component.}
+
+\noindent\small$^\ddagger$\textit{The retrieval pipeline is identical for both Gemini and Ollama configurations (Table~\ref{tab:retrieval_breakdown}). The value 0.067\,s (66.5\,ms) represents the pure retrieval overhead measured across all $n=300$ cases: mean $t_{\text{embed}}=64.5$\,ms (ViHealthBERT encoding on CPU), $t_{\text{search}}=1.6$\,ms (NumPy dot-product), $t_{\text{fetch}}=0.4$\,ms (index deserialization).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Retrieval latency component breakdown ($n=300$, CPU inference). Since both Gemini and Ollama pipelines share the same ICD10Retriever instance, the timings are identical for both configurations.}
+\label{tab:retrieval_breakdown}
+\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{lrr}
+\hline
+\textbf{Component} & \textbf{Mean (ms)} & \textbf{Std (ms)} \\ \hline
+$t_{\text{embed}}$ --- ViHealthBERT encode query & 64.46 & 5.02 \\
+$t_{\text{search}}$ --- NumPy dot-product & 1.57 & 0.36 \\
+$t_{\text{fetch}}$ --- index deserialization & 0.42 & 0.08 \\ \hline
+$t_{\text{retrieval}}$ (sum) & 66.49 & 5.06 \\
+\hline
+P50 & 65.58 & --- \\
+P95 & 76.15 & --- \\
+P99 & 87.47 & --- \\
+\hline
+\multicolumn{3}{l}{\small\textit{Embedding: \texttt{demdecuong/vihealthbert-base-syllable} (768-dim, mean pooling + L2-norm).}} \\
+\multicolumn{3}{l}{\small\textit{Search: in-memory NumPy dot-product over $12{,}219 \times 768$ float32 matrix.}} \\
+\multicolumn{3}{l}{\small\textit{Device: AMD Ryzen 7 5800H CPU (no GPU used for embeddings).}} \\
+\end{tabular}
 \end{table}
 
 The metrics presented in Table~\ref{tab:ai_eval_comparison} demonstrate the significant benefit of the RAG component. For Gemini 3.1 Flash Lite, RAG-augmentation increased the primary diagnosis accuracy (Hit@1) from 84.0\% to 95.3\%, and the differential accuracy (Hit@3) from 100.0\% to 100.0\%. Similarly, for local Ollama Qwen-2.5:3B, RAG-augmentation improved Hit@1 from 68.3\% to 96.3\% and Hit@3 from 95.7\% to 100.0\%. This represents an absolute accuracy increase of 11.3\% and 28.0\% for Gemini and Qwen respectively, highlighting that injecting official guidelines and pre-embedded ICD-10 entries effectively grounds the models' clinical reasoning and resolves vocabulary mismatch (Figure~\ref{fig:hit_at_k}).

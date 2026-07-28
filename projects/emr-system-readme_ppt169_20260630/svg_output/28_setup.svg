@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">06 Cai dat &amp; Trien khai</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">4 buoc: Init DB -> Cai AI deps -> Train models -> Run (start.bat)</text>
+  <rect x="40" y="145" width="280" height="170" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="180" cy="185" r="22" fill="#0066B3"/>
+  <text x="180" y="192" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">1</text>
+  <text x="180" y="235" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Init Database</text>
+  <text x="70" y="270" fill="#4A5568" font-family="Consolas, Courier New, monospace" font-size="12">dotnet ef database</text>
+  <text x="70" y="288" fill="#4A5568" font-family="Consolas, Courier New, monospace" font-size="12">update --project</text>
+  <text x="70" y="306" fill="#4A5568" font-family="Consolas, Courier New, monospace" font-size="12">src/EMRSystem.</text>
+  <text x="70" y="324" fill="#4A5568" font-family="Consolas, Courier New, monospace" font-size="12">Infrastructure</text>
+  <rect x="345" y="145" width="280" height="170" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="485" cy="185" r="22" fill="#00A86B"/>
+  <text x="485" y="192" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">2</text>
+  <text x="485" y="235" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Cai AI Deps</text>
+  <text x="375" y="270" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">cd EMRSystem.AI</text>
+  <text x="375" y="292" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">python -m venv venv</text>
+  <text x="375" y="314" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">pip install -r require-</text>
+  <text x="375" y="336" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">ments.txt</text>
+  <rect x="650" y="145" width="280" height="170" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="790" cy="185" r="22" fill="#FF6B35"/>
+  <text x="790" y="192" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">3</text>
+  <text x="790" y="235" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Train Models</text>
+  <text x="680" y="270" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">V1: python train_models.</text>
+  <text x="680" y="292" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">py --samples 10800</text>
+  <text x="680" y="318" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">V2/V3: Lightning.ai</text>
+  <text x="680" y="340" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">GPU Studio</text>
+  <rect x="955" y="145" width="285" height="170" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="1095" cy="185" r="22" fill="#004080"/>
+  <text x="1095" y="192" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">4</text>
+  <text x="1095" y="235" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Run</text>
+  <text x="985" y="270" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Full: start.bat</text>
+  <text x="985" y="292" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Web: start-web.bat</text>
+  <text x="985" y="314" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">AI: python app.py</text>
+  <rect x="40" y="350" width="1200" height="180" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="350" width="6" height="180" fill="#0066B3" rx="3"/>
+  <text x="80" y="390" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Tai khoan mac dinh</text>
+  <text x="80" y="425" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Admin: admin_khang / Password123 | Doctor: doctor_nguyen / Password123 | Receptionist: receptionist_tran / Password123</text>
+  <text x="80" y="465" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Huong phat trien</text>
+  <text x="80" y="495" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">- Thu thap du lieu benh an thuc te da an danh</text>
+  <text x="80" y="520" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">- Mo rong clinical guidelines cho RAG, them phac do Bo Y Te</text>
+  <text x="80" y="545" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">- Them NLP doc mo ta trieu chung tu do, SHAP/LIME giai thich AI cho V1</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Cai dat &amp; Trien khai</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">28</text>
+</svg>

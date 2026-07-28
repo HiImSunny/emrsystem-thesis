@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE" />
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">Kết quả ứng dụng — Phần 3</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">QUẢN LÝ LỊCH HẸN &amp; PHÂN CÔNG BÁC SĨ</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 170)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H542 A8,8 0 0 1 550,8 V472 A8,8 0 0 1 542,480 H8 A8,8 0 0 1 0,472 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#1A365D" d="M8,0 H542 A8,8 0 0 1 550,8 V32 A8,8 0 0 1 542,40 H8 A8,8 0 0 1 0,32 V8 A8,8 0 0 1 8,0 Z" />
+    <rect x="0" y="20" width="550" height="20" fill="#1A365D" />
+    <text x="20" y="26" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">DANH SÁCH LỊCH HẸN KHÁM</text>
+
+    
+    <g transform="translate(20, 60)">
+      <text x="0" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#718096">Bệnh nhân</text>
+      <text x="170" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#718096">Thời gian</text>
+      <text x="320" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#718096">Bác sĩ</text>
+      <text x="440" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#718096">Trạng thái</text>
+      <line x1="0" y1="30" x2="510" y2="30" stroke="#CBD5E0" stroke-width="1.5" />
+    </g>
+
+    
+    <g transform="translate(20, 110)">
+      <text x="0" y="22" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#2D3748">Nguyễn Văn An</text>
+      <text x="170" y="22" font-family="Consolas" font-size="14" fill="#2D3748">08:30 · 30/06</text>
+      <text x="320" y="22" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2D3748">BS. Hoàng Nam</text>
+      
+      <path fill="#C6F6D5" d="M452,4 H498 A12,12 0 0 1 510,16 V16 A12,12 0 0 1 498,28 H452 A12,12 0 0 1 440,16 V16 A12,12 0 0 1 452,4 Z" />
+      <text x="475" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" font-weight="700" fill="#22543D" text-anchor="middle">Đã khám</text>
+      <line x1="0" y1="38" x2="510" y2="38" stroke="#E2E8F0" stroke-width="1" />
+    </g>
+
+    
+    <g transform="translate(20, 165)">
+      <text x="0" y="22" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#2D3748">Trần Thị Bình</text>
+      <text x="170" y="22" font-family="Consolas" font-size="14" fill="#2D3748">09:15 · 30/06</text>
+      <text x="320" y="22" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2D3748">BS. Hồng Hạnh</text>
+      
+      <path fill="#FEFCBF" d="M452,4 H498 A12,12 0 0 1 510,16 V16 A12,12 0 0 1 498,28 H452 A12,12 0 0 1 440,16 V16 A12,12 0 0 1 452,4 Z" />
+      <text x="475" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" font-weight="700" fill="#744210" text-anchor="middle">Chờ khám</text>
+      <line x1="0" y1="38" x2="510" y2="38" stroke="#E2E8F0" stroke-width="1" />
+    </g>
+
+    
+    <g transform="translate(20, 220)">
+      <text x="0" y="22" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#2D3748">Lê Hoàng Long</text>
+      <text x="170" y="22" font-family="Consolas" font-size="14" fill="#2D3748">10:00 · 30/06</text>
+      <text x="320" y="22" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2D3748">BS. Minh Đức</text>
+      
+      <path fill="#FEFCBF" d="M452,4 H498 A12,12 0 0 1 510,16 V16 A12,12 0 0 1 498,28 H452 A12,12 0 0 1 440,16 V16 A12,12 0 0 1 452,4 Z" />
+      <text x="475" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" font-weight="700" fill="#744210" text-anchor="middle">Chờ khám</text>
+      <line x1="0" y1="38" x2="510" y2="38" stroke="#E2E8F0" stroke-width="1" />
+    </g>
+
+    
+    <g transform="translate(20, 275)">
+      <text x="0" y="22" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#2D3748">Phạm Minh Tuấn</text>
+      <text x="170" y="22" font-family="Consolas" font-size="14" fill="#2D3748">14:30 · 30/06</text>
+      <text x="320" y="22" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#2D3748">BS. Hoàng Nam</text>
+      
+      <path fill="#FED7D7" d="M452,4 H498 A12,12 0 0 1 510,16 V16 A12,12 0 0 1 498,28 H452 A12,12 0 0 1 440,16 V16 A12,12 0 0 1 452,4 Z" />
+      <text x="475" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" font-weight="700" fill="#742A2A" text-anchor="middle">Đã hủy</text>
+      <line x1="0" y1="38" x2="510" y2="38" stroke="#E2E8F0" stroke-width="1" />
+    </g>
+  </g>
+
+  
+  <g transform="translate(640, 170)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H572 A8,8 0 0 1 580,8 V472 A8,8 0 0 1 572,480 H8 A8,8 0 0 1 0,472 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#3182CE" d="M8,0 H572 A8,8 0 0 1 580,8 V32 A8,8 0 0 1 572,40 H8 A8,8 0 0 1 0,32 V8 A8,8 0 0 1 8,0 Z" />
+    <rect x="0" y="20" width="580" height="20" fill="#3182CE" />
+    <text x="20" y="26" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">PHÂN CÔNG LỊCH TRỰC &amp; CHUYÊN KHOA BÁC SĨ</text>
+
+    
+    <text x="30" y="75" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#2B6CB0">Danh sách chuyên khoa &amp; Phòng khám</text>
+
+    
+    <g transform="translate(30, 95)">
+      <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1" d="M6,0 H244 A6,6 0 0 1 250,6 V144 A6,6 0 0 1 244,150 H6 A6,6 0 0 1 0,144 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#3182CE" d="M3,0 H247 A3,3 0 0 1 250,3 V3 A3,3 0 0 1 247,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="15" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#1A365D">Khoa Nội hô hấp</text>
+      <text x="15" y="55" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#718096">Phòng khám số: P.201</text>
+      <line x1="15" y1="70" x2="235" y2="70" stroke="#E2E8F0" stroke-width="1" />
+      
+      <text x="15" y="95" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#2D3748">BS. Nguyễn Hoàng Nam</text>
+      <text x="15" y="115" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">Lịch trực: Thứ 2 - Thứ 6</text>
+      <circle cx="230" cy="95" r="4" fill="#48BB78" />
+    </g>
+
+    
+    <g transform="translate(300, 95)">
+      <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1" d="M6,0 H244 A6,6 0 0 1 250,6 V144 A6,6 0 0 1 244,150 H6 A6,6 0 0 1 0,144 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#3182CE" d="M3,0 H247 A3,3 0 0 1 250,3 V3 A3,3 0 0 1 247,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="15" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#1A365D">Khoa Tim mạch</text>
+      <text x="15" y="55" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#718096">Phòng khám số: P.305</text>
+      <line x1="15" y1="70" x2="235" y2="70" stroke="#E2E8F0" stroke-width="1" />
+      
+      <text x="15" y="95" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#2D3748">BS. Trần Hồng Hạnh</text>
+      <text x="15" y="115" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">Lịch trực: Thứ 3 - Thứ 7</text>
+      <circle cx="230" cy="95" r="4" fill="#48BB78" />
+    </g>
+
+    
+    <g transform="translate(30, 265)">
+      <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1" d="M6,0 H244 A6,6 0 0 1 250,6 V144 A6,6 0 0 1 244,150 H6 A6,6 0 0 1 0,144 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#4A5568" d="M3,0 H247 A3,3 0 0 1 250,3 V3 A3,3 0 0 1 247,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="15" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#1A365D">Khoa Tiêu hóa</text>
+      <text x="15" y="55" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#718096">Phòng khám số: P.204</text>
+      <line x1="15" y1="70" x2="235" y2="70" stroke="#E2E8F0" stroke-width="1" />
+      
+      <text x="15" y="95" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#2D3748">BS. Phạm Minh Đức</text>
+      <text x="15" y="115" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">Lịch trực: Thứ 2 - Thứ 4</text>
+      <circle cx="230" cy="95" r="4" fill="#A0AEC0" />
+    </g>
+
+    
+    <g transform="translate(300, 265)">
+      <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1" d="M6,0 H244 A6,6 0 0 1 250,6 V144 A6,6 0 0 1 244,150 H6 A6,6 0 0 1 0,144 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#4A5568" d="M3,0 H247 A3,3 0 0 1 250,3 V3 A3,3 0 0 1 247,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="15" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#1A365D">Khoa Nội tổng quát</text>
+      <text x="15" y="55" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#718096">Phòng khám số: P.102</text>
+      <line x1="15" y1="70" x2="235" y2="70" stroke="#E2E8F0" stroke-width="1" />
+      
+      <text x="15" y="95" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#2D3748">BS. Lê Thị Dung</text>
+      <text x="15" y="115" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">Lịch trực: Thứ 5 - Chủ Nhật</text>
+      <circle cx="230" cy="95" r="4" fill="#48BB78" />
+    </g>
+
+    <text x="30" y="445" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#718096">* Phân hệ tự động đồng bộ hóa lịch hẹn trực tuyến với lịch trực bác sĩ thực tế.</text>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">17</text>
+</svg>

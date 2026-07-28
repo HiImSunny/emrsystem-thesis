@@ -1,0 +1,2 @@
+- 3 dich vu LLM ho tro bac si trong qua trinh kham benh
+- Dung RAG Engine de augment prompt voi ICD-10 codes va clinical guidelines

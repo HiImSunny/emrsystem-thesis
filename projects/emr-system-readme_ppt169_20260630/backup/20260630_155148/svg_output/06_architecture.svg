@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">01 Cau truc du an - Kien truc 3 tang</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Tach biet Presentation, Business Logic, Data Access + Flask AI microservice</text>
+  <rect x="80" y="155" width="180" height="80" fill="#0066B3" rx="8"/>
+  <text x="170" y="200" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Web</text>
+  <rect x="80" y="255" width="180" height="50" fill="#EBF4FA" rx="8"/>
+  <text x="170" y="286" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Controllers</text>
+  <rect x="80" y="315" width="180" height="50" fill="#EBF4FA" rx="8"/>
+  <text x="170" y="346" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Views + wwwroot</text>
+  <line x1="280" y1="195" x2="350" y2="195" stroke="#0066B3" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="360" y="155" width="180" height="80" fill="#0066B3" rx="8"/>
+  <text x="450" y="200" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Core</text>
+  <rect x="360" y="255" width="180" height="50" fill="#EBF4FA" rx="8"/>
+  <text x="450" y="286" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">DTOs + Interfaces</text>
+  <rect x="360" y="315" width="180" height="50" fill="#EBF4FA" rx="8"/>
+  <text x="450" y="346" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Helpers + Validators</text>
+  <line x1="560" y1="195" x2="630" y2="195" stroke="#0066B3" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="640" y="155" width="180" height="80" fill="#0066B3" rx="8"/>
+  <text x="730" y="200" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Infrastructure</text>
+  <rect x="640" y="255" width="180" height="50" fill="#EBF4FA" rx="8"/>
+  <text x="730" y="286" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">EF Core + Entities</text>
+  <rect x="640" y="315" width="180" height="50" fill="#EBF4FA" rx="8"/>
+  <text x="730" y="346" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Migrations + Services</text>
+  <line x1="640" y1="355" x2="640" y2="420" stroke="#00A86B" stroke-width="2"/>
+  <rect x="550" y="420" width="180" height="80" fill="#00A86B" rx="8"/>
+  <text x="640" y="465" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Flask AI</text>
+  <line x1="850" y1="195" x2="920" y2="195" stroke="#A0AEC0" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="930" y="155" width="280" height="100" fill="#E8F5EE" rx="8"/>
+  <text x="1070" y="190" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" font-weight="bold">Khach hang</text>
+  <text x="1070" y="225" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Browser / Postman / Swagger</text>
+  <rect x="80" y="460" width="180" height="60" fill="#EBF4FA" rx="8"/>
+  <text x="170" y="496" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">20 Controllers</text>
+  <rect x="360" y="460" width="180" height="60" fill="#EBF4FA" rx="8"/>
+  <text x="450" y="496" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">DTOs + Contracts</text>
+  <rect x="640" y="460" width="180" height="60" fill="#EBF4FA" rx="8"/>
+  <text x="730" y="496" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">22 Entities + Seed</text>
+  <rect x="550" y="460" width="180" height="60" fill="#E8F5EE" rx="8"/>
+  <text x="640" y="496" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">12 Service Modules</text>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0,0 8,3 0,6" fill="#0066B3"/>
+    </marker>
+  </defs>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Tong quan he thong</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">06</text>
+</svg>

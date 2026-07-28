@@ -1,0 +1,176 @@
+{
+  "task": "Phân luồng lâm sàng 15 nhóm (Clinical Routing)",
+  "model": "ViHealthBERT fine-tuned (demdecuong/vihealthbert-base-syllable)",
+  "deployed_inference_path": "services/clinical_routing.py → ClinicalRoutingService.predict()",
+  "evaluation_timestamp": "2026-07-02 05:02:07 UTC",
+  "dataset": {
+    "source": "PB3002/ViMedical_Disease (HuggingFace)",
+    "total_original": 12060,
+    "after_dedup": 11448,
+    "duplicates_removed": 612,
+    "test_split_ratio": 0.1,
+    "val_split_ratio": 0.111,
+    "random_seed": 42,
+    "train_count": 9159,
+    "val_count": 1144,
+    "test_count": 1145,
+    "n_groups": 15,
+    "groups": [
+      "Cơ xương khớp",
+      "Da liễu",
+      "Hô hấp",
+      "Khác",
+      "Mắt Tai",
+      "Nhiễm trùng",
+      "Nội tiết",
+      "Sản phụ",
+      "Thần kinh",
+      "Tim mạch",
+      "Tiêu hóa",
+      "Tiết niệu Sinh dục",
+      "Triệu chứng",
+      "Tâm thần",
+      "Ung bướu"
+    ],
+    "zero_leakage_verified": true
+  },
+  "model_artifacts": {
+    "classifier_head.pt": {
+      "path": "D:\\Code Project\\Website Coding\\Code - Luận Văn\\emr-system\\src\\EMRSystem.AI\\models\\routing_classifier\\classifier_head.pt",
+      "size_bytes": 48101,
+      "sha256": "49ae1fdfe57136b3fe85901006e0a7a467eff8b987d70ffd65075d782a731cbd"
+    },
+    "bert_weights.pt": {
+      "path": "D:\\Code Project\\Website Coding\\Code - Luận Văn\\emr-system\\src\\EMRSystem.AI\\models\\routing_classifier\\bert_weights.pt",
+      "size_bytes": 540073330,
+      "sha256": "9b325a7f291f094e0efce87f62b05c9a3bd7b661024cb457029bdf312af3d9b2"
+    },
+    "label_encoder.pkl": {
+      "path": "D:\\Code Project\\Website Coding\\Code - Luận Văn\\emr-system\\src\\EMRSystem.AI\\models\\routing_classifier\\label_encoder.pkl",
+      "size_bytes": 1407,
+      "sha256": "e923c8495d216a3b1fdf867b251f0184706bea8ec7649b67c084961c171f19eb"
+    }
+  },
+  "metrics": {
+    "Accuracy": 0.6865,
+    "Macro_Precision": 0.6707,
+    "Macro_Recall": 0.696,
+    "Macro_F1": 0.6791,
+    "Weighted_F1": 0.6846,
+    "mean_latency_ms": 157.4,
+    "median_latency_ms": 152.5
+  },
+  "per_class": {
+    "Cơ xương khớp": {
+      "F1": 0.7786,
+      "support": 68
+    },
+    "Da liễu": {
+      "F1": 0.8627,
+      "support": 50
+    },
+    "Hô hấp": {
+      "F1": 0.5625,
+      "support": 25
+    },
+    "Khác": {
+      "F1": 0.6058,
+      "support": 120
+    },
+    "Mắt Tai": {
+      "F1": 0.8203,
+      "support": 110
+    },
+    "Nhiễm trùng": {
+      "F1": 0.51,
+      "support": 107
+    },
+    "Nội tiết": {
+      "F1": 0.4754,
+      "support": 61
+    },
+    "Sản phụ": {
+      "F1": 0.7627,
+      "support": 57
+    },
+    "Thần kinh": {
+      "F1": 0.5556,
+      "support": 45
+    },
+    "Tim mạch": {
+      "F1": 0.6391,
+      "support": 82
+    },
+    "Tiêu hóa": {
+      "F1": 0.7273,
+      "support": 94
+    },
+    "Tiết niệu Sinh dục": {
+      "F1": 0.7402,
+      "support": 140
+    },
+    "Triệu chứng": {
+      "F1": 0.7945,
+      "support": 33
+    },
+    "Tâm thần": {
+      "F1": 0.6296,
+      "support": 26
+    },
+    "Ung bướu": {
+      "F1": 0.7222,
+      "support": 127
+    }
+  },
+  "confidence_calibration": {
+    "0.3": {
+      "coverage": 0.9886,
+      "accuracy": 0.6926,
+      "n_selected": 1132
+    },
+    "0.5": {
+      "coverage": 0.8576,
+      "accuracy": 0.7566,
+      "n_selected": 982
+    },
+    "0.7": {
+      "coverage": 0.7057,
+      "accuracy": 0.823,
+      "n_selected": 808
+    },
+    "0.9": {
+      "coverage": 0.4306,
+      "accuracy": 0.9026,
+      "n_selected": 493
+    }
+  },
+  "baselines": {
+    "B0_TFIDF_LR": {
+      "Accuracy": 0.6786,
+      "Macro_Precision": 0.6547,
+      "Macro_Recall": 0.6787,
+      "Macro_F1": 0.6633,
+      "Weighted_F1": 0.6793,
+      "latency_ms": 15.1,
+      "description": "TF-IDF (5000 features, 1-2 ngram) + Logistic Regression (C=10, balanced class weights)"
+    },
+    "B1_Frozen_ViHealthBERT": {
+      "Accuracy": 0.4227,
+      "Macro_Precision": 0.4222,
+      "Macro_Recall": 0.4692,
+      "Macro_F1": 0.4132,
+      "Weighted_F1": 0.409,
+      "latency_ms": 3.2,
+      "description": "Frozen ViHealthBERT encoder + linear classification head (trained on GPU, 10 epochs)"
+    },
+    "B2_FineTuned_ViHealthBERT": {
+      "description": "Full fine-tune ViHealthBERT + dropout(0.3) + linear head (AdamW, LR 2e-5, CosineAnnealingLR, 10 epochs, NVIDIA L4)",
+      "Accuracy": 0.6865,
+      "Macro_F1": 0.6791,
+      "Macro_Precision": 0.6707,
+      "Macro_Recall": 0.696,
+      "Weighted_F1": 0.6846,
+      "latency_ms": 157.4
+    }
+  }
+}

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE" />
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">Kết quả ứng dụng — Phần 2</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">HỒ SƠ BỆNH ÁN &amp; GỢI Ý CHẨN ĐOÁN AI</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 170)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H532 A8,8 0 0 1 540,8 V472 A8,8 0 0 1 532,480 H8 A8,8 0 0 1 0,472 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#1A365D" d="M8,0 H532 A8,8 0 0 1 540,8 V32 A8,8 0 0 1 532,40 H8 A8,8 0 0 1 0,32 V8 A8,8 0 0 1 8,0 Z" />
+    <rect x="0" y="20" width="540" height="20" fill="#1A365D" />
+    <text x="20" y="26" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">HỒ SƠ BỆNH ÁN CHI TIẾT</text>
+    <text x="520" y="26" font-family="Consolas" font-size="14" fill="#63B3ED" text-anchor="end">BA-2026-0042</text>
+
+    
+    <text x="30" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#4A5568">Họ và tên bệnh nhân:</text>
+    <text x="200" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#1A365D" font-weight="700">Nguyễn Văn An</text>
+
+    <text x="30" y="120" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#4A5568">Tuổi / Giới tính:</text>
+    <text x="200" y="120" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#1A365D">45 tuổi / Nam</text>
+
+    <text x="30" y="160" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#4A5568">Số định danh (CCCD):</text>
+    <text x="200" y="160" font-family="Consolas" font-size="15" fill="#1A365D">[ĐÃ MÃ HÓA AES-256]</text>
+
+    <text x="30" y="200" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#4A5568">Số điện thoại:</text>
+    <text x="200" y="200" font-family="Consolas" font-size="15" fill="#1A365D">[ĐÃ MÃ HÓA AES-256]</text>
+
+    <line x1="30" y1="230" x2="510" y2="230" stroke="#E2E8F0" stroke-width="1" />
+
+    
+    <text x="30" y="260" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#4A5568">Triệu chứng lâm sàng:</text>
+    <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1" d="M36,275 H504 A6,6 0 0 1 510,281 V359 A6,6 0 0 1 504,365 H36 A6,6 0 0 1 30,359 V281 A6,6 0 0 1 36,275 Z" />
+    <text x="45" y="305" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#2D3748">Bệnh nhân sốt cao liên tục 3 ngày, ho có đờm đặc,</text>
+    <text x="45" y="330" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#2D3748">cảm thấy khó thở nhẹ khi vận động nhiều.</text>
+
+    
+    <text x="30" y="400" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#4A5568">Bác sĩ chẩn đoán:</text>
+    <text x="200" y="400" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#2D3748">BS. Nguyễn Hoàng Nam</text>
+
+    <text x="30" y="440" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#4A5568">Khoa điều trị:</text>
+    <text x="200" y="440" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#2D3748">Khoa Nội hô hấp</text>
+  </g>
+
+  
+  <g transform="translate(640, 170)" filter="url(#subtleShadow)">
+    <path fill="#F0F4F8" stroke="#3182CE" stroke-width="2" d="M8,0 H572 A8,8 0 0 1 580,8 V472 A8,8 0 0 1 572,480 H8 A8,8 0 0 1 0,472 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#3182CE" d="M8,0 H572 A8,8 0 0 1 580,8 V32 A8,8 0 0 1 572,40 H8 A8,8 0 0 1 0,32 V8 A8,8 0 0 1 8,0 Z" />
+    <rect x="0" y="20" width="580" height="20" fill="#3182CE" />
+    <text x="20" y="26" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">HỖ TRỢ CHẨN ĐOÁN LÂM SÀNG (AI SUGGESTION)</text>
+
+    
+    <text x="30" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#2B6CB0">Triệu chứng đầu vào phân tích:</text>
+    <path fill="#FFFFFF" stroke="#BEE3F8" stroke-width="1.5" d="M36,95 H544 A6,6 0 0 1 550,101 V139 A6,6 0 0 1 544,145 H36 A6,6 0 0 1 30,139 V101 A6,6 0 0 1 36,95 Z" />
+    <text x="45" y="127" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#2D3748">sốt, ho, khó thở</text>
+
+    
+    <text x="30" y="180" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#2B6CB0">Top 3 chẩn đoán dự kiến (ICD-10):</text>
+
+    
+    <g transform="translate(30, 200)">
+      <path fill="#EBF8FF" stroke="#90CDF4" stroke-width="1" d="M6,0 H514 A6,6 0 0 1 520,6 V54 A6,6 0 0 1 514,60 H6 A6,6 0 0 1 0,54 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#3182CE" d="M3,0 H3 A3,3 0 0 1 6,3 V57 A3,3 0 0 1 3,60 H3 A3,3 0 0 1 0,57 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="20" y="36" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="16" font-weight="700" fill="#2B6CB0">1. Viêm phổi (J18.9)</text>
+      <text x="500" y="36" font-family="Consolas" font-size="20" font-weight="700" fill="#2B6CB0" text-anchor="end">75.3%</text>
+    </g>
+
+    
+    <g transform="translate(30, 270)">
+      <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M6,0 H514 A6,6 0 0 1 520,6 V49 A6,6 0 0 1 514,55 H6 A6,6 0 0 1 0,49 V6 A6,6 0 0 1 6,0 Z" />
+      <text x="20" y="33" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#4A5568">2. Viêm phế quản (J20.9)</text>
+      <text x="500" y="33" font-family="Consolas" font-size="16" font-weight="700" fill="#4A5568" text-anchor="end">12.1%</text>
+    </g>
+
+    
+    <g transform="translate(30, 335)">
+      <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M6,0 H514 A6,6 0 0 1 520,6 V49 A6,6 0 0 1 514,55 H6 A6,6 0 0 1 0,49 V6 A6,6 0 0 1 6,0 Z" />
+      <text x="20" y="33" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#4A5568">3. Lao phổi (A15.0)</text>
+      <text x="500" y="33" font-family="Consolas" font-size="16" font-weight="700" fill="#4A5568" text-anchor="end">5.6%</text>
+    </g>
+
+    <line x1="30" y1="410" x2="550" y2="410" stroke="#CBD5E0" stroke-width="1" />
+
+    
+    <text x="30" y="440" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#718096">Độ chính xác mô hình Gemini 3.1 Flash Lite + RAG:</text>
+    <text x="430" y="440" font-family="Consolas" font-size="16" font-weight="700" fill="#38A169">Hit@1 = 95.3%</text>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">16</text>
+</svg>

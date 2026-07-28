@@ -1,0 +1,12 @@
+base_dir resolved: D:\Code Project\Website Coding\Code - Luận Văn\emr-system\src\EMRSystem.AI
+Checking path: D:\Code Project\Website Coding\Code - Luận Văn\emr-system\src\EMRSystem.AI\data\test_cases_300.json -> Exists: True
+Checking path: D:\Code Project\Website Coding\Code - Luận Văn\emr-system\src\EMRSystem.AI\src\EMRSystem.AI\data\test_cases_300.json -> Exists: False
+Checking path: D:\Code Project\Website Coding\Code - Luận Văn\emr-system\src\EMRSystem.AI\data\test_cases_300.json -> Exists: True
+Loaded 300 cases from D:\Code Project\Website Coding\Code - Luận Văn\emr-system\src\EMRSystem.AI\data\test_cases_300.json
+First case CC: 'Mệt mỏi nhiều, sốt cao ngày thứ 3 kèm nổi chấm xuất huyết dưới da'
+Mock Prompt: THÔNG TIN LÂM SÀNG CỦA BỆNH NHÂN:
+- Tuổi: 24 | Giới tính: Nữ
+- Lý do vào viện (Chief Complaint): Mệt mỏi nhiều, sốt cao ngày thứ 3 kèm nổi chấm xuất huyết dưới da
+
+Matched Case: True
+Matched Case ID: 1

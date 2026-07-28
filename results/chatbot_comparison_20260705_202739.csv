@@ -1,0 +1,31 @@
+﻿ID,Câu hỏi,TG RAG+LLM (ms),TG ViHealthBERT (ms),Độ dài RAG+LLM,Độ dài ViHealthBERT
+Q01,Tôi muốn hỏi về Ciclopirox Topical. Có bất kỳ mối lo ngại nào về an toàn hoặc biện pháp phòng ngừa đặc biệt cần lưu ý khi sử dụng nó không?,21062.88,7641.0,1997,1995
+Q02,Tôi có một câu hỏi về DHEA. Có bất kỳ mối lo ngại nào về an toàn hoặc biện pháp phòng ngừa đặc biệt mà tôi nên biết không?,7282.25,9118.56,2036,2061
+Q03,Có lo ngại về an toàn hoặc biện pháp phòng ngừa đặc biệt liên quan đến Fidaxomicin không?,7487.53,7488.33,1981,2227
+Q04,Tôi muốn biết liệu có bất kỳ lo ngại nào về an toàn hoặc biện pháp phòng ngừa đặc biệt đối với Glucosamine hydrochloride không?,7068.5,7185.89,1816,2080
+Q05,Tôi tò mò về quả Goji. Có bất kỳ mối lo ngại nào về an toàn hoặc biện pháp phòng ngừa đặc biệt mà tôi nên thực hiện khi sử dụng chúng không?,7654.97,7103.59,2100,2142
+Q06,Tôi có một câu hỏi về một loại thuốc tên là Indomethacin. Có bất kỳ mối lo ngại nào về an toàn hoặc biện pháp phòng ngừa đặc biệt mà tôi nên biết không?,7055.34,7472.16,2024,2085
+Q07,Tôi cần một số thông tin về Isoxsuprine Oral. Có bất kỳ mối lo ngại nào về an toàn hoặc biện pháp phòng ngừa đặc biệt mà tôi nên biết trước khi dùng nó không?,7385.49,7647.43,2222,2281
+Q08,Tôi muốn hỏi về Mifepristone (Mifeprex). Có bất kỳ mối lo ngại nào về an toàn hoặc biện pháp phòng ngừa đặc biệt mà mọi người nên biết khi dùng thuốc không?,7119.17,7394.27,2324,2019
+Q09,Tôi muốn biết liệu có bất kỳ lo ngại nào về an toàn hoặc biện pháp phòng ngừa đặc biệt khi sử dụng Dầu cọ hay không.,7416.98,6972.64,1953,2141
+Q10,Tôi đang tự hỏi liệu có bất kỳ mối lo ngại nào về an toàn hoặc biện pháp phòng ngừa đặc biệt mà tôi nên thực hiện khi dùng Praziquantel hay không. Bạn có thông tin gì về điều đó không?,7253.79,6855.25,2012,2014
+Q11,Bạn có thể cho tôi biết liệu tôi có bất kỳ lo ngại nào về an toàn hoặc biện pháp phòng ngừa đặc biệt khi sử dụng Ziv-aflibercept không?,7242.57,7529.5,2020,2120
+Q12,Mụn trứng cá - tự chăm sóc có cần đi khám không?,6716.12,6220.01,1506,1394
+Q13,Tôi có cần đi khám bác sĩ vì hội chứng Alström không?,7398.14,6633.33,1937,1581
+Q14,Tôi lo rằng mình có thể mắc bệnh Beriberi. Tôi có cần gặp bác sĩ không?,6836.48,6187.59,1436,1450
+Q15,Tôi nghĩ tôi có thể bị bệnh brucellosis. Tôi có cần gặp bác sĩ không?,7148.77,6696.25,1779,1522
+Q16,Tôi muốn hỏi bệnh phổi tắc nghẽn mãn tính - người lớn - xuất viện có cần đi khám không?,7253.17,6719.42,1945,1592
+Q17,Tôi đang phân vân không biết có cần đi khám bác sĩ về bệnh Hẹp eo động mạch chủ không?,6582.22,6714.19,1543,1562
+Q18,Tôi đang tự hỏi liệu mình có cần đi khám bác sĩ để kiểm soát huyết áp cao hay không. Bạn có bất kỳ hiểu biết sâu sắc về điều này?,7101.71,7316.82,2028,2153
+Q19,Tôi lo ngại rằng mình có thể bị thiếu hụt Yếu tố X. Tôi có cần gặp bác sĩ không?,6569.87,6869.17,1639,1600
+Q20,Tôi nghĩ có thể tôi đã bị nhiễm sán dây cá. Tôi có cần gặp bác sĩ không?,6750.03,6815.69,1510,1680
+Q21,Chứng hoại thư khí có cần đi khám không?,6725.93,7259.05,1481,1970
+Q22,Tôi hơi lo lắng về việc tôi bị tiết dịch cùng với đau bụng. Bạn có nghĩ tôi cần gặp bác sĩ về chuyện đó không?,6762.34,6973.15,1504,1397
+Q23,Tôi lo ngại rằng mình có thể bị Viêm tủy xương. Tôi có cần gặp bác sĩ không?,6183.42,6366.61,1241,1410
+Q24,Tôi vừa xuất viện vì bệnh Parkinson. Bạn có nghĩ tôi cần gặp lại bác sĩ sớm không?,6239.23,6378.75,1327,1475
+Q25,Tôi lo mình có thể mắc bệnh SARS. Tôi có cần gặp bác sĩ không?,6462.65,6391.57,1430,1429
+Q26,Tôi nghĩ mình có thể bị nhiễm trùng đường tiết niệu. Tôi có cần gặp bác sĩ vì điều đó không?,7134.51,6736.69,1780,1548
+Q27,Tôi muốn hỏi về cách chăm sóc sau bong gân cổ tay. Tôi có cần đi khám bác sĩ không?,7142.34,6530.36,1825,1430
+Q28,Tôi không biết bạn có thông tin gì về xét nghiệm máu Alanine transaminase (ALT) không?,20962.98,6127.86,1809,1391
+Q29,Bạn có thông tin về Tái tạo vú - mô tự nhiên?,7342.43,6653.14,2161,1727
+Q30,Bạn có thông tin về Vôi hóa không?,7059.89,6599.94,1677,1360

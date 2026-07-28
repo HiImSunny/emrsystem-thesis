@@ -1,0 +1,74 @@
+{
+  "polyuria": {
+    "expected_vi": "tiểu nhiều / đa niệu",
+    "found_in": [
+      "E11",
+      "E10",
+      "N30"
+    ],
+    "consistent": true
+  },
+  "polydipsia": {
+    "expected_vi": "khát nhiều",
+    "found_in": [],
+    "consistent": true
+  },
+  "blurred vision": {
+    "expected_vi": "nhìn mờ",
+    "found_in": [
+      "E11"
+    ],
+    "consistent": false
+  },
+  "weight loss": {
+    "expected_vi": "sụt cân / giảm cân",
+    "found_in": [
+      "E11",
+      "E10",
+      "E05",
+      "K50",
+      "A15"
+    ],
+    "consistent": true
+  },
+  "acute pancreatitis": {
+    "expected_vi": "viêm tụy cấp",
+    "found_in": [
+      "K85"
+    ],
+    "consistent": true
+  },
+  "respiratory infection": {
+    "expected_vi": "nhiễm trùng hô hấp / viêm đường hô hấp",
+    "found_in": [],
+    "consistent": true
+  },
+  "hypertension": {
+    "expected_vi": "tăng huyết áp",
+    "found_in": [
+      "I10",
+      "H34"
+    ],
+    "consistent": true
+  },
+  "dizziness": {
+    "expected_vi": "chóng mặt / hoa mắt",
+    "found_in": [
+      "I10",
+      "R42"
+    ],
+    "consistent": true
+  },
+  "headache": {
+    "expected_vi": "đau đầu",
+    "found_in": [
+      "I10",
+      "R51",
+      "A90",
+      "G43",
+      "J06",
+      "I73"
+    ],
+    "consistent": true
+  }
+}

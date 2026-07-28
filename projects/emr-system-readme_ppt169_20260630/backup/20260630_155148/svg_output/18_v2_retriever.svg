@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">03 V2: Level 2 + ICD-10 Retriever</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Level 2: 10 per-group classifiers -> Retriever: semantic search 12.219 ICD-10 codes</text>
+  <rect x="40" y="140" width="590" height="220" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="140" width="590" height="6" fill="#0066B3" rx="3"/>
+  <text x="335" y="175" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Level 2: In-Group Classifier (x10)</text>
+  <text x="65" y="210" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- 10 ViHealthBERT classifiers, moi cai cho 1 nhom</text>
+  <text x="65" y="238" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- So benh: 15-170 benh / nhom</text>
+  <text x="65" y="266" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Input: clinical text (128 tokens)</text>
+  <text x="65" y="294" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Output: Top-10 disease names + confidence</text>
+  <text x="65" y="322" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Train: Lightning.ai GPU (T4/L4) ~20 min/group</text>
+  <text x="65" y="348" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Expected: avg accuracy 60-75% per group</text>
+  <rect x="660" y="140" width="580" height="220" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="660" y="140" width="580" height="6" fill="#00A86B" rx="3"/>
+  <text x="950" y="175" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">ICD-10 Semantic Retriever</text>
+  <text x="690" y="210" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Model: ViHealthBERT embedding (768d)</text>
+  <text x="690" y="238" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Method: mean pooling + L2 normalize</text>
+  <text x="690" y="266" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Search: cosine similarity (dot product)</text>
+  <text x="690" y="294" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Catalog: 12.219 entries (4469/QD-BYT)</text>
+  <text x="690" y="322" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Precompute: python precompute_embeddings.py</text>
+  <text x="690" y="348" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Inference: CPU, &lt;100ms</text>
+  <rect x="40" y="390" width="1200" height="130" fill="#E8F5EE" rx="8"/>
+  <text x="640" y="430" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Luong Xu Ly Day Du</text>
+  <text x="180" y="470" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">1. textify(input) -> text</text>
+  <text x="500" y="470" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">2. L1: predict_group -> nhom</text>
+  <text x="820" y="470" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">3. L2: predict_diseases -> top-10</text>
+  <text x="1100" y="470" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">4. Retriever: search -> ICD-10</text>
+  <text x="640" y="503" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">5. Rerank: combined_score = L2_confidence x similarity -> Top-3 ICD-10</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Kien truc AI - V2</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">18</text>
+</svg>

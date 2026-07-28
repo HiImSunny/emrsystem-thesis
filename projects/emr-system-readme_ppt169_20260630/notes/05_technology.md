@@ -1,0 +1,4 @@
+- Backend: ASP.NET Core 8, Entity Framework Core 8, SQL Server
+- JWT Authentication, BCrypt hash mat khau, AES-256 ma hoa du lieu nhay cam
+- AI Service: Python Flask + PyTorch + Transformers (ViHealthBERT) + scikit-learn + XGBoost
+- LLM: Google Gemini API + Ollama local

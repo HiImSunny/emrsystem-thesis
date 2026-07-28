@@ -1,0 +1,16 @@
+{
+  "id": "chatcmpl-1782896536433",
+  "object": "chat.completion",
+  "created": 1782896536,
+  "model": "ram/deepseek-v4-flash",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": ""
+      },
+      "finish_reason": "stop"
+    }
+  ]
+}

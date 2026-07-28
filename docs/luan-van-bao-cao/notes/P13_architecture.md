@@ -1,0 +1,1 @@
+Kiến trúc hệ thống tách biệt thành 3 lớp (Web, Core, Infrastructure) giao tiếp với nhau qua các interface. Hệ thống kết nối với SQL Server và giao tiếp với Flask AI Microservice bên ngoài chạy độc lập thông qua giao thức HTTP REST API.

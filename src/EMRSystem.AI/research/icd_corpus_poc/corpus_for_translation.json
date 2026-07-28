@@ -1,0 +1,1359 @@
+[
+  {
+    "icd_code_vi": "E11",
+    "title_vi": "Bệnh đái tháo đường không phụ thuộc insuline",
+    "title_en": "Type 2 diabetes mellitus",
+    "clinical_description_en": "Type 2 diabetes mellitus is a chronic metabolic disorder characterized by hyperglycemia due to insulin resistance and/or relative insulin deficiency. Typically adult-onset, associated with obesity and physical inactivity.",
+    "clinical_description_vi_mt": "Đái tháo đường type 2 là rối loạn chuyển hóa mạn tính đặc trưng bởi tăng đường huyết do kháng insulin và/hoặc thiếu hụt insulin tương đối. Thường khởi phát ở người trưởng thành, liên quan đến béo phì, ít vận động.",
+    "key_symptoms_vi_mt": [
+      "tiểu nhiều",
+      "khát nước nhiều",
+      "mệt mỏi",
+      "sụt cân không rõ nguyên nhân",
+      "ăn nhiều",
+      "vết thương lâu lành",
+      "nhìn mờ",
+      "tê bì chân tay"
+    ],
+    "tests_vi_mt": [
+      "đường huyết đói",
+      "HbA1c",
+      "nghiệm pháp dung nạp glucose",
+      "đường huyết ngẫu nhiên"
+    ],
+    "red_flags_vi_mt": [
+      "hôn mê tăng áp lực thẩm thấu",
+      "nhiễm toan ceton",
+      "loét bàn chân",
+      "suy thận"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "E11",
+    "n_test_cases_total": 13,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "E10",
+    "title_vi": "Bệnh đái tháo đường phụ thuộc insuline",
+    "title_en": "Type 1 diabetes mellitus",
+    "clinical_description_en": "Type 1 diabetes mellitus is an autoimmune disease characterized by pancreatic beta-cell destruction leading to absolute insulin deficiency. Acute onset, typically in children and young adults.",
+    "clinical_description_vi_mt": "Đái tháo đường type 1 là bệnh tự miễn đặc trưng bởi phá hủy tế bào beta tụy dẫn đến thiếu hụt insulin tuyệt đối. Khởi phát cấp tính, thường ở trẻ em và người trẻ.",
+    "key_symptoms_vi_mt": [
+      "tiểu nhiều",
+      "khát nước nhiều",
+      "sụt cân nhanh",
+      "mệt mỏi",
+      "đau bụng",
+      "buồn nôn",
+      "thở nhanh (Kussmaul)"
+    ],
+    "tests_vi_mt": [
+      "đường huyết đói",
+      "HbA1c",
+      "ceton niệu",
+      "C-peptide",
+      "kháng thể tự miễn (GAD, IA2)"
+    ],
+    "red_flags_vi_mt": [
+      "nhiễm toan ceton",
+      "hạ đường huyết nặng",
+      "hôn mê"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "E10",
+    "n_test_cases_total": 0,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "I10",
+    "title_vi": "Bệnh lý tăng huyết áp",
+    "title_en": "Essential (primary) hypertension",
+    "clinical_description_en": "Essential hypertension is elevated blood pressure without identifiable cause, accounting for the majority of hypertension cases. Risk factors include genetics, obesity, high sodium intake.",
+    "clinical_description_vi_mt": "Tăng huyết áp vô căn là tình trạng tăng huyết áp không rõ nguyên nhân, chiếm đa số các trường hợp tăng huyết áp. Yếu tố nguy cơ bao gồm di truyền, béo phì, ăn mặn.",
+    "key_symptoms_vi_mt": [
+      "thường không triệu chứng",
+      "đau đầu",
+      "chóng mặt",
+      "mệt mỏi",
+      "hồi hộp",
+      "chảy máu cam"
+    ],
+    "tests_vi_mt": [
+      "đo huyết áp nhiều lần",
+      "Holter huyết áp",
+      "tổng phân tích nước tiểu",
+      "ion đồ",
+      "creatinine máu",
+      "ECG"
+    ],
+    "red_flags_vi_mt": [
+      "tăng huyết áp ác tính",
+      "đột quỵ",
+      "nhồi máu cơ tim",
+      "suy thận",
+      "phù phổi"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "I10",
+    "n_test_cases_total": 17,
+    "n_test_cases_covered": 17
+  },
+  {
+    "icd_code_vi": "R51",
+    "title_vi": "Đau đầu",
+    "title_en": "Headache",
+    "clinical_description_en": "Nonspecific headache symptom, may be caused by various etiologies including stress, fatigue, sleep deprivation, or underlying pathology.",
+    "clinical_description_vi_mt": "Triệu chứng đau đầu không đặc hiệu, có thể do nhiều nguyên nhân: căng thẳng, mệt mỏi, thiếu ngủ, hoặc bệnh lý nền.",
+    "key_symptoms_vi_mt": [
+      "đau đầu",
+      "căng vùng trán/thái dương/gáy",
+      "nhạy cảm với ánh sáng/âm thanh"
+    ],
+    "tests_vi_mt": [
+      "thường không cần xét nghiệm",
+      "CT/MRI sọ não nếu có dấu hiệu báo động"
+    ],
+    "red_flags_vi_mt": [
+      "đau đầu dữ dội đột ngột",
+      "sốt cao",
+      "cứng cổ",
+      "rối loạn ý thức",
+      "dấu hiệu thần kinh khu trú"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "R51",
+    "n_test_cases_total": 17,
+    "n_test_cases_covered": 17
+  },
+  {
+    "icd_code_vi": "I51.9",
+    "title_vi": "Bệnh tim, không đặc hiệu",
+    "title_en": "Heart disease, unspecified",
+    "clinical_description_en": "Unspecified heart disease diagnosis. Used when there is evidence of heart disease but insufficient information for precise classification.",
+    "clinical_description_vi_mt": "Chẩn đoán bệnh tim không xác định rõ loại bệnh cụ thể. Mã dùng khi có bằng chứng bệnh tim nhưng không đủ thông tin để xác định chính xác.",
+    "key_symptoms_vi_mt": [
+      "đau ngực",
+      "khó thở",
+      "mệt mỏi",
+      "phù",
+      "hồi hộp"
+    ],
+    "tests_vi_mt": [
+      "ECG",
+      "siêu âm tim",
+      "men tim",
+      "X-quang ngực"
+    ],
+    "red_flags_vi_mt": [
+      "đau thắt ngực không ổn định",
+      "sốc tim",
+      "ngừng tim"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "I51.9",
+    "n_test_cases_total": 10,
+    "n_test_cases_covered": 10
+  },
+  {
+    "icd_code_vi": "K85",
+    "title_vi": "Viêm tụy cấp",
+    "title_en": "Acute pancreatitis",
+    "clinical_description_en": "Acute pancreatitis is an acute inflammatory condition of the pancreas, commonly caused by gallstones or alcohol. Characterized by severe upper abdominal pain and elevated pancreatic enzymes.",
+    "clinical_description_vi_mt": "Viêm tụy cấp là tình trạng viêm cấp tính của tuyến tụy, thường do sỏi mật hoặc rượu. Đặc trưng bởi đau bụng trên dữ dội và tăng men tụy trong máu.",
+    "key_symptoms_vi_mt": [
+      "đau bụng trên dữ dội",
+      "đau lan ra sau lưng",
+      "buồn nôn",
+      "nôn",
+      "sốt",
+      "bụng chướng"
+    ],
+    "tests_vi_mt": [
+      "amylase máu",
+      "lipase máu",
+      "siêu âm bụng",
+      "CT scan bụng"
+    ],
+    "red_flags_vi_mt": [
+      "sốc",
+      "suy đa tạng",
+      "hoại tử tụy",
+      "giảm canxi máu"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "K85",
+    "n_test_cases_total": 11,
+    "n_test_cases_covered": 2
+  },
+  {
+    "icd_code_vi": "J18",
+    "title_vi": "Viêm phổi, tác nhân không xác định",
+    "title_en": "Pneumonia, unspecified organism",
+    "clinical_description_en": "Pneumonia is an inflammatory condition of the lung parenchyma caused by infection, without specification of the causative organism.",
+    "clinical_description_vi_mt": "Viêm phổi là tình trạng viêm nhu mô phổi do nhiễm trùng, không xác định được tác nhân gây bệnh cụ thể.",
+    "key_symptoms_vi_mt": [
+      "ho có đờm",
+      "sốt",
+      "khó thở",
+      "đau ngực",
+      "mệt mỏi"
+    ],
+    "tests_vi_mt": [
+      "X-quang phổi",
+      "công thức máu",
+      "CRP",
+      "cấy đờm"
+    ],
+    "red_flags_vi_mt": [
+      "suy hô hấp",
+      "nhiễm trùng huyết",
+      "tràn dịch màng phổi",
+      "áp xe phổi"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "J18",
+    "n_test_cases_total": 4,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "A90",
+    "title_vi": "Sốt Dengue (Dengue cổ điển)",
+    "title_en": "Dengue fever",
+    "clinical_description_en": "Dengue fever is caused by dengue virus, transmitted by Aedes mosquitoes. Ranges from mild fever to life-threatening hemorrhagic shock.",
+    "clinical_description_vi_mt": "Bệnh sốt xuất huyết do virus Dengue gây ra, lây truyền qua muỗi Aedes. Biểu hiện từ sốt nhẹ đến sốc xuất huyết đe dọa tính mạng.",
+    "key_symptoms_vi_mt": [
+      "sốt cao đột ngột",
+      "đau đầu dữ dội",
+      "đau sau hốc mắt",
+      "đau cơ khớp",
+      "phát ban",
+      "xuất huyết dưới da"
+    ],
+    "tests_vi_mt": [
+      "NS1 antigen",
+      "IgM/IgG dengue",
+      "công thức máu (tiểu cầu, hematocrit)"
+    ],
+    "red_flags_vi_mt": [
+      "sốc",
+      "xuất huyết nặng",
+      "thoát huyết tương",
+      "suy tạng"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "A90",
+    "n_test_cases_total": 0,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "N39",
+    "title_vi": "Biến đổi khác của hệ tiết niệu",
+    "title_en": "Other disorders of urinary system",
+    "clinical_description_en": "Includes urinary tract infection of unspecified site and other disorders of the urinary system.",
+    "clinical_description_vi_mt": "Bao gồm nhiễm trùng đường tiết niệu không xác định vị trí và các rối loạn khác của hệ tiết niệu.",
+    "key_symptoms_vi_mt": [
+      "tiểu buốt",
+      "tiểu rắt",
+      "tiểu đục",
+      "đau hạ vị",
+      "sốt",
+      "tiểu máu"
+    ],
+    "tests_vi_mt": [
+      "tổng phân tích nước tiểu",
+      "cấy nước tiểu",
+      "siêu âm bụng"
+    ],
+    "red_flags_vi_mt": [
+      "viêm thận bể thận cấp",
+      "sốc nhiễm trùng",
+      "suy thận cấp"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "N39",
+    "n_test_cases_total": 5,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "R42",
+    "title_vi": "Hoa mắt và chóng mặt",
+    "title_en": "Dizziness and giddiness",
+    "clinical_description_en": "Sensation of dizziness, lightheadedness, or loss of balance. May be due to vestibular, neurological, cardiovascular, or metabolic causes.",
+    "clinical_description_vi_mt": "Cảm giác chóng mặt, choáng váng, mất thăng bằng. Có thể do nguyên nhân tiền đình, thần kinh, tim mạch hoặc chuyển hóa.",
+    "key_symptoms_vi_mt": [
+      "chóng mặt",
+      "hoa mắt",
+      "choáng váng",
+      "mất thăng bằng",
+      "buồn nôn"
+    ],
+    "tests_vi_mt": [
+      "thăm khám thần kinh",
+      "xét nghiệm máu cơ bản",
+      "CT/MRI nếu nghi ngờ"
+    ],
+    "red_flags_vi_mt": [
+      "chóng mặt kèm yếu liệt",
+      "nói khó",
+      "mất thị lực",
+      "đau đầu dữ dội"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "R42",
+    "n_test_cases_total": 0,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "K29",
+    "title_vi": "Viêm dạ dày và tá tràng",
+    "title_en": "Gastritis and duodenitis",
+    "clinical_description_en": "Inflammation of the gastric and/or duodenal mucosa, commonly caused by H. pylori, NSAIDs, or stress. May be acute or chronic.",
+    "clinical_description_vi_mt": "Viêm niêm mạc dạ dày và/hoặc tá tràng, thường do H. pylori, NSAIDs, hoặc stress. Có thể cấp hoặc mạn tính.",
+    "key_symptoms_vi_mt": [
+      "đau thượng vị",
+      "ợ nóng",
+      "ợ chua",
+      "đầy bụng",
+      "buồn nôn",
+      "nôn"
+    ],
+    "tests_vi_mt": [
+      "nội soi dạ dày",
+      "test H. pylori",
+      "siêu âm bụng"
+    ],
+    "red_flags_vi_mt": [
+      "xuất huyết tiêu hóa",
+      "thủng dạ dày",
+      "hẹp môn vị",
+      "ung thư hóa"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "K29",
+    "n_test_cases_total": 15,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "E05",
+    "title_vi": "Nhiễm độc giáp (cường giáp)",
+    "title_en": "Thyrotoxicosis [hyperthyroidism]",
+    "clinical_description_en": "Condition of thyroid overactivity producing excess thyroid hormone. Most common cause is Graves' disease.",
+    "clinical_description_vi_mt": "Tình trạng tuyến giáp hoạt động quá mức, sản xuất quá nhiều hormone giáp. Nguyên nhân thường gặp nhất là bệnh Basedow (Graves).",
+    "key_symptoms_vi_mt": [
+      "hồi hộp",
+      "đánh trống ngực",
+      "sụt cân",
+      "ra mồ hôi nhiều",
+      "run tay",
+      "bướu cổ",
+      "lồi mắt"
+    ],
+    "tests_vi_mt": [
+      "TSH",
+      "FT4",
+      "FT3",
+      "siêu âm tuyến giáp",
+      "xạ hình tuyến giáp"
+    ],
+    "red_flags_vi_mt": [
+      "cơn bão giáp",
+      "rung nhĩ",
+      "suy tim"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "E05",
+    "n_test_cases_total": 9,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "G30",
+    "title_vi": "Bệnh Alzheimer",
+    "title_en": "Alzheimer's disease",
+    "clinical_description_en": "Progressive neurodegenerative disease, the most common cause of dementia. Characterized by gradual loss of memory and cognitive functions.",
+    "clinical_description_vi_mt": "Bệnh thoái hóa thần kinh tiến triển, nguyên nhân phổ biến nhất của sa sút trí tuệ. Đặc trưng bởi mất dần trí nhớ và các chức năng nhận thức.",
+    "key_symptoms_vi_mt": [
+      "hay quên",
+      "khó tập trung",
+      "lú lẫn",
+      "mất định hướng thời gian/không gian",
+      "khó khăn trong giao tiếp",
+      "thay đổi tính cách"
+    ],
+    "tests_vi_mt": [
+      "đánh giá tâm thần kinh (MMSE)",
+      "MRI sọ não",
+      "CT sọ não"
+    ],
+    "red_flags_vi_mt": [
+      "kích động mạnh",
+      "ảo giác",
+      "sụt cân nặng",
+      "loét do nằm lâu"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "G30",
+    "n_test_cases_total": 4,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "I50",
+    "title_vi": "Suy tim",
+    "title_en": "Heart failure",
+    "clinical_description_en": "Clinical syndrome where the heart cannot pump enough blood to meet the body's metabolic demands. May be systolic or diastolic heart failure.",
+    "clinical_description_vi_mt": "Hội chứng lâm sàng do tim bơm máu không đủ đáp ứng nhu cầu chuyển hóa của cơ thể. Có thể là suy tim tâm thu hoặc tâm trương.",
+    "key_symptoms_vi_mt": [
+      "khó thở",
+      "phù chân",
+      "mệt mỏi",
+      "khó thở khi nằm",
+      "tiểu đêm",
+      "ho về đêm"
+    ],
+    "tests_vi_mt": [
+      "BNP/NT-proBNP",
+      "siêu âm tim",
+      "ECG",
+      "X-quang ngực"
+    ],
+    "red_flags_vi_mt": [
+      "phù phổi cấp",
+      "sốc tim",
+      "rối loạn nhịp nguy hiểm"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "I50",
+    "n_test_cases_total": 28,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "J45",
+    "title_vi": "Hen [suyễn]",
+    "title_en": "Asthma",
+    "clinical_description_en": "Chronic inflammatory airway disease characterized by reversible airway obstruction and airway hyperresponsiveness.",
+    "clinical_description_vi_mt": "Bệnh viêm mạn tính đường thở, đặc trưng bởi tắc nghẽn đường thở có hồi phục và tăng phản ứng đường thở.",
+    "key_symptoms_vi_mt": [
+      "khó thở từng cơn",
+      "khò khè",
+      "nặng ngực",
+      "ho về đêm hoặc sáng sớm"
+    ],
+    "tests_vi_mt": [
+      "đo chức năng hô hấp (FEV1/FVC)",
+      "test phục hồi phế quản",
+      "đo peak flow"
+    ],
+    "red_flags_vi_mt": [
+      "cơn hen ác tính",
+      "suy hô hấp",
+      "ngừng thở"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "J45",
+    "n_test_cases_total": 4,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "K50",
+    "title_vi": "Bệnh Crohn (viêm ruột từng vùng)",
+    "title_en": "Crohn's disease",
+    "clinical_description_en": "Chronic inflammatory bowel disease of unknown etiology, can affect any part of the GI tract from mouth to anus. Characterized by transmural, skip-lesion inflammation.",
+    "clinical_description_vi_mt": "Bệnh viêm ruột mạn tính không rõ nguyên nhân, có thể ảnh hưởng bất kỳ phần nào của ống tiêu hóa từ miệng đến hậu môn. Đặc trưng bởi viêm xuyên thành từng vùng.",
+    "key_symptoms_vi_mt": [
+      "đau bụng",
+      "tiêu chảy mạn tính",
+      "sụt cân",
+      "mệt mỏi",
+      "sốt",
+      "phân có máu"
+    ],
+    "tests_vi_mt": [
+      "nội soi đại tràng",
+      "MRI ruột",
+      "calprotectin phân",
+      "CT scan bụng"
+    ],
+    "red_flags_vi_mt": [
+      "tắc ruột",
+      "thủng ruột",
+      "áp xe ổ bụng",
+      "suy dinh dưỡng nặng"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "K50",
+    "n_test_cases_total": 6,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "M81",
+    "title_vi": "Loãng xương không kèm gãy xương bệnh lý",
+    "title_en": "Osteoporosis without current pathological fracture",
+    "clinical_description_en": "Metabolic bone disease characterized by decreased bone density and deterioration of bone microarchitecture, increasing fracture risk.",
+    "clinical_description_vi_mt": "Bệnh xương chuyển hóa đặc trưng bởi giảm mật độ xương và suy giảm cấu trúc vi mô xương, làm tăng nguy cơ gãy xương.",
+    "key_symptoms_vi_mt": [
+      "thường không triệu chứng",
+      "đau lưng",
+      "giảm chiều cao",
+      "gù cột sống",
+      "gãy xương sau chấn thương nhẹ"
+    ],
+    "tests_vi_mt": [
+      "đo mật độ xương (DEXA)",
+      "X-quang cột sống",
+      "canxi máu",
+      "vitamin D"
+    ],
+    "red_flags_vi_mt": [
+      "gãy xương liên tục",
+      "gãy cổ xương đùi",
+      "gãy xẹp đốt sống"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "M81",
+    "n_test_cases_total": 5,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "A15",
+    "title_vi": "Lao hô hấp, có xác nhận về vi khuẩn học và mô học",
+    "title_en": "Respiratory tuberculosis",
+    "clinical_description_en": "Tuberculosis affecting the respiratory system (primarily lungs), confirmed by bacteriological or histological examination.",
+    "clinical_description_vi_mt": "Bệnh lao ảnh hưởng đến hệ hô hấp (chủ yếu phổi), đã được xác nhận bằng xét nghiệm vi khuẩn học hoặc mô bệnh học.",
+    "key_symptoms_vi_mt": [
+      "ho kéo dài trên 2 tuần",
+      "ho ra máu",
+      "sốt nhẹ về chiều",
+      "ra mồ hôi đêm",
+      "sụt cân",
+      "đau ngực"
+    ],
+    "tests_vi_mt": [
+      "X-quang phổi",
+      "AFB đờm",
+      "GeneXpert MTB/RIF",
+      "cấy đờm",
+      "Mantoux"
+    ],
+    "red_flags_vi_mt": [
+      "ho ra máu nặng",
+      "tràn khí màng phổi",
+      "lao màng não",
+      "lao kháng thuốc"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "A15",
+    "n_test_cases_total": 0,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "G43",
+    "title_vi": "Migraine",
+    "title_en": "Migraine",
+    "clinical_description_en": "Episodic headache, typically unilateral, accompanied by nausea, vomiting, photophobia, and phonophobia. May occur with or without aura.",
+    "clinical_description_vi_mt": "Đau đầu từng cơn, thường một bên, kèm theo buồn nôn, nôn, nhạy cảm với ánh sáng và âm thanh. Có thể có hoặc không có hào quang (aura).",
+    "key_symptoms_vi_mt": [
+      "đau đầu một bên",
+      "đau nhói",
+      "buồn nôn",
+      "nôn",
+      "sợ ánh sáng",
+      "sợ âm thanh",
+      "hào quang (rối loạn thị giác)"
+    ],
+    "tests_vi_mt": [
+      "khám lâm sàng là chính",
+      "CT/MRI sọ não nếu loại trừ nguyên nhân khác"
+    ],
+    "red_flags_vi_mt": [
+      "đau đầu dữ dội đột ngột",
+      "liệt nửa người",
+      "rối loạn ý thức",
+      "sốt cao"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "G43",
+    "n_test_cases_total": 0,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "J06",
+    "title_vi": "Nhiễm trùng đường hô hấp trên cấp ở nhiều nơi và vị trí không phân loại",
+    "title_en": "Acute upper respiratory infections",
+    "clinical_description_en": "Acute infection of the upper respiratory tract, usually viral, without identification of a specific site. Includes acute nasopharyngitis, common cold.",
+    "clinical_description_vi_mt": "Nhiễm trùng cấp tính đường hô hấp trên, thường do virus, không xác định được vị trí cụ thể. Bao gồm viêm mũi họng cấp, cảm lạnh thông thường.",
+    "key_symptoms_vi_mt": [
+      "sổ mũi",
+      "nghẹt mũi",
+      "đau họng",
+      "ho",
+      "hắt hơi",
+      "sốt nhẹ",
+      "đau đầu"
+    ],
+    "tests_vi_mt": [
+      "thường không cần xét nghiệm",
+      "công thức máu nếu sốt cao"
+    ],
+    "red_flags_vi_mt": [
+      "sốt cao kéo dài",
+      "khó thở",
+      "đau ngực",
+      "co giật"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "J06",
+    "n_test_cases_total": 0,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "R05",
+    "title_vi": "Ho",
+    "title_en": "Cough",
+    "clinical_description_en": "Cough is a common reflex action that clears the airways of irritants and secretions. May be acute (<3 weeks), subacute (3-8 weeks), or chronic (>8 weeks). Etiologies range from upper respiratory infection to asthma, GERD, COPD, or lung cancer.",
+    "clinical_description_vi_mt": "Ho là một phản xạ thông thường giúp làm sạch đường thở khỏi các chất kích thích và dịch tiết. Có thể là cấp tính (<3 tuần), bán cấp (3-8 tuần), hoặc mãn tính (>8 tuần). Các nguyên nhân (etiologies) bao gồm từ nhiễm trùng đường hô hấp trên đến hen suyễn (asthma), trào ngược dạ dày thực quản (GERD), bệnh phổi tắc nghẽn mãn tính (COPD), hoặc ung thư phổi.",
+    "key_symptoms_vi_mt": [
+      "ho",
+      "dịch tiết đường thở",
+      "kích ứng đường thở"
+    ],
+    "tests_vi_mt": [
+      "chụp X-quang ngực",
+      "đo chức năng hô hấp (spirometry)",
+      "nội soi phế quản"
+    ],
+    "red_flags_vi_mt": [
+      "ho ra máu (hemoptysis)",
+      "khó thở (dyspnea)",
+      "sụt cân không rõ nguyên nhân",
+      "sốt kéo dài"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 35,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "J02.9",
+    "title_vi": "Viêm họng cấp, không đặc hiệu",
+    "title_en": "Acute pharyngitis, unspecified",
+    "clinical_description_en": "Acute pharyngitis is an acute inflammatory infection of the pharynx, typically viral in origin. Presents with sore throat, pain on swallowing, erythema of the pharyngeal mucosa. Streptococcus pyogenes is the most common bacterial cause requiring antibiotic treatment.",
+    "clinical_description_vi_mt": "Viêm họng cấp (acute pharyngitis) là tình trạng nhiễm trùng viêm cấp tính của hầu họng, thường có nguồn gốc do virus. Biểu hiện với đau họng, đau khi nuốt, ban đỏ (erythema) niêm mạc hầu họng. Streptococcus pyogenes là nguyên nhân vi khuẩn phổ biến nhất cần điều trị bằng kháng sinh.",
+    "key_symptoms_vi_mt": [
+      "đau họng",
+      "đau khi nuốt",
+      "ban đỏ niêm mạc hầu họng"
+    ],
+    "tests_vi_mt": [
+      "nuôi cấy dịch họng",
+      "xét nghiệm nhanh kháng nguyên liên cầu khuẩn"
+    ],
+    "red_flags_vi_mt": [
+      "khó thở",
+      "khó nuốt",
+      "chảy nước dãi",
+      "sưng hạch cổ",
+      "sốt cao không đáp ứng với thuốc hạ sốt"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 16,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "F32.9",
+    "title_vi": "Giai đoạn trầm cảm không đặc hiệu",
+    "title_en": "Major depressive disorder, single episode, unspecified",
+    "clinical_description_en": "Major depressive disorder is a mental health condition characterized by persistently depressed mood, loss of interest in activities (anhedonia), feelings of worthlessness, and impaired function. Single episode, unspecified severity.",
+    "clinical_description_vi_mt": "Rối loạn trầm cảm chủ yếu (Major depressive disorder) là một tình trạng sức khỏe tâm thần đặc trưng bởi tâm trạng trầm cảm dai dẳng, mất hứng thú với các hoạt động (anhedonia - mất khoái cảm), cảm giác vô dụng và suy giảm chức năng. Giai đoạn đơn lẻ, mức độ không xác định.",
+    "key_symptoms_vi_mt": [
+      "tâm trạng trầm cảm dai dẳng",
+      "mất hứng thú với các hoạt động (anhedonia)",
+      "cảm giác vô dụng",
+      "suy giảm chức năng"
+    ],
+    "tests_vi_mt": [
+      "đánh giá tâm thần lâm sàng",
+      "bảng câu hỏi sàng lọc trầm cảm"
+    ],
+    "red_flags_vi_mt": [
+      "ý tưởng tự sát",
+      "hành vi tự hại"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 11,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "M10.0",
+    "title_vi": "Bệnh Gút vô căn",
+    "title_en": "Idiopathic chronic gout",
+    "clinical_description_en": "Gout is a metabolic arthritis caused by monosodium urate crystal deposition in joints. Presents with acute, severe joint pain, swelling, and erythema, most commonly at the first metatarsophalangeal joint. Associated with hyperuricemia.",
+    "clinical_description_vi_mt": "Bệnh Gút (gout) là một dạng viêm khớp chuyển hóa gây ra bởi sự lắng đọng tinh thể monosodium urate (tinh thể urat natri) trong các khớp. Biểu hiện với đau khớp cấp tính, dữ dội, sưng và ban đỏ (erythema), phổ biến nhất là tại khớp bàn ngón chân cái (first metatarsophalangeal joint). Có liên quan đến tình trạng tăng acid uric máu (hyperuricemia).",
+    "key_symptoms_vi_mt": [
+      "đau khớp cấp tính, dữ dội",
+      "sưng khớp",
+      "ban đỏ (erythema)"
+    ],
+    "tests_vi_mt": [
+      "xét nghiệm acid uric máu",
+      "phân tích dịch khớp"
+    ],
+    "red_flags_vi_mt": [
+      "đau khớp dữ dội không đáp ứng với thuốc giảm đau thông thường",
+      "sốt kèm theo sưng nóng đỏ khớp"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 11,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "N30",
+    "title_vi": "Viêm bàng quang",
+    "title_en": "Cystitis",
+    "clinical_description_en": "Cystitis is inflammation of the urinary bladder, usually caused by bacterial infection. Characterized by dysuria, urinary frequency, urgency, and suprapubic pain. Most common in women. Escherichia coli is the predominant pathogen.",
+    "clinical_description_vi_mt": "Viêm bàng quang (Cystitis) là tình trạng viêm bàng quang (urinary bladder), thường do nhiễm khuẩn gây ra. Đặc trưng bởi chứng tiểu buốt (dysuria), tiểu nhiều lần (urinary frequency), tiểu gấp (urgency) và đau vùng trên xương mu (suprapubic pain). Phổ biến nhất ở phụ nữ. Escherichia coli là tác nhân gây bệnh chiếm ưu thế.",
+    "key_symptoms_vi_mt": [
+      "tiểu buốt (dysuria)",
+      "tiểu nhiều lần (urinary frequency)",
+      "tiểu gấp (urgency)",
+      "đau vùng trên xương mu (suprapubic pain)"
+    ],
+    "tests_vi_mt": [
+      "cấy nước tiểu (urine culture)",
+      "phân tích nước tiểu (urinalysis)"
+    ],
+    "red_flags_vi_mt": [
+      "sốt cao (high fever)",
+      "đau hông lưng (flank pain)",
+      "tiểu ra máu (hematuria)"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 17,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "G47.0",
+    "title_vi": "Rối loạn vào giấc và duy trì giấc ngủ [mất ngủ]",
+    "title_en": "Insomnia",
+    "clinical_description_en": "Insomnia is a sleep disorder characterized by difficulty falling asleep, staying asleep, or early-morning awakening despite adequate opportunity for sleep. Results in daytime impairment including fatigue, mood disturbance, and decreased performance.",
+    "clinical_description_vi_mt": "Mất ngủ (insomnia) là một rối loạn giấc ngủ (sleep disorder) đặc trưng bởi khó đi vào giấc ngủ, khó duy trì giấc ngủ, hoặc thức dậy sớm vào buổi sáng mặc dù có đủ cơ hội để ngủ. Dẫn đến suy giảm chức năng ban ngày bao gồm mệt mỏi, rối loạn tâm trạng (mood disturbance), và giảm hiệu suất làm việc.",
+    "key_symptoms_vi_mt": [
+      "khó đi vào giấc ngủ",
+      "khó duy trì giấc ngủ",
+      "thức dậy sớm vào buổi sáng",
+      "mệt mỏi",
+      "rối loạn tâm trạng",
+      "giảm hiệu suất"
+    ],
+    "tests_vi_mt": [
+      "ghi đa ký giấc ngủ (polysomnography)",
+      "nhật ký giấc ngủ (sleep diary)"
+    ],
+    "red_flags_vi_mt": [
+      "suy giảm chức năng ban ngày nghiêm trọng",
+      "rối loạn tâm trạng kéo dài"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 15,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "G40",
+    "title_vi": "Động kinh",
+    "title_en": "Epilepsy",
+    "clinical_description_en": "Epilepsy is a neurological disorder characterized by recurrent, unprovoked seizures. Seizures result from abnormal electrical activity in the brain. May be generalized (affecting both hemispheres) or focal (localized). Etiologies include genetic, structural, metabolic, and unknown causes.",
+    "clinical_description_vi_mt": "Động kinh (Epilepsy) là một rối loạn thần kinh đặc trưng bởi các cơn co giật (seizures) tái phát, không do kích thích. Các cơn co giật là kết quả của hoạt động điện bất thường trong não. Có thể là toàn thể (generalized - ảnh hưởng đến cả hai bán cầu) hoặc khu trú (focal - cục bộ). Các nguyên nhân (etiologies) bao gồm yếu tố di truyền, cấu trúc, chuyển hóa và các nguyên nhân chưa rõ.",
+    "key_symptoms_vi_mt": [
+      "cơn co giật tái phát",
+      "hoạt động điện bất thường trong não"
+    ],
+    "tests_vi_mt": [
+      "điện não đồ (EEG)",
+      "chẩn đoán hình ảnh não bộ (MRI/CT)"
+    ],
+    "red_flags_vi_mt": [
+      "trạng thái động kinh (status epilepticus)",
+      "cơn co giật kéo dài không ngừng",
+      "chấn thương do co giật"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 9,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "G20",
+    "title_vi": "Bệnh Parkinson",
+    "title_en": "Parkinson's disease",
+    "clinical_description_en": "Parkinson's disease is a progressive neurodegenerative disorder characterized by loss of dopaminergic neurons in the substantia nigra. Clinical triad: resting tremor, bradykinesia, and rigidity. Associated with postural instability and non-motor symptoms.",
+    "clinical_description_vi_mt": "Bệnh Parkinson là một rối loạn thoái hóa thần kinh (neurodegenerative disorder) tiến triển, đặc trưng bởi sự mất các tế bào thần kinh dopaminergic (dopaminergic neurons) ở chất đen (substantia nigra). Bộ ba lâm sàng: run khi nghỉ (resting tremor), chậm vận động (bradykinesia) và cứng đờ (rigidity). Liên quan đến mất ổn định tư thế (postural instability) và các triệu chứng ngoài vận động (non-motor symptoms).",
+    "key_symptoms_vi_mt": [
+      "run khi nghỉ (resting tremor)",
+      "chậm vận động (bradykinesia)",
+      "cứng đờ (rigidity)",
+      "mất ổn định tư thế (postural instability)",
+      "triệu chứng ngoài vận động (non-motor symptoms)"
+    ],
+    "tests_vi_mt": [
+      "đánh giá lâm sàng",
+      "chẩn đoán hình ảnh thần kinh (neuroimaging)"
+    ],
+    "red_flags_vi_mt": [
+      "mất ổn định tư thế (postural instability) sớm",
+      "sa sút trí tuệ tiến triển nhanh",
+      "rối loạn chức năng tự chủ nặng"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 6,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "K58",
+    "title_vi": "Hội chứng ruột kích thích",
+    "title_en": "Irritable bowel syndrome",
+    "clinical_description_en": "Irritable bowel syndrome is a functional gastrointestinal disorder characterized by recurrent abdominal pain associated with defecation or a change in bowel habits. Subtypes include IBS-C (constipation), IBS-D (diarrhea), and IBS-M (mixed). No structural abnormalities on examination.",
+    "clinical_description_vi_mt": "Hội chứng ruột kích thích (Irritable bowel syndrome - IBS) là một rối loạn chức năng đường tiêu hóa đặc trưng bởi đau bụng tái phát liên quan đến đại tiện hoặc thay đổi thói quen đại tiện. Các phân nhóm bao gồm IBS-C (táo bón), IBS-D (tiêu chảy) và IBS-M (hỗn hợp). Không có bất thường về cấu trúc khi thăm khám.",
+    "key_symptoms_vi_mt": [
+      "đau bụng tái phát",
+      "thay đổi thói quen đại tiện",
+      "táo bón",
+      "tiêu chảy"
+    ],
+    "tests_vi_mt": [
+      "thăm khám lâm sàng",
+      "loại trừ các bất thường về cấu trúc"
+    ],
+    "red_flags_vi_mt": [
+      "có bất thường về cấu trúc khi thăm khám"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 12,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "E28.2",
+    "title_vi": "Hội chứng buồng trứng đa nang",
+    "title_en": "Polycystic ovarian syndrome",
+    "clinical_description_en": "Polycystic ovarian syndrome is an endocrine disorder characterized by hyperandrogenism, ovulatory dysfunction, and polycystic ovarian morphology. Presents with irregular menses, hirsutism, acne, and infertility. Associated with insulin resistance.",
+    "clinical_description_vi_mt": "Hội chứng buồng trứng đa nang (Polycystic ovarian syndrome) là một rối loạn nội tiết đặc trưng bởi tình trạng cường androgen (hyperandrogenism), rối loạn chức năng rụng trứng (ovulatory dysfunction) và hình thái buồng trứng đa nang (polycystic ovarian morphology). Biểu hiện với kinh nguyệt không đều, rậm lông (hirsutism), mụn trứng cá và vô sinh. Có liên quan đến tình trạng kháng insulin (insulin resistance).",
+    "key_symptoms_vi_mt": [
+      "kinh nguyệt không đều",
+      "rậm lông (hirsutism)",
+      "mụn trứng cá",
+      "vô sinh"
+    ],
+    "tests_vi_mt": [
+      "xét nghiệm nội tiết tố",
+      "siêu âm buồng trứng",
+      "xét nghiệm kháng insulin (insulin resistance)"
+    ],
+    "red_flags_vi_mt": [
+      "vô sinh kéo dài",
+      "rối loạn chuyển hóa liên quan đến kháng insulin"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 14,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "B18.1",
+    "title_vi": "Viêm gan virus B mạn, không có đồng nhiễm viêm gan virus D",
+    "title_en": "Chronic hepatitis B",
+    "clinical_description_en": "Chronic hepatitis B is a long-term infection of the liver by hepatitis B virus (HBV), persisting for more than 6 months. May lead to cirrhosis and hepatocellular carcinoma. Often asymptomatic but can present with fatigue, jaundice, and right upper quadrant discomfort.",
+    "clinical_description_vi_mt": "Viêm gan virus B mạn (Chronic hepatitis B) là tình trạng nhiễm trùng gan kéo dài do virus viêm gan B (HBV) gây ra, tồn tại hơn 6 tháng. Có thể dẫn đến xơ gan (cirrhosis) và ung thư biểu mô tế bào gan (hepatocellular carcinoma). Thường không có triệu chứng (asymptomatic) nhưng có thể biểu hiện bằng mệt mỏi, vàng da (jaundice) và khó chịu ở vùng hạ sườn phải.",
+    "key_symptoms_vi_mt": [
+      "mệt mỏi",
+      "vàng da (jaundice)",
+      "khó chịu ở vùng hạ sườn phải"
+    ],
+    "tests_vi_mt": [
+      "xét nghiệm virus viêm gan B (HBV)"
+    ],
+    "red_flags_vi_mt": [
+      "xơ gan (cirrhosis)",
+      "ung thư biểu mô tế bào gan (hepatocellular carcinoma)"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 20,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "C73",
+    "title_vi": "U ác của tuyến giáp",
+    "title_en": "Malignant neoplasm of thyroid gland",
+    "clinical_description_en": "Malignant neoplasm of the thyroid gland includes various histologic types: papillary (most common, good prognosis), follicular, medullary, and anaplastic. Presents as a thyroid nodule, sometimes with cervical lymphadenopathy. Thyroid function is typically normal.",
+    "clinical_description_vi_mt": "U ác của tuyến giáp (malignant neoplasm of thyroid gland) bao gồm nhiều loại mô bệnh học khác nhau: nhú (papillary - phổ biến nhất, tiên lượng tốt), nang (follicular), tủy (medullary) và không biệt hóa (anaplastic). Biểu hiện dưới dạng nhân tuyến giáp (thyroid nodule), đôi khi kèm theo hạch cổ (cervical lymphadenopathy). Chức năng tuyến giáp thường ở mức bình thường.",
+    "key_symptoms_vi_mt": [
+      "nhân tuyến giáp (thyroid nodule)",
+      "hạch cổ (cervical lymphadenopathy)"
+    ],
+    "tests_vi_mt": [
+      "xét nghiệm chức năng tuyến giáp (thyroid function tests)",
+      "mô bệnh học (histology)"
+    ],
+    "red_flags_vi_mt": [
+      "nhân tuyến giáp phát triển nhanh",
+      "khàn tiếng (hoarseness)",
+      "khó nuốt (dysphagia)"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 10,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "I49.9",
+    "title_vi": "Rối loạn nhịp tim, không đặc hiệu",
+    "title_en": "Cardiac arrhythmia, unspecified",
+    "clinical_description_en": "Cardiac arrhythmia refers to any abnormality in the rate, regularity, or sequence of cardiac activation. Includes bradyarrhythmias and tachyarrhythmias. May be asymptomatic or present with palpitations, syncope, dyspnea, or chest discomfort.",
+    "clinical_description_vi_mt": "Rối loạn nhịp tim (cardiac arrhythmia) đề cập đến bất kỳ sự bất thường nào về tần số, tính đều đặn hoặc trình tự kích hoạt tim. Bao gồm nhịp tim chậm (bradyarrhythmias) và nhịp tim nhanh (tachyarrhythmias). Có thể không có triệu chứng hoặc biểu hiện với đánh trống ngực (palpitations), ngất (syncope), khó thở (dyspnea), hoặc khó chịu ở ngực (chest discomfort).",
+    "key_symptoms_vi_mt": [
+      "đánh trống ngực (palpitations)",
+      "ngất (syncope)",
+      "khó thở (dyspnea)",
+      "khó chịu ở ngực (chest discomfort)"
+    ],
+    "tests_vi_mt": [
+      "điện tâm đồ (electrocardiogram)",
+      "theo dõi Holter (Holter monitoring)"
+    ],
+    "red_flags_vi_mt": [
+      "ngất (syncope)",
+      "đau ngực (chest pain)",
+      "khó thở cấp tính (acute dyspnea)"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 21,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "E79.0",
+    "title_vi": "Tăng acid uric máu không có biểu hiện của viêm khớp và bệnh tạo sỏi",
+    "title_en": "Hyperuricemia without signs of inflammatory arthritis",
+    "clinical_description_en": "Hyperuricemia is an elevated level of uric acid in the blood. May be due to increased production or decreased renal excretion. Asymptomatic hyperuricemia may not require treatment; risk factor for gout and uric acid nephrolithiasis.",
+    "clinical_description_vi_mt": "Tăng acid uric máu (hyperuricemia) là tình trạng nồng độ acid uric trong máu tăng cao. Có thể do tăng sản xuất hoặc giảm bài tiết qua thận. Tăng acid uric máu không triệu chứng (asymptomatic hyperuricemia) có thể không cần điều trị; là yếu tố nguy cơ của bệnh gút (gout) và bệnh sỏi thận do acid uric (uric acid nephrolithiasis).",
+    "key_symptoms_vi_mt": [
+      "Không có triệu chứng (asymptomatic)"
+    ],
+    "tests_vi_mt": [
+      "Xét nghiệm nồng độ acid uric trong máu"
+    ],
+    "red_flags_vi_mt": [
+      "Nguy cơ tiến triển thành bệnh gút (gout)",
+      "Nguy cơ tiến triển thành bệnh sỏi thận do acid uric (uric acid nephrolithiasis)"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 7,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "I67",
+    "title_vi": "Bệnh mạch máu não khác",
+    "title_en": "Other cerebrovascular diseases",
+    "clinical_description_en": "Other cerebrovascular diseases include various conditions affecting cerebral blood vessels such as cerebral atherosclerosis, cerebral aneurysm (non-ruptured), cerebral arteritis, and progressive vascular leukoencephalopathy. May cause cognitive impairment or stroke-like symptoms.",
+    "clinical_description_vi_mt": "Các bệnh mạch máu não khác bao gồm nhiều tình trạng ảnh hưởng đến mạch máu não như xơ vữa động mạch não (cerebral atherosclerosis), phình động mạch não (cerebral aneurysm) (không vỡ), viêm động mạch não (cerebral arteritis), và bệnh não chất trắng do mạch máu tiến triển (progressive vascular leukoencephalopathy). Có thể gây suy giảm nhận thức hoặc các triệu chứng giống đột quỵ.",
+    "key_symptoms_vi_mt": [
+      "suy giảm nhận thức",
+      "triệu chứng giống đột quỵ"
+    ],
+    "tests_vi_mt": [
+      "chẩn đoán hình ảnh mạch máu não"
+    ],
+    "red_flags_vi_mt": [
+      "đột quỵ",
+      "vỡ phình động mạch não"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 9,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "H34",
+    "title_vi": "Tắc mạch võng mạc",
+    "title_en": "Retinal vascular occlusion",
+    "clinical_description_en": "Retinal vascular occlusion is blockage of retinal veins or arteries causing sudden, painless vision loss. Central retinal vein occlusion is most common. Risk factors include hypertension, diabetes, and glaucoma.",
+    "clinical_description_vi_mt": "Tắc mạch võng mạc (Retinal vascular occlusion) là tình trạng tắc nghẽn các tĩnh mạch hoặc động mạch võng mạc gây mất thị lực đột ngột, không đau. Tắc tĩnh mạch võng mạc trung tâm (Central retinal vein occlusion) là phổ biến nhất. Các yếu tố nguy cơ bao gồm tăng huyết áp (hypertension), đái tháo đường (diabetes) và bệnh tăng nhãn áp (glaucoma).",
+    "key_symptoms_vi_mt": [
+      "mất thị lực đột ngột",
+      "mất thị lực không đau"
+    ],
+    "tests_vi_mt": [
+      "soi đáy mắt",
+      "chụp mạch huỳnh quang võng mạc"
+    ],
+    "red_flags_vi_mt": [
+      "mất thị lực đột ngột"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 6,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "I73",
+    "title_vi": "Bệnh mạch máu ngoại biên",
+    "title_en": "Other peripheral vascular diseases",
+    "clinical_description_en": "Other peripheral vascular diseases include conditions affecting blood vessels outside the heart and brain, such as Raynaud phenomenon, acrocyanosis, erythromelalgia, and peripheral angiopathy not due to atherosclerosis or diabetes.",
+    "clinical_description_vi_mt": "Các bệnh mạch máu ngoại biên (peripheral vascular diseases) khác bao gồm các tình trạng ảnh hưởng đến mạch máu bên ngoài tim và não, chẳng hạn như hiện tượng Raynaud (Raynaud phenomenon), chứng tím đầu chi (acrocyanosis), bệnh đỏ đau đầu chi (erythromelalgia), và bệnh lý mạch máu ngoại biên (peripheral angiopathy) không do xơ vữa động mạch hoặc đái tháo đường.",
+    "key_symptoms_vi_mt": [
+      "Hiện tượng Raynaud",
+      "Chứng tím đầu chi",
+      "Bệnh đỏ đau đầu chi",
+      "Bệnh lý mạch máu ngoại biên"
+    ],
+    "tests_vi_mt": [
+      "Không được chỉ định cụ thể trong mô tả"
+    ],
+    "red_flags_vi_mt": [
+      "Bệnh lý mạch máu ngoại biên không do xơ vữa động mạch hoặc đái tháo đường"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 6,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "K60.3",
+    "title_vi": "Rò hậu môn",
+    "title_en": "Anal fistula",
+    "clinical_description_en": "Anal fistula is an abnormal tract connecting the anal canal to the perianal skin, usually resulting from a previous anorectal abscess. Presents with persistent purulent drainage, perianal pain, and swelling. Treatment is surgical.",
+    "clinical_description_vi_mt": "Rò hậu môn (anal fistula) là một đường rò bất thường nối ống hậu môn với da quanh hậu môn, thường là kết quả của một ổ áp xe hậu môn trực tràng (anorectal abscess) trước đó. Biểu hiện với tình trạng chảy dịch mủ dai dẳng, đau quanh hậu môn và sưng tấy. Điều trị bằng phẫu thuật.",
+    "key_symptoms_vi_mt": [
+      "chảy dịch mủ dai dẳng",
+      "đau quanh hậu môn",
+      "sưng tấy"
+    ],
+    "tests_vi_mt": [
+      "thăm khám lâm sàng",
+      "chẩn đoán hình ảnh (MRI hoặc siêu âm qua đường hậu môn)"
+    ],
+    "red_flags_vi_mt": [
+      "sốt cao",
+      "đau dữ dội không giảm",
+      "chảy máu trực tràng",
+      "bí trung đại tiện"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 17,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "N41.1",
+    "title_vi": "Viêm tuyến tiền liệt mạn",
+    "title_en": "Chronic prostatitis",
+    "clinical_description_en": "Chronic prostatitis is long-term inflammation of the prostate gland, categorized as chronic bacterial prostatitis or chronic pelvic pain syndrome. Presents with perineal pain, urinary symptoms, and sexual dysfunction persisting for more than 3 months.",
+    "clinical_description_vi_mt": "Viêm tuyến tiền liệt mạn (chronic prostatitis) là tình trạng viêm kéo dài của tuyến tiền liệt, được phân loại là viêm tuyến tiền liệt do vi khuẩn mạn tính (chronic bacterial prostatitis) hoặc hội chứng đau vùng chậu mạn tính (chronic pelvic pain syndrome). Biểu hiện với đau tầng sinh môn (perineal pain), các triệu chứng tiết niệu (urinary symptoms) và rối loạn chức năng tình dục (sexual dysfunction) kéo dài hơn 3 tháng.",
+    "key_symptoms_vi_mt": [
+      "đau tầng sinh môn",
+      "triệu chứng tiết niệu",
+      "rối loạn chức năng tình dục"
+    ],
+    "tests_vi_mt": [
+      "xét nghiệm nước tiểu",
+      "nuôi cấy dịch tiết tuyến tiền liệt",
+      "siêu âm tuyến tiền liệt"
+    ],
+    "red_flags_vi_mt": [
+      "bí tiểu cấp tính",
+      "sốt cao kèm ớn lạnh",
+      "tiểu ra máu"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 13,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "N76.0",
+    "title_vi": "Viêm âm đạo cấp",
+    "title_en": "Chronic vaginitis",
+    "clinical_description_en": "Chronic vaginitis is persistent inflammation of the vagina, often caused by Candida albicans, Trichomonas vaginalis, or bacterial vaginosis. Presents with vaginal discharge, itching, burning, and dyspareunia.",
+    "clinical_description_vi_mt": "Viêm âm đạo mạn tính (Chronic vaginitis) là tình trạng viêm âm đạo dai dẳng, thường do Candida albicans, Trichomonas vaginalis, hoặc viêm âm đạo do vi khuẩn (bacterial vaginosis) gây ra. Biểu hiện với khí hư, ngứa, nóng rát, và đau khi giao hợp (dyspareunia).",
+    "key_symptoms_vi_mt": [
+      "khí hư",
+      "ngứa",
+      "nóng rát",
+      "đau khi giao hợp (dyspareunia)"
+    ],
+    "tests_vi_mt": [
+      "soi tươi dịch âm đạo",
+      "nuôi cấy dịch âm đạo"
+    ],
+    "red_flags_vi_mt": [
+      "đau vùng chậu dữ dội",
+      "sốt",
+      "chảy máu âm đạo bất thường"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 11,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "E34",
+    "title_vi": "Rối loạn nội tiết khác",
+    "title_en": "Other endocrine disorders",
+    "clinical_description_en": "Other endocrine disorders is a residual category for endocrine conditions not classified elsewhere. Includes disorders of the pineal gland, thymus, and other endocrine glands not specified.",
+    "clinical_description_vi_mt": "Rối loạn nội tiết khác là nhóm phân loại còn lại cho các tình trạng nội tiết không được phân loại ở nơi khác. Bao gồm các rối loạn của tuyến tùng (pineal gland), tuyến ức (thymus) và các tuyến nội tiết khác không được xác định.",
+    "key_symptoms_vi_mt": [
+      "Rối loạn chức năng tuyến tùng",
+      "Rối loạn chức năng tuyến ức",
+      "Các rối loạn nội tiết không xác định khác"
+    ],
+    "tests_vi_mt": [
+      "Xét nghiệm nội tiết tố",
+      "Chẩn đoán hình ảnh tuyến nội tiết"
+    ],
+    "red_flags_vi_mt": [
+      "Các triệu chứng nội tiết không rõ nguyên nhân",
+      "Dấu hiệu suy giảm chức năng tuyến nội tiết tiến triển"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 15,
+    "n_test_cases_covered": 0
+  },
+  {
+    "icd_code_vi": "O26.3",
+    "title_vi": "Có thai khi mang dụng cụ tử cung",
+    "title_en": "Retained placenta",
+    "clinical_description_en": "Retained placenta occurs when the placenta fails to be expelled within 30 minutes after delivery. Risk factors include previous retained placenta, uterine atony, and placenta accreta. Requires manual removal or surgical intervention.",
+    "clinical_description_vi_mt": "Sót nhau (retained placenta) xảy ra khi nhau thai không được tống xuất trong vòng 30 phút sau khi sinh. Các yếu tố nguy cơ bao gồm tiền sử sót nhau, đờ tử cung (uterine atony) và nhau cài răng lược (placenta accreta). Yêu cầu bóc nhau bằng tay hoặc can thiệp phẫu thuật.",
+    "key_symptoms_vi_mt": [
+      "nhau thai không được tống xuất trong vòng 30 phút sau khi sinh"
+    ],
+    "tests_vi_mt": [
+      "kiểm tra nhau thai sau sinh",
+      "siêu âm tử cung"
+    ],
+    "red_flags_vi_mt": [
+      "băng huyết sau sinh",
+      "nhiễm trùng tử cung"
+    ],
+    "translation_provider": "Gemini (proxy)",
+    "translation_model": "gemini/gemini-3.1-flash-lite",
+    "translation_date": "2026-07-02",
+    "human_review_status": "unreviewed",
+    "source_url": "https://www.icd10data.com/ICD10CM/Codes/",
+    "mapping_safety": "exact",
+    "prototype_code_in_v5": "",
+    "n_test_cases_total": 8,
+    "n_test_cases_covered": 0
+  }
+]

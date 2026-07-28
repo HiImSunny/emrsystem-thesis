@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">04 So sanh 3 Dich vu LLM</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Diagnosis (JSON chan doan co lap luan), Chat (Markdown hoi thoai), Summary (Markdown 6-section)</text>
+  <rect x="40" y="135" width="1200" height="30" fill="#0066B3" rx="4"/>
+  <text x="60" y="156" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Tieu chi</text>
+  <text x="340" y="156" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">AI #1: Diagnosis</text>
+  <text x="720" y="156" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">AI #2: Chat</text>
+  <text x="1100" y="156" text-anchor="middle" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">AI #3: Summary</text>
+  <rect x="40" y="165" width="1200" height="26" fill="#EBF4FA"/>
+  <text x="55" y="183" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Muc dich</text>
+  <text x="340" y="183" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Chan doan lam sang co lap luan</text>
+  <text x="720" y="183" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Tra cuu y khoa hoi thoai</text>
+  <text x="1100" y="183" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Tom tat benh an xuat vien</text>
+  <rect x="40" y="191" width="1200" height="26" fill="#FFFFFF"/>
+  <text x="55" y="209" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Input</text>
+  <text x="340" y="209" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Trieu chung + vitals + HPI + tien su</text>
+  <text x="720" y="209" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Chat history + context</text>
+  <text x="1100" y="209" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Full medical record</text>
+  <rect x="40" y="217" width="1200" height="26" fill="#EBF4FA"/>
+  <text x="55" y="235" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Output</text>
+  <text x="340" y="235" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">JSON (diagnosis, reasoning, tests, warn)</text>
+  <text x="720" y="235" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Markdown text</text>
+  <text x="1100" y="235" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Markdown (6-section)</text>
+  <rect x="40" y="243" width="1200" height="26" fill="#FFFFFF"/>
+  <text x="55" y="261" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">RAG</text>
+  <text x="340" y="261" text-anchor="middle" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Co</text>
+  <text x="720" y="261" text-anchor="middle" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">Co</text>
+  <text x="1100" y="261" text-anchor="middle" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Khong</text>
+  <rect x="40" y="269" width="1200" height="26" fill="#EBF4FA"/>
+  <text x="55" y="287" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Endpoint</text>
+  <text x="340" y="287" text-anchor="middle" fill="#0066B3" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">POST /api/diagnose</text>
+  <text x="720" y="287" text-anchor="middle" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">POST /api/chat</text>
+  <text x="1100" y="287" text-anchor="middle" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="bold">POST /api/summary</text>
+  <rect x="40" y="295" width="1200" height="26" fill="#FFFFFF"/>
+  <text x="55" y="313" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Timeout</text>
+  <text x="340" y="313" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">45s</text>
+  <text x="720" y="313" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">60s</text>
+  <text x="1100" y="313" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">60s</text>
+  <rect x="40" y="321" width="1200" height="26" fill="#EBF4FA"/>
+  <text x="55" y="339" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Provider</text>
+  <text x="340" y="339" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Gemini -> fallback Ollama</text>
+  <text x="720" y="339" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">LLM Router (4 modes)</text>
+  <text x="1100" y="339" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">LLM Router</text>
+  <rect x="40" y="380" width="1200" height="140" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="640" y="415" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">AI Integration in .NET</text>
+  <text x="640" y="450" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">AIChatController: sessions CRUD + messages (doctor only)</text>
+  <text x="640" y="475" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">AISettingsController: Gemini API key (AES-encrypted), model, provider priority, Ollama URL</text>
+  <text x="640" y="500" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">MedicalRecordService: RequestAIDiagnosisAsync, GenerateClinicalSummaryAsync, SubmitAIFeedbackAsync</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">LLM Clinical Assistant</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">24</text>
+</svg>

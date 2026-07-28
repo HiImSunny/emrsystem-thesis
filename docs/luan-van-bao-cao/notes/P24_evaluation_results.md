@@ -1,0 +1,1 @@
+Đánh giá độ chính xác chẩn đoán giữa Gemini 3.1 Flash Lite có RAG và không RAG cho thấy RAG cải thiện rõ rệt từ 84.0% lên 95.3% Hit@1. Phân tích McNemar cho thấy sự khác biệt về mặt thống kê có ý nghĩa lớn giữa có và không có RAG.

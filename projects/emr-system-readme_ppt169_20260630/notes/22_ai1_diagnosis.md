@@ -1,0 +1,3 @@
+- Input: toan bo du lieu lam sang (age, vitals, HPI, physical exam, history...)
+- Process: RAG retrieval -> prompt augmentation -> LLM -> JSON
+- Output: suggested_diagnosis, confidence, candidates, reasoning, recommended_tests, warnings

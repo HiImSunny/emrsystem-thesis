@@ -1,0 +1,33 @@
+{
+  "leakage_free": true,
+  "prototype_source": "vimedical_train.jsonl (train only)",
+  "n_train_questions": 9238,
+  "n_prototypes": 412,
+  "n_test_total": 2000,
+  "n_test_covered": 1277,
+  "retriever_only": {
+    "hit1_pct": 35.6,
+    "hit3_pct": 50.8,
+    "hit5_pct": 56.9,
+    "hit10_pct": 66.3,
+    "mrr": 0.449,
+    "hit1_count": 455,
+    "n_covered": 1277
+  },
+  "latency_ms": {
+    "v3_mean": 173.0,
+    "v3_median": 157.7,
+    "v3_p95": 248.0,
+    "prototype_mean": 54.9,
+    "prototype_median": 50.9,
+    "prototype_p95": 77.1,
+    "speedup_x": 3.2
+  },
+  "gemini_reranker": {
+    "n_cases": 100,
+    "accuracy_pct": 37.0,
+    "mean_latency_ms": 3092.0,
+    "p95_latency_ms": 3251.0,
+    "invalid_count": 0
+  }
+}

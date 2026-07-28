@@ -1,0 +1,1 @@
+Giao diện hồ sơ bệnh án hiển thị thông tin bệnh lý rõ ràng. Khi nhập triệu chứng "sốt, ho, khó thở", khung gợi ý AI chẩn đoán hiển thị trực quan top-3 bệnh đề xuất: Viêm phổi (J18.9) 75.3%, Viêm phế quản (J20.9) 12.1%, Lao phổi (A15.0) 5.6%.

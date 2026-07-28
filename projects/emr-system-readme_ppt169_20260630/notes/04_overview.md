@@ -1,0 +1,4 @@
+- EMRSystem la he thong quan ly benh an dien tu
+- Kien truc 3 tang: Presentation, Business Logic, Data Access
+- AI duoc tach thanh Flask microservice rieng biet
+- 3 pipeline AI song song phuc vu cac muc dich khac nhau

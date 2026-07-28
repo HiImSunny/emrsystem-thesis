@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE" />
+    <text x="84" y="88" font-family="Georgia, 'Microsoft YaHei', serif" font-size="34" font-weight="700" fill="#1A365D">Quy trình Quản lý (Admin)</text>
+    <text x="84" y="118" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#718096" letter-spacing="1.5">QUY TRÌNH QUẢN LÝ CHO ADMIN · ADMIN WORKFLOW</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 180)">
+    <text x="0" y="20" font-family="Georgia, 'Microsoft YaHei', serif" font-size="22" font-weight="700" fill="#1A365D">Quy trình vận hành hệ thống</text>
+    
+    
+    <g transform="translate(0, 50)">
+      <circle cx="20" cy="25" r="16" fill="#3182CE" />
+      <text x="20" y="30" font-family="Arial, 'Microsoft YaHei', sans-serif" font-weight="bold" font-size="13" fill="#FFFFFF" text-anchor="middle">1</text>
+      <text x="50" y="20" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#2D3748">Kiểm tra trạng thái hệ thống</text>
+      <text x="50" y="38" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" fill="#718096">Xem log hoạt động, giám sát lượng truy cập.</text>
+    </g>
+
+    
+    <g transform="translate(0, 140)">
+      <circle cx="20" cy="25" r="16" fill="#3182CE" />
+      <text x="20" y="30" font-family="Arial, 'Microsoft YaHei', sans-serif" font-weight="bold" font-size="13" fill="#FFFFFF" text-anchor="middle">2</text>
+      <text x="50" y="20" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#2D3748">Quản lý người dùng &amp; Cấp quyền</text>
+      <text x="50" y="38" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" fill="#718096">Tạo mới bác sĩ, cấp quyền vai trò trong bệnh viện.</text>
+    </g>
+
+    
+    <g transform="translate(0, 230)">
+      <circle cx="20" cy="25" r="16" fill="#3182CE" />
+      <text x="20" y="30" font-family="Arial, 'Microsoft YaHei', sans-serif" font-weight="bold" font-size="13" fill="#FFFFFF" text-anchor="middle">3</text>
+      <text x="50" y="20" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#2D3748">Cập nhật Danh mục y khoa</text>
+      <text x="50" y="38" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" fill="#718096">Nhập bổ sung mã ICD-10 và danh mục thuốc mới.</text>
+    </g>
+
+    
+    <g transform="translate(0, 320)">
+      <circle cx="20" cy="25" r="16" fill="#3182CE" />
+      <text x="20" y="30" font-family="Arial, 'Microsoft YaHei', sans-serif" font-weight="bold" font-size="13" fill="#FFFFFF" text-anchor="middle">4</text>
+      <text x="50" y="20" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#2D3748">Bảo trì &amp; Backup định kỳ</text>
+      <text x="50" y="38" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" fill="#718096">Thực hiện sao lưu Database SQL Server an toàn.</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(620, 180)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M12,0 H588 A12,12 0 0 1 600,12 V418 A12,12 0 0 1 588,430 H12 A12,12 0 0 1 0,418 V12 A12,12 0 0 1 12,0 Z" />
+    <path fill="#1A365D" d="M5,0 H595 A5,5 0 0 1 600,5 V5 A5,5 0 0 1 595,10 H5 A5,5 0 0 1 0,5 V5 A5,5 0 0 1 5,0 Z" />
+    
+    <text x="40" y="50" font-family="Georgia, 'Microsoft YaHei', serif" font-size="22" font-weight="700" fill="#1A365D">Chi tiết chức năng của Admin</text>
+    <line x1="40" y1="65" x2="560" y2="65" stroke="#CBD5E0" stroke-width="1" />
+
+    
+    <g transform="translate(40, 100)">
+      
+      <g transform="translate(0, 0)">
+        <text x="0" y="15" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#2B6CB0">Quản trị Người dùng &amp; Phân quyền (Users &amp; Roles)</text>
+        <text x="0" y="35" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">Quản lý tài khoản (Đăng ký, khóa, đổi mật khẩu), gán vai trò.</text>
+      </g>
+
+      
+      <g transform="translate(0, 80)">
+        <text x="0" y="15" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#2B6CB0">Danh mục Lâm sàng (Clinical Catalogs)</text>
+        <text x="0" y="35" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">Quản lý danh sách khoa, thuốc, danh mục 12.219 mã ICD-10.</text>
+      </g>
+
+      
+      <g transform="translate(0, 160)">
+        <text x="0" y="15" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#2B6CB0">Sao lưu &amp; Khôi phục (DB Backup &amp; Restore)</text>
+        <text x="0" y="35" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">Xuất file backup (.bak) được mã hóa AES, cho phép khôi phục nhanh.</text>
+      </g>
+
+      
+      <g transform="translate(0, 240)">
+        <text x="0" y="15" font-family="Georgia, 'Microsoft YaHei', serif" font-size="16" font-weight="700" fill="#2B6CB0">Nhật ký Hệ thống (System Logs &amp; Audit Log)</text>
+        <text x="0" y="35" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="14" fill="#4A5568">Ghi lại toàn bộ lịch sử truy cập, thay đổi thông tin lâm sàng của bác sĩ.</text>
+      </g>
+    </g>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#A0AEC0">10</text>
+</svg>

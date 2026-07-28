@@ -198,14 +198,21 @@ public class AIChatService : IAIChatService
         // 4. Fetch raw AI settings for LLM clients
         var rawSettings = await _aiSettingsService.GetAISettingsRawAsync();
 
+        var pipeline = string.IsNullOrWhiteSpace(dto.Pipeline) || dto.Pipeline == "rag_llm" || dto.Pipeline == "rag_vihealthbert_llm"
+            ? (string.IsNullOrWhiteSpace(dto.Pipeline) ? rawSettings.ChatPipeline : dto.Pipeline)
+            : rawSettings.ChatPipeline;
+
         var payload = new
         {
             history = historyPayload,
             context = recordContext,
+            pipeline = pipeline,
+            disable_rag = dto.DisableRag,
             ai_settings = new
             {
                 gemini_api_key = rawSettings.GeminiApiKey,
                 gemini_model = rawSettings.GeminiModel,
+                gemini_base_url = rawSettings.GeminiBaseUrl,
                 ollama_base_url = rawSettings.OllamaBaseUrl,
                 ollama_model = rawSettings.OllamaModel,
                 provider_priority = rawSettings.ProviderPriority

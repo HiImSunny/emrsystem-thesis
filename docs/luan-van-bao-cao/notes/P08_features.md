@@ -1,0 +1,1 @@
+Hệ thống cung cấp đầy đủ các module chức năng bao gồm: Xác thực phân quyền JWT/BCrypt; Quản lý thông tin bệnh nhân mã hóa AES-256; Đặt lịch hẹn tự động kiểm tra trùng lịch; Hồ sơ bệnh án điện tử chuẩn hóa; Module chẩn đoán AI; Quản lý người dùng và Audit Log.

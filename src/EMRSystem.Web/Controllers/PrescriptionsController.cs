@@ -21,7 +21,7 @@ public class PrescriptionsController : ControllerBase
 
     [HttpGet]
     [Authorize(Roles = "Doctor,Admin")]
-    public async Task<IActionResult> GetPrescriptions([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] string? search = null)
+    public async Task<IActionResult> GetPrescriptions([FromQuery] int page = 1, [FromQuery] int pageSize = 10, [FromQuery] string? search = null, [FromQuery] DateTime? dateFrom = null, [FromQuery] DateTime? dateTo = null)
     {
         if (page < 1 || pageSize < 1 || pageSize > 100)
         {
@@ -36,7 +36,7 @@ public class PrescriptionsController : ControllerBase
         }
 
         var (userId, roleName) = GetCurrentUserContext();
-        var (prescriptions, totalCount) = await _prescriptionService.GetPrescriptionsAsync(page, pageSize, search, userId, roleName);
+        var (prescriptions, totalCount) = await _prescriptionService.GetPrescriptionsAsync(page, pageSize, search, dateFrom, dateTo, userId, roleName);
 
         return Ok(new ApiResponse<object>
         {

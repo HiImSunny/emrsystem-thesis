@@ -1,0 +1,4 @@
+- Bang so sanh chi tiet: Input, Model, Class, Features, Output, Endpoint, Training, Accuracy
+- V1: symptom IDs + vitals, 5-model ensemble, 833 features
+- V2: clinical text, ViHealthBERT hierarchical, L1+L2+Retriever
+- V3: L1 + Retriever direct, 3 modes

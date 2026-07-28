@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">04 AI #2: Medical Chatbot</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Chatbot y khoa: hoi thoai nhieu luot, RAG context, co the gan voi ho so kham</text>
+  <rect x="40" y="140" width="590" height="200" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="140" width="590" height="6" fill="#0066B3" rx="3"/>
+  <text x="335" y="175" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Features</text>
+  <text x="70" y="215" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Hoi thoai nhieu luot (multi-turn)</text>
+  <text x="70" y="245" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- RAG context dong tu tin nhan moi nhat</text>
+  <text x="70" y="275" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Gan voi ho so kham (clinical record context)</text>
+  <text x="70" y="305" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Output Markdown format</text>
+  <rect x="660" y="140" width="580" height="200" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="660" y="140" width="580" height="6" fill="#00A86B" rx="3"/>
+  <text x="950" y="175" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">AI #3: Clinical Summary</text>
+  <text x="690" y="215" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- Tao tom tat xuat vien chuyen nghiep</text>
+  <text x="690" y="245" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">- 6-section chuan:</text>
+  <text x="700" y="270" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">I. Thong tin chung | II. Tinh trang vao vien</text>
+  <text x="700" y="290" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">III. Ket qua kham lam sang | IV. Chan doan ICD-10</text>
+  <text x="700" y="310" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">V. Phuong huong dieu tri | VI. Loi khuyen &amp; Tai kham</text>
+  <rect x="40" y="380" width="1200" height="155" fill="#E8F5EE" rx="8"/>
+  <text x="640" y="420" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Chat Flow</text>
+  <text x="220" y="460" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">1. Bac si tao session</text>
+  <text x="500" y="460" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">2. Gui tin nhan -> luu DB</text>
+  <text x="800" y="460" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">3. Load history + RAG</text>
+  <text x="1060" y="460" text-anchor="middle" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">4. LLM -> tra loi</text>
+  <text x="220" y="490" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">POST sessions</text>
+  <text x="500" y="490" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">POST messages</text>
+  <text x="800" y="490" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">RAG + context</text>
+  <text x="1060" y="490" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">60s timeout</text>
+  <text x="640" y="525" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">DB entities: AIChatSession (SessionId, RecordId, DoctorId) -> AIChatMessage (Role, Content)</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">LLM Clinical Assistant</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">23</text>
+</svg>

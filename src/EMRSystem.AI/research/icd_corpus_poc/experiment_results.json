@@ -1,0 +1,189 @@
+{
+  "B0_Prototype_V5": {
+    "method": "B0_Prototype_V5",
+    "n_test": 1277,
+    "Hit@1": 35.6,
+    "Hit@3": 50.8,
+    "Hit@5": 56.9,
+    "Hit@10": 66.3,
+    "MRR": 0.449,
+    "latency_ms": 0.0,
+    "coverage_by_frequency": {
+      "1-5": {
+        "n": 638,
+        "Hit@1": 39.8
+      },
+      "6-20": {
+        "n": 581,
+        "Hit@1": 34.1
+      },
+      "21-50": {
+        "n": 58,
+        "Hit@1": 5.2
+      },
+      "51+": {
+        "n": 0,
+        "Hit@1": 0
+      }
+    },
+    "avg_top1_top2_margin": 0.0065,
+    "E11_forensic": {
+      "n_cases": 8,
+      "Hit@1": 0.0,
+      "Hit@3": 12.5,
+      "Hit@5": 12.5
+    },
+    "K85_analysis": {
+      "n_cases": 2,
+      "Hit@1": 0.0,
+      "Hit@5": 0.0,
+      "failure_examples": [
+        "Tôi bị nôn mửa liên tục và không thể ăn uống. Tôi có thể đang bị bệnh gì?",
+        "Tôi bị đau bụng dữ dội sau khi ăn uống nhiều dầu mỡ. Tôi có thể đang bị bệnh gì?"
+      ]
+    }
+  },
+  "B1_NN_WeightedVote": {
+    "method": "B1_NN_WeightedVote",
+    "n_test": 1277,
+    "Hit@1": 28.3,
+    "Hit@3": 50.5,
+    "Hit@5": 59.3,
+    "Hit@10": 68.7,
+    "MRR": 0.4135,
+    "latency_ms": 1.5,
+    "coverage_by_frequency": {
+      "1-5": {
+        "n": 638,
+        "Hit@1": 23.4
+      },
+      "6-20": {
+        "n": 581,
+        "Hit@1": 32.4
+      },
+      "21-50": {
+        "n": 58,
+        "Hit@1": 43.1
+      },
+      "51+": {
+        "n": 0,
+        "Hit@1": 0
+      }
+    },
+    "avg_top1_top2_margin": 3.0342,
+    "E11_forensic": {
+      "n_cases": 8,
+      "Hit@1": 12.5,
+      "Hit@3": 37.5,
+      "Hit@5": 37.5
+    },
+    "K85_analysis": {
+      "n_cases": 2,
+      "Hit@1": 0.0,
+      "Hit@5": 0.0,
+      "failure_examples": [
+        "Tôi bị nôn mửa liên tục và không thể ăn uống. Tôi có thể đang bị bệnh gì?",
+        "Tôi bị đau bụng dữ dội sau khi ăn uống nhiều dầu mỡ. Tôi có thể đang bị bệnh gì?"
+      ]
+    }
+  },
+  "B2_FineTuned_BiEncoder": {
+    "method": "B2_FineTuned_BiEncoder",
+    "n_test": 1277,
+    "Hit@1": 24.6,
+    "Hit@3": 42.0,
+    "Hit@5": 51.3,
+    "Hit@10": 62.5,
+    "MRR": 0.3567,
+    "latency_ms": 9.2,
+    "coverage_by_frequency": {
+      "1-5": {
+        "n": 638,
+        "Hit@1": 29.3
+      },
+      "6-20": {
+        "n": 581,
+        "Hit@1": 21.7
+      },
+      "21-50": {
+        "n": 58,
+        "Hit@1": 1.7
+      },
+      "51+": {
+        "n": 0,
+        "Hit@1": 0
+      }
+    },
+    "avg_top1_top2_margin": 0.0281,
+    "E11_forensic": {
+      "n_cases": 8,
+      "Hit@1": 0.0,
+      "Hit@3": 12.5,
+      "Hit@5": 25.0
+    },
+    "K85_analysis": {
+      "n_cases": 2,
+      "Hit@1": 0.0,
+      "Hit@5": 0.0,
+      "failure_examples": [
+        "Tôi bị nôn mửa liên tục và không thể ăn uống. Tôi có thể đang bị bệnh gì?",
+        "Tôi bị đau bụng dữ dội sau khi ăn uống nhiều dầu mỡ. Tôi có thể đang bị bệnh gì?"
+      ]
+    }
+  },
+  "B3_Hybrid_Fusion": {
+    "method": "B3_Hybrid_Fusion",
+    "n_test": 1277,
+    "Hit@1": 34.1,
+    "Hit@3": 53.5,
+    "Hit@5": 60.2,
+    "Hit@10": 68.6,
+    "MRR": 0.4533,
+    "latency_ms": 0.0,
+    "coverage_by_frequency": {
+      "1-5": {
+        "n": 638,
+        "Hit@1": 33.4
+      },
+      "6-20": {
+        "n": 581,
+        "Hit@1": 36.5
+      },
+      "21-50": {
+        "n": 58,
+        "Hit@1": 19.0
+      },
+      "51+": {
+        "n": 0,
+        "Hit@1": 0
+      }
+    },
+    "avg_top1_top2_margin": 0.1315,
+    "E11_forensic": {
+      "n_cases": 8,
+      "Hit@1": 12.5,
+      "Hit@3": 25.0,
+      "Hit@5": 25.0
+    },
+    "K85_analysis": {
+      "n_cases": 2,
+      "Hit@1": 0.0,
+      "Hit@5": 100.0,
+      "failure_examples": []
+    }
+  },
+  "description_comparison": {
+    "title_only_VI": {
+      "n": 46,
+      "Hit@1": 43.5
+    },
+    "enriched_VI": {
+      "n": 46,
+      "Hit@1": 52.2
+    },
+    "enriched_EN": {
+      "n": 46,
+      "Hit@1": 37.0
+    }
+  }
+}

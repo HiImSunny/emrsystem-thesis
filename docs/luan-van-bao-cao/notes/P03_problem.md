@@ -1,0 +1,1 @@
+Các cơ sở y tế nhỏ tại Việt Nam gặp nhiều khó khăn: quản lý bệnh án giấy thủ công gây tốn thời gian, dễ thất lạc dữ liệu; bác sĩ thiếu công cụ hỗ trợ chẩn đoán trực tiếp; thông tin bệnh nhân nhạy cảm chưa được bảo mật đầy đủ.

@@ -1,0 +1,1 @@
+Xin chân thành cảm ơn quý thầy cô trong Hội đồng và các bạn đã chú ý lắng nghe bài báo cáo khóa luận tốt nghiệp của em ngày hôm nay. Em xin nhận các ý kiến đóng góp từ thầy cô để hoàn thiện đề tài.

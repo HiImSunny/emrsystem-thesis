@@ -1,0 +1,1 @@
+Quy trình lâm sàng khép kín gồm: Lễ tân tiếp nhận bệnh nhân, đặt lịch khám; Bác sĩ lập hồ sơ bệnh án, nhập triệu chứng; Hệ thống tự động gọi AI gợi ý chẩn đoán; Bác sĩ đánh giá, xác nhận mã bệnh ICD-10 chính thức; Kê đơn thuốc điện tử.

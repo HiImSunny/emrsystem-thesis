@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">01 Cong nghe su dung</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Stack cong nghe hien dai: ASP.NET Core 8 + Python Flask AI + SQL Server</text>
+  <rect x="40" y="145" width="280" height="250" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="145" width="280" height="6" fill="#0066B3" rx="3"/>
+  <text x="180" y="190" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">Backend</text>
+  <text x="70" y="230" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">ASP.NET Core 8 MVC/API</text>
+  <text x="70" y="260" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Entity Framework Core 8</text>
+  <text x="70" y="290" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">SQL Server</text>
+  <text x="70" y="320" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">JWT Authentication</text>
+  <text x="70" y="350" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">BCrypt + AES-256</text>
+  <rect x="345" y="145" width="280" height="250" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="345" y="145" width="280" height="6" fill="#00A86B" rx="3"/>
+  <text x="485" y="190" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">Frontend</text>
+  <text x="375" y="230" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Razor Views</text>
+  <text x="375" y="260" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">HTML, CSS, JavaScript</text>
+  <text x="375" y="290" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Bootstrap</text>
+  <text x="375" y="320" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Lucide Icons</text>
+  <text x="375" y="350" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Clinical Clarity CSS</text>
+  <rect x="650" y="145" width="280" height="250" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="650" y="145" width="280" height="6" fill="#0066B3" rx="3"/>
+  <text x="790" y="190" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">AI Service</text>
+  <text x="680" y="230" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Python + Flask</text>
+  <text x="680" y="260" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">PyTorch + Transformers</text>
+  <text x="680" y="290" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">scikit-learn + XGBoost</text>
+  <text x="680" y="320" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Google Gemini API</text>
+  <text x="680" y="350" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Ollama (Local LLM)</text>
+  <rect x="955" y="145" width="280" height="250" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="955" y="145" width="280" height="6" fill="#00A86B" rx="3"/>
+  <text x="1095" y="190" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">AI Platform</text>
+  <text x="985" y="230" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Lightning.ai Studio</text>
+  <text x="985" y="260" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">GPU T4/L4</text>
+  <text x="985" y="290" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">ViHealthBERT</text>
+  <text x="985" y="320" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">ViMedical Disease dataset</text>
+  <text x="985" y="350" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">12.060 samples</text>
+  <rect x="40" y="420" width="1200" height="130" fill="#E8F5EE" rx="8"/>
+  <rect x="40" y="420" width="6" height="130" fill="#00A86B" rx="3"/>
+  <text x="80" y="460" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Bao mat</text>
+  <text x="80" y="495" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Mat khau: BCrypt (work factor 11) | API: JWT HS256 (60 phut) | Du lieu nhay cam: AES-256 | API key: AES-256 trong DB</text>
+  <text x="80" y="530" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">Audit log: moi thao tac Admin/Doctor | HTTPS bat buoc trong production</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Tong quan he thong</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">05</text>
+</svg>

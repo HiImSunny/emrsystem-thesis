@@ -1,0 +1,1 @@
+Giao diện quản lý lịch hẹn hiển thị dạng bảng lịch biểu rõ ràng kèm bộ lọc trạng thái. Giao diện quản lý bác sĩ hỗ trợ quản lý hồ sơ bác sĩ, phân công khoa phòng và theo dõi lịch trực tuần tự, tránh xung đột lịch hẹn.

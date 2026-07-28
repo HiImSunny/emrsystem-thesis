@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">Muc luc</text>
+  <text x="155" y="46" fill="#FFFFFF" fill-opacity="0.7" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">CONTENTS</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="80" y="100" width="540" height="85" fill="#EBF4FA" rx="8"/>
+  <rect x="80" y="100" width="6" height="85" fill="#0066B3" rx="3"/>
+  <text x="115" y="145" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="36" font-weight="bold">01</text>
+  <text x="185" y="138" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">Tong quan &amp; Cong nghe</text>
+  <text x="120" y="170" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">Kien truc 3-tier, cong nghe su dung, cau truc du an</text>
+  <rect x="660" y="100" width="540" height="85" fill="#EBF4FA" rx="8"/>
+  <rect x="660" y="100" width="6" height="85" fill="#0066B3" rx="3"/>
+  <text x="695" y="145" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="36" font-weight="bold">02</text>
+  <text x="765" y="138" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">Phan he chinh</text>
+  <text x="700" y="170" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">12 phan he: Auth, Patient, Appointment, Medical Record, ICD-10...</text>
+  <rect x="80" y="210" width="540" height="85" fill="#E8F5EE" rx="8"/>
+  <rect x="80" y="210" width="6" height="85" fill="#00A86B" rx="3"/>
+  <text x="115" y="255" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="36" font-weight="bold">03</text>
+  <text x="185" y="248" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">Kien truc AI</text>
+  <text x="120" y="280" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">V1 Classic ML, V2/V3 Hierarchical NLP, 3 pipeline AI</text>
+  <rect x="660" y="210" width="540" height="85" fill="#E8F5EE" rx="8"/>
+  <rect x="660" y="210" width="6" height="85" fill="#00A86B" rx="3"/>
+  <text x="695" y="255" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="36" font-weight="bold">04</text>
+  <text x="765" y="248" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">LLM Clinical Assistant</text>
+  <text x="700" y="280" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">AI #1 Diagnosis, AI #2 Chatbot, AI #3 Summary + RAG Engine</text>
+  <rect x="80" y="320" width="540" height="85" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4" rx="8"/>
+  <text x="350" y="355" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">05</text>
+  <text x="390" y="355" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Ket qua &amp; Ket luan</text>
+  <rect x="660" y="320" width="540" height="85" fill="none" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4,4" rx="8"/>
+  <text x="930" y="355" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="bold">06</text>
+  <text x="970" y="355" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Cai dat &amp; Trien khai</text>
+  <rect x="600" y="480" width="80" height="20" fill="#00A86B" fill-opacity="0.2" rx="3"/>
+  <rect x="630" y="450" width="20" height="80" fill="#00A86B" fill-opacity="0.2" rx="3"/>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem - DH22TIN01</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">02</text>
+</svg>

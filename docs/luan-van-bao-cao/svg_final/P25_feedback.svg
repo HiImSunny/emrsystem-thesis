@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE" />
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">Feedback API — Học từ bác sĩ</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">VÒNG PHẢN HỒI LÂM SÀNG GIÚP CẢI THIỆN ĐỘ CHÍNH XÁC CỦA AI LIÊN TỤC</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 160)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H1152 A8,8 0 0 1 1160,8 V142 A8,8 0 0 1 1152,150 H8 A8,8 0 0 1 0,142 V8 A8,8 0 0 1 8,0 Z" />
+    <text x="25" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#4A5568">QUY TRÌNH HỌC TỰ ĐỘNG (RE-TRAINING LOOP)</text>
+
+    
+    <g transform="translate(30, 50)">
+      <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1.5" d="M6,0 H204 A6,6 0 0 1 210,6 V64 A6,6 0 0 1 204,70 H6 A6,6 0 0 1 0,64 V6 A6,6 0 0 1 6,0 Z" />
+      <text x="105" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">1. Gợi ý AI</text>
+      <text x="105" y="50" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#718096" text-anchor="middle">Bác sĩ xem kết quả AI gợi ý</text>
+    </g>
+
+    
+    <path d="M260,85 L300,85" stroke="#3182CE" stroke-width="2" marker-end="url(#arrow)" />
+
+    
+    <g transform="translate(315, 50)">
+      <path fill="#FFFFFF" stroke="#3182CE" stroke-width="2" d="M6,0 H224 A6,6 0 0 1 230,6 V64 A6,6 0 0 1 224,70 H6 A6,6 0 0 1 0,64 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#3182CE" d="M3,0 H227 A3,3 0 0 1 230,3 V3 A3,3 0 0 1 227,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="115" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">2. Gửi Phản hồi (API)</text>
+      <text x="115" y="50" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#2B6CB0" text-anchor="middle">Bác sĩ nhập ICD-10 thực tế &amp; chấm điểm</text>
+    </g>
+
+    
+    <path d="M560,85 L600,85" stroke="#3182CE" stroke-width="2" marker-end="url(#arrow)" />
+
+    
+    <g transform="translate(615, 50)">
+      <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1.5" d="M6,0 H204 A6,6 0 0 1 210,6 V64 A6,6 0 0 1 204,70 H6 A6,6 0 0 1 0,64 V6 A6,6 0 0 1 6,0 Z" />
+      <text x="105" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#1A365D" text-anchor="middle">3. Lưu trữ CSDL</text>
+      <text x="105" y="50" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#718096" text-anchor="middle">Ghi nhận vào bảng dữ liệu Feedback</text>
+    </g>
+
+    
+    <path d="M840,85 L880,85" stroke="#3182CE" stroke-width="2" marker-end="url(#arrow)" />
+
+    
+    <g transform="translate(895, 50)">
+      <path fill="#E6FFFA" stroke="#319795" stroke-width="2" d="M6,0 H224 A6,6 0 0 1 230,6 V64 A6,6 0 0 1 224,70 H6 A6,6 0 0 1 0,64 V6 A6,6 0 0 1 6,0 Z" />
+      <path fill="#319795" d="M3,0 H227 A3,3 0 0 1 230,3 V3 A3,3 0 0 1 227,6 H3 A3,3 0 0 1 0,3 V3 A3,3 0 0 1 3,0 Z" />
+      <text x="115" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#004D40" text-anchor="middle">4. Tái huấn luyện mô hình</text>
+      <text x="115" y="50" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="12" fill="#00796B" text-anchor="middle">Tối ưu hóa tham số AI định kỳ</text>
+    </g>
+  </g>
+
+  
+  <svg>
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#3182CE" />
+      </marker>
+    </defs>
+  </svg>
+
+  
+  <g transform="translate(60, 330)">
+    
+    <g transform="translate(0, 0)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H552 A8,8 0 0 1 560,8 V292 A8,8 0 0 1 552,300 H8 A8,8 0 0 1 0,292 V8 A8,8 0 0 1 8,0 Z" />
+      <path fill="#4A5568" d="M8,0 H552 A8,8 0 0 1 560,8 V32 A8,8 0 0 1 552,40 H8 A8,8 0 0 1 0,32 V8 A8,8 0 0 1 8,0 Z" />
+      <rect x="0" y="20" width="560" height="20" fill="#4A5568" />
+      <text x="20" y="26" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">CẤU TRÚC DỮ LIỆU PHẢN HỒI (DATABASE SCHEMA)</text>
+      
+      
+      <g transform="translate(20, 60)">
+        <text x="0" y="20" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#4A5568">Bảng: <tspan font-family="Consolas" font-weight="700" fill="#2B6CB0">DoctorFeedbacks</tspan></text>
+        <line x1="0" y1="30" x2="520" y2="30" stroke="#CBD5E0" stroke-width="1.5" />
+      </g>
+
+      <g transform="translate(20, 110)">
+        <text x="10" y="15" font-family="Consolas" font-size="14" font-weight="700" fill="#1A365D">FeedbackId</text>
+        <text x="220" y="15" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">int (Khóa chính, tự tăng)</text>
+        
+        <text x="10" y="40" font-family="Consolas" font-size="14" font-weight="700" fill="#1A365D">AppointmentId</text>
+        <text x="220" y="40" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">int (Liên kết lịch khám bệnh)</text>
+
+        <text x="10" y="65" font-family="Consolas" font-size="14" font-weight="700" fill="#1A365D">PredictedDiseaseId</text>
+        <text x="220" y="65" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">int (Mã bệnh do AI dự báo)</text>
+
+        <text x="10" y="90" font-family="Consolas" font-size="14" font-weight="700" fill="#1A365D">ActualDiseaseId</text>
+        <text x="220" y="90" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">int (Mã bệnh thực tế do bác sĩ khám)</text>
+
+        <text x="10" y="115" font-family="Consolas" font-size="14" font-weight="700" fill="#1A365D">FeedbackScore</text>
+        <text x="220" y="115" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">int (Độ chính xác bác sĩ đánh giá 1-5)</text>
+
+        <text x="10" y="140" font-family="Consolas" font-size="14" font-weight="700" fill="#1A365D">CreatedAt</text>
+        <text x="220" y="140" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">DateTime (Thời gian phản hồi)</text>
+      </g>
+    </g>
+
+    
+    <g transform="translate(600, 0)" filter="url(#subtleShadow)">
+      <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H552 A8,8 0 0 1 560,8 V292 A8,8 0 0 1 552,300 H8 A8,8 0 0 1 0,292 V8 A8,8 0 0 1 8,0 Z" />
+      <path fill="#3182CE" d="M8,0 H552 A8,8 0 0 1 560,8 V32 A8,8 0 0 1 552,40 H8 A8,8 0 0 1 0,32 V8 A8,8 0 0 1 8,0 Z" />
+      <rect x="0" y="20" width="560" height="20" fill="#3182CE" />
+      <text x="20" y="26" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">YÊU CẦU API POST /api/appointments/{id}/feedback</text>
+      
+      
+      <g transform="translate(20, 60)">
+        <path fill="#1A365D" d="M6,0 H514 A6,6 0 0 1 520,6 V214 A6,6 0 0 1 514,220 H6 A6,6 0 0 1 0,214 V6 A6,6 0 0 1 6,0 Z" />
+        <text x="20" y="35" font-family="Consolas" font-size="13" fill="#A0AEC0">{</text>
+        <text x="40" y="60" font-family="Consolas" font-size="13" fill="#63B3ED">"predictedDiseaseIcd": <tspan fill="#F6AD55">"J18.9"</tspan>,</text>
+        <text x="40" y="85" font-family="Consolas" font-size="13" fill="#63B3ED">"actualDiseaseIcd": <tspan fill="#F6AD55">"J18.9"</tspan>,</text>
+        <text x="40" y="110" font-family="Consolas" font-size="13" fill="#63B3ED">"feedbackScore": <tspan fill="#F6AD55">5</tspan>,</text>
+        <text x="40" y="135" font-family="Consolas" font-size="13" fill="#63B3ED">"comments": <tspan fill="#F6AD55">"Dự báo chính xác, hỗ trợ tốt."</tspan></text>
+        <text x="20" y="160" font-family="Consolas" font-size="13" fill="#A0AEC0">}</text>
+
+        <text x="20" y="195" font-family="Consolas" font-size="13" fill="#48BB78">HTTP 201 Created (Phản hồi thành công)</text>
+      </g>
+    </g>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">25</text>
+</svg>

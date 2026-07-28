@@ -1,0 +1,3 @@
+- EMRSystem co 12 phan he, tu xac thuc den quan ly benh nhan, lich hen, kham benh
+- Tich hop AI o nhieu lop: V1 ML, V2/V3 NLP, LLM Chat
+- Co 3 vai tro: Admin, Doctor, Receptionist

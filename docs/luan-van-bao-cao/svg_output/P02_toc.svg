@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2"/>
+      <feFlood flood-color="#1A365D" flood-opacity="0.06"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE"/>
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">Mục lục báo cáo</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">TABLE OF CONTENTS · AGENDA</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Agenda Items - Large, Spacious list on the Left, Key details card on the Right -->
+  <g id="agenda-list" transform="translate(60, 180)">
+    <g transform="translate(0, 0)">
+      <text x="0" y="30" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#3182CE">01</text>
+      <text x="70" y="26" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="22" font-weight="700" fill="#1A365D">Đặt vấn đề &amp; Giải pháp</text>
+      <text x="70" y="52" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Thực trạng nghiệp vụ và thách thức trong lưu trữ hồ sơ bệnh án</text>
+    </g>
+
+    <g transform="translate(0, 85)">
+      <text x="0" y="30" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#3182CE">02</text>
+      <text x="70" y="26" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="22" font-weight="700" fill="#1A365D">Phương pháp &amp; Kiến trúc</text>
+      <text x="70" y="52" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Thiết kế kiến trúc 3 lớp (3-tier) và mô hình dữ liệu bệnh viện</text>
+    </g>
+
+    <g transform="translate(0, 170)">
+      <text x="0" y="30" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#3182CE">03</text>
+      <text x="70" y="26" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="22" font-weight="700" fill="#1A365D">AI Diagnosis &amp; Chatbot Pipeline</text>
+      <text x="70" y="52" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Nhúng từ tự nhiên PhoBERT và kỹ thuật Soft Ensemble, Gemini RAG</text>
+    </g>
+
+    <g transform="translate(0, 255)">
+      <text x="0" y="30" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#3182CE">04</text>
+      <text x="70" y="26" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="22" font-weight="700" fill="#1A365D">Kết quả triển khai &amp; Hướng đi</text>
+      <text x="70" y="52" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Hiệu năng thực tế, phân tích McNemar và đánh giá từ bác sĩ</text>
+    </g>
+  </g>
+
+  <!-- Right side: Quick stats card -->
+  <g id="stats-card" transform="translate(760, 180)" filter="url(#subtleShadow)">
+    <rect width="460" height="420" fill="#F5F7FA" rx="12" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect width="460" height="10" fill="#1A365D" rx="5"/>
+    
+    <text x="40" y="50" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="20" font-weight="700" fill="#1A365D">Thông số báo cáo</text>
+    <line x1="40" y1="65" x2="420" y2="65" stroke="#CBD5E0" stroke-width="1"/>
+    
+    <text x="40" y="105" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#4A5568">Tổng số trang:</text>
+    <text x="420" y="105" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1A365D" text-anchor="end">29 trang</text>
+
+    <text x="40" y="150" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#4A5568">Thời gian trình bày:</text>
+    <text x="420" y="150" font-family="Georgia, serif" font-size="18" font-weight="700" fill="#1A365D" text-anchor="end">20 phút</text>
+
+    <text x="40" y="195" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#4A5568">Chuẩn hóa y khoa:</text>
+    <text x="420" y="195" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#38A169" text-anchor="end">ICD-10 (TT46/2018)</text>
+
+    <text x="40" y="240" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#4A5568">Thiết kế kiến trúc:</text>
+    <text x="420" y="240" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" font-weight="700" fill="#3182CE" text-anchor="end">3-Tier MVC + AI</text>
+
+    <line x1="40" y1="280" x2="420" y2="280" stroke="#CBD5E0" stroke-width="1"/>
+
+    <!-- Highlights -->
+    <rect x="40" y="305" width="380" height="80" fill="#FFFFFF" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="60" y="335" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="15" font-weight="700" fill="#1A365D">AI Key Metric:</text>
+    <text x="60" y="360" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568">Gemini 3.1 Flash Lite + RAG đạt <tspan fill="#3182CE" font-weight="700">95.3% Hit@1</tspan></text>
+  </g>
+
+  <!-- Footer -->
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">2</text>
+</svg>

@@ -4,13 +4,25 @@
 }
 
 <div class="emr-card mb-lg">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <div class="emr-search" style="flex: 1; min-width: 260px;">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <div class="emr-search" style="min-width: 200px; flex: 1;">
             <svg class="emr-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
             </svg>
             <input type="text" class="emr-search-input" placeholder="Tìm theo mã hoặc tên bệnh nhân..." id="searchInput">
         </div>
+        <select id="genderFilter" class="emr-form-input" style="width: 110px;">
+            <option value="">Giới tính</option>
+            <option value="Male">Nam</option>
+            <option value="Female">Nữ</option>
+        </select>
+        <select id="statusFilter" class="emr-form-input" style="width: 140px;">
+            <option value="">Trạng thái</option>
+            <option value="true">Hoạt động</option>
+            <option value="false">Ngừng hoạt động</option>
+        </select>
+        <input type="date" id="dateFrom" class="emr-form-input" style="width: 140px;" title="Từ ngày">
+        <input type="date" id="dateTo" class="emr-form-input" style="width: 140px;" title="Đến ngày">
         <button class="emr-btn emr-btn-primary" onclick="openCreateModal()" id="createPatientBtn">Thêm bệnh nhân</button>
     </div>
 </div>
@@ -118,6 +130,7 @@
         let searchQuery = '';
         let userRole = null;
         let searchTimer = null;
+        let filterTimer = null;
 
         function canManagePatients() {
             return userRole === 'Receptionist' || userRole === 'Admin';
@@ -135,7 +148,9 @@
         }
 
         function formatGender(value) {
-            return value === 'Male' ? 'Nam' : value === 'Female' ? 'Nữ' : 'Khác';
+            if (value === 'Male' || value === 'Nam') return 'Nam';
+            if (value === 'Female' || value === 'Nữ' || value === 'Nu') return 'Nữ';
+            return 'Khác';
         }
 
         async function loadPatients() {
@@ -147,6 +162,18 @@
             if (searchQuery) {
                 params.append('search', searchQuery);
             }
+
+            const gender = document.getElementById('genderFilter').value;
+            if (gender) params.append('gender', gender);
+
+            const status = document.getElementById('statusFilter').value;
+            if (status) params.append('isActive', status);
+
+            const dateFrom = document.getElementById('dateFrom').value;
+            if (dateFrom) params.append('dateFrom', dateFrom);
+
+            const dateTo = document.getElementById('dateTo').value;
+            if (dateTo) params.append('dateTo', dateTo);
 
             const tbody = document.getElementById('patientsBody');
             tbody.innerHTML = '<tr><td colspan="8"><div class="emr-loading-inline"><span class="emr-loading-spinner" aria-hidden="true"></span>Đang tải danh sách bệnh nhân...</div></td></tr>';
@@ -297,6 +324,16 @@
                 currentPage = 1;
                 loadPatients();
             }, 300);
+        });
+
+        ['genderFilter', 'statusFilter', 'dateFrom', 'dateTo'].forEach(id => {
+            document.getElementById(id).addEventListener('change', () => {
+                clearTimeout(filterTimer);
+                filterTimer = setTimeout(() => {
+                    currentPage = 1;
+                    loadPatients();
+                }, 300);
+            });
         });
 
         document.addEventListener('DOMContentLoaded', () => {

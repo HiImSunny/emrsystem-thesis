@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE" />
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">Mô hình PhoBERT &amp; Tìm kiếm Cosine</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">NHÚNG TỰ NHIÊN TIẾNG VIỆT VÀ SO KHỚP VECTOR TRIỆU CHỨNG Y KHOA</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 170)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H542 A8,8 0 0 1 550,8 V272 A8,8 0 0 1 542,280 H8 A8,8 0 0 1 0,272 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#3182CE" d="M4,0 H546 A4,4 0 0 1 550,4 V4 A4,4 0 0 1 546,8 H4 A4,4 0 0 1 0,4 V4 A4,4 0 0 1 4,0 Z" />
+    <text x="30" y="40" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="20" font-weight="700" fill="#1A365D">1. Trích xuất đặc trưng PhoBERT</text>
+    
+    <text x="30" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#4A5568" font-weight="700">Mô hình nhúng (Embedding Model):</text>
+    <text x="30" y="105" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#2D3748">PhoBERT-base (được huấn luyện trước cho tiếng Việt y khoa)</text>
+
+    
+    <g transform="translate(30, 130)">
+      <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1" d="M4,0 H176 A4,4 0 0 1 180,4 V36 A4,4 0 0 1 176,40 H4 A4,4 0 0 1 0,36 V4 A4,4 0 0 1 4,0 Z" />
+      <text x="90" y="25" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#4A5568" text-anchor="middle">Input (Max 256 tokens)</text>
+
+      <path d="M190,20 L240,20" stroke="#3182CE" stroke-width="2" />
+
+      <path fill="#EBF8FF" stroke="#90CDF4" stroke-width="1" d="M254,0 H456 A4,4 0 0 1 460,4 V36 A4,4 0 0 1 456,40 H254 A4,4 0 0 1 250,36 V4 A4,4 0 0 1 254,0 Z" />
+      <text x="355" y="25" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#2B6CB0" text-anchor="middle">Dense Vector (786-dim)</text>
+    </g>
+
+    <text x="30" y="210" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Đại diện ngữ nghĩa đầy đủ của các mô tả triệu chứng tiếng Việt.</text>
+    <text x="30" y="235" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Giải quyết bài toán đồng nghĩa (ví dụ: "nhức đầu" đồng nghĩa "đau đầu").</text>
+  </g>
+
+  
+  <g transform="translate(640, 170)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H572 A8,8 0 0 1 580,8 V272 A8,8 0 0 1 572,280 H8 A8,8 0 0 1 0,272 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#3182CE" d="M4,0 H576 A4,4 0 0 1 580,4 V4 A4,4 0 0 1 576,8 H4 A4,4 0 0 1 0,4 V4 A4,4 0 0 1 4,0 Z" />
+    <text x="30" y="40" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="20" font-weight="700" fill="#1A365D">2. Tìm kiếm và So khớp tương đồng Cosine</text>
+
+    
+    <path fill="#EDF2F7" d="M36,65 H544 A6,6 0 0 1 550,71 V109 A6,6 0 0 1 544,115 H36 A6,6 0 0 1 30,109 V71 A6,6 0 0 1 36,65 Z" />
+    <text x="260" y="95" font-family="Consolas" font-size="18" font-weight="700" fill="#1A365D" text-anchor="middle">Cosine Similarity = (A · B) / (||A|| ||B||)</text>
+
+    <text x="30" y="145" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• So khớp vector triệu chứng bệnh nhân nhập vào với cơ sở dữ liệu tri thức y học.</text>
+    <text x="30" y="170" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Tìm ra 5 bệnh có độ tương đồng lớn nhất dựa trên độ đo góc Cosine.</text>
+    <text x="30" y="195" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Kết hợp RAG giúp đảm bảo câu trả lời luôn có dẫn nguồn từ tài liệu Bộ Y Tế.</text>
+  </g>
+
+  
+  <g transform="translate(60, 480)" filter="url(#subtleShadow)">
+    <path fill="#EDF2F7" stroke="#CBD5E0" stroke-width="1.5" d="M8,0 H1152 A8,8 0 0 1 1160,8 V142 A8,8 0 0 1 1152,150 H8 A8,8 0 0 1 0,142 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#4A5568" d="M4,0 H4 A4,4 0 0 1 8,4 V146 A4,4 0 0 1 4,150 H4 A4,4 0 0 1 0,146 V4 A4,4 0 0 1 4,0 Z" />
+    <text x="35" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#1A365D">HỆ THỐNG ÁNH XẠ NHÃN BỆNH HỌC (LABEL ID MAPPING)</text>
+    
+    <text x="35" y="70" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">Để đưa vào mô hình phân loại học máy truyền thống, danh mục 35 bệnh lý chính được số hóa từ ID 0 đến 34:</text>
+    
+    
+    <g transform="translate(35, 90)">
+      <path fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" d="M4,0 H1086 A4,4 0 0 1 1090,4 V36 A4,4 0 0 1 1086,40 H4 A4,4 0 0 1 0,36 V4 A4,4 0 0 1 4,0 Z" />
+      <text x="15" y="25" font-family="Consolas" font-size="13" fill="#2B6CB0">{"Lao phổi (A15)": 0, "Viêm phổi (J18)": 1, "Viêm phế quản (J20)": 2, "Hen phế quản (J45)": 3, ..., "COVID-19 (U07.1)": 34}</text>
+    </g>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">21</text>
+</svg>

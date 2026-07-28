@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4" />
+      <feOffset dx="0" dy="2" />
+      <feFlood flood-color="#1A365D" flood-opacity="0.06" />
+      <feComposite in2="SourceAlpha" operator="in" />
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="1280" height="720" fill="#FFFFFF" />
+
+  
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#3182CE" />
+    <text x="84" y="88" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="34" font-weight="700" fill="#1A365D">LLM + RAG Pipeline</text>
+    <text x="84" y="118" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" font-weight="700" fill="#4A5568" letter-spacing="1.5">TỔNG HỢP TRI THỨC Y KHOA VÀ PHÂN HỆ PHỤC VỤ NGOẠI TUYẾN</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1" />
+
+  
+  <g transform="translate(60, 170)" filter="url(#subtleShadow)">
+    <path fill="#F0F4F8" stroke="#3182CE" stroke-width="1.5" d="M8,0 H542 A8,8 0 0 1 550,8 V272 A8,8 0 0 1 542,280 H8 A8,8 0 0 1 0,272 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#3182CE" d="M4,0 H546 A4,4 0 0 1 550,4 V4 A4,4 0 0 1 546,8 H4 A4,4 0 0 1 0,4 V4 A4,4 0 0 1 4,0 Z" />
+    <text x="30" y="40" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="20" font-weight="700" fill="#1A365D">1. Gemini 3.1 Flash Lite + RAG</text>
+    
+    <text x="30" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="15" fill="#2D3748" font-weight="700">Thông số cấu hình API:</text>
+    <text x="50" y="110" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Temperature: 0.2 (Giảm thiểu ảo tưởng sinh từ, tăng độ nhất quán)</text>
+    <text x="50" y="135" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Embedding model: text2vec-base-multilingual (Nhúng đa ngữ cảnh)</text>
+
+    
+    <g transform="translate(30, 160)">
+      <path fill="#FFFFFF" stroke="#BEE3F8" stroke-width="1" d="M6,0 H224 A6,6 0 0 1 230,6 V84 A6,6 0 0 1 224,90 H6 A6,6 0 0 1 0,84 V6 A6,6 0 0 1 6,0 Z" />
+      <text x="15" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#2B6CB0" font-weight="700">Độ chính xác chẩn đoán Hit@1</text>
+      <text x="15" y="70" font-family="Consolas" font-size="32" font-weight="700" fill="#2B6CB0">95.3%</text>
+      
+      <path fill="#FFFFFF" stroke="#BEE3F8" stroke-width="1" d="M266,0 H484 A6,6 0 0 1 490,6 V84 A6,6 0 0 1 484,90 H266 A6,6 0 0 1 260,84 V6 A6,6 0 0 1 266,0 Z" />
+      <text x="15" y="30" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#2B6CB0" font-weight="700">Độ chính xác chẩn đoán Hit@3</text>
+      <text x="15" y="70" font-family="Consolas" font-size="32" font-weight="700" fill="#38A169">100.0%</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(640, 170)" filter="url(#subtleShadow)">
+    <path fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" d="M8,0 H572 A8,8 0 0 1 580,8 V272 A8,8 0 0 1 572,280 H8 A8,8 0 0 1 0,272 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#4A5568" d="M4,0 H576 A4,4 0 0 1 580,4 V4 A4,4 0 0 1 576,8 H4 A4,4 0 0 1 0,4 V4 A4,4 0 0 1 4,0 Z" />
+    <text x="30" y="40" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="20" font-weight="700" fill="#1A365D">2. Cơ chế RAG (Retrieval-Augmented Generation)</text>
+    
+    <text x="30" y="80" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Tri thức được lưu trữ dưới dạng Vector Embeddings trong cơ sở dữ liệu.</text>
+    <text x="30" y="110" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Khi bác sĩ nhập mô tả triệu chứng, hệ thống thực hiện tìm kiếm ngữ nghĩa.</text>
+    <text x="30" y="140" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Truy xuất các đoạn tài liệu tương ứng từ Hướng dẫn điều trị của Bộ Y tế.</text>
+    <text x="30" y="170" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#4A5568">• Đóng vai trò là ngữ cảnh (context) đưa kèm vào câu lệnh nhắc (prompt) gửi đến LLM.</text>
+
+    
+    <g transform="translate(30, 200)">
+      <path fill="#EDF2F7" d="M6,0 H514 A6,6 0 0 1 520,6 V49 A6,6 0 0 1 514,55 H6 A6,6 0 0 1 0,49 V6 A6,6 0 0 1 6,0 Z" />
+      <text x="15" y="32" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="13" fill="#2D3748" font-weight="700">Prompt = Triệu chứng bệnh nhân + Dữ liệu hướng dẫn Bộ Y tế tương ứng</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(60, 480)" filter="url(#subtleShadow)">
+    <path fill="#FFFDF5" stroke="#FEEBC8" stroke-width="1.5" d="M8,0 H1152 A8,8 0 0 1 1160,8 V142 A8,8 0 0 1 1152,150 H8 A8,8 0 0 1 0,142 V8 A8,8 0 0 1 8,0 Z" />
+    <path fill="#DD6B20" d="M4,0 H4 A4,4 0 0 1 8,4 V146 A4,4 0 0 1 4,150 H4 A4,4 0 0 1 0,146 V4 A4,4 0 0 1 4,0 Z" />
+    <text x="35" y="35" font-family="Georgia, &quot;Microsoft YaHei&quot;, serif" font-size="18" font-weight="700" fill="#7B341E">3. Hỗ trợ dự phòng ngoại tuyến (Offline Local Support)</text>
+    
+    <text x="35" y="70" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#7B341E">Để đảm bảo hệ thống hoạt động ổn định ngay cả khi mất kết nối Internet toàn bộ bệnh viện:</text>
+
+    <g transform="translate(35, 90)">
+      <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1" d="M4,0 H516 A4,4 0 0 1 520,4 V41 A4,4 0 0 1 516,45 H4 A4,4 0 0 1 0,41 V4 A4,4 0 0 1 4,0 Z" />
+      <text x="15" y="27" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" font-weight="700" fill="#2D3748">Mô hình cục bộ: Qwen-2.5 3B Instruct</text>
+      <text x="505" y="27" font-family="Consolas" font-size="14" fill="#718096" text-anchor="end">Ollama Local</text>
+    </g>
+
+    <g transform="translate(600, 90)">
+      <path fill="#FFFFFF" stroke="#CBD5E0" stroke-width="1" d="M4,0 H521 A4,4 0 0 1 525,4 V41 A4,4 0 0 1 521,45 H4 A4,4 0 0 1 0,41 V4 A4,4 0 0 1 4,0 Z" />
+      <text x="15" y="27" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="14" fill="#7B341E" font-weight="700">Đặc tính: Tự động phát hiện mất mạng &amp; Chuyển đổi luồng tức thời (Hot-fallback)</text>
+    </g>
+  </g>
+
+  
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, &quot;Microsoft YaHei&quot;, sans-serif" font-size="11" fill="#A0AEC0">23</text>
+</svg>

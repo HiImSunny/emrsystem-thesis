@@ -1,7 +1,12 @@
 from flask import Flask, jsonify, request, Response
 from flask_cors import CORS
 import os
+import sys
 import time
+
+# Fix Unicode output on Windows consoles
+if sys.platform == "win32":
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from config import Config
 from services.prediction_service import PredictionService, PredictionUnavailableError
@@ -10,10 +15,16 @@ from services.stage1_classifier import Stage1Classifier
 from services.icd10_retriever import ICD10Retriever
 from services.hierarchical_classifier import HierarchicalClassifier
 from services.pipeline_v3 import V3Pipeline
+from services.pipeline_v4 import V4Pipeline
+from services.pipeline_v5 import V5Pipeline
+from services.prototype_retriever import PrototypeICDRetriever
 from services.rag_engine import RAGEngine
-from services.clinical_diagnosis import ClinicalDiagnosisService
+from services.llm_client import LLMRouter
+from services.advisory_service import AdvisoryService
 from services.medical_chat import MedicalChatService
 from services.clinical_summary import ClinicalSummaryService
+from services.clinical_routing import get_routing_service
+from services.medical_analysis import MedicalAnalysisService
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -60,14 +71,76 @@ if stage2_retriever is not None and stage2_retriever.is_loaded:
 else:
     v3_load_error = "V3 pipeline requires ICD-10 retriever (not loaded)"
 
+# V4 Pipeline: V3 (trained model) + LLM enrichment
+v4_pipeline: V4Pipeline | None = None
+v4_load_error: str | None = None
+
+if v3_pipeline is not None and v3_pipeline.is_loaded and stage2_retriever is not None:
+    try:
+        v4_pipeline = V4Pipeline(v3_pipeline, stage2_retriever)
+        logger_on_start = __import__('logging').getLogger(__name__)
+        logger_on_start.info("V4 pipeline initialized (V3 + LLM enrichment)")
+    except Exception as exc:
+        v4_load_error = f"Failed to load V4 pipeline: {exc}"
+else:
+    v4_load_error = "V4 pipeline requires V3 pipeline + ICD-10 retriever"
+
+# V5 Pipeline: Prototype ICD Retriever (default)
+v5_pipeline: V5Pipeline | None = None
+v5_load_error: str | None = None
+v5_proto_retriever: PrototypeICDRetriever | None = None
+
+import logging as _logging
+_v5_logger = _logging.getLogger(__name__)
+
+# Try train-only index first, fall back to full
+for _v5_idx_name in ["prototype_index_train.json", "prototype_index.json"]:
+    _v5_idx_path = os.path.join(Config.DATA_PATH, _v5_idx_name)
+    if os.path.exists(_v5_idx_path):
+        try:
+            _v5_proto = PrototypeICDRetriever.load(_v5_idx_path)
+            v5_proto_retriever = _v5_proto
+            _v5_logger.info(f"V5 prototype index loaded: {_v5_idx_name}")
+            break
+        except Exception as exc:
+            _v5_logger.warning(f"Failed to load {_v5_idx_name}: {exc}")
+
+if v5_proto_retriever is not None:
+    try:
+        v5_pipeline = V5Pipeline(v5_proto_retriever, top_k=10)
+        _v5_logger.info("V5 pipeline initialized (prototype ICD retrieval, NO Gemini involvement)")
+    except Exception as exc:
+        v5_load_error = f"Failed to initialize V5 pipeline: {exc}"
+        _v5_logger.warning(v5_load_error)
+else:
+    v5_load_error = "No prototype index found. Run build_prototype_index.py first."
+    _v5_logger.warning(v5_load_error)
+
+del _logging, _v5_logger, _v5_idx_name, _v5_idx_path, _v5_proto
+
 # Legacy: Stage 1 disease classifier (backward compat)
 stage1_classifier = Stage1Classifier(Config.STAGE1_MODEL_PATH)
 
-# RAG Engine & Clinical Diagnosis Service (AI #1)
+# RAG Engine — used by chat and legacy V2 pipeline (advisory only, NOT ICD generation)
 rag_engine = RAGEngine(stage2_retriever, Config.GUIDELINES_PATH)
-clinical_diagnosis_service = ClinicalDiagnosisService(rag_engine)
-medical_chat_service = MedicalChatService(rag_engine)
+
+# Medical Analysis Service — ViHealthBERT-based structured clinical reasoning
+_routing_service = None
+try:
+    _routing_service = get_routing_service()
+except Exception as _exc:
+    app.logger.warning(f"Clinical routing service failed to load: {_exc}. Chat will skip routing analysis.")
+
+medical_analysis_service = MedicalAnalysisService(
+    clinical_routing=_routing_service,
+    v5_pipeline=v5_pipeline,
+    rag_engine=rag_engine,
+)
+
+# ClinicalDiagnosisService removed — V5 prototype retrieval is the ONLY ICD engine.
+medical_chat_service = MedicalChatService(rag_engine, medical_analysis_service)
 clinical_summary_service = ClinicalSummaryService()
+advisory_service = AdvisoryService()
 
 PIPELINE_VERSION = "v2"
 
@@ -138,6 +211,7 @@ def health():
                     "hierarchical_level1": "loaded" if hierarchical_classifier.is_loaded() else "not_loaded",
                     "hierarchical_level2": "loaded" if hierarchical_classifier.level2_loaded else "not_loaded",
                     "v3_pipeline": "loaded" if v3_pipeline is not None and v3_pipeline.is_loaded else "not_loaded",
+                    "v4_pipeline": "loaded" if v4_pipeline is not None else "not_loaded",
                 },
             }
         ),
@@ -426,27 +500,220 @@ def predict_v3_info():
     return (jsonify({"success": True, **info}), 200)
 
 
-@app.route("/api/diagnose", methods=["POST"])
-def diagnose():
+# ---------------------------------------------------------------------------
+# V4 Pipeline: POST /api/predict-v4
+# ---------------------------------------------------------------------------
+
+def _validate_v4_request(data):
+    if data is None:
+        return (jsonify({"success": False, "error": {"code": "INVALID_JSON", "message": "Request body must be valid JSON"}}), 400)
+    if "patient_data" not in data:
+        return (jsonify({"success": False, "error": {"code": "VALIDATION_ERROR", "message": "Missing required field: patient_data"}}), 400)
+    if "ai_settings" not in data:
+        return (jsonify({"success": False, "error": {"code": "VALIDATION_ERROR", "message": "Missing required field: ai_settings"}}), 400)
+    return None
+
+
+@app.route("/api/predict-v4", methods=["POST"])
+def predict_v4():
+    try:
+        data = request.get_json(silent=True)
+        error_response = _validate_v4_request(data)
+        if error_response is not None:
+            return error_response
+
+        if v4_pipeline is None:
+            return (jsonify({"success": False, "error": {"code": "PIPELINE_NOT_LOADED", "message": v4_load_error or "V4 pipeline not available"}}), 503)
+
+        patient_data = data["patient_data"]
+        ai_settings = data["ai_settings"]
+
+        # Build clinical text for V3
+        symptoms = patient_data.get("symptoms", [])
+        clinical_text = _build_v2_clinical_text(symptoms, patient_data)
+
+        result = v4_pipeline.diagnose(clinical_text, patient_data, ai_settings)
+
+        return (jsonify({"success": True, "data": result}), 200)
+
+    except RuntimeError as exc:
+        return (jsonify({"success": False, "error": {"code": "PIPELINE_ERROR", "message": str(exc)}}), 503)
+    except Exception as exc:
+        return (jsonify({"success": False, "error": {"code": "INFERENCE_ERROR", "message": str(exc)}}), 500)
+
+
+# ---------------------------------------------------------------------------
+# V5 Pipeline: POST /api/predict-v5  (Prototype ICD Retrieval - DEFAULT)
+# ---------------------------------------------------------------------------
+
+def _validate_v5_request(data):
+    if data is None:
+        return jsonify({"success": False, "error": {"code": "INVALID_JSON", "message": "Request body must be valid JSON"}}), 400
+    if "symptoms" not in data and "question" not in data:
+        return jsonify({"success": False, "error": {"code": "VALIDATION_ERROR", "message": "Missing required field: symptoms or question"}}), 400
+    return None
+
+
+@app.route("/api/predict-v5", methods=["POST"])
+def predict_v5():
+    try:
+        if request.content_type is None or "application/json" not in request.content_type:
+            return (jsonify({"success": False, "error": {"code": "UNSUPPORTED_MEDIA_TYPE", "message": "Content-Type must be application/json"}}), 415)
+
+        data = request.get_json(silent=True)
+        error_response = _validate_v5_request(data)
+        if error_response is not None:
+            return error_response
+
+        if v5_pipeline is None:
+            return (jsonify({"success": False, "error": {"code": "MODEL_NOT_LOADED", "message": v5_load_error or "V5 pipeline not loaded"}}), 503)
+
+        # Accept both structured symptoms and raw question
+        question = data.get("question", "")
+        if not question and "symptoms" in data:
+            symptoms = data["symptoms"]
+            if isinstance(symptoms, list):
+                question = ". ".join(symptoms)
+            else:
+                question = str(symptoms)
+
+        top_k = int(data.get("top_k", 10))
+
+        t0 = time.perf_counter()
+        result = v5_pipeline.predict(question, top_k=top_k)
+        total_time_ms = (time.perf_counter() - t0) * 1000.0
+
+        response = {
+            "success": True,
+            "pipeline_version": "v5-prototype",
+            "candidates": [
+                {
+                    "icd10_code": c["icd10_code"],
+                    "similarity": c["similarity"],
+                    "prototype_size": c.get("prototype_size", 0),
+                }
+                for c in result["candidates"]
+            ],
+            "retriever_top1": result["retriever_top1"],
+            "inference_time_ms": round(total_time_ms, 2),
+        }
+
+        return (jsonify(response), 200)
+
+    except RuntimeError as exc:
+        return (jsonify({"success": False, "error": {"code": "MODEL_NOT_LOADED", "message": str(exc)}}), 503)
+    except Exception as exc:
+        return (jsonify({"success": False, "error": {"code": "INFERENCE_ERROR", "message": str(exc)}}), 500)
+
+
+@app.route("/api/predict-v5/info", methods=["GET"])
+def predict_v5_info():
+    if v5_pipeline is not None:
+        info = v5_pipeline.get_info()
+    else:
+        info = {"pipeline": "v5-prototype-icd-retriever", "error": v5_load_error or "Not loaded"}
+    info["leakage_free"] = True
+    info["prototype_source"] = "vimedical_train.jsonl (train split only)"
+    return (jsonify({"success": True, **info}), 200)
+
+
+# Set V5 as the new default
+PIPELINE_VERSION = "v5"
+
+
+# ---------------------------------------------------------------------------
+# V5 Diagnosis: POST /api/diagnose-v5
+# V5 prototype retrieval ONLY. No LLM (Gemini/Qwen) allowed in this path.
+# ---------------------------------------------------------------------------
+
+def _build_clinical_text(patient_data):
+    symptoms = patient_data.get("symptoms", [])
+    chief_complaint = patient_data.get("chief_complaint", "")
+    hpi = patient_data.get("history_of_present_illness", "")
+    pe = patient_data.get("physical_examination", "")
+    vitals = patient_data.get("vitals", {})
+    parts = []
+    if chief_complaint:
+        parts.append(f"Lý do: {chief_complaint}")
+    if symptoms and isinstance(symptoms, list):
+        parts.append(f"Triệu chứng: {', '.join(symptoms)}")
+    if hpi:
+        parts.append(f"Bệnh sử: {hpi}")
+    if pe:
+        parts.append(f"Khám: {pe}")
+    if vitals:
+        vs = []
+        for k, v in vitals.items():
+            if v is not None:
+                vs.append(f"{k}={v}")
+        if vs:
+            parts.append(f"Sinh hiệu: {', '.join(vs)}")
+    clinical_notes = patient_data.get("clinical_notes", "")
+    if clinical_notes:
+        parts.append(f"Ghi chú: {clinical_notes}")
+    return ". ".join(parts) if parts else "Không có dữ liệu lâm sàng"
+
+
+@app.route("/api/diagnose-v5", methods=["POST"])
+def diagnose_v5():
+    """V5 prototype retrieval ONLY. No Gemini involved in ICD generation.
+    
+    Gemini is NOT used in this endpoint. For clinical advisory (reasoning,
+    tests, warnings), the client must call /api/diagnose separately with
+    the doctor-confirmed ICD code.
+    """
     try:
         req_data = request.get_json()
         if not req_data:
             return jsonify({"success": False, "error": "Request body required"}), 400
-            
+
         patient_data = req_data.get("patient_data")
-        ai_settings = req_data.get("ai_settings")
-        
+
         if not patient_data:
             return jsonify({"success": False, "error": "patient_data required"}), 400
-        if not ai_settings:
-            return jsonify({"success": False, "error": "ai_settings required"}), 400
-            
-        result = clinical_diagnosis_service.diagnose(patient_data, ai_settings)
+
+        if v5_pipeline is None:
+            return jsonify({"success": False, "error": v5_load_error or "V5 pipeline not initialized"}), 503
+
+        clinical_text = _build_clinical_text(patient_data)
+
+        v5_result = v5_pipeline.predict(clinical_text, top_k=10)
+        app.logger.info(
+            "V5 DIAGNOSE: ICD candidates from Prototype Retriever only (NO LLM). "
+            "Top-1=%s similarity=%.4f provider=v5_prototype_retriever",
+            v5_result["retriever_top1"], v5_result["retriever_top1_similarity"]
+        )
+        candidates = []
+        for c in v5_result["candidates"]:
+            candidates.append({
+                "icd10_code": c["icd10_code"],
+                "similarity": c["similarity"],
+                "prototype_size": c.get("prototype_size", 0),
+            })
+
+        top1_code = v5_result["retriever_top1"]
+        top1_sim = v5_result["retriever_top1_similarity"]
+
+        result = {
+            "pipeline_version": "v5-prototype",
+            "suggested_diagnosis": top1_code,
+            "retriever_top1_similarity": top1_sim,
+            "candidate_count": len(candidates),
+            "candidates": candidates,
+            "model_version": "prototype_icd_v5",
+            "provider_used": "v5_prototype_retriever",
+        }
         return jsonify({"success": True, "data": result}), 200
-        
+
     except Exception as e:
-        app.logger.error(f"Error in /api/diagnose: {e}", exc_info=True)
+        app.logger.error(f"Error in /api/diagnose-v5: {e}", exc_info=True)
         return jsonify({"success": False, "error": str(e)}), 500
+
+
+# /api/diagnose endpoint removed.
+# V5 prototype retrieval is the ONLY ICD candidate engine.
+# LLM (Gemini/Qwen) is NOT allowed for ICD generation, ranking, or confidence scoring.
+# For clinical advisory, use /api/summary (clinical summary) and /api/chat (AI chat).
 
 
 @app.route("/api/gemini/test", methods=["POST"])
@@ -603,11 +870,15 @@ def chat():
         history = data.get("history")
         context = data.get("context")
         ai_settings = data.get("ai_settings")
+        disable_rag = data.get("disable_rag", False)
+        pipeline = data.get("pipeline", "rag_llm")
         
         result = medical_chat_service.chat(
             history=history,
             context=context,
-            ai_settings=ai_settings
+            ai_settings=ai_settings,
+            disable_rag=disable_rag,
+            pipeline=pipeline,
         )
         return jsonify(result), 200
     except Exception as e:
@@ -634,6 +905,71 @@ def summary():
 
 
 # ---------------------------------------------------------------------------
+# Clinical Routing: POST /api/clinical-routing
+# ViHealthBERT fine-tuned 15-group classifier for initial physician assessment.
+# NOT a final diagnosis. Does NOT generate or hard-filter ICD codes.
+# ---------------------------------------------------------------------------
+
+@app.route("/api/clinical-routing", methods=["POST"])
+def clinical_routing():
+    try:
+        data = request.get_json()
+        if not data or "clinical_text" not in data:
+            return jsonify({"success": False, "error": "clinical_text is required"}), 400
+        text = data["clinical_text"].strip()
+        if not text:
+            return jsonify({"success": False, "error": "clinical_text cannot be empty"}), 400
+        service = get_routing_service()
+        result = service.predict(text)
+        return jsonify({"success": True, "data": result}), 200
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+
+# ---------------------------------------------------------------------------
+# Clinical Support: POST /api/clinical-support
+# Advisory ONLY — NO ICD generation, ranking, or modification.
+# Input: clinical_text, v5_candidates, selected_icd, ai_settings
+# Output: reasoning, recommended_tests, warnings, provider_used
+# ICD source: V5 prototype retrieval only (must be provided by caller).
+# ---------------------------------------------------------------------------
+
+@app.route("/api/clinical-support", methods=["POST"])
+def clinical_support():
+    try:
+        data = request.get_json()
+        if not data:
+            return jsonify({"success": False, "error": "Request body required"}), 400
+
+        clinical_text = data.get("clinical_text", "")
+        v5_candidates = data.get("v5_candidates", [])
+        selected_icd = data.get("selected_icd")
+        ai_settings = data.get("ai_settings", {})
+
+        if not clinical_text:
+            return jsonify({"success": False, "error": "clinical_text required"}), 400
+        if not v5_candidates:
+            return jsonify({"success": False, "error": "v5_candidates required"}), 400
+
+        result = advisory_service.generate_clinical_support(
+            clinical_text=clinical_text,
+            v5_candidates=v5_candidates,
+            selected_icd=selected_icd,
+            ai_settings=ai_settings,
+        )
+
+        if result.get("success"):
+            return jsonify(result), 200
+        else:
+            # Both providers failed — return empty advisory, not an error
+            return jsonify(result), 200
+
+    except Exception as exc:
+        app.logger.error(f"Error in /api/clinical-support: {exc}", exc_info=True)
+        return jsonify({"success": False, "error": str(exc)}), 500
+
+
+# ---------------------------------------------------------------------------
 # Error handlers
 # ---------------------------------------------------------------------------
 
@@ -657,6 +993,8 @@ def method_not_allowed(error):
 
 if __name__ == "__main__":
     print(f"Starting EMRSystem AI Service v{prediction_service.model_version}")
+    v4_status = "loaded" if v4_pipeline is not None else f"not_loaded ({v4_load_error})"
     print(f"Pipeline v2: Level1 loaded={hierarchical_classifier.is_loaded()}, Level2 loaded={hierarchical_classifier.level2_loaded}, Retriever loaded={stage2_retriever is not None and stage2_retriever.is_loaded}")
+    print(f"Pipeline v4: {v4_status}")
     print(f"Listening on {Config.HOST}:{Config.PORT}")
     app.run(host=Config.HOST, port=Config.PORT, debug=Config.DEBUG)

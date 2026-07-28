@@ -1,0 +1,5 @@
+- 4 tang chinh: Web, Core, Infrastructure, AI
+- Web chua Controllers, Views, Static assets
+- Core la noi chua DTOs, Interfaces, Helpers - khong reference Infrastructure
+- Infrastructure chua EF Core, Entities, Migrations, Services
+- AI la Python Flask microservice, 12 service modules

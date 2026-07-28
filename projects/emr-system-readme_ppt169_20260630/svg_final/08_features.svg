@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF" />
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3" />
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35" />
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">02 12 Phan he chinh</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA" />
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B" />
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Day du tu xac thuc, quan ly benh nhan, lich hen, kham benh, ICD-10, thuoc, den AI va nhat ky</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M48,140 H217 A8,8 0 0 1 225,148 V227 A8,8 0 0 1 217,235 H48 A8,8 0 0 1 40,227 V148 A8,8 0 0 1 48,140 Z" />
+  <path fill="#0066B3" d="M42,140 H223 A2,2 0 0 1 225,142 V142 A2,2 0 0 1 223,144 H42 A2,2 0 0 1 40,142 V142 A2,2 0 0 1 42,140 Z" />
+  <text x="132" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Xac thuc</text>
+  <text x="132" y="210" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">JWT + BCrypt</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M248,140 H417 A8,8 0 0 1 425,148 V227 A8,8 0 0 1 417,235 H248 A8,8 0 0 1 240,227 V148 A8,8 0 0 1 248,140 Z" />
+  <path fill="#0066B3" d="M242,140 H423 A2,2 0 0 1 425,142 V142 A2,2 0 0 1 423,144 H242 A2,2 0 0 1 240,142 V142 A2,2 0 0 1 242,140 Z" />
+  <text x="332" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Nguoi dung</text>
+  <text x="332" y="210" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">3 vai tro</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M448,140 H617 A8,8 0 0 1 625,148 V227 A8,8 0 0 1 617,235 H448 A8,8 0 0 1 440,227 V148 A8,8 0 0 1 448,140 Z" />
+  <path fill="#00A86B" d="M442,140 H623 A2,2 0 0 1 625,142 V142 A2,2 0 0 1 623,144 H442 A2,2 0 0 1 440,142 V142 A2,2 0 0 1 442,140 Z" />
+  <text x="532" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Benh nhan</text>
+  <text x="532" y="210" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">AES-256</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M648,140 H817 A8,8 0 0 1 825,148 V227 A8,8 0 0 1 817,235 H648 A8,8 0 0 1 640,227 V148 A8,8 0 0 1 648,140 Z" />
+  <path fill="#00A86B" d="M642,140 H823 A2,2 0 0 1 825,142 V142 A2,2 0 0 1 823,144 H642 A2,2 0 0 1 640,142 V142 A2,2 0 0 1 642,140 Z" />
+  <text x="732" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Khoa &amp; Bac si</text>
+  <text x="732" y="210" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">5 khoa</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M848,140 H1017 A8,8 0 0 1 1025,148 V227 A8,8 0 0 1 1017,235 H848 A8,8 0 0 1 840,227 V148 A8,8 0 0 1 848,140 Z" />
+  <path fill="#FF6B35" d="M842,140 H1023 A2,2 0 0 1 1025,142 V142 A2,2 0 0 1 1023,144 H842 A2,2 0 0 1 840,142 V142 A2,2 0 0 1 842,140 Z" />
+  <text x="932" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Lich hen</text>
+  <text x="932" y="210" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">5 trang thai</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M1048,140 H1232 A8,8 0 0 1 1240,148 V227 A8,8 0 0 1 1232,235 H1048 A8,8 0 0 1 1040,227 V148 A8,8 0 0 1 1048,140 Z" />
+  <path fill="#FF6B35" d="M1042,140 H1238 A2,2 0 0 1 1240,142 V142 A2,2 0 0 1 1238,144 H1042 A2,2 0 0 1 1040,142 V142 A2,2 0 0 1 1042,140 Z" />
+  <text x="1140" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Ho so kham benh</text>
+  <text x="1140" y="210" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Trung tam</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M48,255 H217 A8,8 0 0 1 225,263 V342 A8,8 0 0 1 217,350 H48 A8,8 0 0 1 40,342 V263 A8,8 0 0 1 48,255 Z" />
+  <path fill="#0066B3" d="M42,255 H223 A2,2 0 0 1 225,257 V257 A2,2 0 0 1 223,259 H42 A2,2 0 0 1 40,257 V257 A2,2 0 0 1 42,255 Z" />
+  <text x="132" y="295" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Trieu chung</text>
+  <text x="132" y="325" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">40 trieu chung</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M248,255 H417 A8,8 0 0 1 425,263 V342 A8,8 0 0 1 417,350 H248 A8,8 0 0 1 240,342 V263 A8,8 0 0 1 248,255 Z" />
+  <path fill="#0066B3" d="M242,255 H423 A2,2 0 0 1 425,257 V257 A2,2 0 0 1 423,259 H242 A2,2 0 0 1 240,257 V257 A2,2 0 0 1 242,255 Z" />
+  <text x="332" y="295" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">ICD-10</text>
+  <text x="332" y="325" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">12.219 ma</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M448,255 H617 A8,8 0 0 1 625,263 V342 A8,8 0 0 1 617,350 H448 A8,8 0 0 1 440,342 V263 A8,8 0 0 1 448,255 Z" />
+  <path fill="#00A86B" d="M442,255 H623 A2,2 0 0 1 625,257 V257 A2,2 0 0 1 623,259 H442 A2,2 0 0 1 440,257 V257 A2,2 0 0 1 442,255 Z" />
+  <text x="532" y="295" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Thuoc &amp; Don</text>
+  <text x="532" y="325" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Ke don</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M648,255 H817 A8,8 0 0 1 825,263 V342 A8,8 0 0 1 817,350 H648 A8,8 0 0 1 640,342 V263 A8,8 0 0 1 648,255 Z" />
+  <path fill="#00A86B" d="M642,255 H823 A2,2 0 0 1 825,257 V257 A2,2 0 0 1 823,259 H642 A2,2 0 0 1 640,257 V257 A2,2 0 0 1 642,255 Z" />
+  <text x="732" y="295" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">AI Chat</text>
+  <text x="732" y="325" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Chatbot y khoa</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M848,255 H1017 A8,8 0 0 1 1025,263 V342 A8,8 0 0 1 1017,350 H848 A8,8 0 0 1 840,342 V263 A8,8 0 0 1 848,255 Z" />
+  <path fill="#FF6B35" d="M842,255 H1023 A2,2 0 0 1 1025,257 V257 A2,2 0 0 1 1023,259 H842 A2,2 0 0 1 840,257 V257 A2,2 0 0 1 842,255 Z" />
+  <text x="932" y="295" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Nhat ky</text>
+  <text x="932" y="325" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Audit log</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M1048,255 H1232 A8,8 0 0 1 1240,263 V342 A8,8 0 0 1 1232,350 H1048 A8,8 0 0 1 1040,342 V263 A8,8 0 0 1 1048,255 Z" />
+  <path fill="#FF6B35" d="M1042,255 H1238 A2,2 0 0 1 1240,257 V257 A2,2 0 0 1 1238,259 H1042 A2,2 0 0 1 1040,257 V257 A2,2 0 0 1 1042,255 Z" />
+  <text x="1140" y="295" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Cau hinh</text>
+  <text x="1140" y="325" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Backup/Restore</text>
+  <path fill="#F7FAFC" stroke="#E2E8F0" stroke-width="1" d="M48,380 H1232 A8,8 0 0 1 1240,388 V522 A8,8 0 0 1 1232,530 H48 A8,8 0 0 1 40,522 V388 A8,8 0 0 1 48,380 Z" />
+  <path fill="#0066B3" d="M43,380 H43 A3,3 0 0 1 46,383 V527 A3,3 0 0 1 43,530 H43 A3,3 0 0 1 40,527 V383 A3,3 0 0 1 43,380 Z" />
+  <text x="80" y="420" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Luong kham benh chinh</text>
+  <text x="80" y="455" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">1. Le tan tao benh nhan + lich hen -- 2. Bac si mo ho so kham -- 3. Ghi nhan trieu chung + sinh hieu</text>
+  <text x="80" y="485" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">4. Goi AI goi y chan doan (V1/V2/V3 hoac LLM) -- 5. Bac si xac nhan chan doan chinh thuc -- 6. Ke don thuoc</text>
+  <text x="80" y="515" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">7. AI Summary tom tat benh an -- 8. Hoan tat va luu</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1" />
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Phan he chinh</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">08</text>
+</svg>

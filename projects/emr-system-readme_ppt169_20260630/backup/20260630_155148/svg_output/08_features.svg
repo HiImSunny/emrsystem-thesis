@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">02 12 Phan he chinh</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">Day du tu xac thuc, quan ly benh nhan, lich hen, kham benh, ICD-10, thuoc, den AI va nhat ky</text>
+  <rect x="40" y="140" width="185" height="95" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="140" width="185" height="4" fill="#0066B3" rx="2"/>
+  <text x="132" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Xac thuc</text>
+  <text x="132" y="210" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">JWT + BCrypt</text>
+  <rect x="240" y="140" width="185" height="95" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="240" y="140" width="185" height="4" fill="#0066B3" rx="2"/>
+  <text x="332" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Nguoi dung</text>
+  <text x="332" y="210" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">3 vai tro</text>
+  <rect x="440" y="140" width="185" height="95" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="440" y="140" width="185" height="4" fill="#00A86B" rx="2"/>
+  <text x="532" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Benh nhan</text>
+  <text x="532" y="210" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">AES-256</text>
+  <rect x="640" y="140" width="185" height="95" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="640" y="140" width="185" height="4" fill="#00A86B" rx="2"/>
+  <text x="732" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Khoa &amp; Bac si</text>
+  <text x="732" y="210" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">5 khoa</text>
+  <rect x="840" y="140" width="185" height="95" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="840" y="140" width="185" height="4" fill="#FF6B35" rx="2"/>
+  <text x="932" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Lich hen</text>
+  <text x="932" y="210" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">5 trang thai</text>
+  <rect x="1040" y="140" width="200" height="95" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="1040" y="140" width="200" height="4" fill="#FF6B35" rx="2"/>
+  <text x="1140" y="180" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Ho so kham benh</text>
+  <text x="1140" y="210" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Trung tam</text>
+  <rect x="40" y="255" width="185" height="95" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="255" width="185" height="4" fill="#0066B3" rx="2"/>
+  <text x="132" y="295" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Trieu chung</text>
+  <text x="132" y="325" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">40 trieu chung</text>
+  <rect x="240" y="255" width="185" height="95" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="240" y="255" width="185" height="4" fill="#0066B3" rx="2"/>
+  <text x="332" y="295" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">ICD-10</text>
+  <text x="332" y="325" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">12.219 ma</text>
+  <rect x="440" y="255" width="185" height="95" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="440" y="255" width="185" height="4" fill="#00A86B" rx="2"/>
+  <text x="532" y="295" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Thuoc &amp; Don</text>
+  <text x="532" y="325" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Ke don</text>
+  <rect x="640" y="255" width="185" height="95" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="640" y="255" width="185" height="4" fill="#00A86B" rx="2"/>
+  <text x="732" y="295" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">AI Chat</text>
+  <text x="732" y="325" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Chatbot y khoa</text>
+  <rect x="840" y="255" width="185" height="95" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="840" y="255" width="185" height="4" fill="#FF6B35" rx="2"/>
+  <text x="932" y="295" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Nhat ky</text>
+  <text x="932" y="325" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Audit log</text>
+  <rect x="1040" y="255" width="200" height="95" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="1040" y="255" width="200" height="4" fill="#FF6B35" rx="2"/>
+  <text x="1140" y="295" text-anchor="middle" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Cau hinh</text>
+  <text x="1140" y="325" text-anchor="middle" fill="#4A5568" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="13">Backup/Restore</text>
+  <rect x="40" y="380" width="1200" height="150" fill="#F7FAFC" rx="8" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="40" y="380" width="6" height="150" fill="#0066B3" rx="3"/>
+  <text x="80" y="420" fill="#004080" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="bold">Luong kham benh chinh</text>
+  <text x="80" y="455" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">1. Le tan tao benh nhan + lich hen -- 2. Bac si mo ho so kham -- 3. Ghi nhan trieu chung + sinh hieu</text>
+  <text x="80" y="485" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">4. Goi AI goi y chan doan (V1/V2/V3 hoac LLM) -- 5. Bac si xac nhan chan doan chinh thuc -- 6. Ke don thuoc</text>
+  <text x="80" y="515" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16">7. AI Summary tom tat benh an -- 8. Hoan tat va luu</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Phan he chinh</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">08</text>
+</svg>

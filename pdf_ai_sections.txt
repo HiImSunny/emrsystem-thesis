@@ -1,0 +1,366 @@
+
+===== PAGE 15 =====
+ 
+ 
+DANH MỤC TỪ VIẾT TẮT 
+ 
+Từ viết tắt 
+Diễn giải 
+BAĐT 
+Bệnh án điện tử 
+EMR 
+Electronic Medical Record (Hồ sơ bệnh án điện tử) 
+EHR 
+Electronic Health Record (Hồ sơ sức khỏe điện tử) 
+AI 
+Artificial Intelligence (Trí tuệ nhân tạo) 
+ML 
+Machine Learning (Học máy) 
+ICD-10 
+International Classification of Diseases, phiên bản 10 
+CRUD 
+Create, Read, Update, Delete 
+API 
+Application Programming Interface 
+RBAC 
+Role-Based Access Control (Kiểm soát truy cập theo vai trò) 
+SQL 
+Structured Query Language 
+MVC 
+Model - View - Controller 
+BYT 
+Bộ Y tế 
+PK 
+Primary Key (Khóa chính) 
+FK 
+Foreign Key (Khóa ngoại) 
+ERD 
+Entity Relationship Diagram (Sơ đồ thực thể liên kết) 
+CDM 
+Conceptual Data Model (Mô hình dữ liệu khái niệm) 
+LDM 
+Logical Data Model (Mô hình dữ liệu logic) 
+PDM 
+Physical Data Model (Mô hình dữ liệu vật lý) 
+CNTT 
+Công nghệ thông tin 
+UML 
+Unified Modeling Language 
+
+
+===== PAGE 16 =====
+14 
+ 
+CHƯƠNG 1:  
+GIỚI THIỆU ĐỀ TÀI 
+1.1 ĐẶT VẤN ĐỀ NGHIÊN CỨU 
+Chuyển đổi số trong ngành y tế không còn là chủ đề xa lạ, nhưng để đi từ chủ 
+trương đến thực tế lại là câu chuyện hoàn toàn khác. Thông tư 46/2018/TT-BYT của 
+Bộ Y tế đã đặt ra yêu cầu các cơ sở khám chữa bệnh phải triển khai bệnh án điện tử 
+(BAĐT) theo tiêu chuẩn kỹ thuật thống nhất, nhưng với các phòng khám nhỏ, điều 
+đó vẫn còn là một thách thức lớn. 
+Nhìn vào thực tế, không khó để thấy hầu hết phòng khám quy mô nhỏ vẫn đang 
+vận hành theo cách cũ: nhân viên tiếp nhận ghi thông tin bệnh nhân vào sổ tay hay 
+phiếu giấy, bác sĩ viết tay chẩn đoán và đơn thuốc, rồi tất cả được xếp vào tủ hồ sơ 
+theo thứ tự ngày tháng. Cách làm này tồn tại đã lâu nhưng kéo theo không ít phiền 
+toái: tìm một hồ sơ cũ mất hàng chục phút, chữ viết tay khó đọc dễ dẫn đến nhầm lẫn 
+thuốc, thống kê báo cáo thì gần như phải làm thủ công hoàn toàn, và quan trọng hơn, 
+bác sĩ không có bất kỳ công cụ nào hỗ trợ trong quá trình chẩn đoán. 
+Một nghiên cứu thực hiện năm 2023 tại Bệnh viện Đa khoa Thành phố Cần Thơ 
+cho thấy hơn 80% y bác sĩ ủng hộ việc chuyển sang BAĐT, một con số khá tích cực. 
+Vấn đề nằm ở chỗ khác: hạ tầng chưa đủ, chi phí phần mềm cao, và đội ngũ CNTT 
+hỗ trợ còn thiếu. Các giải pháp thương mại như FPT.EMR được thiết kế chủ yếu cho 
+bệnh viện lớn, không thực sự phù hợp cả về tính năng lẫn mức chi phí với một phòng 
+khám vài ba bác sĩ. 
+Trong khi đó, trí tuệ nhân tạo đang dần xuất hiện như một lớp hỗ trợ mới trong 
+y tế. Các hệ thống hỗ trợ quyết định lâm sàng (CDSS) đã được triển khai ở nhiều 
+nước, giúp bác sĩ nhận gợi ý chẩn đoán dựa trên triệu chứng đầu vào, giảm nguy cơ 
+bỏ sót bệnh. Ở Việt Nam, hướng đi này vẫn còn khá mới, đặc biệt là với phân khúc 
+phòng khám nhỏ. 
+Từ thực tế đó, đề tài "Xây dựng hệ thống quản lý bệnh án điện tử tích hợp AI 
+hỗ trợ chẩn đoán ban đầu" ra đời với mục tiêu xây dựng một hệ thống web có thể số 
+hóa toàn bộ quy trình quản lý bệnh án tại phòng khám nhỏ, đồng thời tích hợp mô 
+hình AI phân loại triệu chứng để gợi ý chẩn đoán ban đầu cho bác sĩ. Hệ thống được 
+thiết kế theo đúng quy định của Bộ Y tế về BAĐT và đơn thuốc điện tử, sử dụng 
+chuẩn mã bệnh ICD-10. 
+ 
+
+
+===== PAGE 17 =====
+15 
+ 
+1.2 MỤC TIÊU NGHIÊN CỨU 
+1.2.1 Mục tiêu chung 
+Xây dựng hệ thống quản lý bệnh án điện tử dạng web cho các phòng khám quy 
+mô nhỏ (mô phỏng), cho phép số hóa toàn bộ thông tin khám chữa bệnh của bệnh 
+nhân, từ khâu tiếp nhận, thăm khám, chẩn đoán đến kê đơn và lưu trữ hồ sơ một cách 
+tập trung và có cấu trúc. Hệ thống được tích hợp mô hình học máy nhằm phân tích 
+dữ liệu triệu chứng lâm sàng do bác sĩ nhập, từ đó gợi ý một số chẩn đoán ban đầu 
+mang tính tham khảo, giúp hỗ trợ bác sĩ trong quá trình ra quyết định nhưng vẫn bảo 
+đảm bác sĩ là người đưa ra kết luận cuối cùng. Bên cạnh việc góp phần tin học hóa 
+quy trình quản lý bệnh án và hoạt động khám chữa bệnh tại phòng khám nhỏ, đề tài 
+còn nhằm minh họa một cách cụ thể và trực quan cách ứng dụng Machine Learning 
+vào bối cảnh thực tế của lĩnh vực y tế, phù hợp với các quy định hiện hành về bệnh 
+án điện tử và sử dụng chuẩn mã bệnh ICD-10. 
+1.2.2 Mục tiêu cụ thể 
+1.2.2.1 Phân tích và thiết kế hệ thống 
+Trước khi bắt tay vào xây dựng, đề tài tiến hành khảo sát thực tế quy trình quản 
+lý bệnh án thủ công tại các phòng khám quy mô nhỏ, từ đó làm cơ sở xác định yêu 
+cầu hệ thống theo chuẩn đặc tả SRS, bao gồm cả yêu cầu chức năng lẫn phi chức 
+năng. Kiến trúc tổng thể được thiết kế theo mô hình ba tầng gồm Presentation, 
+Business Logic và Data Access, phổ biến trong các hệ thống web y tế nhờ tính phân 
+tách rõ ràng và dễ bảo trì. Cơ sở dữ liệu bệnh án được thiết kế tuân thủ Thông tư 
+46/2018/TT-BYT, triển khai trên MS SQL Server với cấu trúc đảm bảo tính toàn vẹn 
+và khả năng mở rộng. 
+1.2.2.2 Phát triển hệ thống 
+Hệ thống bao gồm các chức năng cốt lõi phục vụ quy trình khám chữa bệnh từ 
+đầu đến cuối. Phần quản lý bệnh nhân cho phép đăng ký, tra cứu và cập nhật thông 
+tin với mã bệnh nhân được sinh tự động, trong khi phân hệ nhân sự hỗ trợ quản lý 
+thông tin bác sĩ và nhân viên tiếp nhận. Mỗi lượt khám được lập thành hồ sơ riêng 
+biệt, ghi nhận đầy đủ dữ liệu khám lâm sàng và thông số sinh tồn, đồng thời toàn bộ 
+lịch sử điều trị của bệnh nhân được hiển thị theo dạng timeline để bác sĩ dễ dàng theo 
+dõi. Triệu chứng được nhập từ danh mục chuẩn hóa thay vì ghi tự do, giúp dữ liệu 
+đầu vào nhất quán và thuận tiện cho việc phân tích sau này. 
+ 
+ 
+
+
+===== PAGE 38 =====
+36 
+ 
+Tiêu chí 
+FPT.EMR 
+OpenEMR 
+athenaOne 
+EMRSystem 
+(đề tài) 
+Ngôn ngữ 
+giao diện 
+Tiếng Việt 
+Tiếng Anh 
+ (có plugin) 
+Tiếng Anh 
+Tiếng Việt 
+Chi phí 
+Cao 
+Miễn phí  
+(có chi phí vận 
+hành) 
+Cao 
+(subscription) 
+Thấp / Nghiên 
+cứu 
+3.2.5 Nhận xét và khoảng trống nghiên cứu 
+Qua phân tích ba hệ thống tiêu biểu ở trên, có thể nhận thấy rõ khoảng trống mà 
+đề tài hướng đến. FPT.EMR, tuy đáp ứng đầy đủ yêu cầu pháp lý của Bộ Y tế và đang 
+được triển khai rộng rãi tại Việt Nam, lại có chi phí đầu tư rất lớn và chỉ phù hợp với 
+bệnh viện đa khoa quy mô lớn có đội IT chuyên nghiệp. OpenEMR, dù miễn phí và 
+linh hoạt, lại thiếu tính năng AI/ML thực sự và không tuân thủ các quy định pháp lý 
+của Bộ Y tế Việt Nam. athenaOne đại diện cho xu hướng AI tiên tiến nhưng hoàn 
+toàn không phù hợp với bối cảnh pháp lý, ngôn ngữ và kinh tế của thị trường Việt 
+Nam. 
+Khoảng trống nghiên cứu được xác định rõ ràng: chưa có hệ thống bệnh án điện 
+tử nào vừa (1) tuân thủ đầy đủ quy định pháp lý của Bộ Y tế Việt Nam, vừa (2) phù 
+hợp với quy mô và chi phí của phòng khám tư nhân nhỏ, vừa (3) tích hợp tính năng 
+AI hỗ trợ gợi ý chẩn đoán ban đầu dựa trên học máy. Đây chính là nhu cầu thực tiễn 
+và là đóng góp mà đề tài "Xây dựng hệ thống quản lý bệnh án điện tử tích hợp AI hỗ 
+trợ chẩn đoán ban đầu" hướng đến giải quyết. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGE 39 =====
+37 
+ 
+3.3 CÁC QUY ĐỊNH PHÁP LÝ LIÊN QUAN 
+3.3.1 Thông tư 46/2018/TT-BYT – Quy định hồ sơ bệnh án điện tử 
+Thông tư 46/2018/TT-BYT do Bộ Y tế ban hành ngày 28/12/2018 là văn bản 
+pháp lý nền tảng quy định việc lập, sử dụng và quản lý hồ sơ bệnh án điện tử tại Việt 
+Nam (Bộ Y tế, 2018). Thông tư quy định lộ trình triển khai theo hai giai đoạn: giai 
+đoạn 2019–2023 bắt buộc các cơ sở hạng I trở lên chủ động nâng cấp hệ thống, và 
+toàn bộ các cơ sở còn lại phải hoàn thành trước ngày 31/12/2030 (Bộ Y tế, 2018). 
+Thông tư quy định hồ sơ bệnh án điện tử phải ghi nhận toàn bộ nội dung thông 
+tin như hồ sơ bệnh án giấy hiện hành, bao gồm thông tin hành chính bệnh nhân, chẩn 
+đoán theo chuẩn ICD-10, đơn thuốc điện tử và kết quả cận lâm sàng (Bộ Y tế, 2018; 
+Bộ Y tế, 2020). Mỗi bệnh nhân chỉ có một mã số quản lý duy nhất tại mỗi cơ sở khám 
+chữa bệnh, và hồ sơ phải có chữ ký số của người chịu trách nhiệm nội dung (Bộ Y 
+tế, 2018). 
+Về yêu cầu kỹ thuật, phần mềm phải đảm bảo xác thực người dùng, phân quyền 
+truy cập, ghi nhật ký toàn bộ thao tác (xem, nhập, sửa, hủy dữ liệu), mã hóa dữ liệu 
+khi truyền tải, và lưu trữ hồ sơ tối thiểu từ 10 đến 20 năm tùy loại (Bộ Y tế, 2018). 
+Ngoài ra, TT46/2018 còn yêu cầu hệ thống tuân thủ tiêu chuẩn HL7 FHIR trong trao 
+đổi dữ liệu - đây là cơ sở trực tiếp cho việc tham chiếu tiêu chuẩn này trong thiết kế 
+hệ thống của đề tài (HL7 International, 2024). 
+3.3.2 Thông tư 27/2021/TT-BYT – Quy định kê đơn thuốc điện tử 
+Thông tư 27/2021/TT-BYT được Bộ Y tế ban hành ngày 20/12/2021, có hiệu 
+lực thi hành từ ngày 15/02/2022, quy định bắt buộc các cơ sở khám chữa bệnh thực 
+hiện kê đơn thuốc điện tử có chữ ký số của bác sĩ kê đơn, nhằm kiểm soát việc sử 
+dụng thuốc và chống làm giả đơn thuốc (Bộ Y tế, 2021). Đơn thuốc điện tử được lập, 
+hiển thị, ký số, chia sẻ và lưu trữ bằng phương thức điện tử và có giá trị pháp lý tương 
+đương đơn thuốc giấy (Bộ Y tế, 2021). 
+Các thông tin bắt buộc trên đơn thuốc điện tử theo quy định gồm: tên và địa chỉ 
+cơ sở y tế; họ tên, số chứng chỉ hành nghề và chữ ký số của bác sĩ kê đơn; thông tin 
+đầy đủ của bệnh nhân; và thông tin thuốc bao gồm tên thuốc, hoạt chất, hàm lượng, 
+dạng bào chế, liều dùng và hướng dẫn sử dụng chi tiết (Bộ Y tế, 2021). 
+Thông tư này ảnh hưởng trực tiếp đến module kê đơn thuốc trong hệ thống của 
+đề tài. Module phải thiết kế để thu thập và lưu trữ đầy đủ các trường thông tin bắt 
+buộc, hỗ trợ liên kết đơn thuốc với hồ sơ bệnh án và kết quả chẩn đoán - bao gồm gợi 
+ý từ mô hình AI (Sutton và cộng sự, 2020) - tạo thành quy trình khám chữa bệnh điện 
+tử khép kín và tuân thủ pháp lý. 
+
+
+===== PAGE 40 =====
+38 
+ 
+3.3.3 Chuẩn mã bệnh ICD-10 – Quyết định 4469/QĐ-BYT 2020 
+ICD-10 (International Classification of Diseases, 10th Revision) là hệ thống 
+phân loại bệnh tật quốc tế phiên bản 10 do WHO ban hành, được sử dụng toàn cầu 
+trong thống kê bệnh tật, quản lý hồ sơ bệnh án và thanh toán bảo hiểm y tế (WHO, 
+2019). Tại Việt Nam, Bộ Y tế ban hành Quyết định 4469/QĐ-BYT ngày 28/10/2020 
+quy định áp dụng bảng phân loại ICD-10 thống nhất tại tất cả các cơ sở khám chữa 
+bệnh trên toàn quốc, tra cứu trực tiếp qua cổng icd.kcb.vn (Bộ Y tế, 2020). 
+Cấu trúc mã ICD-10 gồm 22 chương bệnh, phân cấp theo nhóm và loại bệnh; 
+mỗi mã bệnh gồm một ký tự chữ cái đầu (A–Z) chỉ chương bệnh, tiếp theo là các chữ 
+số chỉ nhóm và loại bệnh cụ thể (WHO, 2019). Ví dụ: J11 - cúm virus chưa xác định; 
+J02 - viêm họng cấp tính; K29 - viêm dạ dày và viêm tá tràng. Các nhóm bệnh thường 
+gặp tại phòng khám đa khoa nhỏ tập trung vào nhóm J (hô hấp), K (tiêu hóa), I (tim 
+mạch) và M (cơ xương khớp). 
+Đối với đề tài, chuẩn ICD-10 có vai trò kép quan trọng. Thứ nhất, mọi chẩn 
+đoán ghi nhận vào hồ sơ bệnh án điện tử đều phải được mã hóa theo ICD-10, đảm 
+bảo tuân thủ quy định của Bộ Y tế và tạo điều kiện liên thông dữ liệu quốc gia (Bộ Y 
+tế, 2020). Thứ hai, mã ICD-10 được sử dụng làm nhãn đầu ra của mô hình học máy 
+phân loại triệu chứng - mô hình AI sẽ gợi ý mã bệnh tương ứng dựa trên tổ hợp triệu 
+chứng đầu vào, hỗ trợ bác sĩ trong bước chẩn đoán ban đầu (Sutton và cộng sự, 2020; 
+Scikit-learn developers, 2024). 
+3.3.4 Văn bản 365/TTYQG-GPQLCL – Hướng dẫn kỹ thuật triển khai 
+phần mềm BAĐT 
+Theo hướng dẫn tại Công văn số 365/TTYQG-GPQLCL của Trung tâm Y tế 
+Quốc gia – Cục Quản lý Khám chữa bệnh (2025), phần mềm hồ sơ bệnh án điện tử 
+(EMR) triển khai tại các cơ sở y tế phải đáp ứng một số tiêu chuẩn kỹ thuật cốt lõi 
+liên quan đến bảo mật và quản lý vận hành. Trước hết, hệ thống cần đảm bảo mã hóa 
+dữ liệu và kiểm soát truy cập chặt chẽ nhằm bảo vệ thông tin cá nhân của người bệnh. 
+Cơ chế quản lý người dùng phải được xây dựng trên nền tảng phân quyền chi tiết theo 
+vai trò (Role-Based Access Control – RBAC), phù hợp với các chức danh chuyên 
+môn trong cơ sở y tế như bác sĩ, điều dưỡng, dược sĩ và quản trị viên (Trung tâm Y 
+tế Quốc gia, 2025). 
+Về tính minh bạch và an toàn dữ liệu, văn bản yêu cầu hệ thống phải thiết lập 
+nhật ký hệ thống (audit logging) để ghi lại đầy đủ các thao tác tạo, chỉnh sửa và xóa 
+dữ liệu, đồng thời thực hiện sao lưu định kỳ theo quy trình đã được phê duyệt.  
+ 
+ 
+
+
+===== PAGE 41 =====
+39 
+ 
+Đối với khả năng liên thông, văn bản định hướng ưu tiên áp dụng các tiêu chuẩn quốc 
+tế như HL7 (HL7 International, 2024) và hướng tới chuẩn FHIR (Fast Healthcare 
+Interoperability Resources) nhằm đảm bảo khả năng trao đổi dữ liệu thông suốt giữa 
+các bệnh viện và hệ thống y tế quốc gia. Những quy định này là cơ sở pháp lý trực 
+tiếp cho việc thiết kế kiến trúc bảo mật và các module chức năng trong đề tài, đặc 
+biệt là module phân quyền người dùng, bảng lưu vết thao tác (audit log) và cấu trúc 
+API có khả năng tích hợp chuẩn HL7/FHIR. 
+3.4 TỔNG QUAN VỀ AI TRONG HỖ TRỢ CHẨN ĐOÁN Y TẾ 
+3.4.1 Ứng dụng Machine Learning trong y tế 
+Trí tuệ nhân tạo (AI) và học máy (Machine Learning) đã tạo ra những đột phá 
+đáng kể trong lĩnh vực y tế toàn cầu (Matheny & cộng sự, 2019). Các ứng dụng tiêu 
+biểu bao gồm phân loại bệnh dựa trên dữ liệu lâm sàng, dự đoán nguy cơ mắc bệnh 
+mãn tính, phân tích hình ảnh y học (X-quang, MRI, CT scan, nội soi) và tối ưu hóa 
+phác đồ điều trị. Điểm mạnh của học máy nằm ở khả năng khai thác các mối quan hệ 
+phức tạp, phi tuyến trong dữ liệu y tế mà các phương pháp thống kê truyền thống khó 
+có thể phát hiện. 
+Trên bình diện quốc tế, các hệ thống hỗ trợ quyết định lâm sàng (CDSS) tích 
+hợp AI đã cho thấy nhiều kết quả khả quan (Sutton & cộng sự, 2020). IBM Watson 
+Health từng ứng dụng xử lý ngôn ngữ tự nhiên để phân tích hồ sơ bệnh án và đề xuất 
+phác đồ điều trị ung thư. Google DeepMind đạt độ chính xác tương đương chuyên 
+gia nhãn khoa trong phát hiện bệnh võng mạc tiểu đường qua ảnh đáy mắt. Hệ thống 
+CheXNet của Đại học Stanford ứng dụng mạng nơ-ron tích chập sâu để chẩn đoán 14 
+loại bệnh phổi từ ảnh X-quang ngực, với độ chính xác vượt bác sĩ chuyên khoa trong 
+một số điều kiện cụ thể (Matheny & cộng sự, 2019). 
+Tại Việt Nam, nghiên cứu ứng dụng AI trong y tế nhìn chung vẫn còn ở giai 
+đoạn đầu, chủ yếu dừng lại ở mức thí điểm. Phần lớn các công trình tập trung vào học 
+sâu trong phân tích hình ảnh y học hoặc xây dựng chatbot y tế, trong khi các hệ thống 
+hỗ trợ chẩn đoán được tích hợp trực tiếp vào phần mềm quản lý bệnh án điện tử vẫn 
+còn rất hạn chế (Trần Quý Tường, 2025). Một số nhóm nghiên cứu tại Đại học Y Hà 
+Nội, Đại học Y Dược TP.HCM và các nhóm độc lập đã bước đầu khám phá ứng dụng 
+học máy trong dự đoán nguy cơ tiểu đường, phát hiện bất thường trên điện tâm đồ và 
+hỗ trợ chẩn đoán ung thư giai đoạn sớm. Tuy nhiên, việc tích hợp các mô hình đó vào 
+một hệ thống quản lý bệnh án điện tử vừa phù hợp với nguồn lực của các phòng khám 
+quy mô nhỏ (Nguyễn Ngọc Bích & cộng sự, 2024), vừa tuân thủ các quy định hiện 
+hành về hồ sơ bệnh án điện tử (Bộ Y tế, 2018; Trung tâm Y tế Quốc gia – Cục Quản 
+lý Khám chữa bệnh, 2025), vẫn là bài toán chưa có lời giải hoàn chỉnh và cần tiếp tục 
+được nghiên cứu sâu hơn. 
+
+
+===== PAGE 42 =====
+40 
+ 
+3.4.2 Hệ thống hỗ trợ quyết định lâm sàng (CDSS) 
+Hệ thống hỗ trợ quyết định lâm sàng (Clinical Decision Support System – 
+CDSS) là tập hợp các công cụ phần mềm cung cấp thông tin, gợi ý hoặc cảnh báo cho 
+nhân viên y tế dựa trên dữ liệu lâm sàng của từng bệnh nhân, nhằm nâng cao chất 
+lượng và an toàn trong chăm sóc sức khỏe (Sutton & cộng sự, 2020). Hiện nay, CDSS 
+thường được phân thành hai loại chính: CDSS dựa trên luật (rule-based CDSS) và 
+CDSS dựa trên học máy (ML-based CDSS). 
+CDSS dựa trên luật vận hành theo nguyên tắc "nếu – thì" (if-then) được các 
+chuyên gia y tế lập trình thủ công, chẳng hạn: "Nếu bệnh nhân có huyết áp tâm thu > 
+140 mmHg và HbA1c > 7% thì cảnh báo nguy cơ tim mạch tăng cao". Ưu điểm của 
+loại hệ thống này là tính minh bạch, dễ giải thích và kiểm chứng; song nhược điểm 
+là khó mở rộng quy mô và thiếu khả năng tự thích nghi với các tập dữ liệu mới (Sutton 
+& cộng sự, 2020). Ngược lại, CDSS dựa trên học máy có khả năng tự động trích xuất 
+đặc trưng từ dữ liệu huấn luyện, xử lý các tổ hợp triệu chứng phức tạp và phân tích 
+nhiều biến số đồng thời, từ đó phát hiện các mẫu bệnh tật phi tuyến mà phương pháp 
+thống kê truyền thống khó nhận ra (Matheny & cộng sự, 2019). 
+ 
+Hình 3.12 Sơ đồ tổng quát hệ thống hỗ trợ lâm sàng (CDSS) 
+(Clinical Decision Support Systems in Breast Cancer: A Systematic Review) 
+ 
+ 
+ 
+
+
+===== PAGE 43 =====
+41 
+ 
+Dù mang lại nhiều tiềm năng, CDSS dựa trên học máy vẫn có những giới hạn 
+cần được nhận thức rõ: hệ thống đòi hỏi lượng lớn dữ liệu huấn luyện chất lượng cao, 
+và độ chính xác phụ thuộc trực tiếp vào độ tin cậy của việc gán nhãn trong tập dữ liệu 
+(Matheny & cộng sự, 2019). Quan trọng hơn, xét trên khía cạnh y đức và an toàn 
+người bệnh, các mô hình AI chỉ được phép đóng vai trò hỗ trợ, không thay thế phán 
+quyết chuyên môn của y bác sĩ. Vì vậy, trong phạm vi đề tài này, nhằm tuân thủ các 
+quy định về chuẩn mực khám chữa bệnh (Bộ Y tế, 2018), mô hình AI được định vị 
+rõ ràng là công cụ "gợi ý chẩn đoán ban đầu", còn quyết định lâm sàng cuối cùng 
+luôn thuộc về bác sĩ điều trị. 
+3.4.3 Phân loại triệu chứng bằng Scikit-learn 
+Bài toán gợi ý chẩn đoán ban đầu dựa trên triệu chứng được xác định là bài toán 
+phân loại đa lớp (multi-class classification), trong đó đầu vào là một vector nhị phân 
+(one-hot encoding) biểu diễn tập hợp triệu chứng mà người bệnh khai báo, và đầu ra 
+là mã bệnh có khả năng cao nhất theo hệ thống Phân loại quốc tế bệnh tật ICD-10 
+(Bộ Y tế, 2020; World Health Organization, 2019). Cấu trúc bài toán này phù hợp 
+với hướng tiếp cận của các thuật toán phân loại truyền thống. 
+Trong giai đoạn thiết kế ban đầu, đề tài chưa ưu tiên sử dụng các mô hình học 
+sâu (Deep Learning) do rào cản về quy mô dữ liệu và khả năng tiếp cận dữ liệu bệnh 
+án thực tế. Với tập dữ liệu huấn luyện dự kiến ban đầu chỉ ở mức 500-1.000 mẫu mô 
+phỏng, các mạng nơ-ron nhiều tầng hoặc kiến trúc phức tạp có nguy cơ yêu cầu lượng 
+dữ liệu lớn hơn để đạt hiệu suất ổn định và tránh hiện tượng quá khớp (overfitting). 
+Trong bối cảnh đó, các thuật toán học máy truyền thống có cơ chế điều chuẩn 
+(regularization), thời gian huấn luyện nhanh và dễ kiểm soát được xem là lựa chọn 
+phù hợp hơn cho giai đoạn thử nghiệm ban đầu. 
+Bên cạnh đó, các mô hình học máy truyền thống còn có ưu điểm về khả năng 
+diễn giải tương đối tốt hơn so với nhiều mô hình học sâu phức tạp. Điều này có ý 
+nghĩa trong bối cảnh ứng dụng AI vào y tế, nơi bác sĩ và nhà quản lý cần hiểu được 
+cơ sở của các gợi ý chẩn đoán ở mức nhất định, đồng thời đảm bảo AI chỉ đóng vai 
+trò hỗ trợ tham khảo chứ không thay thế quyết định chuyên môn của bác sĩ (Matheny 
+& cộng sự, 2019; Sutton & cộng sự, 2020). 
+Để giải quyết bài toán trong phạm vi thiết kế ban đầu, đề tài dự kiến ứng dụng 
+thư viện Scikit-learn (Scikit-learn developers, 2024) nhằm thử nghiệm và đánh giá 
+ba thuật toán phân loại tiêu biểu: 
++ Random Forest: Thuật toán học máy kết hợp dạng Bagging, xây dựng 
+nhiều cây quyết định ngẫu nhiên độc lập giúp giảm phương sai, rất ổn 
+định khi đối phó với dữ liệu thưa và tương tác triệu chứng phi tuyến. 
+

@@ -1,0 +1,44 @@
+{
+  "D1_Disease_Prototype": {
+    "method": "D1_Disease_Prototype",
+    "n_test": 1277,
+    "Disease_Top1": 37.3,
+    "Disease_Top3": 54.2,
+    "ICD_Hit@1": 2.7,
+    "ICD_Hit@3": 5.2,
+    "ICD_Hit@5": 8.5,
+    "ICD_Hit@10": 13.7,
+    "ICD_MRR": 0.0684,
+    "Disease_MRR": 0.4814,
+    "latency_ms": 0.7
+  },
+  "D2_NN_Disease": {
+    "method": "D2_NN_Disease",
+    "n_test": 1277,
+    "Disease_Top1": 30.3,
+    "Disease_Top3": 50.2,
+    "ICD_Hit@1": 32.1,
+    "ICD_Hit@3": 53.1,
+    "ICD_Hit@5": 60.0,
+    "ICD_Hit@10": 69.1,
+    "ICD_MRR": 0.4468,
+    "latency_ms": 35.2
+  },
+  "D3_Hybrid_Ensemble": {
+    "method": "D3_Hybrid_Ensemble",
+    "n_test": 1277,
+    "ICD_Hit@1": 7.7,
+    "ICD_Hit@3": 22.6,
+    "ICD_Hit@5": 31.9,
+    "ICD_Hit@10": 52.5,
+    "ICD_MRR": 0.2007,
+    "latency_ms": 35.2,
+    "fusion_weights": {
+      "prototype": 0.5,
+      "nn": 0.5
+    }
+  },
+  "selective_prediction": {
+    "coverage_vs_accuracy": {}
+  }
+}

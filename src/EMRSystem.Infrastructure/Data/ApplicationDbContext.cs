@@ -596,26 +596,26 @@ public class ApplicationDbContext : DbContext
         var createdAt = new DateTime(2026, 2, 1, 1, 0, 0, DateTimeKind.Utc);
         var patientRows = new (string FullName, DateTime Dob, string Gender, string IdCard, string Phone, string Address, string? Allergies, string? History)[]
         {
-            ("Nguyen Thi Lan Anh", new DateTime(1988, 2, 12), "Female", "079201000001", "0901000001", "45 Nguyen Du, Ben Nghe, Quan 1, TP.HCM", "Di ung penicillin", "Tang huyet ap 5 nam, da uong thuoc deu"),
-            ("Le Van Binh", new DateTime(1975, 11, 3), "Male", "079201000002", "0901000002", "188 Phan Dang Luu, Phuong 3, Binh Thanh, TP.HCM", null, "Dai thao duong type 2, HbA1c dao dong"),
-            ("Tran Hoai Thu", new DateTime(1996, 7, 24), "Female", "079201000003", "0901000003", "22 Quang Trung, Phuong 10, Go Vap, TP.HCM", "Di ung hai san", "Viem mui di ung moi khi doi mua"),
-            ("Pham Quoc Dat", new DateTime(1982, 9, 18), "Male", "079201000004", "0901000004", "91 Dang Van Bi, Binh Tho, Thu Duc, TP.HCM", null, "Hut thuoc 10 nam, da giam con 5 dieu moi ngay"),
-            ("Vo My Duyen", new DateTime(2001, 1, 9), "Female", "079201000005", "0901000005", "12 Nguyen Thi Thap, Tan Phu, Quan 7, TP.HCM", "Di ung bui", "Hen phe quan tu nho, mang theo binh xit khi can"),
-            ("Hoang Gia Huy", new DateTime(2010, 5, 21), "Male", "079201000006", "0901000006", "7 Luong The Vinh, Son Ky, Tan Phu, TP.HCM", null, "Kham nhi dinh ky, the trang tot"),
-            ("Bui Khanh Linh", new DateTime(1992, 12, 30), "Female", "079201000007", "0901000007", "63 Hoa Lan, Phuong 2, Phu Nhuan, TP.HCM", "Di ung my pham co mui", "Viem da co dia tai phat vung co va cang tay"),
-            ("Dang Tuan Kiet", new DateTime(1968, 4, 16), "Male", "079201000008", "0901000008", "118 Cong Hoa, Phuong 4, Tan Binh, TP.HCM", null, "Thoai hoa khop goi hai ben, di lai cham"),
-            ("Phan Nhu Quynh", new DateTime(1985, 8, 8), "Female", "079201000009", "0901000009", "5 Nguyen Thien Thuat, Phuong 6, Quan 3, TP.HCM", null, "Da cat tui mat nam 2023"),
-            ("Do Minh Khoa", new DateTime(1999, 3, 14), "Male", "079201000010", "0901000010", "240 Su Van Hanh, Phuong 9, Quan 10, TP.HCM", null, "Dau da day tai phat khi thuc khuya"),
-            ("Nguyen Bao Tram", new DateTime(1979, 6, 2), "Female", "079201000011", "0901000011", "31 To Hien Thanh, Hiep Phu, Thu Duc, TP.HCM", null, "Roi loan lipid mau, tung bo thuoc 1 thang"),
-            ("Le Anh Quan", new DateTime(1987, 10, 27), "Male", "079201000012", "0901000012", "66 Cao Thang, Phuong 4, Quan 10, TP.HCM", null, "Migraine 3 nam, tang khi cang thang"),
-            ("Tran Gia Han", new DateTime(2016, 2, 19), "Female", "079201000013", "0901000013", "81 Tran Hung Dao, Phuong 2, Quan 5, TP.HCM", "Di ung tom cua", "Tre de viem hong khi hoc ca ngay trong phong lanh"),
-            ("Pham Huu Nhan", new DateTime(1959, 1, 11), "Male", "079201000014", "0901000014", "142 Nguyen Anh Thu, Trung My Tay, Quan 12, TP.HCM", null, "Tang huyet ap, benh mach vanh da dat stent nam 2022"),
-            ("Vu Ngoc Mai", new DateTime(1994, 4, 5), "Female", "079201000015", "0901000015", "19 Dao Su Tich, Phuoc Kien, Nha Be, TP.HCM", null, "Thieu mau thieu sat sau sinh, hay met khi mat ngu"),
-            ("Huynh Duc Thinh", new DateTime(2004, 9, 9), "Male", "079201000016", "0901000016", "88 Le Loi, Thi Tran Hoc Mon, TP.HCM", null, "Viem mui xoang man, hay nghet mui ve dem"),
-            ("Nguyen Thu Phuong", new DateTime(1972, 7, 1), "Female", "079201000017", "0901000017", "205 Au Co, Phuong 9, Tan Binh, TP.HCM", null, "Dai thao duong type 2, tung bo bua sang nhieu"),
-            ("Mai Thanh Son", new DateTime(1980, 12, 12), "Male", "079201000018", "0901000018", "47 Ta Quang Buu, Phuong 5, Quan 8, TP.HCM", null, "Gan nhiem mo va tang men gan nhe"),
-            ("Cao Bao Chau", new DateTime(1990, 5, 15), "Female", "079201000019", "0901000019", "73 Vinh Khanh, Phuong 8, Quan 4, TP.HCM", "Di ung sua bo", "Hoi chung ruot kich thich, de dau bung khi stress"),
-            ("Lam Gia Bao", new DateTime(2013, 11, 28), "Male", "079201000020", "0901000020", "14 Lac Long Quan, Phuong 10, Quan 11, TP.HCM", null, "Tien su viem phoi nam 2025, can theo doi ho hap")
+            ("Nguyễn Thị Lan Anh", new DateTime(1988, 2, 12), "Female", "079201000001", "0901000001", "45 Nguyễn Du, Bến Nghé, Quận 1, TP.HCM", "Dị ứng penicillin", "Tăng huyết áp 5 năm, đã uống thuốc đều"),
+            ("Lê Văn Bình", new DateTime(1975, 11, 3), "Male", "079201000002", "0901000002", "188 Phan Đăng Lưu, Phường 3, Bình Thạnh, TP.HCM", null, "Đái tháo đường type 2, HbA1c dao động"),
+            ("Trần Hoài Thu", new DateTime(1996, 7, 24), "Female", "079201000003", "0901000003", "22 Quang Trung, Phường 10, Gò Vấp, TP.HCM", "Dị ứng hải sản", "Viêm mũi dị ứng mỗi khi đổi mùa"),
+            ("Phạm Quốc Đạt", new DateTime(1982, 9, 18), "Male", "079201000004", "0901000004", "91 Đặng Văn Bi, Bình Thọ, Thủ Đức, TP.HCM", null, "Hút thuốc 10 năm, đã giảm còn 5 điếu mỗi ngày"),
+            ("Võ Mỹ Duyên", new DateTime(2001, 1, 9), "Female", "079201000005", "0901000005", "12 Nguyễn Thị Thập, Tân Phú, Quận 7, TP.HCM", "Dị ứng bụi", "Hen phế quản từ nhỏ, mang theo bình xịt khi cần"),
+            ("Hoàng Gia Huy", new DateTime(2010, 5, 21), "Male", "079201000006", "0901000006", "7 Lương Thế Vinh, Sơn Kỳ, Tân Phú, TP.HCM", null, "Khám nhi định kỳ, thể trạng tốt"),
+            ("Bùi Khánh Linh", new DateTime(1992, 12, 30), "Female", "079201000007", "0901000007", "63 Hoa Lan, Phường 2, Phú Nhuận, TP.HCM", "Dị ứng mỹ phẩm có mùi", "Viêm da cơ địa tái phát vùng cổ và cẳng tay"),
+            ("Đặng Tuấn Kiệt", new DateTime(1968, 4, 16), "Male", "079201000008", "0901000008", "118 Cộng Hòa, Phường 4, Tân Bình, TP.HCM", null, "Thoái hóa khớp gối hai bên, đi lại chậm"),
+            ("Phan Như Quỳnh", new DateTime(1985, 8, 8), "Female", "079201000009", "0901000009", "5 Nguyễn Thiện Thuật, Phường 6, Quận 3, TP.HCM", null, "Đã cắt túi mật năm 2023"),
+            ("Đỗ Minh Khoa", new DateTime(1999, 3, 14), "Male", "079201000010", "0901000010", "240 Sư Vạn Hạnh, Phường 9, Quận 10, TP.HCM", null, "Đau dạ dày tái phát khi thức khuya"),
+            ("Nguyễn Bảo Trâm", new DateTime(1979, 6, 2), "Female", "079201000011", "0901000011", "31 Tô Hiến Thành, Hiệp Phú, Thủ Đức, TP.HCM", null, "Rối loạn lipid máu, từng bỏ thuốc 1 tháng"),
+            ("Lê Anh Quân", new DateTime(1987, 10, 27), "Male", "079201000012", "0901000012", "66 Cao Thắng, Phường 4, Quận 10, TP.HCM", null, "Migraine 3 năm, tăng khi căng thẳng"),
+            ("Trần Gia Hân", new DateTime(2016, 2, 19), "Female", "079201000013", "0901000013", "81 Trần Hưng Đạo, Phường 2, Quận 5, TP.HCM", "Dị ứng tôm cua", "Trẻ dễ viêm họng khi học cả ngày trong phòng lạnh"),
+            ("Phạm Hữu Nhân", new DateTime(1959, 1, 11), "Male", "079201000014", "0901000014", "142 Nguyễn Ảnh Thủ, Trung Mỹ Tây, Quận 12, TP.HCM", null, "Tăng huyết áp, bệnh mạch vành đã đặt stent năm 2022"),
+            ("Vũ Ngọc Mai", new DateTime(1994, 4, 5), "Female", "079201000015", "0901000015", "19 Đào Sư Tích, Phước Kiển, Nhà Bè, TP.HCM", null, "Thiếu máu thiếu sắt sau sinh, hay mệt khi mất ngủ"),
+            ("Huỳnh Đức Thịnh", new DateTime(2004, 9, 9), "Male", "079201000016", "0901000016", "88 Lê Lợi, Thị Trấn Hóc Môn, TP.HCM", null, "Viêm mũi xoang mạn, hay nghẹt mũi về đêm"),
+            ("Nguyễn Thu Phương", new DateTime(1972, 7, 1), "Female", "079201000017", "0901000017", "205 Âu Cơ, Phường 9, Tân Bình, TP.HCM", null, "Đái tháo đường type 2, từng bỏ bữa sáng nhiều"),
+            ("Mai Thanh Sơn", new DateTime(1980, 12, 12), "Male", "079201000018", "0901000018", "47 Tạ Quang Bửu, Phường 5, Quận 8, TP.HCM", null, "Gan nhiễm mỡ và tăng men gan nhẹ"),
+            ("Cao Bảo Châu", new DateTime(1990, 5, 15), "Female", "079201000019", "0901000019", "73 Vĩnh Khánh, Phường 8, Quận 4, TP.HCM", "Dị ứng sữa bò", "Hội chứng ruột kích thích, dễ đau bụng khi stress"),
+            ("Lâm Gia Bảo", new DateTime(2013, 11, 28), "Male", "079201000020", "0901000020", "14 Lạc Long Quân, Phường 10, Quận 11, TP.HCM", null, "Tiền sử viêm phổi năm 2025, cần theo dõi hô hấp")
         };
 
         var patients = new Patient[patientRows.Length];

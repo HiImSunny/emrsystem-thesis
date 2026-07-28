@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <filter id="subtleShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="0" dy="2"/>
+      <feFlood flood-color="#1A365D" flood-opacity="0.06"/>
+      <feComposite in2="SourceAlpha" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+
+  <!-- Header -->
+  <g id="header">
+    <rect x="60" y="56" width="6" height="40" fill="#E53E3E"/>
+    <text x="84" y="88" font-family="Georgia, 'Microsoft YaHei', serif" font-size="34" font-weight="700" fill="#1A365D">Thực trạng và Thách thức</text>
+    <text x="84" y="118" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#718096" letter-spacing="1.5">THỰC TRẠNG VÀ THÁCH THỨC · PROBLEMS AND CHALLENGES</text>
+  </g>
+  <line x1="60" y1="140" x2="1220" y2="140" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Three Columns of Challenges -->
+  <g transform="translate(60, 180)">
+    <!-- Column 1 -->
+    <g transform="translate(0, 0)" filter="url(#subtleShadow)">
+      <rect width="360" height="280" fill="#F8FAFC" rx="8" stroke="#E2E8F0" stroke-width="1.5"/>
+      <rect width="360" height="8" fill="#E53E3E" rx="4"/>
+      <text x="30" y="50" font-family="Georgia, 'Microsoft YaHei', serif" font-size="20" font-weight="700" fill="#1A365D">1. Gánh nặng giấy tờ</text>
+      <text x="30" y="90" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">• Quy trình thủ công:</text>
+      <text x="50" y="115" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568">Hồ sơ bệnh án bằng giấy tốn</text>
+      <text x="50" y="140" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568">nhiều không gian lưu trữ và thời gian.</text>
+      <text x="30" y="180" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">• Rủi ro thất lạc:</text>
+      <text x="50" y="205" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568">Khó tra cứu lịch sử khám bệnh cũ,</text>
+      <text x="50" y="230" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568">dễ hư hỏng theo thời gian.</text>
+    </g>
+
+    <!-- Column 2 -->
+    <g transform="translate(400, 0)" filter="url(#subtleShadow)">
+      <rect width="360" height="280" fill="#F8FAFC" rx="8" stroke="#E2E8F0" stroke-width="1.5"/>
+      <rect width="360" height="8" fill="#E53E3E" rx="4"/>
+      <text x="30" y="50" font-family="Georgia, 'Microsoft YaHei', serif" font-size="20" font-weight="700" fill="#1A365D">2. Thiếu hỗ trợ chẩn đoán</text>
+      <text x="30" y="90" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">• Quyết định đơn độc:</text>
+      <text x="50" y="115" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568">Bác sĩ dựa hoàn toàn vào kinh nghiệm</text>
+      <text x="50" y="140" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568">cá nhân và tra cứu tài liệu thủ công.</text>
+      <text x="30" y="180" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">• Áp lực quá tải:</text>
+      <text x="50" y="205" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568">Thời gian cho mỗi ca bệnh ngắn,</text>
+      <text x="50" y="230" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568">thiếu công cụ cảnh báo tức thời.</text>
+    </g>
+
+    <!-- Column 3 -->
+    <g transform="translate(800, 0)" filter="url(#subtleShadow)">
+      <rect width="360" height="280" fill="#F8FAFC" rx="8" stroke="#E2E8F0" stroke-width="1.5"/>
+      <rect width="360" height="8" fill="#E53E3E" rx="4"/>
+      <text x="30" y="50" font-family="Georgia, 'Microsoft YaHei', serif" font-size="20" font-weight="700" fill="#1A365D">3. Rò rỉ thông tin cá nhân</text>
+      <text x="30" y="90" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">• Dữ liệu nhạy cảm:</text>
+      <text x="50" y="115" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568">Số định danh (CCCD), Số điện thoại</text>
+      <text x="50" y="140" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568">thường lưu dưới dạng văn bản thô.</text>
+      <text x="30" y="180" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568" font-weight="bold">• Nguy cơ bảo mật:</text>
+      <text x="50" y="205" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568">Chưa có cơ chế mã hóa mức cơ sở</text>
+      <text x="50" y="230" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#4A5568">dữ liệu đối với thông tin bệnh nhân.</text>
+    </g>
+  </g>
+
+  <!-- Bottom Panel: Đánh giá thực tế -->
+  <g transform="translate(60, 490)" filter="url(#subtleShadow)">
+    <rect width="1160" height="130" fill="#FFF5F5" rx="8" stroke="#FEB2B2" stroke-width="1.5"/>
+    <rect width="8" height="130" fill="#E53E3E" rx="4"/>
+    <text x="40" y="45" font-family="Georgia, 'Microsoft YaHei', serif" font-size="18" font-weight="700" fill="#9B2C2C">ĐÁNH GIÁ THỰC TẾ</text>
+    <text x="40" y="80" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="15" fill="#7B341E">Nhu cầu cấp thiết về một hệ thống bệnh án điện tử (EMR) hiện đại, tích hợp Trí tuệ nhân tạo (AI) hỗ trợ quyết định lâm sàng và cơ chế mã hóa bảo vệ thông tin cá nhân (PHI) đạt chuẩn.</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="1220" y="698" text-anchor="end" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="11" fill="#A0AEC0">3</text>
+</svg>

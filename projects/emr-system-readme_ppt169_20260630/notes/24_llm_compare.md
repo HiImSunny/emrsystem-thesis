@@ -1,0 +1,4 @@
+- Bang so sanh: Muc dich, Input, Output, RAG, Endpoint, Timeout, Provider
+- Diagnosis: JSON 45s, Chat: Markdown 60s, Summary: Markdown 60s
+- AI #1 va #2 co RAG, AI #3 khong
+- Tich hop: AI Chat Controller, AI Settings Controller, MedicalRecordService

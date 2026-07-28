@@ -19,7 +19,7 @@ public class Icd10CatalogController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetCatalog([FromQuery] string? search = null, [FromQuery] bool? primaryOnly = null)
+    public async Task<IActionResult> GetCatalog([FromQuery] string? search = null, [FromQuery] bool? primaryOnly = null, [FromQuery] string? chapter = null)
     {
         var catalogPath = Path.Combine(AppContext.BaseDirectory, "AIData", "icd10_catalog.json");
         if (!System.IO.File.Exists(catalogPath))
@@ -62,6 +62,13 @@ public class Icd10CatalogController : ControllerBase
         if (primaryOnly == true)
         {
             entries = entries.Where(entry => entry.IsPrimaryDiagnosisAllowed);
+        }
+
+        if (!string.IsNullOrWhiteSpace(chapter))
+        {
+            entries = entries.Where(entry =>
+                !string.IsNullOrWhiteSpace(entry.ChapterNameVi) &&
+                entry.ChapterNameVi.Contains(chapter, StringComparison.OrdinalIgnoreCase));
         }
 
         var results = entries

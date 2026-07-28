@@ -18,9 +18,9 @@ public class DepartmentsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetDepartments()
+    public async Task<IActionResult> GetDepartments([FromQuery] string? search = null, [FromQuery] bool? isActive = null)
     {
-        var departments = await _departmentService.GetDepartmentsAsync();
+        var departments = await _departmentService.GetDepartmentsAsync(search, isActive);
 
         return Ok(new ApiResponse<IEnumerable<DepartmentDto>>
         {

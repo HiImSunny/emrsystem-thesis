@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1280" height="70" fill="#0066B3"/>
+  <rect x="0" y="0" width="6" height="70" fill="#FF6B35"/>
+  <text x="40" y="46" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="bold">02 Phan quyen he thong</text>
+  <text x="1240" y="46" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="bold">EMRSystem</text>
+  <rect x="0" y="70" width="1280" height="50" fill="#E6F3FA"/>
+  <rect x="0" y="70" width="6" height="50" fill="#00A86B"/>
+  <text x="40" y="102" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18">3 vai tro: Admin (toan quyen), Doctor (kham benh + AI), Receptionist (tiep nhan)</text>
+  <rect x="40" y="140" width="1200" height="30" fill="#0066B3" rx="4"/>
+  <text x="60" y="161" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Chuc nang</text>
+  <text x="920" y="161" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Admin</text>
+  <text x="1050" y="161" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Doctor</text>
+  <text x="1200" y="161" text-anchor="end" fill="#FFFFFF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Recp.</text>
+  <rect x="40" y="171" width="1200" height="29" fill="#EBF4FA"/>
+  <text x="55" y="191" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Dang nhap</text>
+  <text x="950" y="191" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1070" y="191" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1210" y="191" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <rect x="40" y="200" width="1200" height="29" fill="#FFFFFF"/>
+  <text x="55" y="220" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Quan ly nguoi dung + vai tro</text>
+  <text x="950" y="220" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1070" y="220" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <text x="1210" y="220" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <rect x="40" y="229" width="1200" height="29" fill="#EBF4FA"/>
+  <text x="55" y="249" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Xem Dashboard</text>
+  <text x="950" y="249" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1070" y="249" text-anchor="end" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Gioi han</text>
+  <text x="1210" y="249" text-anchor="end" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Gioi han</text>
+  <rect x="40" y="258" width="1200" height="29" fill="#FFFFFF"/>
+  <text x="55" y="278" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Quan ly benh nhan</text>
+  <text x="950" y="278" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1070" y="278" text-anchor="end" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Xem/Cap nhat</text>
+  <text x="1210" y="278" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <rect x="40" y="287" width="1200" height="29" fill="#EBF4FA"/>
+  <text x="55" y="307" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Quan ly khoa + bac si</text>
+  <text x="950" y="307" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1070" y="307" text-anchor="end" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Xem</text>
+  <text x="1210" y="307" text-anchor="end" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Xem</text>
+  <rect x="40" y="316" width="1200" height="29" fill="#FFFFFF"/>
+  <text x="55" y="336" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Quan ly lich hen</text>
+  <text x="950" y="336" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1070" y="336" text-anchor="end" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Xem</text>
+  <text x="1210" y="336" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <rect x="40" y="345" width="1200" height="29" fill="#EBF4FA"/>
+  <text x="55" y="365" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Tao ho so kham</text>
+  <text x="950" y="365" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1070" y="365" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1210" y="365" text-anchor="end" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Tiep nhan</text>
+  <rect x="40" y="374" width="1200" height="29" fill="#FFFFFF"/>
+  <text x="55" y="394" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Kham benh + Chan doan</text>
+  <text x="950" y="394" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <text x="1070" y="394" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1210" y="394" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <rect x="40" y="403" width="1200" height="29" fill="#EBF4FA"/>
+  <text x="55" y="423" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Goi AI (V1/V2/V3)</text>
+  <text x="950" y="423" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <text x="1070" y="423" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1210" y="423" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <rect x="40" y="432" width="1200" height="29" fill="#FFFFFF"/>
+  <text x="55" y="452" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">LLM Diagnosis (AI #1)</text>
+  <text x="950" y="452" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <text x="1070" y="452" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1210" y="452" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <rect x="40" y="461" width="1200" height="29" fill="#EBF4FA"/>
+  <text x="55" y="481" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">AI Chat (AI #2) + Summary (AI #3)</text>
+  <text x="950" y="481" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <text x="1070" y="481" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1210" y="481" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <rect x="40" y="490" width="1200" height="29" fill="#FFFFFF"/>
+  <text x="55" y="510" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Ke don thuoc</text>
+  <text x="950" y="510" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <text x="1070" y="510" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1210" y="510" text-anchor="end" fill="#FF6B35" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Xem</text>
+  <rect x="40" y="519" width="1200" height="29" fill="#EBF4FA"/>
+  <text x="55" y="539" fill="#1A202C" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Cau hinh AI + Nhat ky + Sao luu</text>
+  <text x="950" y="539" text-anchor="end" fill="#00A86B" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15" font-weight="bold">Co</text>
+  <text x="1070" y="539" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <text x="1210" y="539" text-anchor="end" fill="#E53E3E" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="15">Khong</text>
+  <line x1="40" y1="665" x2="1240" y2="665" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="40" y="695" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">EMRSystem</text>
+  <text x="640" y="695" text-anchor="middle" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12">Phan he chinh</text>
+  <text x="1220" y="695" text-anchor="end" fill="#A0AEC0" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="14">09</text>
+</svg>

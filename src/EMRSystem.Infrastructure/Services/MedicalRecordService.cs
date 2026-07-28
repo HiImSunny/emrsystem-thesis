@@ -1,4 +1,3 @@
-using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -313,70 +312,10 @@ public class MedicalRecordService : IMedicalRecordService
         };
     }
 
-    public async Task<AISuggestionDto?> RequestAIPredictionAsync(int recordId, AIPredictRequestDto dto, int requesterUserId, string requesterRole)
-    {
-        var scopedDoctorId = await ResolveScopedDoctorIdAsync(requesterUserId, requesterRole);
-        var query = _context.MedicalRecords
-            .Include(r => r.Patient)
-            .Include(r => r.RecordSymptoms)
-            .Include(r => r.AISuggestion)
-            .AsQueryable();
+    // Legacy methods removed: RequestAIPredictionAsync, RequestAIDiagnosisAsync, RequestAIDiagnosisV4Async.
+    // V5 prototype retrieval is the ONLY ICD candidate engine.
 
-        query = ApplyMedicalRecordAccessScope(query, requesterRole, scopedDoctorId);
-        var record = await query.FirstOrDefaultAsync(r => r.RecordId == recordId);
-
-        if (record == null)
-        {
-            return null;
-        }
-
-        var predictionRequest = BuildPredictionRequest(record, dto);
-        var prediction = await TryGetPredictionAsync(predictionRequest);
-
-        if (prediction == null)
-        {
-            return await CreateUnavailableSuggestionAsync(
-                record,
-                "AI cần ít nhất một triệu chứng nằm trong bộ từ vựng huấn luyện để phân tích.");
-        }
-
-        var suggestion = record.AISuggestion ?? new AISuggestion
-        {
-            RecordId = recordId
-        };
-
-        suggestion.SuggestedDiagnosis = prediction.SuggestedDiagnosis;
-        suggestion.ModelVersion = prediction.ModelVersion;
-        suggestion.Confidence = prediction.Confidence;
-        suggestion.CandidatesJson = prediction.Candidates.Count > 0
-            ? JsonSerializer.Serialize(prediction.Candidates)
-            : null;
-        suggestion.CreatedAt = DateTime.UtcNow;
-
-        if (record.AISuggestion == null)
-        {
-            _context.AISuggestions.Add(suggestion);
-        }
-
-        await _context.SaveChangesAsync();
-
-        return new AISuggestionDto
-        {
-            SuggestionId = suggestion.SuggestionId,
-            IsAvailable = prediction.IsAvailable,
-            StatusMessage = prediction.StatusMessage,
-            SuggestedDiagnosis = suggestion.SuggestedDiagnosis,
-            DiseaseId = prediction.DiseaseId,
-            DiseaseName = prediction.DiseaseName,
-            Icd10Code = prediction.Icd10Code,
-            Confidence = prediction.Confidence,
-            ModelVersion = suggestion.ModelVersion,
-            CreatedAt = suggestion.CreatedAt,
-            Candidates = prediction.Candidates
-        };
-    }
-
-    public async Task<AISuggestionDto?> RequestAIDiagnosisAsync(int recordId, int requesterUserId, string requesterRole)
+    public async Task<AISuggestionDto?> RequestAIDiagnosisV5Async(int recordId, int requesterUserId, string requesterRole)
     {
         var scopedDoctorId = await ResolveScopedDoctorIdAsync(requesterUserId, requesterRole);
         var query = _context.MedicalRecords
@@ -387,32 +326,22 @@ public class MedicalRecordService : IMedicalRecordService
 
         query = ApplyMedicalRecordAccessScope(query, requesterRole, scopedDoctorId);
         var record = await query.FirstOrDefaultAsync(r => r.RecordId == recordId);
-
-        if (record == null)
-        {
-            return null;
-        }
+        if (record == null) return null;
 
         var patient = record.Patient;
         var age = CalculateAge(patient.DateOfBirth);
         var gender = patient.Gender;
-        
+
         VitalSignsDto? vitalSigns = null;
         if (!string.IsNullOrWhiteSpace(record.VitalSigns))
         {
-            try
-            {
-                vitalSigns = JsonSerializer.Deserialize<VitalSignsDto>(record.VitalSigns);
-            }
-            catch {}
+            try { vitalSigns = JsonSerializer.Deserialize<VitalSignsDto>(record.VitalSigns); } catch { }
         }
 
         var symptomNames = record.RecordSymptoms
             .Where(rs => rs.Symptom != null)
             .Select(rs => rs.Symptom.SymptomName)
             .ToList();
-
-        var rawSettings = await _aiSettingsService.GetAISettingsRawAsync();
 
         var payload = new
         {
@@ -437,71 +366,60 @@ public class MedicalRecordService : IMedicalRecordService
                 medical_history = patient.MedicalHistory,
                 allergies = patient.Allergies,
                 clinical_notes = record.ClinicalNotes
-            },
-            ai_settings = new
-            {
-                gemini_api_key = rawSettings.GeminiApiKey,
-                gemini_model = rawSettings.GeminiModel,
-                ollama_base_url = rawSettings.OllamaBaseUrl,
-                ollama_model = rawSettings.OllamaModel,
-                provider_priority = rawSettings.ProviderPriority
             }
         };
 
         try
         {
             var httpClient = _httpClientFactory.CreateClient();
-            httpClient.Timeout = TimeSpan.FromSeconds(45);
+            httpClient.Timeout = TimeSpan.FromSeconds(60);
 
-            var response = await httpClient.PostAsJsonAsync($"{_aiServiceUrl}/api/diagnose", payload);
+            var response = await httpClient.PostAsJsonAsync($"{_aiServiceUrl}/api/diagnose-v5", payload);
             if (!response.IsSuccessStatusCode)
             {
                 var errorText = await response.Content.ReadAsStringAsync();
-                _logger.LogError("Flask diagnose API failed: {StatusCode} - {Error}", response.StatusCode, errorText);
-                return await CreateUnavailableSuggestionAsync(record, $"AI Service returned error: {response.StatusCode}");
+                _logger.LogError("Flask V5 API failed: {StatusCode} - {Error}", response.StatusCode, errorText);
+                return await CreateUnavailableSuggestionAsync(record, $"V5 AI Service error: {response.StatusCode}");
             }
 
-            var apiResponse = await response.Content.ReadFromJsonAsync<FlaskDiagnoseResponse>();
+            var apiResponse = await response.Content.ReadFromJsonAsync<FlaskDiagnoseV5Response>();
             if (apiResponse == null || !apiResponse.Success || apiResponse.Data == null)
             {
-                return await CreateUnavailableSuggestionAsync(record, "AI Service returned an invalid response.");
+                return await CreateUnavailableSuggestionAsync(record, "V5 AI Service returned an invalid response.");
             }
 
             var diagData = apiResponse.Data;
-            
+
             if (record.AISuggestion != null && record.AISuggestion.AIFeedback != null)
             {
                 _context.AIFeedbacks.Remove(record.AISuggestion.AIFeedback);
             }
 
-            var suggestion = record.AISuggestion ?? new AISuggestion
-            {
-                RecordId = recordId
-            };
+            var suggestion = record.AISuggestion ?? new AISuggestion { RecordId = recordId };
 
-            int? matchedDiseaseId = null;
-            string? cleanIcdCode = null;
+            // V5 suggested_diagnosis is the retriever Top-1 ICD code (deterministic, NO Gemini)
+            var cleanIcdCode = diagData.Suggested_Diagnosis ?? string.Empty;
             string? cleanDiseaseName = null;
+            int? matchedDiseaseId = null;
 
-            var match = System.Text.RegularExpressions.Regex.Match(diagData.Suggested_Diagnosis ?? string.Empty, @"\(([^)]+)\)");
-            if (match.Success)
+            if (!string.IsNullOrEmpty(cleanIcdCode))
             {
-                cleanIcdCode = match.Groups[1].Value.Trim();
-                cleanDiseaseName = (diagData.Suggested_Diagnosis ?? string.Empty).Replace(match.Value, "").Trim();
-
                 var dbDisease = await _context.Diseases
                     .FirstOrDefaultAsync(d => d.Icd10Code == cleanIcdCode);
                 if (dbDisease != null)
                 {
                     matchedDiseaseId = dbDisease.DiseaseId;
+                    cleanDiseaseName = dbDisease.DiseaseName;
                 }
             }
 
-            var candidates = diagData.Candidates ?? new List<FlaskDiagnoseCandidate>();
+            // Map V5 candidates (from prototype retrieval only)
             var mappedCandidates = new List<AIDiagnosisCandidateDto>();
-            foreach (var c in candidates)
+            var v5Candidates = diagData.Candidates ?? new List<FlaskV5Candidate>();
+            foreach (var c in v5Candidates)
             {
                 int? candidateDiseaseId = null;
+                string candidateName = c.Icd10_Code;
                 if (!string.IsNullOrEmpty(c.Icd10_Code))
                 {
                     var dbDisease = await _context.Diseases
@@ -509,34 +427,24 @@ public class MedicalRecordService : IMedicalRecordService
                     if (dbDisease != null)
                     {
                         candidateDiseaseId = dbDisease.DiseaseId;
+                        candidateName = dbDisease.DiseaseName;
                     }
                 }
                 mappedCandidates.Add(new AIDiagnosisCandidateDto
                 {
-                    Icd10Code = c.Icd10_Code ?? string.Empty,
-                    DiseaseName = c.Disease_Name ?? string.Empty,
-                    Confidence = c.Confidence,
-                    Source = c.Source ?? "LLM",
+                    Icd10Code = c.Icd10_Code,
+                    DiseaseName = candidateName,
+                    Confidence = c.Similarity,
+                    Source = "prototype_v5",
                     DiseaseId = candidateDiseaseId
                 });
             }
 
-            var rootConfidence = diagData.Confidence;
-            var firstCandidate = mappedCandidates.FirstOrDefault();
-            if (firstCandidate != null && (firstCandidate.Icd10Code == cleanIcdCode || firstCandidate.DiseaseName == cleanDiseaseName))
-            {
-                rootConfidence = Math.Max(rootConfidence, firstCandidate.Confidence);
-            }
-
-            suggestion.SuggestedDiagnosis = diagData.Suggested_Diagnosis ?? string.Empty;
-            suggestion.ModelVersion = rawSettings.ProviderPriority.Contains("gemini") ? rawSettings.GeminiModel : rawSettings.OllamaModel;
-            suggestion.Confidence = rootConfidence;
+            suggestion.SuggestedDiagnosis = $"{cleanDiseaseName ?? cleanIcdCode} ({cleanIcdCode})";
+            suggestion.ModelVersion = "prototype_icd_v5";
+            suggestion.Confidence = diagData.Retriever_Top1_Similarity;
             suggestion.CandidatesJson = mappedCandidates.Count > 0 ? JsonSerializer.Serialize(mappedCandidates) : null;
-            suggestion.ReasoningJson = diagData.Reasoning != null ? JsonSerializer.Serialize(diagData.Reasoning) : null;
-            suggestion.RecommendedTests = diagData.Recommended_Tests != null ? JsonSerializer.Serialize(diagData.Recommended_Tests) : null;
-            suggestion.ClinicalSummary = diagData.Clinical_Summary;
-            suggestion.Warnings = diagData.Warnings != null ? JsonSerializer.Serialize(diagData.Warnings) : null;
-            suggestion.ProviderUsed = diagData.Provider_Used;
+            suggestion.ProviderUsed = "v5_prototype_retriever";
             suggestion.CreatedAt = DateTime.UtcNow;
 
             if (record.AISuggestion == null)
@@ -553,14 +461,10 @@ public class MedicalRecordService : IMedicalRecordService
                 StatusMessage = "Thành công",
                 SuggestedDiagnosis = suggestion.SuggestedDiagnosis,
                 DiseaseId = matchedDiseaseId,
-                DiseaseName = cleanDiseaseName ?? suggestion.SuggestedDiagnosis,
+                DiseaseName = cleanDiseaseName ?? cleanIcdCode,
                 Icd10Code = cleanIcdCode,
                 Confidence = suggestion.Confidence,
                 ModelVersion = suggestion.ModelVersion,
-                ReasoningJson = suggestion.ReasoningJson,
-                RecommendedTests = suggestion.RecommendedTests,
-                ClinicalSummary = suggestion.ClinicalSummary,
-                Warnings = suggestion.Warnings,
                 ProviderUsed = suggestion.ProviderUsed,
                 CreatedAt = suggestion.CreatedAt,
                 Candidates = mappedCandidates
@@ -568,9 +472,409 @@ public class MedicalRecordService : IMedicalRecordService
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Error occurred during AI clinical diagnosis request for RecordId {RecordId}", recordId);
-            return await CreateUnavailableSuggestionAsync(record, $"Lỗi kết nối AI Service: {ex.Message}");
+            _logger.LogError(ex, "Error occurred during V5 AI diagnosis for RecordId {RecordId}", recordId);
+            return await CreateUnavailableSuggestionAsync(record, $"Lỗi kết nối V5 AI: {ex.Message}");
         }
+    }
+
+    public async Task<ClinicalSupportResponseDto?> RequestClinicalSupportAsync(int recordId, int requesterUserId, string requesterRole, ClinicalSupportRequestDto dto)
+    {
+        var scopedDoctorId = await ResolveScopedDoctorIdAsync(requesterUserId, requesterRole);
+        var query = _context.MedicalRecords
+            .Include(r => r.Patient)
+            .Include(r => r.RecordSymptoms).ThenInclude(rs => rs.Symptom)
+            .AsQueryable();
+
+        query = ApplyMedicalRecordAccessScope(query, requesterRole, scopedDoctorId);
+        var record = await query.FirstOrDefaultAsync(r => r.RecordId == recordId);
+        if (record == null) return null;
+
+        var patient = record.Patient;
+        var age = CalculateAge(patient.DateOfBirth);
+        var gender = patient.Gender;
+
+        VitalSignsDto? vitalSigns = null;
+        if (!string.IsNullOrWhiteSpace(record.VitalSigns))
+        {
+            try { vitalSigns = JsonSerializer.Deserialize<VitalSignsDto>(record.VitalSigns); } catch { }
+        }
+
+        var symptomNames = record.RecordSymptoms
+            .Where(rs => rs.Symptom != null)
+            .Select(rs => rs.Symptom.SymptomName)
+            .ToList();
+
+        // Build clinical text
+        var clinicalParts = new List<string>();
+        if (!string.IsNullOrWhiteSpace(record.ChiefComplaint))
+            clinicalParts.Add($"Lý do: {record.ChiefComplaint}");
+        if (symptomNames.Count > 0)
+            clinicalParts.Add($"Triệu chứng: {string.Join(", ", symptomNames)}");
+        if (!string.IsNullOrWhiteSpace(record.HistoryOfPresentIllness))
+            clinicalParts.Add($"Bệnh sử: {record.HistoryOfPresentIllness}");
+        if (!string.IsNullOrWhiteSpace(record.PhysicalExamination))
+            clinicalParts.Add($"Khám: {record.PhysicalExamination}");
+        if (vitalSigns != null)
+        {
+            var vs = new List<string>();
+            if (vitalSigns.Temperature.HasValue) vs.Add($"Nhiệt độ={vitalSigns.Temperature}°C");
+            if (!string.IsNullOrEmpty(vitalSigns.BloodPressure)) vs.Add($"HA={vitalSigns.BloodPressure}");
+            if (vitalSigns.HeartRate.HasValue) vs.Add($"Mạch={vitalSigns.HeartRate}");
+            if (vitalSigns.SpO2.HasValue) vs.Add($"SpO2={vitalSigns.SpO2}%");
+            if (vs.Count > 0) clinicalParts.Add($"Sinh hiệu: {string.Join(", ", vs)}");
+        }
+        if (!string.IsNullOrWhiteSpace(record.ClinicalNotes))
+            clinicalParts.Add($"Ghi chú: {record.ClinicalNotes}");
+        var clinicalText = string.Join(". ", clinicalParts);
+
+        if (string.IsNullOrWhiteSpace(clinicalText))
+            clinicalText = "Không có dữ liệu lâm sàng";
+
+        var rawSettings = await _aiSettingsService.GetAISettingsRawAsync();
+
+        var payload = new
+        {
+            clinical_text = clinicalText,
+            v5_candidates = (dto.TopCandidates ?? new List<AIDiagnosisCandidateDto>()).Select(c => new
+            {
+                icd10_code = c.Icd10Code,
+                similarity = c.Confidence,
+            }).ToList(),
+            selected_icd = dto.SelectedIcd,
+            ai_settings = new
+            {
+                gemini_api_key = rawSettings.GeminiApiKey,
+                gemini_model = rawSettings.GeminiModel,
+                ollama_base_url = rawSettings.OllamaBaseUrl,
+                ollama_model = rawSettings.OllamaModel,
+                provider_priority = rawSettings.ProviderPriority,
+            }
+        };
+
+        try
+        {
+            var httpClient = _httpClientFactory.CreateClient();
+            httpClient.Timeout = TimeSpan.FromSeconds(45);
+
+            var response = await httpClient.PostAsJsonAsync($"{_aiServiceUrl}/api/clinical-support", payload);
+            if (!response.IsSuccessStatusCode)
+            {
+                var errorText = await response.Content.ReadAsStringAsync();
+                _logger.LogWarning("Clinical support API failed: {StatusCode} - {Error}", response.StatusCode, errorText);
+                return new ClinicalSupportResponseDto
+                {
+                    Success = false,
+                    Error = $"Advisory service error: {response.StatusCode}"
+                };
+            }
+
+            var apiResponse = await response.Content.ReadFromJsonAsync<FlaskClinicalSupportResponse>();
+            if (apiResponse == null)
+            {
+                return new ClinicalSupportResponseDto { Success = false, Error = "Invalid response from advisory service." };
+            }
+
+            // Store advisory fields on the AISuggestion for persistence
+            var existingSuggestion = await _context.AISuggestions
+                .FirstOrDefaultAsync(s => s.RecordId == recordId);
+
+            if (existingSuggestion != null)
+            {
+                existingSuggestion.ReasoningJson = apiResponse.Reasoning != null ? JsonSerializer.Serialize(apiResponse.Reasoning) : null;
+                existingSuggestion.RecommendedTests = apiResponse.Recommended_Tests != null ? JsonSerializer.Serialize(apiResponse.Recommended_Tests) : null;
+                existingSuggestion.Warnings = apiResponse.Warnings != null ? JsonSerializer.Serialize(apiResponse.Warnings) : null;
+                await _context.SaveChangesAsync();
+            }
+
+            var supportReasoningCount = apiResponse.Reasoning?.Count ?? 0;
+            var supportTestsCount = apiResponse.Recommended_Tests?.Count ?? 0;
+            var supportWarningsCount = apiResponse.Warnings?.Count ?? 0;
+            var supportProvider = apiResponse.Provider_Used ?? "none";
+            _logger.LogInformation(
+                "CLINICAL SUPPORT: Reasoning={Count} Tests={TestsCount} Warnings={WarningsCount} Provider={Provider} NO ICD codes generated or modified. ICD source: V5 prototype only.",
+                supportReasoningCount, supportTestsCount, supportWarningsCount, supportProvider);
+
+            return new ClinicalSupportResponseDto
+            {
+                Success = apiResponse.Success,
+                Reasoning = apiResponse.Reasoning != null ? string.Join("\n", apiResponse.Reasoning) : null,
+                RecommendedTests = apiResponse.Recommended_Tests,
+                Warnings = apiResponse.Warnings,
+                ProviderUsed = apiResponse.Provider_Used,
+            };
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error during clinical support request for RecordId {RecordId}", recordId);
+            return new ClinicalSupportResponseDto { Success = false, Error = ex.Message };
+        }
+    }
+
+    public async Task<ClinicalRoutingResponseDto?> GetClinicalRoutingAsync(int recordId, int requesterUserId, string requesterRole)
+    {
+        var scopedDoctorId = await ResolveScopedDoctorIdAsync(requesterUserId, requesterRole);
+        if (scopedDoctorId == null) return null;
+
+        var record = await _context.MedicalRecords
+            .Include(r => r.RecordSymptoms)
+                .ThenInclude(rs => rs.Symptom)
+            .FirstOrDefaultAsync(r => r.RecordId == recordId);
+        if (record == null) return null;
+
+        var symptomText = record.RecordSymptoms?
+            .Where(s => s.Symptom != null && !string.IsNullOrWhiteSpace(s.Symptom.SymptomName))
+            .Select(s => s.Symptom.SymptomName + (string.IsNullOrWhiteSpace(s.Note) ? "" : ": " + s.Note))
+            .ToList();
+
+        var symptomNames = record.RecordSymptoms?
+            .Where(rs => rs.Symptom != null)
+            .Select(rs => rs.Symptom.SymptomName)
+            .ToList() ?? new List<string>();
+
+        var parts = new List<string>();
+
+        if (!string.IsNullOrWhiteSpace(record.ChiefComplaint))
+            parts.Add("Lý do khám: " + record.ChiefComplaint.Trim());
+
+        if (symptomText != null && symptomText.Any())
+            parts.Add("Triệu chứng: " + string.Join(", ", symptomText));
+
+        if (!string.IsNullOrWhiteSpace(record.ClinicalNotes))
+            parts.Add("Ghi chú lâm sàng: " + record.ClinicalNotes.Trim());
+
+        if (!string.IsNullOrWhiteSpace(record.HistoryOfPresentIllness))
+            parts.Add("Bệnh sử hiện tại: " + record.HistoryOfPresentIllness.Trim());
+
+        if (!string.IsNullOrWhiteSpace(record.PhysicalExamination))
+            parts.Add("Khám lâm sàng: " + record.PhysicalExamination.Trim());
+
+        var vitalParts = new List<string>();
+        var vitalSigns = DeserializeVitalSigns(record.VitalSigns);
+        if (vitalSigns?.Temperature.HasValue == true)
+            vitalParts.Add("Nhiệt độ " + vitalSigns.Temperature.Value.ToString("F1") + "°C");
+        if (!string.IsNullOrWhiteSpace(vitalSigns?.BloodPressure))
+            vitalParts.Add("Huyết áp " + vitalSigns.BloodPressure.Trim());
+        if (vitalSigns?.HeartRate.HasValue == true)
+            vitalParts.Add("Nhịp tim " + vitalSigns.HeartRate.Value + " l/p");
+        if (vitalSigns?.RespiratoryRate.HasValue == true)
+            vitalParts.Add("Nhịp thở " + vitalSigns.RespiratoryRate.Value + " l/p");
+        if (vitalSigns?.SpO2.HasValue == true)
+            vitalParts.Add("SpO2 " + vitalSigns.SpO2.Value + "%");
+        if (vitalParts.Any())
+            parts.Add("Sinh hiệu: " + string.Join(", ", vitalParts));
+
+        var clinicalText = string.Join(". ", parts.Where(p => !string.IsNullOrWhiteSpace(p)));
+
+        if (string.IsNullOrWhiteSpace(clinicalText)) return null;
+
+        _logger.LogInformation(
+            "Clinical routing record={RecordId} clinical_text_len={TextLen} fields={Fields}",
+            recordId, clinicalText.Length,
+            string.Join(",", new[] {
+                !string.IsNullOrWhiteSpace(record.ChiefComplaint) ? "complaint" : null,
+                symptomText?.Any() == true ? "symptoms" : null,
+                !string.IsNullOrWhiteSpace(record.ClinicalNotes) ? "notes" : null,
+                !string.IsNullOrWhiteSpace(record.HistoryOfPresentIllness) ? "hpi" : null,
+                !string.IsNullOrWhiteSpace(record.PhysicalExamination) ? "exam" : null,
+                vitalParts.Any() ? "vitals" : null,
+            }.Where(f => f != null))
+        );
+
+        try
+        {
+            var client = _httpClientFactory.CreateClient();
+            client.Timeout = TimeSpan.FromSeconds(30);
+            var payload = new { clinical_text = clinicalText };
+            var response = await client.PostAsJsonAsync($"{_aiServiceUrl}/api/clinical-routing", payload);
+            response.EnsureSuccessStatusCode();
+
+            var result = await response.Content.ReadFromJsonAsync<FlaskRoutingResponse>();
+            if (result?.Data == null) return null;
+
+            var routingResult = result.Data;
+
+            _logger.LogInformation(
+                "Clinical routing result record={RecordId} group={Group} confidence={Confidence} level={Level} show={Show}",
+                recordId, routingResult.Group, routingResult.Confidence,
+                routingResult.ConfidenceLevel, routingResult.ShowSuggestion
+            );
+
+            var routingDto = new ClinicalRoutingResponseDto
+            {
+                Group = routingResult.Group,
+                Confidence = routingResult.Confidence,
+                ConfidenceLevel = routingResult.ConfidenceLevel,
+                ShowSuggestion = routingResult.ShowSuggestion,
+                Disclaimer = routingResult.Disclaimer,
+                RoutingSource = "vihealthbert",
+                DisplayMode = routingResult.ShowSuggestion ? "high_confidence" : "reference_only",
+            };
+
+            // If primary model is below threshold, attempt ICD retrieval fallback
+            if (!routingResult.ShowSuggestion)
+            {
+                routingDto = await TryIcdRetrievalFallbackAsync(
+                    record, symptomNames, clinicalText, recordId, routingDto, routingResult
+                ) ?? routingDto;
+            }
+
+            return routingDto;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Clinical routing failed for record {RecordId}", recordId);
+            return null;
+        }
+    }
+
+    private async Task<ClinicalRoutingResponseDto?> TryIcdRetrievalFallbackAsync(
+        MedicalRecord record,
+        List<string> symptomNames,
+        string clinicalText,
+        int recordId,
+        ClinicalRoutingResponseDto primaryResult,
+        FlaskRoutingData routingResult)
+    {
+        try
+        {
+            // Build V5 payload identical to diagnose-v5 endpoint
+            VitalSignsDto? vitalSigns = null;
+            if (!string.IsNullOrWhiteSpace(record.VitalSigns))
+            {
+                try { vitalSigns = JsonSerializer.Deserialize<VitalSignsDto>(record.VitalSigns); } catch { }
+            }
+
+            var v5Payload = new
+            {
+                patient_data = new
+                {
+                    chief_complaint = record.ChiefComplaint,
+                    symptoms = symptomNames,
+                    clinical_notes = record.ClinicalNotes,
+                    history_of_present_illness = record.HistoryOfPresentIllness,
+                    physical_examination = record.PhysicalExamination,
+                    vitals = new
+                    {
+                        temperature = vitalSigns?.Temperature,
+                        blood_pressure = vitalSigns?.BloodPressure,
+                        heart_rate = vitalSigns?.HeartRate,
+                        respiratory_rate = vitalSigns?.RespiratoryRate,
+                    }
+                }
+            };
+
+            var client = _httpClientFactory.CreateClient();
+            client.Timeout = TimeSpan.FromSeconds(60);
+            var v5Response = await client.PostAsJsonAsync($"{_aiServiceUrl}/api/diagnose-v5", v5Payload);
+
+            if (!v5Response.IsSuccessStatusCode) return null;
+
+            var v5Result = await v5Response.Content.ReadFromJsonAsync<FlaskDiagnoseV5Response>();
+            if (v5Result?.Data?.Candidates == null || v5Result.Data.Candidates.Count == 0) return null;
+
+            // ICD chapter-first-char → clinical group mapping
+            var icdToGroup = MapIcdCodeToGroup(v5Result.Data.Candidates);
+
+            // Log V5 candidates and their group mappings
+            var groupScores = icdToGroup
+                .GroupBy(x => x.Group)
+                .Select(g => new { Group = g.Key, Score = g.Sum(x => x.Score), Count = g.Count() })
+                .OrderByDescending(g => g.Score)
+                .ToList();
+
+            if (groupScores.Count == 0) return null;
+
+            var bestGroup = groupScores.First();
+
+            _logger.LogInformation(
+                "Clinical routing ICD fallback record={RecordId} primaryGroup={PrimaryGroup} primaryConf={PrimaryConf} " +
+                "v5TopCodes={V5Codes} fallbackGroup={FallbackGroup} fallbackScore={FallbackScore} icdCount={IcdCount}",
+                recordId, routingResult.Group, routingResult.Confidence,
+                string.Join(",", v5Result.Data.Candidates.Take(5).Select(c => c.Icd10_Code)),
+                bestGroup.Group, bestGroup.Score, v5Result.Data.Candidates.Count
+            );
+
+            return new ClinicalRoutingResponseDto
+            {
+                Group = bestGroup.Group,
+                Confidence = null,
+                ConfidenceLevel = "reference",
+                ShowSuggestion = true,
+                Disclaimer = "Duoc tong hop tu cac ma ICD-10 lien quan, khong phai chan doan. Can bac si danh gia them.",
+                RoutingSource = "icd_retrieval_fallback",
+                DisplayMode = "reference_only",
+                RetrievedIcdCount = v5Result.Data.Candidates.Count,
+                AggregatedGroupScores = JsonSerializer.Serialize(
+                    groupScores.Select(g => new { g.Group, g.Score, g.Count })
+                ),
+            };
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "ICD retrieval fallback failed for record {RecordId}", recordId);
+            return null;
+        }
+    }
+
+    private static List<(string IcdCode, string Group, double Score)> MapIcdCodeToGroup(List<FlaskV5Candidate> candidates)
+    {
+        // ICD-10 chapter → 15-group clinical routing mapping
+        // Based on ICD-10 first character chapter classification
+        var chapterToGroup = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            // A00-B99: Certain infectious and parasitic diseases
+            ["A"] = "Nhiem trung", ["B"] = "Nhiem trung",
+            // C00-D49: Neoplasms
+            ["C"] = "Ung buou", ["D"] = "Ung buou",
+            // E00-E89: Endocrine, nutritional and metabolic diseases
+            ["E"] = "Noi tiet",
+            // F01-F99: Mental and behavioural disorders
+            ["F"] = "Tam than",
+            // G00-G99: Nervous system
+            ["G"] = "Than kinh",
+            // H00-H59: Eye and adnexa; H60-H95: Ear and mastoid
+            ["H"] = "Mat Tai",
+            // I00-I99: Circulatory system
+            ["I"] = "Tim mach",
+            // J00-J99: Respiratory system
+            ["J"] = "Ho hap",
+            // K00-K93: Digestive system
+            ["K"] = "Tieu hoa",
+            // L00-L99: Skin and subcutaneous tissue
+            ["L"] = "Da lieu",
+            // M00-M99: Musculoskeletal system
+            ["M"] = "Co xuong khop",
+            // N00-N99: Genitourinary system
+            ["N"] = "Tiet nieu Sinh duc",
+            // O00-O9A: Pregnancy, childbirth
+            ["O"] = "San phu",
+            // P00-P96: Perinatal period → Khac
+            ["P"] = "Khac",
+            // Q00-Q99: Congenital malformations → Khac
+            ["Q"] = "Khac",
+            // R00-R99: Symptoms, signs
+            ["R"] = "Trieu chung",
+            // S00-T88: Injury, poisoning → Co xuong khop (trauma)
+            ["S"] = "Co xuong khop", ["T"] = "Co xuong khop",
+            // U00-U85: Codes for special purposes → Khac
+            ["U"] = "Khac",
+            // V01-Y98: External causes → Khac
+            ["V"] = "Khac", ["W"] = "Khac", ["X"] = "Khac", ["Y"] = "Khac",
+            // Z00-Z99: Factors influencing health status → Khac
+            ["Z"] = "Khac",
+        };
+
+        var results = new List<(string, string, double)>();
+        foreach (var candidate in candidates)
+        {
+            var code = candidate.Icd10_Code?.Trim();
+            if (string.IsNullOrEmpty(code) || code.Length == 0) continue;
+
+            var firstChar = code[0].ToString();
+            var group = chapterToGroup.TryGetValue(firstChar, out var g) ? g : "Khac";
+            results.Add((code, group, candidate.Similarity));
+        }
+        return results;
     }
 
     public async Task<bool> SubmitAIFeedbackAsync(int recordId, int doctorId, AIFeedbackRequestDto dto)
@@ -991,150 +1295,6 @@ public class MedicalRecordService : IMedicalRecordService
         };
     }
 
-    private AIPredictRequestDto BuildPredictionRequest(MedicalRecord record, AIPredictRequestDto dto)
-    {
-        var vitalSigns = DeserializeVitalSigns(record.VitalSigns);
-
-        return new AIPredictRequestDto
-        {
-            SymptomIds = dto.SymptomIds.Count > 0
-                ? dto.SymptomIds
-                : record.RecordSymptoms.Select(rs => rs.SymptomId).ToList(),
-            Age = dto.Age > 0 ? dto.Age : CalculateAge(record.Patient.DateOfBirth),
-            Gender = string.IsNullOrWhiteSpace(dto.Gender) ? record.Patient.Gender : dto.Gender,
-            Temperature = dto.Temperature ?? vitalSigns?.Temperature,
-            BloodPressure = string.IsNullOrWhiteSpace(dto.BloodPressure) ? vitalSigns?.BloodPressure : dto.BloodPressure,
-            HeartRate = dto.HeartRate ?? vitalSigns?.HeartRate,
-            RespiratoryRate = dto.RespiratoryRate ?? vitalSigns?.RespiratoryRate,
-            Weight = dto.Weight ?? vitalSigns?.Weight,
-            Height = dto.Height ?? vitalSigns?.Height,
-            ClinicalNotes = string.IsNullOrWhiteSpace(dto.ClinicalNotes) ? record.ClinicalNotes : dto.ClinicalNotes
-        };
-    }
-
-    private async Task<PredictionResult?> TryGetPredictionAsync(AIPredictRequestDto dto)
-    {
-        if (dto.SymptomIds.Count == 0)
-        {
-            return null;
-        }
-
-        try
-        {
-            var httpClient = _httpClientFactory.CreateClient();
-            httpClient.Timeout = TimeSpan.FromSeconds(5);
-
-            var response = await httpClient.PostAsJsonAsync(
-                $"{_aiServiceUrl}/api/predict",
-                new
-                {
-                    symptom_ids = dto.SymptomIds,
-                    age = dto.Age,
-                    gender = dto.Gender,
-                    temperature = dto.Temperature,
-                    blood_pressure = dto.BloodPressure,
-                    heart_rate = dto.HeartRate,
-                    respiratory_rate = dto.RespiratoryRate,
-                    weight = dto.Weight,
-                    height = dto.Height,
-                    clinical_notes = dto.ClinicalNotes
-                });
-
-            if (!response.IsSuccessStatusCode)
-            {
-                var error = await response.Content.ReadFromJsonAsync<FlaskPredictionErrorResponse>();
-                if (response.StatusCode == HttpStatusCode.BadRequest)
-                {
-                    return null;
-                }
-
-                return PredictionResult.Unavailable(
-                    error?.StatusMessage
-                    ?? error?.Error
-                    ?? "AI service hiện chưa sẵn sàng.");
-            }
-
-            var result = await response.Content.ReadFromJsonAsync<FlaskPredictionResponse>();
-            if (result?.Success != true || result.Data == null)
-            {
-                return PredictionResult.Unavailable("AI service trả về dữ liệu không hợp lệ.");
-            }
-
-            if (!result.Data.IsAvailable)
-            {
-                return PredictionResult.Unavailable(
-                    result.Data.StatusMessage
-                    ?? "AI service hiện chưa sẵn sàng.");
-            }
-
-            var predictedCodes = CollectPredictionCodes(result.Data);
-            var diseasesByCode = await _context.Diseases
-                .AsNoTracking()
-                .Where(d => predictedCodes.Contains(d.Icd10Code))
-                .ToDictionaryAsync(d => d.Icd10Code, StringComparer.OrdinalIgnoreCase);
-
-            if (string.Equals(result.Data.Icd10Code, "UNKNOWN", StringComparison.OrdinalIgnoreCase))
-            {
-                var candidates = BuildCandidates(result.Data.Details, diseasesByCode);
-                var bestNonUnknown = candidates
-                    .FirstOrDefault(c => !string.Equals(c.Icd10Code, "UNKNOWN", StringComparison.OrdinalIgnoreCase));
-
-                if (bestNonUnknown != null && diseasesByCode.TryGetValue(bestNonUnknown.Icd10Code, out var fallbackDisease))
-                {
-                    return new PredictionResult
-                    {
-                        IsAvailable = true,
-                        StatusMessage = "AI không đủ tự tin, đây là dự đoán gần nhất. Vui lòng tham khảo ý kiến bác sĩ chuyên khoa.",
-                        SuggestedDiagnosis = $"{fallbackDisease.DiseaseName} ({fallbackDisease.Icd10Code})",
-                        DiseaseId = fallbackDisease.DiseaseId,
-                        DiseaseName = fallbackDisease.DiseaseName,
-                        Icd10Code = fallbackDisease.Icd10Code,
-                        Confidence = bestNonUnknown.Confidence,
-                        ModelVersion = result.Data.ModelVersion,
-                        Candidates = candidates
-                    };
-                }
-
-                return new PredictionResult
-                {
-                    IsAvailable = true,
-                    StatusMessage = "AI không thể xác định bệnh cụ thể từ các triệu chứng hiện tại.",
-                    SuggestedDiagnosis = string.IsNullOrWhiteSpace(result.Data.SuggestedDiagnosis)
-                        ? "Không thể xác định / Ngoài phạm vi chẩn đoán"
-                        : result.Data.SuggestedDiagnosis,
-                    DiseaseId = null,
-                    DiseaseName = "Không thể xác định",
-                    Icd10Code = null,
-                    Confidence = result.Data.Confidence,
-                    ModelVersion = result.Data.ModelVersion,
-                    Candidates = candidates
-                };
-            }
-
-            if (!diseasesByCode.TryGetValue(result.Data.Icd10Code, out var predictedDisease))
-            {
-                return PredictionResult.Unavailable(
-                    $"Không tìm thấy mã ICD-10 {result.Data.Icd10Code} trong danh mục bệnh cục bộ.");
-            }
-
-            return new PredictionResult
-            {
-                IsAvailable = true,
-                SuggestedDiagnosis = result.Data.SuggestedDiagnosis,
-                DiseaseId = predictedDisease.DiseaseId,
-                DiseaseName = predictedDisease.DiseaseName,
-                Icd10Code = predictedDisease.Icd10Code,
-                Confidence = result.Data.Confidence,
-                ModelVersion = result.Data.ModelVersion,
-                Candidates = BuildCandidates(result.Data.Details, diseasesByCode)
-            };
-        }
-        catch
-        {
-            return PredictionResult.Unavailable("Không thể kết nối AI service.");
-        }
-    }
-
     private static (string DiseaseName, string Icd10Code)? TryParseSuggestion(string suggestedDiagnosis)
     {
         if (string.IsNullOrWhiteSpace(suggestedDiagnosis))
@@ -1151,97 +1311,6 @@ public class MedicalRecordService : IMedicalRecordService
             }
         }
         return null;
-    }
-
-    private static List<AIDiagnosisCandidateDto> BuildCandidates(
-        FlaskPredictionDetails? details,
-        IReadOnlyDictionary<string, Disease> diseasesByCode)
-    {
-        if (details == null)
-        {
-            return new List<AIDiagnosisCandidateDto>();
-        }
-
-        if (details.EnsembleCandidates?.Count > 0)
-        {
-            return details.EnsembleCandidates
-                .Select(candidate => MapCandidate("Ensemble", candidate, diseasesByCode))
-                .Where(candidate => candidate != null)
-                .Cast<AIDiagnosisCandidateDto>()
-                .OrderByDescending(candidate => candidate.Confidence)
-                .ToList();
-        }
-
-        var candidates = new[]
-            {
-                MapCandidate("Random Forest", details.RandomForest, diseasesByCode),
-                MapCandidate("XGBoost", details.Xgboost, diseasesByCode),
-                MapCandidate("LightGBM", details.Lightgbm, diseasesByCode)
-            }
-            .Where(candidate => candidate != null)
-            .Cast<AIDiagnosisCandidateDto>()
-            .GroupBy(candidate => candidate.Icd10Code, StringComparer.OrdinalIgnoreCase)
-            .Select(group => group.OrderByDescending(candidate => candidate.Confidence).First())
-            .OrderByDescending(candidate => candidate.Confidence)
-            .ToList();
-
-        return candidates;
-    }
-
-    private static AIDiagnosisCandidateDto? MapCandidate(
-        string source,
-        FlaskPredictionCandidate? candidate,
-        IReadOnlyDictionary<string, Disease> diseasesByCode)
-    {
-        if (candidate == null)
-        {
-            return null;
-        }
-
-        diseasesByCode.TryGetValue(candidate.Icd10Code, out var disease);
-
-        return new AIDiagnosisCandidateDto
-        {
-            Source = source,
-            DiseaseId = disease?.DiseaseId,
-            DiseaseName = disease?.DiseaseName ?? candidate.DiseaseName,
-            Icd10Code = candidate.Icd10Code,
-            Confidence = candidate.Confidence
-        };
-    }
-
-    private static HashSet<string> CollectPredictionCodes(FlaskPredictionData data)
-    {
-        var codes = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-        {
-            data.Icd10Code
-        };
-
-        foreach (var candidate in new[]
-                 {
-                     data.Details?.RandomForest,
-                     data.Details?.Xgboost,
-                     data.Details?.Lightgbm
-                 })
-        {
-            if (!string.IsNullOrWhiteSpace(candidate?.Icd10Code))
-            {
-                codes.Add(candidate.Icd10Code);
-            }
-        }
-
-        if (data.Details?.EnsembleCandidates != null)
-        {
-            foreach (var candidate in data.Details.EnsembleCandidates)
-            {
-                if (!string.IsNullOrWhiteSpace(candidate.Icd10Code))
-                {
-                    codes.Add(candidate.Icd10Code);
-                }
-            }
-        }
-
-        return codes;
     }
 
     private static bool IsUnavailableSuggestion(AISuggestion suggestion)
@@ -1411,130 +1480,58 @@ public class MedicalRecordService : IMedicalRecordService
     }
 }
 
-internal sealed class PredictionResult
-{
-    public bool IsAvailable { get; set; }
-    public string? StatusMessage { get; set; }
-    public string SuggestedDiagnosis { get; set; } = string.Empty;
-    public int? DiseaseId { get; set; }
-    public string? DiseaseName { get; set; }
-    public string? Icd10Code { get; set; }
-    public double? Confidence { get; set; }
-    public string ModelVersion { get; set; } = string.Empty;
-    public List<AIDiagnosisCandidateDto> Candidates { get; set; } = new();
-
-    public static PredictionResult Unavailable(string statusMessage)
-    {
-        return new PredictionResult
-        {
-            IsAvailable = false,
-            StatusMessage = statusMessage,
-            SuggestedDiagnosis = statusMessage,
-            ModelVersion = "unavailable"
-        };
-    }
-}
-
-internal sealed class FlaskPredictionResponse
-{
-    public bool Success { get; set; }
-    public FlaskPredictionData? Data { get; set; }
-}
-
-internal sealed class FlaskPredictionData
-{
-    [JsonPropertyName("is_available")]
-    public bool IsAvailable { get; set; } = true;
-
-    [JsonPropertyName("status_message")]
-    public string? StatusMessage { get; set; }
-
-    [JsonPropertyName("suggested_diagnosis")]
-    public string SuggestedDiagnosis { get; set; } = string.Empty;
-
-    [JsonPropertyName("disease_id")]
-    public int? DiseaseId { get; set; }
-
-    [JsonPropertyName("disease_name")]
-    public string DiseaseName { get; set; } = string.Empty;
-
-    [JsonPropertyName("icd10_code")]
-    public string Icd10Code { get; set; } = string.Empty;
-
-    [JsonPropertyName("confidence")]
-    public double Confidence { get; set; }
-
-    [JsonPropertyName("model_version")]
-    public string ModelVersion { get; set; } = string.Empty;
-
-    [JsonPropertyName("low_confidence_warning")]
-    public bool LowConfidenceWarning { get; set; }
-
-    [JsonPropertyName("details")]
-    public FlaskPredictionDetails? Details { get; set; }
-}
-
-internal sealed class FlaskPredictionDetails
-{
-    [JsonPropertyName("random_forest")]
-    public FlaskPredictionCandidate? RandomForest { get; set; }
-
-    [JsonPropertyName("xgboost")]
-    public FlaskPredictionCandidate? Xgboost { get; set; }
-
-    [JsonPropertyName("lightgbm")]
-    public FlaskPredictionCandidate? Lightgbm { get; set; }
-
-    [JsonPropertyName("ensemble_candidates")]
-    public List<FlaskPredictionCandidate>? EnsembleCandidates { get; set; }
-}
-
-internal sealed class FlaskPredictionCandidate
-{
-    [JsonPropertyName("disease_id")]
-    public int? DiseaseId { get; set; }
-
-    [JsonPropertyName("disease_name")]
-    public string DiseaseName { get; set; } = string.Empty;
-
-    [JsonPropertyName("icd10_code")]
-    public string Icd10Code { get; set; } = string.Empty;
-
-    [JsonPropertyName("confidence")]
-    public double Confidence { get; set; }
-}
-
-internal sealed class FlaskPredictionErrorResponse
-{
-    [JsonPropertyName("error")]
-    public string? Error { get; set; }
-
-    [JsonPropertyName("status_message")]
-    public string? StatusMessage { get; set; }
-}
-
-internal sealed class FlaskDiagnoseResponse
+internal sealed class FlaskDiagnoseV5Response
 {
     [JsonPropertyName("success")]
     public bool Success { get; set; }
-    
+
     [JsonPropertyName("data")]
-    public FlaskDiagnoseResponseData? Data { get; set; }
-    
+    public FlaskDiagnoseV5Data? Data { get; set; }
+
     [JsonPropertyName("error")]
     public string? Error { get; set; }
 }
 
-internal sealed class FlaskDiagnoseResponseData
+internal sealed class FlaskDiagnoseV5Data
 {
+    [JsonPropertyName("pipeline_version")]
+    public string Pipeline_Version { get; set; } = "v5-prototype";
+
     [JsonPropertyName("suggested_diagnosis")]
     public string? Suggested_Diagnosis { get; set; }
 
-    [JsonPropertyName("confidence")]
-    public double Confidence { get; set; }
+    [JsonPropertyName("retriever_top1_similarity")]
+    public double Retriever_Top1_Similarity { get; set; }
+
+    [JsonPropertyName("candidate_count")]
+    public int Candidate_Count { get; set; }
 
     [JsonPropertyName("candidates")]
-    public List<FlaskDiagnoseCandidate>? Candidates { get; set; }
+    public List<FlaskV5Candidate>? Candidates { get; set; }
+
+    [JsonPropertyName("provider_used")]
+    public string? Provider_Used { get; set; }
+
+    [JsonPropertyName("model_version")]
+    public string? Model_Version { get; set; }
+}
+
+internal sealed class FlaskV5Candidate
+{
+    [JsonPropertyName("icd10_code")]
+    public string Icd10_Code { get; set; } = string.Empty;
+
+    [JsonPropertyName("similarity")]
+    public double Similarity { get; set; }
+
+    [JsonPropertyName("prototype_size")]
+    public int Prototype_Size { get; set; }
+}
+
+internal sealed class FlaskClinicalSupportResponse
+{
+    [JsonPropertyName("success")]
+    public bool Success { get; set; }
 
     [JsonPropertyName("reasoning")]
     public List<string>? Reasoning { get; set; }
@@ -1542,30 +1539,34 @@ internal sealed class FlaskDiagnoseResponseData
     [JsonPropertyName("recommended_tests")]
     public List<string>? Recommended_Tests { get; set; }
 
-    [JsonPropertyName("clinical_summary")]
-    public string? Clinical_Summary { get; set; }
-
     [JsonPropertyName("warnings")]
     public List<string>? Warnings { get; set; }
 
     [JsonPropertyName("provider_used")]
     public string? Provider_Used { get; set; }
 
-    [JsonPropertyName("rag_applied")]
-    public bool Rag_Applied { get; set; }
+    [JsonPropertyName("error")]
+    public string? Error { get; set; }
 }
 
-internal sealed class FlaskDiagnoseCandidate
+internal sealed class FlaskRoutingData
 {
-    [JsonPropertyName("icd10_code")]
-    public string Icd10_Code { get; set; } = string.Empty;
-
-    [JsonPropertyName("disease_name")]
-    public string Disease_Name { get; set; } = string.Empty;
-
+    [JsonPropertyName("group")]
+    public string Group { get; set; } = "";
     [JsonPropertyName("confidence")]
     public double Confidence { get; set; }
+    [JsonPropertyName("confidence_level")]
+    public string ConfidenceLevel { get; set; } = "low";
+    [JsonPropertyName("show_suggestion")]
+    public bool ShowSuggestion { get; set; }
+    [JsonPropertyName("disclaimer")]
+    public string Disclaimer { get; set; } = "";
+}
 
-    [JsonPropertyName("source")]
-    public string? Source { get; set; }
+internal sealed class FlaskRoutingResponse
+{
+    [JsonPropertyName("success")]
+    public bool Success { get; set; }
+    [JsonPropertyName("data")]
+    public FlaskRoutingData? Data { get; set; }
 }
