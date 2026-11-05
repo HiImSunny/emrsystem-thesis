@@ -186,4 +186,9 @@ bottleneck" thành "a list-only reranker adds nothing", hoặc chạy thêm mộ
   top1−top2). Ngưỡng theo chương tune trên dev **không** thắng ngưỡng global (70% precision: 33,5% vs
   31,9% coverage, đạt 66,0% vs 72,4%), nên mục "per-chapter acceptance thresholds" đã bỏ khỏi future work.
 - `submission/` đã sync: `paper1_emr_ai_v5_2026-11-05.tex`, `refs.bib`, PDF tên nộp bài 13 trang;
-  `submission_emr_v5.zip` build lại (3.5 MB).
+  `submission_emr_v5.zip` build lại (3.6 MB).
+- **Đã push GitHub** (2026-11-05): `HiImSunny/emrsystem-thesis` nhánh `main`, commit `d3d74ea`
+  (141 file, +82k dòng). `~/work/emr-paper` từ nay **là git repo** (remote `origin`, nhánh `main`);
+  `.gitignore` bỏ dòng `*.pdf` (nếu không, PDF bài và hình không được track), vẫn bỏ
+  `refs/pdf/`, `experiments/cache/`, `**/Backups/`, `*.zip`, file LaTeX trung gian.
+  Lịch sử cũ của repo vẫn còn commit `0be5d28` (95,3%) — đã chấp nhận khi chọn push vào `main`.
