@@ -1,0 +1,13 @@
+{
+  "model": "ag/gemini-3.8-flash",
+  "n": 200,
+  "k": null,
+  "seed": 7,
+  "protocol": "zero-shot",
+  "hit1": 15.5,
+  "parse_rate": 100.0,
+  "in_shortlist_rate": 100.0,
+  "mean_latency_s": 7.07,
+  "wall_minutes": 6.7,
+  "errors": 0
+}

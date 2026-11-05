@@ -1,0 +1,17 @@
+{
+  "load": {
+    "rows_in_csv": 12060,
+    "cases_kept": 10546,
+    "dropped_disease_not_mapped": 1000,
+    "dropped_code_not_in_catalog": 0,
+    "distinct_diseases_kept": 552,
+    "distinct_codes_kept": 327,
+    "dedupe": {
+      "rows_removed": 514,
+      "dropped_duplicates_with_different_code": 214,
+      "narratives_after_dedupe": 10546
+    }
+  },
+  "n_train": 6954,
+  "n_test": 2133
+}

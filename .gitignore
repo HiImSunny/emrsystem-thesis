@@ -68,5 +68,21 @@ data/
 
 # Ignore large archives and binaries
 *.zip
-*.pdf
 *.docm
+
+# LaTeX intermediates and paper build output
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+
+# Large local caches and third-party PDFs (not redistributable)
+experiments/cache/
+refs/pdf/
+**/Backups/
+*.zip

@@ -1,0 +1,654 @@
+{
+  "experiment": "ICD-10 closed-vocabulary, open-catalogue retrieval from Vietnamese symptom narratives",
+  "timestamp_utc": "2026-11-03T16:33:49Z",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1"
+  },
+  "seed": 42,
+  "test_fraction": 0.2,
+  "catalog": {
+    "entries": 12219,
+    "distinct_3char_codes": 2050,
+    "source": "Quyet dinh 4469/QD-BYT 2020"
+  },
+  "dataset": {
+    "name": "PB3002/ViMedical_Disease",
+    "load_stats": {
+      "rows_in_csv": 12060,
+      "cases_kept": 10546,
+      "dropped_disease_not_mapped": 1000,
+      "dropped_code_not_in_catalog": 0,
+      "distinct_diseases_kept": 552,
+      "distinct_codes_kept": 327,
+      "dedupe": {
+        "rows_removed": 514,
+        "dropped_duplicates_with_different_code": 214,
+        "narratives_after_dedupe": 10546
+      }
+    },
+    "n_train": 6954,
+    "n_test": 2133,
+    "n_test_with_train_prototype": 1764,
+    "split_sha256_16": "ac21ef14c65a30a9"
+  },
+  "code_disjoint": {
+    "holdout_fraction": 0.2,
+    "codes_held_out": 65,
+    "train_codes_after_holdout": 261,
+    "test_cases_with_held_out_code": 368,
+    "share_test_cases_with_held_out_code": 17.25,
+    "results_on_held_out_subset": {
+      "M0_official_label": {
+        "n_test": 368,
+        "hit1": 7.61,
+        "hit3": 12.77,
+        "hit5": 15.49,
+        "mrr": 0.1041,
+        "hit1_count": 28,
+        "hit3_count": 47,
+        "hit5_count": 57,
+        "hit1_ci95": [
+          5.3,
+          10.8
+        ],
+        "hit3_ci95": [
+          9.7,
+          16.6
+        ]
+      },
+      "M1_enriched_label": {
+        "n_test": 368,
+        "hit1": 7.07,
+        "hit3": 12.23,
+        "hit5": 14.4,
+        "mrr": 0.098,
+        "hit1_count": 26,
+        "hit3_count": 45,
+        "hit5_count": 53,
+        "hit1_ci95": [
+          4.9,
+          10.2
+        ],
+        "hit3_ci95": [
+          9.3,
+          16.0
+        ]
+      },
+      "M2_prototype_sparse": {
+        "n_test": 368,
+        "hit1": 0.0,
+        "hit3": 0.0,
+        "hit5": 0.0,
+        "mrr": 0.0,
+        "hit1_count": 0,
+        "hit3_count": 0,
+        "hit5_count": 0,
+        "hit1_ci95": [
+          0.0,
+          1.0
+        ],
+        "hit3_ci95": [
+          0.0,
+          1.0
+        ]
+      },
+      "M3_prototype_lsa256": {
+        "n_test": 368,
+        "hit1": 0.0,
+        "hit3": 0.0,
+        "hit5": 0.0,
+        "mrr": 0.0,
+        "hit1_count": 0,
+        "hit3_count": 0,
+        "hit5_count": 0,
+        "hit1_ci95": [
+          0.0,
+          1.0
+        ],
+        "hit3_ci95": [
+          0.0,
+          1.0
+        ]
+      },
+      "M4_chapter_cascade": {
+        "n_test": 368,
+        "hit1": 0.0,
+        "hit3": 0.0,
+        "hit5": 0.0,
+        "mrr": 0.0,
+        "hit1_count": 0,
+        "hit3_count": 0,
+        "hit5_count": 0,
+        "hit1_ci95": [
+          0.0,
+          1.0
+        ],
+        "hit3_ci95": [
+          0.0,
+          1.0
+        ]
+      },
+      "M5_prototype_sbert": {
+        "n_test": 368,
+        "hit1": 0.0,
+        "hit3": 0.0,
+        "hit5": 0.0,
+        "mrr": 0.0,
+        "hit1_count": 0,
+        "hit3_count": 0,
+        "hit5_count": 0,
+        "hit1_ci95": [
+          0.0,
+          1.0
+        ],
+        "hit3_ci95": [
+          0.0,
+          1.0
+        ]
+      },
+      "M6_hybrid_sparse_sbert": {
+        "n_test": 368,
+        "hit1": 0.0,
+        "hit3": 0.0,
+        "hit5": 0.0,
+        "mrr": 0.0,
+        "hit1_count": 0,
+        "hit3_count": 0,
+        "hit5_count": 0,
+        "hit1_ci95": [
+          0.0,
+          1.0
+        ],
+        "hit3_ci95": [
+          0.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "chapter_router": {
+    "model": "TF-IDF char_wb(3,5) + LogisticRegression(C=4)",
+    "accuracy_pct": 56.21,
+    "n_chapters": 22,
+    "test_chapter_support": {
+      "I": 305,
+      "II": 128,
+      "III": 12,
+      "IV": 115,
+      "IX": 196,
+      "V": 36,
+      "VI": 79,
+      "VII": 76,
+      "VIII": 52,
+      "X": 136,
+      "XI": 196,
+      "XII": 73,
+      "XIII": 92,
+      "XIV": 247,
+      "XIX": 35,
+      "XV": 99,
+      "XVI": 16,
+      "XVII": 74,
+      "XVIII": 146,
+      "XXI": 8,
+      "XXII": 12
+    }
+  },
+  "main_results": {
+    "M0_official_label": {
+      "n_test": 2133,
+      "hit1": 5.95,
+      "hit3": 10.45,
+      "hit5": 12.99,
+      "mrr": 0.0845,
+      "hit1_count": 127,
+      "hit3_count": 223,
+      "hit5_count": 277,
+      "hit1_ci95": [
+        5.0,
+        7.0
+      ],
+      "hit3_ci95": [
+        9.2,
+        11.8
+      ],
+      "method": "M0_official_label",
+      "rank_ms_mean": 6.829,
+      "rank_ms_p50": 6.755,
+      "rank_ms_p95": 7.76,
+      "n_queries": 900,
+      "encode_ms": 0.304,
+      "total_ms": 7.133
+    },
+    "M1_enriched_label": {
+      "n_test": 2133,
+      "hit1": 10.31,
+      "hit3": 16.03,
+      "hit5": 18.94,
+      "mrr": 0.1346,
+      "hit1_count": 220,
+      "hit3_count": 342,
+      "hit5_count": 404,
+      "hit1_ci95": [
+        9.1,
+        11.7
+      ],
+      "hit3_ci95": [
+        14.5,
+        17.7
+      ],
+      "method": "M1_enriched_label",
+      "rank_ms_mean": 6.991,
+      "rank_ms_p50": 6.888,
+      "rank_ms_p95": 8.351,
+      "n_queries": 900,
+      "encode_ms": 0.304,
+      "total_ms": 7.295
+    },
+    "M2_prototype_sparse": {
+      "n_test": 2133,
+      "hit1": 36.71,
+      "hit3": 52.6,
+      "hit5": 59.02,
+      "mrr": 0.4516,
+      "hit1_count": 783,
+      "hit3_count": 1122,
+      "hit5_count": 1259,
+      "hit1_ci95": [
+        34.7,
+        38.8
+      ],
+      "hit3_ci95": [
+        50.5,
+        54.7
+      ],
+      "method": "M2_prototype_sparse",
+      "rank_ms_mean": 6.745,
+      "rank_ms_p50": 6.401,
+      "rank_ms_p95": 9.007,
+      "n_queries": 900,
+      "encode_ms": 0.304,
+      "total_ms": 7.049
+    },
+    "M3_prototype_lsa256": {
+      "n_test": 2133,
+      "hit1": 22.78,
+      "hit3": 37.74,
+      "hit5": 44.87,
+      "mrr": 0.3107,
+      "hit1_count": 486,
+      "hit3_count": 805,
+      "hit5_count": 957,
+      "hit1_ci95": [
+        21.1,
+        24.6
+      ],
+      "hit3_ci95": [
+        35.7,
+        39.8
+      ],
+      "method": "M3_prototype_lsa256",
+      "rank_ms_mean": 4.512,
+      "rank_ms_p50": 4.266,
+      "rank_ms_p95": 6.352,
+      "n_queries": 900,
+      "encode_ms": 0.304,
+      "total_ms": 4.816
+    },
+    "M4_chapter_cascade": {
+      "n_test": 2133,
+      "hit1": 36.94,
+      "hit3": 46.6,
+      "hit5": 49.04,
+      "mrr": 0.419,
+      "hit1_count": 788,
+      "hit3_count": 994,
+      "hit5_count": 1046,
+      "hit1_ci95": [
+        34.9,
+        39.0
+      ],
+      "hit3_ci95": [
+        44.5,
+        48.7
+      ],
+      "method": "M4_chapter_cascade",
+      "rank_ms_mean": 7.77,
+      "rank_ms_p50": 7.289,
+      "rank_ms_p95": 10.878,
+      "n_queries": 900,
+      "encode_ms": 0.304,
+      "total_ms": 8.074
+    },
+    "M5_prototype_sbert": {
+      "n_test": 2133,
+      "hit1": 24.66,
+      "hit3": 37.97,
+      "hit5": 43.98,
+      "mrr": 0.319,
+      "hit1_count": 526,
+      "hit3_count": 810,
+      "hit5_count": 938,
+      "hit1_ci95": [
+        22.9,
+        26.5
+      ],
+      "hit3_ci95": [
+        35.9,
+        40.1
+      ],
+      "method": "M5_prototype_sbert",
+      "rank_ms_mean": 0.016,
+      "rank_ms_p50": 0.015,
+      "rank_ms_p95": 0.017,
+      "n_queries": 900,
+      "encode_ms": 44.906,
+      "total_ms": 44.922
+    },
+    "M6_hybrid_sparse_sbert": {
+      "n_test": 2133,
+      "hit1": 37.18,
+      "hit3": 53.54,
+      "hit5": 59.68,
+      "mrr": 0.4575,
+      "hit1_count": 793,
+      "hit3_count": 1142,
+      "hit5_count": 1273,
+      "hit1_ci95": [
+        35.2,
+        39.2
+      ],
+      "hit3_ci95": [
+        51.4,
+        55.6
+      ],
+      "method": "M6_hybrid_sparse_sbert",
+      "rank_ms_mean": 7.248,
+      "rank_ms_p50": 7.054,
+      "rank_ms_p95": 9.292,
+      "n_queries": 900,
+      "encode_ms": 44.906,
+      "total_ms": 52.154
+    }
+  },
+  "results_on_seen_code_subset": {
+    "M0_official_label": {
+      "n_test": 1764,
+      "hit1": 5.56,
+      "hit3": 9.92,
+      "hit5": 12.41,
+      "mrr": 0.0799,
+      "hit1_count": 98,
+      "hit3_count": 175,
+      "hit5_count": 219,
+      "hit1_ci95": [
+        4.6,
+        6.7
+      ],
+      "hit3_ci95": [
+        8.6,
+        11.4
+      ]
+    },
+    "M1_enriched_label": {
+      "n_test": 1764,
+      "hit1": 10.94,
+      "hit3": 16.78,
+      "hit5": 19.84,
+      "mrr": 0.1417,
+      "hit1_count": 193,
+      "hit3_count": 296,
+      "hit5_count": 350,
+      "hit1_ci95": [
+        9.6,
+        12.5
+      ],
+      "hit3_ci95": [
+        15.1,
+        18.6
+      ]
+    },
+    "M2_prototype_sparse": {
+      "n_test": 1764,
+      "hit1": 44.39,
+      "hit3": 63.61,
+      "hit5": 71.37,
+      "mrr": 0.546,
+      "hit1_count": 783,
+      "hit3_count": 1122,
+      "hit5_count": 1259,
+      "hit1_ci95": [
+        42.1,
+        46.7
+      ],
+      "hit3_ci95": [
+        61.3,
+        65.8
+      ]
+    },
+    "M3_prototype_lsa256": {
+      "n_test": 1764,
+      "hit1": 27.55,
+      "hit3": 45.63,
+      "hit5": 54.25,
+      "mrr": 0.3757,
+      "hit1_count": 486,
+      "hit3_count": 805,
+      "hit5_count": 957,
+      "hit1_ci95": [
+        25.5,
+        29.7
+      ],
+      "hit3_ci95": [
+        43.3,
+        48.0
+      ]
+    },
+    "M4_chapter_cascade": {
+      "n_test": 1764,
+      "hit1": 44.67,
+      "hit3": 56.35,
+      "hit5": 59.3,
+      "mrr": 0.5066,
+      "hit1_count": 788,
+      "hit3_count": 994,
+      "hit5_count": 1046,
+      "hit1_ci95": [
+        42.4,
+        47.0
+      ],
+      "hit3_ci95": [
+        54.0,
+        58.6
+      ]
+    },
+    "M5_prototype_sbert": {
+      "n_test": 1764,
+      "hit1": 29.82,
+      "hit3": 45.92,
+      "hit5": 53.17,
+      "mrr": 0.3857,
+      "hit1_count": 526,
+      "hit3_count": 810,
+      "hit5_count": 938,
+      "hit1_ci95": [
+        27.7,
+        32.0
+      ],
+      "hit3_ci95": [
+        43.6,
+        48.3
+      ]
+    },
+    "M6_hybrid_sparse_sbert": {
+      "n_test": 1764,
+      "hit1": 44.95,
+      "hit3": 64.74,
+      "hit5": 72.17,
+      "mrr": 0.5532,
+      "hit1_count": 793,
+      "hit3_count": 1142,
+      "hit5_count": 1273,
+      "hit1_ci95": [
+        42.6,
+        47.3
+      ],
+      "hit3_ci95": [
+        62.5,
+        66.9
+      ]
+    }
+  },
+  "significance": {
+    "M0_vs_M2": {
+      "b_only": 59,
+      "c_only": 715,
+      "p_value": 0.0
+    },
+    "M2_vs_M4": {
+      "b_only": 134,
+      "c_only": 139,
+      "p_value": 0.8088
+    },
+    "M2_vs_M6": {
+      "b_only": 30,
+      "c_only": 40,
+      "p_value": 0.282
+    },
+    "M2_vs_M5": {
+      "b_only": 330,
+      "c_only": 73,
+      "p_value": 0.0
+    }
+  },
+  "hit1_by_icd_chapter": {
+    "I": {
+      "chapter_name_vi": "Bệnh nhiễm trùng và ký sinh trùng",
+      "n_cases": 305,
+      "hit1_M2": 27.54,
+      "hit1_M4": 30.16
+    },
+    "XIV": {
+      "chapter_name_vi": "Bệnh hệ sinh dục, tiết niệu",
+      "n_cases": 247,
+      "hit1_M2": 42.91,
+      "hit1_M4": 49.39
+    },
+    "IX": {
+      "chapter_name_vi": "Bệnh hệ tuần hoàn",
+      "n_cases": 196,
+      "hit1_M2": 34.69,
+      "hit1_M4": 34.18
+    },
+    "XI": {
+      "chapter_name_vi": "Bệnh hệ tiêu hóa",
+      "n_cases": 196,
+      "hit1_M2": 30.61,
+      "hit1_M4": 26.02
+    },
+    "XVIII": {
+      "chapter_name_vi": "Các triệu chứng, dấu hiệu và những bất thường lâm sàng, cận lâm sàng chưa được phân loại ở nơi khác",
+      "n_cases": 146,
+      "hit1_M2": 39.04,
+      "hit1_M4": 62.33
+    },
+    "X": {
+      "chapter_name_vi": "Bệnh hệ hô hấp",
+      "n_cases": 136,
+      "hit1_M2": 37.5,
+      "hit1_M4": 37.5
+    },
+    "II": {
+      "chapter_name_vi": "U tân sinh",
+      "n_cases": 128,
+      "hit1_M2": 42.19,
+      "hit1_M4": 39.84
+    },
+    "IV": {
+      "chapter_name_vi": "Bệnh nội tiết, dinh dưỡng và chuyển hóa",
+      "n_cases": 115,
+      "hit1_M2": 15.65,
+      "hit1_M4": 19.13
+    },
+    "XV": {
+      "chapter_name_vi": "Thai nghén, sinh đẻ và hậu sản",
+      "n_cases": 99,
+      "hit1_M2": 54.55,
+      "hit1_M4": 50.51
+    },
+    "XIII": {
+      "chapter_name_vi": "Bệnh hệ cơ, xương khớp và mô liên kết",
+      "n_cases": 92,
+      "hit1_M2": 53.26,
+      "hit1_M4": 46.74
+    },
+    "VI": {
+      "chapter_name_vi": "Bệnh hệ thần kinh",
+      "n_cases": 79,
+      "hit1_M2": 21.52,
+      "hit1_M4": 21.52
+    },
+    "VII": {
+      "chapter_name_vi": "Bệnh mắt và phần phụ",
+      "n_cases": 76,
+      "hit1_M2": 35.53,
+      "hit1_M4": 31.58
+    },
+    "XVII": {
+      "chapter_name_vi": "Dị tật bẩm sinh, biến dạng và bất thường về nhiễm sắc thể",
+      "n_cases": 74,
+      "hit1_M2": 37.84,
+      "hit1_M4": 25.68
+    },
+    "XII": {
+      "chapter_name_vi": "Bệnh của da và tổ chức dưới da",
+      "n_cases": 73,
+      "hit1_M2": 57.53,
+      "hit1_M4": 47.95
+    },
+    "VIII": {
+      "chapter_name_vi": "Bệnh của tai và xương chũm",
+      "n_cases": 52,
+      "hit1_M2": 48.08,
+      "hit1_M4": 40.38
+    },
+    "V": {
+      "chapter_name_vi": "Rối loạn tâm thần và hành vi",
+      "n_cases": 36,
+      "hit1_M2": 38.89,
+      "hit1_M4": 25.0
+    },
+    "XIX": {
+      "chapter_name_vi": "Vết thương, ngộ độc và hậu quả của một số nguyên nhân từ bên ngoài",
+      "n_cases": 35,
+      "hit1_M2": 37.14,
+      "hit1_M4": 25.71
+    },
+    "XVI": {
+      "chapter_name_vi": "Một số bệnh lý khởi phát trong thời kỳ chu sinh",
+      "n_cases": 16,
+      "hit1_M2": 12.5,
+      "hit1_M4": 12.5
+    },
+    "III": {
+      "chapter_name_vi": "Bệnh máu, cơ quan tạo máu và các rối loạn liên quan đến cơ chế miễn dịch",
+      "n_cases": 12,
+      "hit1_M2": 50.0,
+      "hit1_M4": 16.67
+    },
+    "XXII": {
+      "chapter_name_vi": "Mã phục vụ những mục đích đặc biệt",
+      "n_cases": 12,
+      "hit1_M2": 33.33,
+      "hit1_M4": 58.33
+    },
+    "XXI": {
+      "chapter_name_vi": "Các yếu tố liên quan đến tình trạng sức khỏe và tìm kiếm dịch vụ y tế",
+      "n_cases": 8,
+      "hit1_M2": 50.0,
+      "hit1_M4": 37.5
+    }
+  }
+}

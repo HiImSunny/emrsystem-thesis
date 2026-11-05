@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Open-set ICD-10 retrieval on the held-out split ($n=2133$ narratives, 2050 candidate 3-character codes). Hit@$k$: correct code within the top $k$; MRR: mean reciprocal rank; latency is the mean per-query cost (query encoding + full-catalogue ranking) on one CPU thread.}
+\label{tab:retrieval}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Hit@1 [95\% CI] & Hit@3 & Hit@5 & MRR & Lat. (ms) \\
+\midrule
+M0 label match (no grounding) & 5.91 [5.0, 7.0] & 10.50 & 12.99 & 0.084 & 7.1 \\
+M1 label + disease names & 10.83 [9.6, 12.2] & 16.50 & 19.46 & 0.140 & 7.1 \\
+\textbf{M2 prototype (recommended)} & 40.88 [38.8, 43.0] & 59.17 & 66.01 & 0.505 & 16.8 \\
+M3 prototype + LSA-256 & 24.75 [23.0, 26.6] & 41.49 & 49.55 & 0.340 & 5.1 \\
+M5 prototype + SBERT & 27.80 [25.9, 29.7] & 42.66 & 49.84 & 0.360 & 46.4 \\
+M6 hybrid sparse+SBERT & 41.54 [39.5, 43.6] & 59.92 & 66.85 & 0.513 & 63.3 \\
+M4 chapter cascade & 41.16 [39.1, 43.3] & 52.37 & 55.79 & 0.469 & 17.1 \\
+\bottomrule
+\end{tabular}
+\end{table}

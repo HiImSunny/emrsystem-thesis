@@ -1,0 +1,23 @@
+[18:36:36] numpy 2.5.4 folds=5 candidates=100 weights={'P_word': 1.0, 'K_char': 0.5, 'K_sbert': 2.0, 'P_sbert': 0.15}
+[18:36:36] train=8413 test=2133 codes=2050
+[18:36:38] vocab char=29831 word=20364
+[18:36:38] SBERT cache sbert_42_20_88a227f7fd71.npz: train=(8413, 768) test=(2133, 768)
+[18:36:43] fold 0: source=6730 held=1683 in-list=96.4% rows=162200 pos=1622
+[18:36:48] fold 1: source=6730 held=1683 in-list=96.5% rows=162400 pos=1624
+[18:36:54] fold 2: source=6730 held=1683 in-list=97.0% rows=163200 pos=1632
+[18:36:59] fold 3: source=6731 held=1682 in-list=96.4% rows=162200 pos=1622
+[18:37:05] fold 4: source=6731 held=1682 in-list=96.3% rows=161900 pos=1619
+[18:37:05] OOF rows=811900 positives=8119 queries=8119 gold-missing=294
+[18:37:05] ranker-train rows=683000 ranker-val rows=128900
+[18:37:05] evaluating variants on B half
+[18:37:12] variant depth=2 leaves=15: B-hit1=48.8 B-hit3=66.8
+[18:37:19] variant depth=3 leaves=31: B-hit1=47.63 B-hit3=64.47
+[18:37:32] variant depth=None leaves=31: B-hit1=45.85 B-hit3=60.28
+[18:37:32] B-half fusion baseline (same candidate lists): {1: 49.57, 3: 67.73, 5: 74.79}
+[18:37:32] chosen: 2 15 B-hit1=48.8
+[18:37:47] ranker refitted on all OOF rows
+[18:37:50] M2={'hit1': 40.88, 'hit3': 59.17, 'hit5': 66.01}
+[18:37:50] fusion={'hit1': 50.4, 'hit3': 68.26, 'hit5': 73.65}
+[18:37:50] ranker={'hit1': 50.63, 'hit3': 68.4, 'hit5': 73.04}
+[18:37:50] generator={'candidates': 100, 'recall@5': 73.65, 'recall@10': 80.31, 'recall@20': 86.5, 'recall@50': 94.19, 'recall@100': 97.52}
+[18:37:50] done in 73.6s

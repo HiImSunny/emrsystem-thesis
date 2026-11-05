@@ -1,0 +1,20 @@
+{
+  "model": "ocg/qwen3.8-flash",
+  "n": 5,
+  "k": 20,
+  "seed": 7,
+  "protocol": "shortlist-rerank",
+  "hit1": 0.0,
+  "parse_rate": 0.0,
+  "in_shortlist_rate": 0.0,
+  "mean_latency_s": 0.0,
+  "wall_minutes": 0.4,
+  "errors": 5,
+  "retriever_hit1": 20.0,
+  "oracle_at_k": 80.0,
+  "mcnemar": {
+    "llm_only": 0,
+    "retriever_only": 1,
+    "p": 1.0
+  }
+}

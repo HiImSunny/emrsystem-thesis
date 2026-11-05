@@ -1,0 +1,16 @@
+n_test = 2133, codes = 2050
+
+method,Hit@1,Hit@3,Hit@5,MRR,total_ms
+M0_official_label,5.91,10.5,12.99,0.0843,7.082
+M1_enriched_label,10.83,16.5,19.46,0.14,7.122
+M2_prototype_sparse,40.88,59.17,66.01,0.5048,16.849
+M3_prototype_lsa256,24.75,41.49,49.55,0.3395,5.061
+M5_prototype_sbert,27.8,42.66,49.84,0.3599,46.392
+M6_hybrid_sparse_sbert,41.54,59.92,66.85,0.5131,63.293
+M4_chapter_cascade,41.16,52.37,55.79,0.4695,17.083
+
+significance:
+  M0_vs_M2: b=40 c=786 p=0.0
+  M2_vs_M4: b=159 c=165 p=0.7812
+  M2_vs_M6: b=34 c=48 p=0.1507
+  M2_vs_M5: b=377 c=98 p=0.0

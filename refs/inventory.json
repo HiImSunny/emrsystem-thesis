@@ -1,0 +1,474 @@
+{
+ "singhal2023large": {
+  "title": "Large language models encode clinical knowledge",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/singhal2023large.pdf",
+    "pages": 44,
+    "chars": 168013
+   },
+   {
+    "file": "refs/pdf/singhal2023large_nature.pdf",
+    "pages": 23,
+    "chars": 76762
+   }
+  ],
+  "pages": 67,
+  "chars": 244775,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "nori2023capabilities": {
+  "title": "Capabilities of GPT-4 on medical challenge problems",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/nori2023capabilities.pdf",
+    "pages": 35,
+    "chars": 98695
+   }
+  ],
+  "pages": 35,
+  "chars": 98695,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "lewis2020retrieval": {
+  "title": "Retrieval-augmented generation for knowledge-intensive NLP tasks",
+  "type": "inproceedings",
+  "pdf": [
+   {
+    "file": "refs/pdf/lewis2020retrieval.pdf",
+    "pages": 19,
+    "chars": 69469
+   }
+  ],
+  "pages": 19,
+  "chars": 69469,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "vihealthbert2022": {
+  "title": "ViHealthBERT: Pre-trained language models for Vietnamese in health text mining",
+  "type": "inproceedings",
+  "pdf": [
+   {
+    "file": "refs/pdf/vihealthbert2022.pdf",
+    "pages": 10,
+    "chars": 42173
+   }
+  ],
+  "pages": 10,
+  "chars": 42173,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "decision4469": {
+  "title": "Decision 4469/QD-BYT: ICD-10 and coding guidelines for medical examination and treatment",
+  "type": "misc",
+  "pdf": [
+   {
+    "file": "refs/snapshots/decision4469_kcb.html",
+    "pages": 0,
+    "chars": 65247
+   }
+  ],
+  "pages": 0,
+  "chars": 65247,
+  "title_match": "1/4",
+  "verdict": "HTML_SNAPSHOT",
+  "note": "Official regulation text; catalogue annex implemented as src/EMRSystem.AI/data/icd10_catalog.json (12,219 entries / 2,050 codes)"
+ },
+ "hochwarter2014": {
+  "title": "Towards an electronic health record system in Vietnam: A core readiness assessment",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/hochwarter2014.pdf",
+    "pages": 11,
+    "chars": 29470
+   }
+  ],
+  "pages": 11,
+  "chars": 29470,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "nguyen2024": {
+  "title": "Current status and challenges of implementing electronic medical records at Can Tho General Hospital",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/nguyen2024.pdf",
+    "pages": 6,
+    "chars": 27612
+   }
+  ],
+  "pages": 6,
+  "chars": 27612,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "do2023": {
+  "title": "Current status of electronic medical records at Military Hospital 110",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/do2023.pdf",
+    "pages": 5,
+    "chars": 17963
+   }
+  ],
+  "pages": 5,
+  "chars": 17963,
+  "title_match": "2/4",
+  "verdict": "PARTIAL_MATCH",
+  "note": "Vietnamese-language article; English title words absent from body (title match on diacritic-stripped text fails)"
+ },
+ "emwodew2021emr": {
+  "title": "Barriers to the adoption of electronic medical record system in Ethiopia",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/emwodew2021emr.pdf",
+    "pages": 8,
+    "chars": 26597
+   }
+  ],
+  "pages": 8,
+  "chars": 26597,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "fpt2024": {
+  "title": "FPT.EMR",
+  "type": "misc",
+  "pdf": [
+   {
+    "file": "refs/pdf/fpt2024.pdf",
+    "pages": 16,
+    "chars": 8704
+   }
+  ],
+  "pages": 16,
+  "chars": 8704,
+  "title_match": "0/0",
+  "verdict": "FULL"
+ },
+ "openemr2024": {
+  "title": "OpenEMR",
+  "type": "misc",
+  "pdf": [
+   {
+    "file": "refs/pdf/openemr2024.pdf",
+    "pages": 11,
+    "chars": 5883
+   }
+  ],
+  "pages": 11,
+  "chars": 5883,
+  "title_match": "1/1",
+  "verdict": "FULL"
+ },
+ "athena2024a": {
+  "title": "athenaOne",
+  "type": "misc",
+  "pdf": [
+   {
+    "file": "refs/pdf/athena2024a.pdf",
+    "pages": 7,
+    "chars": 8611
+   }
+  ],
+  "pages": 7,
+  "chars": 8611,
+  "title_match": "1/1",
+  "verdict": "FULL"
+ },
+ "sutton2020": {
+  "title": "An overview of clinical decision support systems",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/sutton2020.pdf",
+    "pages": 13,
+    "chars": 41753
+   }
+  ],
+  "pages": 13,
+  "chars": 41753,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "jiang2017ai": {
+  "title": "Artificial intelligence in healthcare: Past, present and future",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/jiang2017ai.pdf",
+    "pages": 8,
+    "chars": 50332
+   }
+  ],
+  "pages": 8,
+  "chars": 50332,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "fuster2024": {
+  "title": "Optimized machine learning classifiers for symptom-based disease screening",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/fuster2024.pdf",
+    "pages": 16,
+    "chars": 54591
+   }
+  ],
+  "pages": 16,
+  "chars": 54591,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "chen2021": {
+  "title": "Automatic ICD-10 coding and training system",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/chen2021.pdf",
+    "pages": 4,
+    "chars": 27194
+   }
+  ],
+  "pages": 4,
+  "chars": 27194,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "masud2023": {
+  "title": "Applying deep learning model to predict diagnosis code",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/masud2023.pdf",
+    "pages": 13,
+    "chars": 51258
+   }
+  ],
+  "pages": 13,
+  "chars": 51258,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "liu2024improving": {
+  "title": "Improving LLM applications in biomedicine with retrieval-augmented generation: A systematic review, meta-analysis and clinical development guidelines",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/liu2024improving.pdf",
+    "pages": 11,
+    "chars": 39527
+   }
+  ],
+  "pages": 11,
+  "chars": 39527,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "rajpurkar2017chexnet": {
+  "title": "CheXNet: Radiologist-level pneumonia detection on chest X-rays with deep learning",
+  "type": "inproceedings",
+  "pdf": [
+   {
+    "file": "refs/pdf/rajpurkar2017chexnet.pdf",
+    "pages": 7,
+    "chars": 24994
+   }
+  ],
+  "pages": 7,
+  "chars": 24994,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "yang2020soap": {
+  "title": "Towards an automated SOAP note: Classifying utterances from medical conversations",
+  "type": "inproceedings",
+  "pdf": [
+   {
+    "file": "refs/pdf/yang2020soap.pdf",
+    "pages": 21,
+    "chars": 65059
+   }
+  ],
+  "pages": 21,
+  "chars": 65059,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "mullenbach2018caml": {
+  "title": "Explainable prediction of medical codes from clinical text",
+  "type": "inproceedings",
+  "pdf": [
+   {
+    "file": "refs/pdf/mullenbach2018caml.pdf",
+    "pages": 11,
+    "chars": 41871
+   }
+  ],
+  "pages": 11,
+  "chars": 41871,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "huang2022plmicd": {
+  "title": "PLM-ICD: Automatic ICD coding with pretrained language models",
+  "type": "inproceedings",
+  "pdf": [
+   {
+    "file": "refs/pdf/huang2022plmicd.pdf",
+    "pages": 12,
+    "chars": 44534
+   }
+  ],
+  "pages": 12,
+  "chars": 44534,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "karpukhin2020dpr": {
+  "title": "Dense passage retrieval for open-domain question answering",
+  "type": "inproceedings",
+  "pdf": [
+   {
+    "file": "refs/pdf/karpukhin2020dpr.pdf",
+    "pages": 13,
+    "chars": 55974
+   }
+  ],
+  "pages": 13,
+  "chars": 55974,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "thakur2021beir": {
+  "title": "BEIR: A heterogeneous benchmark for zero-shot evaluation of information retrieval models",
+  "type": "inproceedings",
+  "pdf": [
+   {
+    "file": "refs/pdf/thakur2021beir.pdf",
+    "pages": 24,
+    "chars": 95754
+   }
+  ],
+  "pages": 24,
+  "chars": 95754,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "es2023ragas": {
+  "title": "Ragas: Automated evaluation of retrieval augmented generation",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/es2023ragas.pdf",
+    "pages": 8,
+    "chars": 31787
+   }
+  ],
+  "pages": 8,
+  "chars": 31787,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "geminiteam2024gemini": {
+  "title": "Gemini: A family of highly capable multimodal models",
+  "type": "misc",
+  "pdf": [
+   {
+    "file": "refs/pdf/geminiteam2024gemini.pdf",
+    "pages": 90,
+    "chars": 223825
+   }
+  ],
+  "pages": 90,
+  "chars": 223825,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "qwen2024technical": {
+  "title": "Qwen2.5 Technical Report",
+  "type": "misc",
+  "pdf": [
+   {
+    "file": "refs/pdf/qwen2024technical.pdf",
+    "pages": 26,
+    "chars": 95409
+   }
+  ],
+  "pages": 26,
+  "chars": 95409,
+  "title_match": "3/3",
+  "verdict": "FULL"
+ },
+ "jin2021medqa": {
+  "title": "What disease does this patient have? A large-scale open domain question answering dataset from medical exams",
+  "type": "article",
+  "pdf": [
+   {
+    "file": "refs/pdf/jin2021medqa.pdf",
+    "pages": 17,
+    "chars": 61754
+   }
+  ],
+  "pages": 17,
+  "chars": 61754,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "pal2022medmcqa": {
+  "title": "MedMCQA: A large-scale multi-subject multi-choice dataset for medical domain question answering",
+  "type": "inproceedings",
+  "pdf": [
+   {
+    "file": "refs/pdf/pal2022medmcqa.pdf",
+    "pages": 13,
+    "chars": 43327
+   }
+  ],
+  "pages": 13,
+  "chars": 43327,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "vimedical2023": {
+  "title": "ViMedical_Disease: Vietnamese disease and symptom narratives",
+  "type": "misc",
+  "pdf": [
+   {
+    "file": "refs/pdf/vimedical2023.pdf",
+    "pages": 4,
+    "chars": 4158
+   }
+  ],
+  "pages": 4,
+  "chars": 4158,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ },
+ "guo2017calibration": {
+  "title": "On calibration of modern neural networks",
+  "type": "inproceedings",
+  "pdf": [
+   {
+    "file": "refs/pdf/guo2017calibration.pdf",
+    "pages": 10,
+    "chars": 44768
+   }
+  ],
+  "pages": 10,
+  "chars": 44768,
+  "title_match": "4/4",
+  "verdict": "FULL"
+ }
+}

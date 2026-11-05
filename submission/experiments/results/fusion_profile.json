@@ -1,0 +1,25 @@
+{
+  "n_test": 2133,
+  "hit1": 50.4,
+  "hit3": 68.26,
+  "hit5": 73.65,
+  "mrr": 0.6135,
+  "latency_ms_mean": 385.27,
+  "latency_ms_p50": 365.48,
+  "latency_ms_p95": 530.95,
+  "n_queries": 900,
+  "components_ms_mean": {
+    "sparse_encode": 4.19,
+    "sparse_rank": 296.45,
+    "knn_char": 7.67,
+    "sbert_encode": 66.7,
+    "dense_rank": 9.94,
+    "fuse": 0.29
+  },
+  "weights": {
+    "P_word": 1.0,
+    "K_char": 0.5,
+    "K_sbert": 2.0,
+    "P_sbert": 0.15
+  }
+}

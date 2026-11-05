@@ -1,0 +1,65 @@
+{
+  "method": "M2 char n-gram prototype centroids (train-only), same index as Table 4",
+  "n_test": 2133,
+  "n_candidate_codes": 326,
+  "curve": {
+    "5": {
+      "hit1": 88.55,
+      "hit1_same_chapter": 84.35,
+      "n": 2133,
+      "kind": "closed",
+      "repeats": 200
+    },
+    "10": {
+      "hit1": 81.98,
+      "hit1_same_chapter": 77.11,
+      "n": 2133,
+      "kind": "closed",
+      "repeats": 200
+    },
+    "20": {
+      "hit1": 74.86,
+      "hit1_same_chapter": 71.02,
+      "n": 2133,
+      "kind": "closed",
+      "repeats": 200
+    },
+    "50": {
+      "hit1": 64.82,
+      "hit1_same_chapter": 66.04,
+      "n": 2133,
+      "kind": "closed",
+      "repeats": 200
+    },
+    "100": {
+      "hit1": 57.21,
+      "hit1_same_chapter": 64.79,
+      "n": 2133,
+      "kind": "closed",
+      "repeats": 200
+    },
+    "327": {
+      "hit1": 40.88,
+      "n": 2133,
+      "kind": "full"
+    },
+    "2050": {
+      "hit1": 40.88,
+      "n": 2133,
+      "kind": "full"
+    }
+  },
+  "paper_ten_diseases": {
+    "codes_present": [
+      "A90",
+      "I10",
+      "E11",
+      "G43",
+      "K29",
+      "J18",
+      "F32"
+    ],
+    "n": 62,
+    "hit1": 87.1
+  }
+}

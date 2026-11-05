@@ -1,0 +1,82 @@
+{
+  "protocol": {
+    "oof_folds": 5,
+    "oof_seed": 7,
+    "split_seed": 13,
+    "candidates": 100,
+    "features": [
+      "P_char",
+      "P_word",
+      "K_char",
+      "NB_char",
+      "NB_word",
+      "CH",
+      "prior",
+      "rank"
+    ],
+    "weights": {
+      "P_word": 1.0,
+      "K_char": 0.5,
+      "K_sbert": 2.0,
+      "P_sbert": 0.15
+    },
+    "ranker": {
+      "hist_gradient_boosting": true,
+      "max_iter": 300,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "max_depth": 2,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0
+    },
+    "note": "ranker trained on out-of-fold candidates over the training split; hyper-parameters chosen on a code-grouped 20% half of the training split; the test split is scored once"
+  },
+  "n_train": 8413,
+  "n_test": 2133,
+  "oof_rows": 811900,
+  "oof_positives": 8119,
+  "gold_missing_in_oof": 294,
+  "M2": {
+    "hit1": 40.88,
+    "hit3": 59.17,
+    "hit5": 66.01
+  },
+  "fusion": {
+    "hit1": 50.4,
+    "hit3": 68.26,
+    "hit5": 73.65
+  },
+  "ranker": {
+    "hit1": 50.63,
+    "hit3": 68.4,
+    "hit5": 73.04
+  },
+  "generator": {
+    "candidates": 100,
+    "recall@5": 73.65,
+    "recall@10": 80.31,
+    "recall@20": 86.5,
+    "recall@50": 94.19,
+    "recall@100": 97.52
+  },
+  "generator_M2": {
+    "recall@5": 66.01,
+    "recall@10": 76.47,
+    "recall@20": 82.98,
+    "recall@50": 91.56,
+    "recall@100": 96.11
+  },
+  "dev_variant_half_B": {
+    "ranker": {
+      "1": 48.8,
+      "3": 66.8,
+      "5": 72.69
+    },
+    "fusion_same_lists": {
+      "1": 49.57,
+      "3": 67.73,
+      "5": 74.79
+    }
+  },
+  "elapsed_s": 73.6
+}

@@ -1,0 +1,20 @@
+{
+  "model": "ag/gemini-3.8-flash",
+  "n": 200,
+  "k": 20,
+  "seed": 7,
+  "protocol": "shortlist-rerank",
+  "hit1": 27.5,
+  "parse_rate": 100.0,
+  "in_shortlist_rate": 100.0,
+  "mean_latency_s": 5.67,
+  "wall_minutes": 4.8,
+  "errors": 0,
+  "retriever_hit1": 48.0,
+  "oracle_at_k": 88.5,
+  "mcnemar": {
+    "llm_only": 15,
+    "retriever_only": 56,
+    "p": 0.0
+  }
+}

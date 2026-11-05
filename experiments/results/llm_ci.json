@@ -1,0 +1,98 @@
+{
+  "source": "results/llm_rerank_cases.jsonl (no new API calls)",
+  "interval": "Wilson score, 95%",
+  "runs": {
+    "ag/gemini-3.8-flash|shortlist-rerank|k=10": {
+      "model": "ag/gemini-3.8-flash",
+      "protocol": "shortlist-rerank",
+      "k": 10,
+      "n": 200,
+      "hit1": 32.5,
+      "hit1_ci95": [
+        26.4,
+        39.3
+      ],
+      "in_list_pct": 100.0,
+      "latency_s_mean": 5.8,
+      "latency_s_p50": 4.85,
+      "retriever_hit1": 48.0,
+      "retriever_hit1_ci95": [
+        41.2,
+        54.9
+      ]
+    },
+    "ag/gemini-3.8-flash|shortlist-rerank|k=20": {
+      "model": "ag/gemini-3.8-flash",
+      "protocol": "shortlist-rerank",
+      "k": 20,
+      "n": 200,
+      "hit1": 27.5,
+      "hit1_ci95": [
+        21.8,
+        34.1
+      ],
+      "in_list_pct": 100.0,
+      "latency_s_mean": 5.67,
+      "latency_s_p50": 4.65,
+      "retriever_hit1": 48.0,
+      "retriever_hit1_ci95": [
+        41.2,
+        54.9
+      ]
+    },
+    "ag/gemini-3.8-flash|zero-shot|k=None": {
+      "model": "ag/gemini-3.8-flash",
+      "protocol": "zero-shot",
+      "k": null,
+      "n": 200,
+      "hit1": 15.5,
+      "hit1_ci95": [
+        11.1,
+        21.2
+      ],
+      "in_list_pct": 100.0,
+      "latency_s_mean": 7.07,
+      "latency_s_p50": 5.93
+    },
+    "gemini/gemini-3.1-flash-lite|shortlist-rerank|k=20": {
+      "model": "gemini/gemini-3.1-flash-lite",
+      "protocol": "shortlist-rerank",
+      "k": 20,
+      "n": 200,
+      "hit1": 26.0,
+      "hit1_ci95": [
+        20.4,
+        32.5
+      ],
+      "in_list_pct": 98.5,
+      "latency_s_mean": 12.14,
+      "latency_s_p50": 2.57,
+      "retriever_hit1": 48.0,
+      "retriever_hit1_ci95": [
+        41.2,
+        54.9
+      ]
+    },
+    "qwen2.5:3b|shortlist-rerank|k=20": {
+      "model": "qwen2.5:3b",
+      "protocol": "shortlist-rerank",
+      "k": 20,
+      "n": 200,
+      "hit1": 16.0,
+      "hit1_ci95": [
+        11.6,
+        21.7
+      ],
+      "in_list_pct": 99.5,
+      "latency_s_mean": 0.85,
+      "latency_s_p50": 0.77,
+      "retriever_hit1": 48.0,
+      "retriever_hit1_ci95": [
+        41.2,
+        54.9
+      ],
+      "stored_hit1": 16.0,
+      "matches_stored": true
+    }
+  }
+}

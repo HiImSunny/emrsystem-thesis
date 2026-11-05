@@ -1,0 +1,235 @@
+{
+  "n_dev": 1089,
+  "n_test": 2133,
+  "n_codes": 2050,
+  "single_components": {
+    "P_char": {
+      "dev": {
+        "hit1": 40.22,
+        "hit3": 59.69,
+        "hit5": 67.31,
+        "n": 1089,
+        "hit1_ci95": [
+          37.3,
+          43.2
+        ]
+      },
+      "test": {
+        "hit1": 40.88,
+        "hit3": 59.17,
+        "hit5": 66.01,
+        "n": 2133,
+        "hit1_ci95": [
+          38.8,
+          43.0
+        ]
+      }
+    },
+    "P_word": {
+      "dev": {
+        "hit1": 47.2,
+        "hit3": 64.19,
+        "hit5": 71.26,
+        "n": 1089,
+        "hit1_ci95": [
+          44.2,
+          50.2
+        ]
+      },
+      "test": {
+        "hit1": 46.79,
+        "hit3": 63.99,
+        "hit5": 70.98,
+        "n": 2133,
+        "hit1_ci95": [
+          44.7,
+          48.9
+        ]
+      }
+    },
+    "K_char": {
+      "dev": {
+        "hit1": 38.29,
+        "hit3": 53.08,
+        "hit5": 61.07,
+        "n": 1089,
+        "hit1_ci95": [
+          35.5,
+          41.2
+        ]
+      },
+      "test": {
+        "hit1": 38.87,
+        "hit3": 54.57,
+        "hit5": 61.51,
+        "n": 2133,
+        "hit1_ci95": [
+          36.8,
+          41.0
+        ]
+      }
+    },
+    "K_sbert": {
+      "dev": {
+        "hit1": 37.56,
+        "hit3": 52.16,
+        "hit5": 59.23,
+        "n": 1089,
+        "hit1_ci95": [
+          34.7,
+          40.5
+        ]
+      },
+      "test": {
+        "hit1": 37.74,
+        "hit3": 53.59,
+        "hit5": 60.67,
+        "n": 2133,
+        "hit1_ci95": [
+          35.7,
+          39.8
+        ]
+      }
+    },
+    "P_sbert": {
+      "dev": {
+        "hit1": 27.36,
+        "hit3": 41.69,
+        "hit5": 48.03,
+        "n": 1089,
+        "hit1_ci95": [
+          24.8,
+          30.1
+        ]
+      },
+      "test": {
+        "hit1": 27.8,
+        "hit3": 42.66,
+        "hit5": 49.84,
+        "n": 2133,
+        "hit1_ci95": [
+          25.9,
+          29.7
+        ]
+      }
+    },
+    "CH": {
+      "dev": {
+        "hit1": 25.71,
+        "hit3": 25.71,
+        "hit5": 25.71,
+        "n": 1089,
+        "hit1_ci95": [
+          23.2,
+          28.4
+        ]
+      },
+      "test": {
+        "hit1": 25.5,
+        "hit3": 25.5,
+        "hit5": 25.5,
+        "n": 2133,
+        "hit1_ci95": [
+          23.7,
+          27.4
+        ]
+      }
+    }
+  },
+  "tuned": {
+    "weights": {
+      "P_word": 1.0,
+      "K_char": 0.5,
+      "K_sbert": 2.0,
+      "P_sbert": 0.15
+    },
+    "dev_hit1": 50.78
+  },
+  "fusion_test": {
+    "hit1": 50.4,
+    "hit3": 68.26,
+    "hit5": 73.65,
+    "n": 2133,
+    "hit1_ci95": [
+      48.3,
+      52.5
+    ]
+  },
+  "fusion_dev": {
+    "hit1": 50.78,
+    "hit3": 67.03,
+    "hit5": 73.19
+  },
+  "tuned_on": "a 15% development slice carved out of the training split (n=1089); the test split is never used for tuning",
+  "shortlist_after_improvement": {
+    "5": 91.17,
+    "5_sd": 0.41,
+    "10": 85.83,
+    "10_sd": 0.47,
+    "20": 80.11,
+    "20_sd": 0.52,
+    "50": 71.85,
+    "50_sd": 0.53,
+    "100": 65.57,
+    "100_sd": 0.5,
+    "200": 59.58,
+    "200_sd": 0.52,
+    "full": 50.4,
+    "repeats": 200
+  },
+  "shortlist_baseline_M2": {
+    "5": 88.45,
+    "5_sd": 0.47,
+    "10": 81.96,
+    "10_sd": 0.54,
+    "20": 74.98,
+    "20_sd": 0.55,
+    "50": 64.82,
+    "50_sd": 0.61,
+    "100": 57.16,
+    "100_sd": 0.59,
+    "200": 50.25,
+    "200_sd": 0.48,
+    "full": 40.88,
+    "repeats": 200
+  },
+  "significance": {
+    "M2_vs_fusion": {
+      "b_only": 73,
+      "c_only": 276,
+      "p_value": 0.0,
+      "n": 2133,
+      "hit1_M2": 40.88,
+      "hit1_fusion": 50.4,
+      "ci95_M2": [
+        38.8,
+        43.0
+      ],
+      "ci95_fusion": [
+        48.3,
+        52.5
+      ]
+    }
+  },
+  "shortlist_recall": {
+    "10": 80.31,
+    "20": 86.5,
+    "50": 94.19
+  },
+  "frequent_shortlist_after_improvement": {
+    "50": 27.29,
+    "50_coverage": 39.01,
+    "100": 36.19,
+    "100_coverage": 57.71,
+    "200": 43.55,
+    "200_coverage": 77.22
+  },
+  "support": {
+    "codes_with_training_data": 326,
+    "codes_without_training_data": 1724,
+    "narratives_per_code_median": 16.0,
+    "narratives_per_code_min": 6,
+    "narratives_per_code_max": 238,
+    "share_codes_with_less_than_10": 0.6
+  }
+}

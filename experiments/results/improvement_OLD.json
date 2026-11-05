@@ -1,0 +1,137 @@
+{
+  "n_dev": 1106,
+  "n_test": 2212,
+  "n_codes": 2050,
+  "single_components": {
+    "P_char": {
+      "dev": {
+        "hit1": 39.87,
+        "hit3": 60.4,
+        "hit5": 65.82
+      },
+      "test": {
+        "hit1": 39.56,
+        "hit3": 57.59,
+        "hit5": 64.6
+      }
+    },
+    "P_word": {
+      "dev": {
+        "hit1": 44.85,
+        "hit3": 62.75,
+        "hit5": 69.8
+      },
+      "test": {
+        "hit1": 45.39,
+        "hit3": 62.88,
+        "hit5": 68.81
+      }
+    },
+    "K_char": {
+      "dev": {
+        "hit1": 39.42,
+        "hit3": 55.33,
+        "hit5": 62.03
+      },
+      "test": {
+        "hit1": 39.42,
+        "hit3": 54.29,
+        "hit5": 60.8
+      }
+    },
+    "K_sbert": {
+      "dev": {
+        "hit1": 39.06,
+        "hit3": 53.44,
+        "hit5": 60.85
+      },
+      "test": {
+        "hit1": 38.88,
+        "hit3": 53.39,
+        "hit5": 59.63
+      }
+    },
+    "P_sbert": {
+      "dev": {
+        "hit1": 25.5,
+        "hit3": 43.94,
+        "hit5": 50.63
+      },
+      "test": {
+        "hit1": 25.41,
+        "hit3": 40.55,
+        "hit5": 47.92
+      }
+    },
+    "CH": {
+      "dev": {
+        "hit1": 25.23,
+        "hit3": 25.23,
+        "hit5": 25.23
+      },
+      "test": {
+        "hit1": 23.96,
+        "hit3": 23.96,
+        "hit5": 23.96
+      }
+    }
+  },
+  "tuned": {
+    "weights": {
+      "P_word": 1.0,
+      "K_char": 0.8,
+      "K_sbert": 2.0,
+      "P_sbert": 0.5
+    },
+    "dev_hit1": 50.27
+  },
+  "fusion_test": {
+    "hit1": 49.82,
+    "hit3": 66.0,
+    "hit5": 71.38
+  },
+  "fusion_dev": {
+    "hit1": 50.27,
+    "hit3": 66.91,
+    "hit5": 72.24
+  },
+  "shortlist_after_improvement": {
+    "5": 89.92,
+    "10": 84.25,
+    "20": 78.38,
+    "50": 70.11,
+    "100": 64.06,
+    "200": 58.38,
+    "full": 49.82
+  },
+  "shortlist_recall": {
+    "10": 78.89,
+    "20": 84.81,
+    "50": 92.04
+  },
+  "frequent_shortlist_after_improvement": {
+    "50": 26.99,
+    "50_coverage": 39.6,
+    "100": 36.3,
+    "100_coverage": 57.69,
+    "200": 42.36,
+    "200_coverage": 77.03
+  },
+  "shortlist_baseline_M2": {
+    "5": 87.49,
+    "10": 80.72,
+    "20": 73.31,
+    "50": 62.92,
+    "100": 55.49,
+    "200": 48.68,
+    "full": 39.56
+  },
+  "support": {
+    "codes_with_training_data": 327,
+    "codes_without_training_data": 1723,
+    "narratives_per_code_median": 20.0,
+    "narratives_per_code_min": 20,
+    "narratives_per_code_max": 300,
+    "share_codes_with_less_than_10": 0.0
+  }
+}
