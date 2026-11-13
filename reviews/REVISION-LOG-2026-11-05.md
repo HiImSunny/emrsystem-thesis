@@ -133,6 +133,12 @@ Hình 3 của bài đổi từ hit@1-theo-chương (`fig_retrieval_chapter.pdf`,
 `experiments/` cho báo cáo) sang đường risk–coverage một panel
 (`fig_risk_coverage_single.pdf`, rộng 0,42\textwidth, caption 2 dòng) để giữ đúng 13 trang.
 
+## 8b. Sửa phần cứng đo latency
+
+§4.1 từng ghi "(AMD Ryzen 7 5800H, no GPU)" — copy từ bản v2/v4. Toàn bộ JSON/CSV trong
+`experiments/results/` (kể cả 16,8 ms của M2) được sinh trên máy hiện tại, Intel i5-11300H,
+nên đã sửa lại đúng máy đo. Nếu bản gốc thật sự đo trên Ryzen thì cần đổi lại và chạy lại E1.
+
 ## 9. Việc chưa làm
 
 - Revoke Gemini API key + quyết định repo GitHub (đang chờ người dùng).
