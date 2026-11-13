@@ -4,7 +4,7 @@ Thực thi "full gói sửa" sau review `reviews/REVIEW-2026-11-05-v4-vs-v5.md`.
 Backup trước khi sửa: `paper1_emr_ai_v5.tex.bak-20261105-2004`, `refs.bib.bak-20261105-2004`.
 
 Build cuối: **pdflatex → bibtex → pdflatex ×2**: 0 lỗi, 0 undefined ref, **0 overfull hbox**,
-**13 trang** (đúng checklist HANDOFF 8.4), 31 mục tham khảo, 31 `\cite` key ↔ 31 bib entry
+**13 trang** (đúng checklist HANDOFF 8.4), 32 mục tham khảo, 32 `\cite` key ↔ 32 bib entry
 (1:1, không có key mồ côi hai chiều), abstract 232 từ.
 
 ## 1. Sửa metadata / trích dẫn sai

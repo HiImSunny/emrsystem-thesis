@@ -172,10 +172,13 @@ bottleneck" thành "a list-only reranker adds nothing", hoặc chạy thêm mộ
 
 ## 10. Trạng thái sau rev2 (2026-11-05)
 
-- Nguồn chính vẫn là `paper1_emr_ai_v5.tex`; bản rev2 build **13 trang**, 0 lỗi, 0 overfull, 31 ref ↔ 31 `\cite`.
+- Nguồn chính vẫn là `paper1_emr_ai_v5.tex`; bản rev2 build **13 trang**, 0 lỗi, 0 overfull, 32 ref ↔ 32 `\cite`.
   Chi tiết thay đổi: `reviews/REVISION-LOG-2026-11-05.md`. Report review: `reviews/REVIEW-2026-11-05-v4-vs-v5.md`.
-- Kiểm full text tham khảo: `refs/pdf/` (31 PDF) + `refs/snapshots/` + `refs/inventory.json`
-  (29 FULL, `decision4469` = HTML snapshot QĐ 4469, `do2023` khớp tiêu đề yếu do bài tiếng Việt).
+- Kiểm full text tham khảo: `refs/pdf/` (32 PDF) + `refs/snapshots/` + `refs/inventory.json`
+  (30 FULL, `decision4469` = HTML snapshot QĐ 4469, `do2023` khớp tiêu đề yếu do bài tiếng Việt).
+- Thêm `geifman2017selective` (NeurIPS 2017, có full text) cho mục risk–coverage — mục 6 của roadmap.
+- **Experiment log**: `experiments/EXPERIMENT-LOG.md` (E1–E10: lệnh, seed, file kết quả, số chính,
+  ghi chú các lần chạy bị thay thế).
 - 6 ref cũ bị thay vì không có full text: weed1968→yang2020soap, matheny2020→jiang2017ai,
   khiem2026lung→rajpurkar2017chexnet, nguyen2024b→emwodew2021emr, tri2025stress→(xoá mệnh đề),
   who2019→decision4469.

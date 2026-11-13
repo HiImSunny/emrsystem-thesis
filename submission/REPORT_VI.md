@@ -3,7 +3,7 @@
 # Bản nộp hội thảo (v3) — EMR + RAG cho phòng khám nhỏ Việt Nam
 
 Tệp chính: `paper1_emr_ai_v2.tex` → `LuongDuyKhang_223131_DH22TIN01_GVHD-VoVanPhuc_EMRSystem.pdf`
-(13 trang, LNCS, 31 tài liệu tham khảo, biên dịch bằng pdfLaTeX, đã kiểm tra không lỗi và không có tham chiếu treo).
+(13 trang, LNCS, 32 tài liệu tham khảo, biên dịch bằng pdfLaTeX, đã kiểm tra không lỗi và không có tham chiếu treo).
 
 ## 1. Đã thay đổi những gì
 
