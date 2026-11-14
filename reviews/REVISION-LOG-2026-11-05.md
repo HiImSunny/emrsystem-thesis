@@ -142,3 +142,22 @@ nên đã sửa lại đúng máy đo. Nếu bản gốc thật sự đo trên R
 ## 9. Việc chưa làm
 
 - Revoke Gemini API key + quyết định repo GitHub (đang chờ người dùng).
+
+## 10. Hình to hơn (2026-11-14)
+
+Độc giả phản hồi hình quá nhỏ. Đổi kích thước và vẫn giữ **13 trang**:
+
+| Hình | trước | sau |
+|---|---|---|
+| Fig. 1 kiến trúc | `0.33\textwidth` (4,0 cm) | **`1.0\textwidth`** (12,2 cm) |
+| Fig. 2 Hit@k | `0.50\textwidth` (6,1 cm) | **`0.95\textwidth`** (11,6 cm) |
+| Fig. 3 risk–coverage | `0.42\textwidth` (5,1 cm) | **`0.80\textwidth`** (9,8 cm) |
+
+Fig. 2 được **vẽ lại** ở `figsize=(4.5, 1.95)` in (`experiments/make_figures.py`, nhãn 5,6–6,6 pt)
+để khi đặt ở `0.95\textwidth` chữ vẫn ~6,5 pt thay vì 4 pt như bản vẽ khổ 6,4 in bị thu nhỏ.
+Fig. 3 vốn vẽ ở khổ 3,3 in nên đặt 0,80 là gần tỉ lệ 1:1.
+
+Bù chỗ bằng cách nén prose (không bỏ số liệu hay kết quả nào): gộp câu mô tả M0–M4,
+bỏ đoạn "qualitative review…" (gộp vào limitation 5), rút gọn câu router/IRB/limitation,
+bỏ ví dụ narrative tiếng Việt trong §4.1, rút caption bảng 3–4.
+Kiểm lại: 13 trang, 0 lỗi, 0 undefined ref, 0 overfull, abstract 229 từ, 32 ref ↔ 32 `\cite`.
