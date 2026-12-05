@@ -421,11 +421,12 @@ def main() -> None:
     fig.savefig(out_pdf, bbox_inches="tight")
     fig.savefig(R.RESULTS / "fig_calibration.png", dpi=300, bbox_inches="tight")
     plt.close(fig)
-    shutil.copy(out_pdf, R.REPO / "fig_calibration.pdf")
+    (R.REPO / "paper").mkdir(exist_ok=True)
+    shutil.copy(out_pdf, R.REPO / "paper" / "fig_calibration.pdf")
 
     out_json = R.RESULTS / "calibration_v7.json"
     out_json.write_text(json.dumps(res, indent=2, ensure_ascii=False), "utf-8")
-    print(f"wrote {out_json} and {out_pdf} (copied to {R.REPO / 'fig_calibration.pdf'})")
+    print(f"wrote {out_json} and {out_pdf} (copied to {R.REPO / 'paper' / 'fig_calibration.pdf'})")
 
 
 if __name__ == "__main__":

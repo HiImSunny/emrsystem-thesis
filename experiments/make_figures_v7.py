@@ -151,8 +151,9 @@ def main() -> None:
     fig.savefig(out_pdf, bbox_inches="tight")
     fig.savefig(out_png, dpi=300, bbox_inches="tight")
     plt.close(fig)
-    shutil.copy(out_pdf, REPO / "fig_retrieval_hitk.pdf")
-    print(f"wrote {out_pdf} and copied to {REPO / 'fig_retrieval_hitk.pdf'}")
+    (REPO / "paper").mkdir(exist_ok=True)
+    shutil.copy(out_pdf, REPO / "paper" / "fig_retrieval_hitk.pdf")
+    print(f"wrote {out_pdf} and copied to {REPO / 'paper' / 'fig_retrieval_hitk.pdf'}")
 
 
 if __name__ == "__main__":

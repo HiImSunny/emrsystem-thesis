@@ -78,10 +78,11 @@ def clean_prose_sentences(tex: str) -> list[str]:
 def main() -> int:
     errors: list[str] = []
 
-    tex_path = REPO / "paper1_emr_ai_v7.tex"
-    bib_path = REPO / "refs.bib"
-    log_path = REPO / "paper1_emr_ai_v7.log"
-    pdf_path = REPO / "paper1_emr_ai_v7.pdf"
+    paper_dir = REPO / "paper"
+    tex_path = paper_dir / "paper1_emr_ai_v7.tex"
+    bib_path = paper_dir / "refs.bib"
+    log_path = paper_dir / "paper1_emr_ai_v7.log"
+    pdf_path = paper_dir / "paper1_emr_ai_v7.pdf"
 
     tex = tex_path.read_text(encoding="utf-8")
     tex_plain = tex.replace("{,}", ",")
