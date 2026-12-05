@@ -942,7 +942,7 @@ public class ApplicationDbContext : DbContext
     {
         return
         [
-            new AISetting { SettingId = 1, SettingKey = "gemini_api_key", SettingValue = EncryptSeedValue("<REDACTED_GEMINI_API_KEY>"), IsEncrypted = true, Description = "Google Gemini API Key", UpdatedAt = DateTime.UtcNow },
+            new AISetting { SettingId = 1, SettingKey = "gemini_api_key", SettingValue = EncryptSeedValue(Environment.GetEnvironmentVariable("GEMINI_API_KEY") ?? ""), IsEncrypted = true, Description = "Google Gemini API Key", UpdatedAt = DateTime.UtcNow },
             new AISetting { SettingId = 2, SettingKey = "gemini_model", SettingValue = "gemini-3.1-flash-lite", IsEncrypted = false, Description = "Gemini model ID", UpdatedAt = DateTime.UtcNow },
             new AISetting { SettingId = 3, SettingKey = "ollama_base_url", SettingValue = "http://localhost:11434", IsEncrypted = false, Description = "Ollama server URL", UpdatedAt = DateTime.UtcNow },
             new AISetting { SettingId = 4, SettingKey = "ollama_model", SettingValue = "qwen3:8b", IsEncrypted = false, Description = "Ollama model name", UpdatedAt = DateTime.UtcNow },

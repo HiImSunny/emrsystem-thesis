@@ -244,8 +244,6 @@ def main():
     diagnose_service = ClinicalDiagnosisService(rag_engine)
     
     gemini_key = args.gemini_key or os.environ.get("GEMINI_API_KEY", "")
-    if not gemini_key and (args.provider == "gemini" or args.provider == "both"):
-        gemini_key = "<REDACTED_GEMINI_API_KEY>"
         
     run_ablation = not args.no_ablation
     
