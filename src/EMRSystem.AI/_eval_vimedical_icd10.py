@@ -32,7 +32,7 @@ retriever = ICD10Retriever.load(emb_path, idx_path)
 v3 = V3Pipeline(Config.HIERARCHICAL_MODEL_PATH, retriever)
 v4 = V4Pipeline(v3, retriever)
 
-api_key = "<REDACTED_API_KEY>"
+api_key = os.environ.get("GEMINI_API_KEY", "")
 ai_settings = {
     "gemini_api_key": api_key,
     "gemini_model": "gemini/gemini-3.1-flash-lite",

@@ -1,0 +1,154 @@
+{
+  "protocol": {
+    "oof_folds": 5,
+    "oof_seed": 7,
+    "code_group_split_seed": 13,
+    "candidates": 100,
+    "features": [
+      "P_char",
+      "P_word",
+      "K_char",
+      "K_sbert",
+      "P_sbert",
+      "NB_char",
+      "NB_word",
+      "CH",
+      "prior",
+      "rank"
+    ],
+    "n_features": 10,
+    "weights": {
+      "P_word": 1.0,
+      "K_char": 0.5,
+      "K_sbert": 2.0,
+      "P_sbert": 0.15
+    },
+    "selected_ranker": {
+      "hist_gradient_boosting": true,
+      "max_iter": 300,
+      "learning_rate": 0.08,
+      "max_leaf_nodes": 15,
+      "max_depth": 2,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0
+    },
+    "indexing_bug_fixed": true,
+    "note": "Global training query indices used as qid; 80/20 partition grouped strictly by gold code (20% code-grouped holdout); leak-free per-fold TF-IDF vectorizers."
+  },
+  "oof_stats": {
+    "n_train": 8413,
+    "n_test": 2133,
+    "oof_rows": 811800,
+    "oof_positives": 8118,
+    "oof_queries_with_gold_in_top100": 8118,
+    "gold_missing_in_top100_oof": 295
+  },
+  "code_grouped_20pct_holdout": {
+    "n_codes_train_A": 260,
+    "n_codes_holdout_B": 66,
+    "n_queries_train_A": 6698,
+    "n_queries_holdout_B": 1420,
+    "grid": [
+      {
+        "depth": 2,
+        "leaves": 15,
+        "hit1": 49.23,
+        "hit3": 65.99,
+        "hit5": 72.54
+      },
+      {
+        "depth": 3,
+        "leaves": 31,
+        "hit1": 48.94,
+        "hit3": 65.28,
+        "hit5": 72.25
+      },
+      {
+        "depth": null,
+        "leaves": 31,
+        "hit1": 48.94,
+        "hit3": 64.08,
+        "hit5": 71.2
+      }
+    ],
+    "best_ranker": {
+      "hit1": 49.23,
+      "hit3": 65.99,
+      "hit5": 72.54
+    },
+    "fusion_same_lists": {
+      "hit1": 49.93,
+      "hit3": 67.11,
+      "hit5": 74.01,
+      "n_queries": 1420
+    }
+  },
+  "test_results": {
+    "M7_fusion": {
+      "n_test": 2133,
+      "hit1": 50.4,
+      "hit3": 68.26,
+      "hit5": 73.65,
+      "mrr": 0.5968,
+      "mrr_full": 0.6135,
+      "hit1_count": 1075,
+      "hit3_count": 1456,
+      "hit5_count": 1571,
+      "hit1_ci95": [
+        48.3,
+        52.5
+      ],
+      "hit3_ci95": [
+        66.3,
+        70.2
+      ],
+      "hit5_ci95": [
+        71.7,
+        75.5
+      ]
+    },
+    "GBM_ranker_10feat": {
+      "n_test": 2133,
+      "hit1": 50.45,
+      "hit3": 68.54,
+      "hit5": 73.42,
+      "mrr": 0.5987,
+      "mrr_full": 0.6162,
+      "hit1_count": 1076,
+      "hit3_count": 1462,
+      "hit5_count": 1566,
+      "hit1_ci95": [
+        48.3,
+        52.6
+      ],
+      "hit3_ci95": [
+        66.5,
+        70.5
+      ],
+      "hit5_ci95": [
+        71.5,
+        75.2
+      ]
+    },
+    "mcnemar_fusion_vs_ranker": {
+      "comparison": "M7_fusion_vs_GBM_ranker_10feat",
+      "n": 2133,
+      "hit1_A": 50.4,
+      "hit1_B": 50.45,
+      "b_A_only": 4,
+      "c_B_only": 5,
+      "delta_pp": 0.05,
+      "delta_ci95_newcombe": [
+        -0.23,
+        0.32
+      ],
+      "discordant_or": 1.25,
+      "discordant_or_ci95": [
+        0.336,
+        4.655
+      ],
+      "p_raw": 1.0
+    }
+  },
+  "elapsed_s": 111.53
+}

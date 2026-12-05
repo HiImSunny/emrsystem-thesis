@@ -28,7 +28,7 @@ v3 = V3Pipeline(Config.HIERARCHICAL_MODEL_PATH, retriever)
 v4 = V4Pipeline(v3, retriever)
 print("V4 pipeline loaded.")
 
-api_key = "<REDACTED_API_KEY>"
+api_key = os.environ.get("GEMINI_API_KEY", "")
 model = "gemini/gemini-3.1-flash-lite"
 base_url = "http://localhost:20128/v1"
 

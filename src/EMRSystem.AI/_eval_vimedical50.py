@@ -37,7 +37,7 @@ v3 = V3Pipeline(Config.HIERARCHICAL_MODEL_PATH, retriever)
 v4 = V4Pipeline(v3, retriever)
 
 ai_settings = {
-    "gemini_api_key": os.environ.get("GEMINI_API_KEY", "<REDACTED_API_KEY>"),
+    "gemini_api_key": os.environ.get("GEMINI_API_KEY", ""),
     "gemini_model": "ag/gemini-3-flash-agent",
     "gemini_base_url": "http://localhost:20128/v1",
     "ollama_base_url": "http://localhost:11434",

@@ -11,7 +11,7 @@ D_FILE = os.path.join(DATA, "trainD.tsv")
 OUTPUT = os.path.join(BASE, "data", "codiesp_test_vi.json")
 
 API_URL = "http://localhost:20128/v1/chat/completions"
-API_KEY = "<REDACTED_API_KEY>"
+API_KEY = os.environ.get("GEMINI_API_KEY", "")
 MODEL = "oc/deepseek-v4-flash-free"
 
 D_FILE = os.path.join(DATA, "testD.tsv")

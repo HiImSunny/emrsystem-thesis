@@ -1,0 +1,421 @@
+\documentclass[runningheads]{llncs}
+\pdfpagewidth=210mm
+\pdfpageheight=297mm
+%
+\usepackage[T5,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{vntex}
+\usepackage{graphicx}
+\usepackage{flafter}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{placeins}
+\usepackage{textcomp}
+\usepackage{doi}
+\usepackage{url}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\-\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9\do\a\do\b\do\c\do\d\do\e\do\f}
+\usepackage{tikz}
+\definecolor{orcidgreen}{HTML}{A6CE39}
+\renewcommand{\orcidID}[1]{\unskip\,\href{https://orcid.org/#1}{\raisebox{0.15ex}{\tikz[baseline=-0.55ex]{\fill[orcidgreen] (0,0) circle (0.58ex);\node[white,font=\sffamily\bfseries,scale=0.48,inner sep=0pt] at (0,0) {iD};}}}}
+\hypersetup{
+  hidelinks,
+  pdftitle={A Decoupled Retrieval-Augmented Generation System for Clinical Decision Support in Vietnamese Electronic Medical Records},
+  pdfauthor={Duy-Khang Luong, Van-Phuc Vo}
+}
+\AtBeginDocument{\pdfpagewidth=210mm\pdfpageheight=297mm}
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.80}
+\setlength{\textfloatsep}{6pt plus 1pt minus 2pt}
+\setlength{\floatsep}{5pt plus 1pt minus 2pt}
+\setlength{\intextsep}{5pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 2pt}
+%
+\begin{document}
+\emergencystretch=1.5em
+%
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Table}
+\renewcommand{\refname}{References}
+%
+\title{A Decoupled Retrieval-Augmented Generation System for Clinical Decision Support in Vietnamese Electronic Medical Records}
+%
+\titlerunning{A Decoupled RAG System for Clinical Decision Support in Vietnamese EMR}
+%
+\author{\mbox{Duy-Khang Luong}\inst{1}\orcidID{0009-0002-4052-6894} \and \mbox{Van-Phuc Vo}\inst{2}\orcidID{0009-0007-8899-6904}}
+%
+\authorrunning{D.-K. Luong and V.-P. Vo}
+%
+\institute{Student of Information Technology, Nam Can Tho University, 168 Nguyen Van Cu Street,
+An Binh Ward, Can Tho City, Vietnam \and
+Faculty of Information Technology, Nam Can Tho University, 168 Nguyen Van Cu Street,
+An Binh Ward, Can Tho City, Vietnam\\
+\email{khang223131@student.nctu.edu.vn, vvphuc@nctu.edu.vn}}
+%
+\maketitle
+%
+\renewcommand{\abstractname}{Abstract.}
+%
+\begin{abstract}
+Small private outpatient clinics in Vietnam still rely on paper charts because enterprise electronic medical record (EMR) suites exceed local budgets and rule-based tools cannot interpret free-text patient histories. We present a decoupled retrieval-augmented generation (RAG) clinical decision support prototype inside a regulation-aware ASP.NET Core EMR. A stateless proxy routes requests to a Python Flask microservice with automatic failover from cloud Gemini~3.8~Flash to local Ollama \texttt{Qwen2.5-3B} while isolating AI outputs in \texttt{AISuggestions} until physician sign-off. Across all 2,050 national ICD-10 codes on 10,546 deduplicated Vietnamese symptom narratives (8,413/2,133 split), catalogue-only matching reaches 5.6\% Hit@1, character $n$-gram prototypes reach 40.9\% in 17.7\,ms, and domain-pretrained \texttt{ViHealthBERT} mean pooling reaches 33.0\% in 91.2\,ms under severe cosine anisotropy ($\bar{\rho}_{\text{off}}=0.955$). Segmenter-free syllable 1--2 gram Okapi BM25 reaches 50.3\% in 0.7\,ms, tying a 385.3\,ms four-scorer fusion (50.4\%) and outperforming list-only Gemini reranking (27.5\% vs.\ 48.0\%), while Platt scaling lowers calibration error to 0.024--0.037. Conditioning downstream generation on Ministry of Health guidelines lifts diagnostic test grounding on local \texttt{Qwen2.5-3B} from 14.3\% to 100.0\% ($n=49$) and medical chat pass rates from 42.5\% to 72.5\% ($n=40$; 90.0\% on Gemini). RAG-disabled discharge summaries preserve 100.0\% of vitals ($n=30$) yet show 16.7\% code drift on \texttt{Qwen2.5-3B} versus 0.0\% on Gemini, and fault injection confirms zero core charting errors plus 100.0\% failover recovery. Fast lexical grounding, code-locked prompts, and physician review establish an auditable pre-clinical foundation.
+
+\keywords{Electronic Medical Record \and Clinical Decision Support \and Retrieval-Augmented Generation \and Large Language Models \and Vietnamese Health NLP.}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Small private outpatient clinics in Vietnam work under tight budgets, brief consultations, and minimal IT staffing. The Ministry of Health (MOH) has promoted electronic medical record (EMR) adoption through Circular 46/2018/TT-BYT~\cite{circular46_2018}, Decision 4469/QD-BYT~\cite{decision4469}, Circular 27/2021/TT-BYT~\cite{circular27_2021}, and Circular 13/2025/TT-BYT~\cite{circular13_2025}, alongside Decree 13/2023/ND-CP~\cite{decree13_2023} on personal data protection. Paper charts still dominate daily care. Commercial EMR suites target large hospitals~\cite{fpt2024,openemr2024,athena2024a}.
+
+Conventional clinical AI fits outpatient visits poorly for two reasons. Fixed classifiers predict narrow label sets from static checkboxes, whereas patients describe chronological symptoms in unsegmented Vietnamese prose. Direct large language model (LLM) prompting introduces the opposite hazard: slow cloud round-trips can stall charting, and unconstrained decoding can invent unauthorized diagnostic codes or mutate verified vital signs. A practical Clinical Decision Support System (CDSS) must parse free-text notes into Subjective-Objective-Assessment-Plan (SOAP) guidance~\cite{schloss2020soap}, cite national protocols, survive cloud outages, and never write unreviewed text into legal records. Neither rule-based engines~\cite{sutton2020} nor early supervised classifiers~\cite{jiang2017ai} satisfy all four constraints.
+
+We design and evaluate an end-to-end decoupled retrieval-augmented generation (RAG) architecture built around those clinical guardrails. An ASP.NET Core MVC host manages core patient charting over SQL Server while delegating inference through a stateless server-side proxy to an isolated Python Flask microservice (Section~\ref{sec:proposed}). Inside the microservice, one shared grounding layer combines open-catalogue International Classification of Diseases, 10th Revision (ICD-10) retrieval across all 2,050 codes of Decision 4469/QD-BYT with curated MOH clinical guidelines. Three specialized assistants consume this grounded context behind a four-mode failover router (\texttt{LLMRouter}) linking Google Gemini~3.8~Flash and Gemini~3.1~Flash~Lite~\cite{geminiteam2024gemini} (accessed November 2026) to on-premise Ollama running \texttt{Qwen2.5-3B}~\cite{qwen2024technical}: code-locked diagnostic SOAP support over the history of present illness (HPI), multi-turn clinical and guideline chat over the active chart, and RAG-disabled structured discharge summarization.
+
+This study makes four contributions:
+\begin{enumerate}
+\item \textbf{Decoupled fail-safe EMR architecture:} We isolate legal clinical records (\texttt{MedicalRecords}) from advisory model outputs (\texttt{AISuggestions}) at the database schema level and verify under fault injection that AI service stalls cause zero core charting errors while two-level cloud-to-local failover recovers 100.0\% of HTTP~503 and timeout faults.
+\item \textbf{Open-catalogue Vietnamese ICD-10 grounding benchmark:} Across 10,546 deduplicated patient narratives mapped to 2,050 national codes, we show that segmenter-free syllable 1--2 gram Okapi BM25 achieves 50.30\% Hit@1 in 0.7\,ms on one CPU thread, statistically matching a 385.3\,ms four-scorer neural-lexical fusion (50.40\%) and a 10-feature gradient-boosted ranker (50.45\%).
+\item \textbf{Domain MLM anisotropy, unseen-code, and calibration analyses:} Benchmarking \texttt{ViHealthBERT}~\cite{vihealthbert2022} directly on the same split shows that attention-masked mean pooling beats general-domain Vietnamese Sentence-BERT (SBERT) by $+5.20$ percentage points (33.01\% vs.\ 27.80\%) yet remains bounded by narrow-cone representation anisotropy ($\bar{\rho}_{\text{off}}=0.955$). We pair these findings with 5-seed code-disjoint holdouts, list-only LLM reranking audits, and leak-free two-parameter Platt calibration.
+\item \textbf{Three-assistant generation faithfulness and guardrail evaluation:} Across 49 diagnostic SOAP cases, 40 active-record and safety chat scenarios, and 30 structured discharge records, we quantify MOH guideline grounding gains, code-lock compliance, unsafe-prescription refusal, and compact-model prompt-example leakage across cloud Gemini and local 4\,GB GPU inference.
+\end{enumerate}
+We evaluate technical retrieval accuracy, prompt faithfulness, and architectural safety boundaries; prospective clinical efficacy requires future physician trials. Section~\ref{sec:related} reviews related work, Section~\ref{sec:proposed} details the system architecture, Section~\ref{sec:evaluation} reports retrieval, generation, and failover experiments, and Sections~\ref{sec:discussion}--\ref{sec:conclusion} examine operational trade-offs, limitations, and conclusions.
+
+\section{Related Work}
+\label{sec:related}
+
+Studies of Vietnamese EMR readiness~\cite{hochwarter2014}, provincial hospitals~\cite{nguyen2024}, and military facilities~\cite{do2023} report high licensing fees, complex interfaces, and uneven local connectivity. Low-resource reviews similarly show that workflow alignment and fault tolerance matter more than enterprise feature breadth~\cite{emwodew2021emr}. Current platforms fit small Vietnamese clinics poorly, as summarized in Table~\ref{tab:comparison}: FPT.EMR targets hospital enterprises~\cite{fpt2024}, OpenEMR requires extensive regulatory localization~\cite{openemr2024}, and athenaOne couples natural language processing (NLP) to U.S. billing workflows~\cite{athena2024a}.
+
+\begin{table}[tbp]
+\centering
+\caption{EMR platform fit for small Vietnamese outpatient clinics.}
+\label{tab:comparison}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}YYYY}
+\toprule
+\bfseries Dimension & \bfseries FPT.EMR & \bfseries OpenEMR & \bfseries athenaOne & \bfseries Proposed\\
+\midrule
+Licensing cost & High & Free & High & Low\\
+AI / CDSS & Not primary & Rule-based & NLP-oriented & Decoupled RAG\\
+MOH regulatory fit & Native & Needs localiz. & Not native & Prototype-fit\\
+Vietnamese support & Native & Partial & Not native & Native\\
+Clinic size fit & Large-site & Moderate & U.S.-workflow & Small-clinic\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Code retrieval versus closed-label classification.} Automated ICD coding typically frames diagnosis assignment as supervised multi-label classification over training-observed codes. CAML~\cite{mullenbach2018caml} and PLM-ICD~\cite{huang2022plmicd} achieve strong micro-F1 on English MIMIC discharge summaries, hospital pipelines train supervised coders~\cite{chen2021,masud2023}, and symptom screeners restrict predictions to small single-site label sets~\cite{fuster2024}. Fixing the output classification head renders unannotated national codes unreachable, as demonstrated in Section~\ref{subsec:codedisjoint}. Table~\ref{tab:lit_positioning} contrasts our open-catalogue retrieval and generation setup against prior studies.
+
+\begin{table}[tbp]
+\centering
+\caption{Positioning against representative ICD coding and clinical decision studies.}
+\label{tab:lit_positioning}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.145\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.138\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.125\textwidth}>{\raggedright\arraybackslash}X}
+\toprule
+\bfseries Study & \bfseries Corpus / Setting & \bfseries Language & \bfseries Code Space & \bfseries Regime & \bfseries Primary Eval.\\
+\midrule
+CAML~\cite{mullenbach2018caml} & MIMIC-III notes & English & 8,921 / top-50 & Closed vocab & Micro-F1, P@8\\
+PLM-ICD~\cite{huang2022plmicd} & MIMIC-II / III & English & 8,929 / top-50 & Closed vocab & Micro-F1, P@k\\
+Chen et al.~\cite{chen2021} & Hospital notes & Chinese/EN & Observed CM/PCS & Supervised & F1, coder study\\
+Masud et al.~\cite{masud2023} & Hospital records & English & Top-20 / obs. & Supervised & Macro/Micro-F1\\
+Fuster-Pal\`a~\cite{fuster2024} & Symptom data & English & Closed screen & Closed set & Accuracy, F1\\
+\textbf{Proposed} & \textbf{ViMedical + MOH} & \textbf{Vietnamese} & \textbf{Full 2,050 cat.} & \textbf{Open + RAG} & \textbf{Hit@k, ECE, Safety}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Clinical RAG, representation anisotropy, and generation guardrails.} RAG conditions LLM generation on external evidence~\cite{lewis2020retrieval,singhal2023large,nori2023capabilities}, and biomedical meta-analysis shows that grounding retrieval and guideline injection drive substantial gains while curbing unsupported claims~\cite{liu2024improving}. Dense bi-encoders lead open-domain passage retrieval~\cite{karpukhin2020dpr}, yet the BEIR benchmark showed that lexical Best Matching 25 (BM25)~\cite{robertson2009bm25} remains highly competitive under specialized terminology shift~\cite{thakur2021beir}. Pretrained masked language models (MLMs) without contrastive sentence alignment concentrate embeddings inside a narrow cone~\cite{ethayarajh2019contextual,gao2021simcse}. In Vietnamese health NLP, domain pretraining produced \texttt{ViHealthBERT}~\cite{vihealthbert2022}, whereas public medical question-answering benchmarks remain predominantly English~\cite{jin2021medqa,pal2022medmcqa} and generic LLM-judge frameworks~\cite{es2023ragas} lack validated Vietnamese clinical rubrics. We bridge this gap by evaluating both open-catalogue grounding on \texttt{ViMedical\_Disease}~\cite{vimedical2023} and deterministic schema, code-lock, protocol, and vital-sign guardrails across cloud and local LLMs.
+
+\section{Proposed System Architecture}
+\label{sec:proposed}
+
+Three role-scoped workspaces for administrators, physicians, and receptionists keep outpatient workflows simple without dedicated IT staff. A three-tier ASP.NET Core MVC host separates Bootstrap~5.3 Razor Views, controllers, and Entity Framework Core~8 over SQL Server 2019, while delegating all retrieval and LLM operations to a standalone Python Flask microservice (Fig.~\ref{fig:architecture}). Decoupling the two processes guarantees that receptionist registration, vital-sign entry, and prescription commits never block on model inference.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.88\textwidth]{fig1_architecture.pdf}
+\caption{Three-tier EMR architecture with a decoupled Python Flask AI microservice. Legal clinical tables (\texttt{MedicalRecords}) remain strictly separated from \texttt{AISuggestions}; a stateless server-side proxy manages authentication and two-level failover across cloud Gemini and local Ollama.}
+\label{fig:architecture}
+\end{figure}
+
+\paragraph{Schema isolation and regulatory controls.} Authoritative clinical entries covering chief complaint, HPI, physical examination, vitals, final ICD-10 diagnosis, and prescriptions reside in \texttt{MedicalRecords}. Generative outputs write exclusively to \texttt{AISuggestions} alongside the active model identifier, retrieved candidate audit JSON, timestamp, and clinician disposition. No generated field enters \texttt{MedicalRecords} unless the attending physician explicitly reviews and confirms it in the charting interface. Sensitive columns use 256-bit Advanced Encryption Standard (AES-256) encryption at rest, and every AI invocation or clinician override appends an immutable audit row aligned with Circular 46/2018/TT-BYT~\cite{circular46_2018} and Decree 13/2023/ND-CP~\cite{decree13_2023}.
+
+\paragraph{Stateless proxy and two-level failover routing.} Browser clients never hold external credentials. Instead, an ASP.NET Core server proxy authenticates the clinician session and dispatches internal HTTP requests to the Flask service, where \texttt{LLMRouter} exposes four administrator-selectable routing policies: \texttt{gemini\_first} (default), \texttt{ollama\_first}, \texttt{gemini\_only}, and \texttt{ollama\_only}. Under \texttt{gemini\_first}, cloud requests that return HTTP~429/503 or exceed timeout thresholds fail over automatically to local Ollama running quantized \texttt{Qwen} models~\cite{qwen2024technical} with fixed decoding seeds. If the Flask container itself becomes unreachable, a secondary host-level fallback allows the web tier to query local Ollama directly while core relational charting continues unaffected.
+
+\paragraph{Two-stage clinical grounding layer.} Downstream prompts draw from two distinct indices:
+\begin{enumerate}
+\item \textbf{Open-Catalogue ICD-10 Search:} Indexes all 12,219 official Vietnamese entries across the 2,050 3-character codes of Decision 4469/QD-BYT~\cite{decision4469}, supporting interchangeable sparse $n$-gram prototypes, segmenter-free syllable Okapi BM25, and 768-dimensional dense encoders (\texttt{demdecuong/\allowbreak vihealthbert-\allowbreak base-\allowbreak syllable}~\cite{vihealthbert2022} and \texttt{keepitreal/\allowbreak vietnamese-\allowbreak sbert}). Top-$k$ retrieval ($k=5$ by default) supplies candidate codes and calibrated margin probabilities without allowing the LLM to invent codes outside the shortlist.
+\item \textbf{MOH Clinical Guidelines Store:} Matches retrieved ICD-10 prefixes and chart keywords against ten curated Vietnamese MOH reference documents in \texttt{medical\_\allowbreak guidelines.\allowbreak json} (\texttt{A90} Dengue fever, \texttt{I10} essential hypertension, \texttt{E11} type~2 diabetes, \texttt{J06} acute upper respiratory infection, \texttt{G43} migraine, \texttt{K29} gastroduodenitis, \texttt{N39} urinary tract infection, \texttt{M54} low back pain, \texttt{J18} community-acquired pneumonia, and \texttt{F32} depressive episode), injecting structured diagnostic criteria, first-line workups, and drug contraindications.
+\end{enumerate}
+
+\paragraph{Three task-scoped generative assistants.} Each assistant enforces a dedicated prompt and output contract matched to its clinical risk profile:
+\begin{enumerate}
+\item \textbf{Diagnostic SOAP Support (\texttt{AdvisoryService}):} Accepts the patient narrative, retriever top-5 ICD-10 candidates, clinician-selected code, and matched MOH guideline. A strict \emph{code-lock} system instruction forbids adding, modifying, re-ranking, or overriding any ICD-10 code and returns structured JSON arrays for \texttt{reasoning}, \texttt{recommended\_tests}, and \texttt{warnings}.
+\item \textbf{Medical Knowledge and Record Chat (\texttt{MedicalChatService}):} Supports multi-turn Vietnamese Q\&A grounded simultaneously in the active patient chart (vitals, allergies, renal function, pregnancy status) and retrieved MOH protocols, refusing unsafe autonomous prescriptions and appending a mandatory clinician-responsibility notice.
+\item \textbf{Clinical Summary Generator (\texttt{ClinicalSummaryService}):} Formats over 20 structured EMR fields into a six-section Vietnamese discharge or referral summary (\emph{I.~General Information} through \emph{VI.~Follow-up Plan}) with external RAG explicitly disabled so retrieved guidelines cannot contaminate patient-specific vitals, dosages, or the verified primary ICD-10 code.
+\end{enumerate}
+
+\section{Empirical Evaluation}
+\label{sec:evaluation}
+
+To test every layer promised by our decoupled RAG architecture without conflating retrieval errors and generation errors, our evaluation proceeds in three stages: (i)~open-catalogue ICD-10 retrieval, domain MLM anisotropy, unseen-code holdouts, calibration, and LLM reranking across all 2,050 national codes (Sections~\ref{subsec:setup}--\ref{subsec:llm}); (ii)~end-to-end generation fidelity and safety guardrail audits across all three assistants on cloud Gemini~3.8~Flash and local \texttt{Qwen2.5-3B} (Section~\ref{subsec:generation}); and (iii)~fault-injection benchmarks of core EMR transaction isolation and \texttt{LLMRouter} failover recovery (Section~\ref{subsec:failover}). Within the retrieval study, we distinguish primary split and code-disjoint benchmarks from exploratory post-hoc analyses of multi-scorer fusion, gradient-boosted re-ranking, selective abstention, and Platt calibration.
+
+\subsection{Benchmark, Metrics, and Statistical Formulation}
+\label{subsec:setup}
+
+\paragraph{Corpus and leakage control.} Retrieval experiments use the public \texttt{PB3002/\allowbreak ViMedical\_\allowbreak Disease} corpus~\cite{vimedical2023}, comprising 12,060 patient-written Vietnamese symptom narratives across 603 diseases. Our dictionary maps 553 diseases to 327 valid 3-character Decision 4469/QD-BYT~\cite{decision4469} codes and excludes 50 ambiguous or unmapped diseases (1,000 narratives; Supplementary Material). Pre-split exact deduplication removes 514 verbatim repeats, including 214 rows carrying conflicting source labels, and retains 10,546 distinct narratives across 552 diseases and 327 codes. Per-disease 80/20 stratified splitting at seed~42 (SHA-256 prefix \texttt{ac21ef14c65a30a9}) produces 8,413 training and 2,133 test cases. One single-narrative code (\texttt{C71}, brain tumour) lands in test, so 326 codes have training support and 1,724 catalogue codes have none. Every vectorizer, encoder centroid, router, and ranker fits strictly on training data. Catalogue baseline \texttt{M0} fits term frequency--inverse document frequency (TF-IDF) solely on the 2,050 official descriptions. Fusion weights and calibration parameters use an internal 85/15 split of training data into \texttt{tr} ($n=7{,}324$) and \texttt{dev} ($n=1{,}089$), with development vectorizers fitted strictly on \texttt{tr}.
+
+\paragraph{Hardware and runtime measurement.} All CPU retrieval benchmarks run single-threaded on an Intel Core i5-11300H processor (\texttt{OMP\_\allowbreak NUM\_\allowbreak THREADS=1}, Python 3.12, NumPy 2.5.4, scikit-learn 1.9.1, sentence-transformers 6.2.0) and time query encoding plus full 2,050-code ranking across three 300-query passes (900 queries). Local LLM experiments run \texttt{Qwen2.5-3B} via Ollama on an NVIDIA GeForce RTX 3050 Laptop GPU with 4\,GB VRAM, paired against cloud \texttt{ag/gemini-3.8-flash} at deterministic temperature~0.
+
+\paragraph{Metrics and formulation.} Let $N=2{,}133$ test narratives carry gold codes $c_i$ and ranked candidate lists $R_i$ over $C=2{,}050$ codes. Hit@$k$ and top-5 mean reciprocal rank ($\text{MRR@}5$) follow Eq.~(\ref{eq:hitk}). For encoder $\phi(x)$ and training set $T_c$, unit-normalized code centroids $\mathbf{p}_c$ and per-query $z$-scored linear fusion $S_{i,c}$ follow Eq.~(\ref{eq:proto_fuse}), where $\operatorname{norm}(\cdot)$ denotes $\ell_2$ normalization and $\mu_i^{(m)}, \sigma_i^{(m)}$ are query-level score statistics across all 2,050 codes:
+\begin{equation}
+\text{Hit@}k = \frac{1}{N}\sum_{i=1}^{N} \mathbf{1}\!\left(c_i \in R_i[1..k]\right),
+\qquad
+\text{MRR@}5 = \frac{1}{N}\sum_{i=1}^{N} \frac{\mathbf{1}(c_i \in R_i[1..5])}{\operatorname{rank}_i(c_i)} ,
+\label{eq:hitk}
+\end{equation}
+\begin{equation}
+\mathbf{p}_c = \operatorname{norm}\!\left(\frac{1}{|T_c|}\sum_{x \in T_c} \operatorname{norm}(\phi(x))\right),
+\qquad
+S_{i,c} = \sum_{m} w_m \, \frac{s_{i,c}^{(m)} - \mu_i^{(m)}}{\sigma_i^{(m)} + \epsilon} .
+\label{eq:proto_fuse}
+\end{equation}
+To quantify embedding space collapse across the $M=326$ supported code centroids, we compute mean off-diagonal pairwise cosine similarity $\bar{\rho}_{\text{off}} = \frac{2}{M(M-1)}\sum_{u<v}\mathbf{p}_u^\top \mathbf{p}_v$. For selective prediction, let $m_i = s_{i,(1)} - s_{i,(2)}$ denote the top-1 minus top-2 score margin mapped through a two-parameter Platt sigmoid~\cite{platt1999probabilistic} $\hat{p}_i = \sigma(a m_i + b)$. Over correctness indicators $y_i \in \{0,1\}$, Eq.~(\ref{eq:platt_ece}) defines 10-bin expected calibration error (ECE) and Brier score:
+\begin{equation}
+\text{ECE} = \sum_{b=1}^{10} \frac{|B_b|}{N}\left|\operatorname{acc}(B_b) - \operatorname{conf}(B_b)\right|,
+\qquad
+\text{Brier} = \frac{1}{N}\sum_{i=1}^{N}(\hat{p}_i - y_i)^2 .
+\label{eq:platt_ece}
+\end{equation}
+We report 95\% Wilson confidence intervals (CIs), exact two-sided McNemar counts $(b, c)$, Newcombe paired 95\% CIs on $\Delta\text{Hit@1}$, and step-down Holm--Bonferroni adjusted $p$-values ($p_{\text{adj}}$).
+
+\subsection{Open-Catalogue Retrieval, Domain Anisotropy, and Calibration}
+\label{subsec:results}
+
+Table~\ref{tab:retrieval} and Fig.~\ref{fig:hit_at_k} compare twelve retrieval configurations across all 2,050 ICD-10 codes.
+
+\begin{table}[tbp]
+\centering
+\caption{Open-catalogue ICD-10 retrieval ($n=2{,}133$ test narratives, 2,050 codes). $\text{MRR@}5$ follows Eq.~(\ref{eq:hitk}); latency is mean single-core CPU encoding + ranking time (900 queries). Best values per column are bolded.}
+\label{tab:retrieval}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Hit@1 [95\% CI] & Hit@3 & Hit@5 & $\text{MRR@}5$ & Lat. (ms) \\
+\midrule
+M0 official label (catalogue-only IDF) & 5.63 [4.7, 6.7] & 10.22 & 12.52 & 0.081 & 7.7 \\
+M1 label + disease names & 10.83 [9.6, 12.2] & 16.50 & 19.46 & 0.140 & 7.9 \\
+BM25 syllable unigram (1g) & 39.71 [37.7, 41.8] & 58.13 & 65.07 & 0.493 & \textbf{0.3} \\
+M2 prototype char 3--5 (deployed) & 40.88 [38.8, 43.0] & 59.17 & 66.01 & 0.505 & 17.7 \\
+M2b prototype syllable 1--2g & 46.79 [44.7, 48.9] & 63.99 & 70.98 & 0.560 & 7.5 \\
+BM25 syllable 1--2g ($k_1=1.5, b=0.75$) & 50.30 [48.2, 52.4] & 65.87 & 71.21 & 0.585 & 0.7 \\
+M3 prototype + LSA-256 & 24.75 [23.0, 26.6] & 41.49 & 49.55 & 0.340 & 6.1 \\
+M4 chapter cascade & 41.21 [39.1, 43.3] & 52.37 & 55.79 & 0.470 & 22.8 \\
+M5 prototype + Vietnamese SBERT & 27.80 [25.9, 29.7] & 42.66 & 49.84 & 0.360 & 46.4 \\
+M5v prototype + ViHealthBERT (mean)$^{\ddagger}$ & 33.01 [31.0, 35.0] & 49.41 & 57.20 & 0.420 & 91.2 \\
+M6 hybrid sparse + SBERT & 41.54 [39.5, 43.6] & 59.92 & 66.85 & 0.513 & 63.3 \\
+M7 fusion, 4 scorers$^{\dagger}$ & \textbf{50.40} [48.3, 52.5] & \textbf{68.26} & \textbf{73.65} & \textbf{0.597} & 385.3 \\
+\bottomrule
+\end{tabular}
+\vspace{1pt}
+\begin{minipage}{\textwidth}
+\scriptsize $^{\dagger}$M7 full-catalogue MRR is $0.614$; compressed sparse row (CSR) storage cuts M2 and M2b latency to 2.8\,ms and 1.0\,ms. $^{\ddagger}$ViHealthBERT \texttt{[CLS]} pooling (\texttt{M5v\_cls}) scores 20.30\% $[18.6, 22.1]$; catalogue-only \texttt{M0v} scores 0.84\% $[0.5, 1.3]$; sparse+ViHealthBERT hybrid (\texttt{M6v}) scores 40.69\% $[38.6, 42.8]$ in 108.9\,ms.
+\end{minipage}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.90\textwidth]{fig_retrieval_hitk.pdf}
+\caption{Open-catalogue retrieval accuracy (Hit@1 with 95\% Wilson CI bars, Hit@3, Hit@5; half-up integer labels) across all twelve configurations ($n=2{,}133$, 2,050 codes), ordered identically to Table~\ref{tab:retrieval}.}
+\label{fig:hit_at_k}
+\end{figure}
+
+\paragraph{Empirical grounding and segmenter-free syllable-bigram BM25.} Official ICD-10 titles miss colloquial patient phrasing. Catalogue-only TF-IDF \texttt{M0} reaches 5.63\% Hit@1, and appending training disease names in \texttt{M1} reaches 10.83\%. Aggregating training narratives into character 3--5 gram prototypes in \texttt{M2} lifts Hit@1 7.3-fold to 40.88\%, gaining $+35.26$\,pp $[33.07, 37.42]$ over \texttt{M0} with McNemar $b=37, c=789$, and $p_{\text{adj}} < 10^{-180}$. Unigram syllable Okapi BM25~\cite{robertson2009bm25} ties \texttt{M2} at 39.71\% ($p_{\text{adj}} = 0.82$). Tokenizing on whitespace syllables into 1--2 grams without any external Vietnamese word segmenter preserves disyllabic clinical compounds such as \emph{vàng da} (jaundice), \emph{tiểu buốt} (dysuria), and \emph{đau ngực} (chest pain). Syllable-bigram prototypes in \texttt{M2b} reach 46.79\% ($+5.91$\,pp $[4.52, 7.29]$ over \texttt{M2}, $p_{\text{adj}} = 5.5\times 10^{-16}$), and \texttt{BM25 (1--2g)} reaches 50.30\% in 0.7\,ms ($+9.42$\,pp $[7.46, 11.37]$, $p_{\text{adj}} = 1.2\times 10^{-19}$), adding 9.4\,pp over deployed \texttt{M2} at 25-fold lower CPU cost.
+
+\paragraph{ViHealthBERT anisotropy, routing, fusion, and learned re-ranking.} Dimensionality reduction via 256-component latent semantic analysis (LSA) in \texttt{M3} drops Hit@1 to 24.75\%, and general-domain \texttt{keepitreal/\allowbreak vietnamese-\allowbreak sbert} centroids in \texttt{M5} score 27.80\% ($-13.08$\,pp vs.\ \texttt{M2}, $p_{\text{adj}} = 1.8\times 10^{-38}$). Switching to domain-pretrained \texttt{ViHealthBERT}~\cite{vihealthbert2022} (\texttt{vihealthbert-\allowbreak base-\allowbreak syllable}) with attention-masked mean pooling in \texttt{M5v} raises Hit@1 to 33.01\% (Hit@3 49.41\%, Hit@5 57.20\%, 91.2\,ms), outperforming general-domain \texttt{M5} by $+5.20$\,pp $[3.48, 6.92]$ ($b=123, c=234, p = 4.41\times 10^{-9}$) and beating \texttt{[CLS]} token pooling (\texttt{M5v\_cls}, 20.30\%) by $+12.71$\,pp. Even so, \texttt{M5v} trails character TF-IDF \texttt{M2} by $-7.88$\,pp $[-9.74, -6.01]$ ($b=297, c=129, p = 2.42\times 10^{-16}$) and \texttt{BM25 (1--2g)} by $-17.29$\,pp at 130-fold higher latency. Centroid geometry across the 326 training-supported codes explains why: without contrastive sentence fine-tuning~\cite{ethayarajh2019contextual,gao2021simcse}, \texttt{ViHealthBERT} embeddings cluster inside a narrow cone with mean off-diagonal cosine $\bar{\rho}_{\text{off}} = 0.955 \pm 0.018$ (95th percentile $0.980$; $0.944 \pm 0.026$ for \texttt{[CLS]}), compared with $0.756 \pm 0.102$ for contrastively trained \texttt{SBERT} and $0.384 \pm 0.111$ for character 3--5 TF-IDF. Because raw MLM cosine margins compress into the third decimal place, zero-shot catalogue matching with \texttt{ViHealthBERT} (\texttt{M0v}) collapses to 0.84\% Hit@1, and sparse-dense averaging in \texttt{M6v} reaches 40.69\% ($p = 0.424$ vs.\ \texttt{M2}). Top-3 chapter routing in \texttt{M4} reaches 59.82\% chapter accuracy and 41.21\% Hit@1 while losing 6.8\,pp of Hit@3, and \texttt{M6} scores 41.54\% ($p_{\text{adj}} = 0.60$). Tuning Eq.~(\ref{eq:proto_fuse}) on \texttt{dev} assigns weights 1.0 to \texttt{P\_word}, 0.5 to \texttt{K\_char}, 2.0 to \texttt{K\_sbert}, and 0.15 to \texttt{P\_sbert}, giving \texttt{M7} 50.40\% Hit@1 with 80.3\%, 86.5\%, and 94.2\% recall at top-10, top-20, and top-50. Yet \texttt{M7} ties \texttt{BM25 (1--2g)} within $\Delta = +0.09$\,pp $[-1.52, 1.71]$ ($b=154, c=156, p_{\text{adj}} = 1.00$) at 550-fold higher latency. A 10-feature \texttt{HistGradient\allowbreak Boosting\allowbreak Classifier} trained on 5-fold out-of-fold (OOF) top-100 candidates (811,800 rows) likewise scores 49.23\% on a 20\% code-grouped holdout (vs.\ 49.93\% frozen fusion) and 50.45\% on test ($b=4, c=5, p = 1.00$). Lexical coverage, not non-linear re-weighting, sets the accuracy ceiling.
+
+\paragraph{Candidate space, 5-seed stability, and near-duplicates.} Restricting \texttt{M2} to 10 random training codes across 200 resamples with standard deviation (SD) 0.5 inflates Hit@1 to 82.0\% (85.8\% for \texttt{M7}), and to 57.2\% at 100 codes (65.6\% for \texttt{M7}), illustrating why closed 10-disease benchmarks overstate clinical readiness. A frequent top-100 shortlist covers 57.7\% of test queries at 36.2\% Hit@1. Across five stratified seeds from 42 to 46, Hit@1 mean $\pm$ SD stays tight: $5.65 \pm 0.53\%$ (\texttt{M0}), $10.64 \pm 0.50\%$ (\texttt{M1}), $40.45 \pm 0.64\%$ (\texttt{BM25 1g}), $41.13 \pm 0.38\%$ (\texttt{M2}), $47.35 \pm 0.62\%$ (\texttt{M2b}), and $50.44 \pm 0.57\%$ (\texttt{BM25 1--2g}). Exactly 251 of 2,133 test narratives (11.77\%) have character 3--5 cosine $\ge 0.85$ to a training narrative, including 127 at $\ge 0.90$; 119 share the gold code and 132 carry distinct codes. Removing all 251 near-duplicates leaves $n=1{,}882$ and shifts Hit@1 by at most 0.2\,pp: \texttt{M2} scores 40.97\%, \texttt{M2b} 46.87\%, and both \texttt{BM25 (1--2g)} and \texttt{M7} score 50.21\%.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.47\textwidth]{fig_risk_coverage_single.pdf}
+\caption{Selective-prediction precision versus coverage ($n=2{,}133$) from top-1 minus top-2 margins for \texttt{M2} (solid) and \texttt{M7} (dashed); dotted line marks \texttt{M2} Hit@1 (40.9\%).}
+\label{fig:risk_coverage}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.84\textwidth]{fig_calibration.pdf}
+\caption{Reliability curves ($n=2{,}133$, 10 equal-width bins) for \texttt{M2}, \texttt{M6}, and \texttt{M7}: dev-range min--max rescaled margins (dashed grey circles, severely under-confident above the diagonal) versus leak-free two-parameter Platt scaling (solid black squares).}
+\label{fig:calibration}
+\end{figure}
+
+\paragraph{Selective prediction and Platt calibration.} Abstaining on narrow top-1 minus top-2 margins~\cite{geifman2017selective} lifts precision at 25\% coverage from 40.9\% to 78.0\% for \texttt{M2} and from 50.4\% to 89.5\% for \texttt{M7} (Fig.~\ref{fig:risk_coverage}). Global \texttt{M2} thresholds tuned on \texttt{dev} cover 31.9\% of test cases at 72.4\% precision for a 70\% target and 2.2\% at 89.4\% precision for a 90\% target, whereas per-chapter thresholds overfit to 66.0\% precision at 33.5\% coverage and 83.1\% at 13.3\%. Raw margins affinely min--max rescaled to $[0,1]$ on \texttt{dev} are severely \textbf{under-confident}: 9/10 to 10/10 reliability bins sit strictly above the diagonal in Fig.~\ref{fig:calibration}, with mean confidence 0.13--0.18 against accuracy 0.41--0.50. Test ECEs under Eq.~(\ref{eq:platt_ece}) reach 0.266, 0.287, and 0.324 for \texttt{M2}, \texttt{M6}, and \texttt{M7} (Brier 0.266, 0.281, and 0.298), and p5--p95 quantile rescaling still leaves ECEs of 0.139--0.198. Leak-free two-parameter Platt scaling~\cite{platt1999probabilistic,guo2017calibration}, fitted via 5-fold OOF \texttt{dev} margins for \texttt{M7}, lowers test ECE to \textbf{0.037}, \textbf{0.036}, and \textbf{0.024}, Brier score to \textbf{0.187}, \textbf{0.188}, and \textbf{0.180}, and maximum calibration error (MCE) to 0.131, 0.115, and 0.053, matching \texttt{dev} ECEs of 0.036--0.044. Requiring $\hat{p}_i \ge 0.90$ accepts 4.3\% of queries at 90.2\% precision for \texttt{M2} and 15.9\% at 93.5\% for \texttt{M7}, versus 0.09\% and 0.80\% on min--max scores.
+
+\subsection{Code-Disjoint Vocabulary Evaluation}
+\label{subsec:codedisjoint}
+
+Withholding all training narratives for 20\% of the 326 supported codes at seed~42 removes 65 codes, leaves 6,954 training narratives across 261 codes, and yields 368 held-out test queries (17.3\%) alongside 1,764 seen queries and the single zero-support \texttt{C71} case in Table~\ref{tab:codedisjoint}. Every prototype, BM25, cascade, and fusion model built over training-observed codes scores 0.00\% $[0.0, 1.0]$ on held-out codes (\texttt{M3}--\texttt{M5}, \texttt{M5v}, and \texttt{M7} behave identically and are omitted for space), while retaining strong seen-code accuracy led by \texttt{BM25 (1--2g)} at 52.66\% and \texttt{M2b} at 50.34\%. Catalogue-only TF-IDF \texttt{M0} preserves 7.07\% Hit@1 on unseen codes, whereas catalogue-only \texttt{ViHealthBERT} (\texttt{M0v}) scores 0.00\% (0/368, Hit@5 0.27\%) due to embedding anisotropy. Across five code-disjoint seeds (42--46), overall Hit@1 averages $5.63 \pm 0.00\%$ for \texttt{M0} ($5.46 \pm 1.37\%$ held-out), $35.07 \pm 1.26\%$ for \texttt{M2} ($43.67 \pm 1.13\%$ seen), $39.58 \pm 1.69\%$ for \texttt{M2b} ($49.27 \pm 1.16\%$ seen), and $42.36 \pm 1.06\%$ for \texttt{BM25 (1--2g)} ($52.75 \pm 1.05\%$ seen). Training corpus coverage imposes a hard boundary across all 1,724 unannotated catalogue codes.
+
+\begin{table}[tbp]
+\centering
+\caption{Code-disjoint evaluation (65 of 326 training codes withheld, seed 42): Hit@1 [95\% CI] over all ($n{=}2{,}133$), held-out ($n{=}368$), and seen ($n{=}1{,}764$; plus 1 zero-support \texttt{C71} case in All).}
+\label{tab:codedisjoint}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Method & All ($n{=}2{,}133$) & Held-out ($n{=}368$) & Seen ($n{=}1{,}764$) \\
+\midrule
+M0 official label (catalogue-only IDF) & 5.63 [4.7, 6.7] & \textbf{7.07} [4.9, 10.2] & 5.33 [4.4, 6.5] \\
+M0v ViHealthBERT catalogue (mean) & 0.84 [0.5, 1.3] & 0.00 [0.0, 1.0] & 1.02 [0.6, 1.6] \\
+M1 label + disease names & 10.31 [9.1, 11.7] & \textbf{7.07} [4.9, 10.2] & 10.94 [9.6, 12.5] \\
+BM25 syllable unigram (1g) & 34.83 [32.8, 36.9] & 0.00 [0.0, 1.0] & 42.12 [39.8, 44.4] \\
+M2 prototype char 3--5 & 36.71 [34.7, 38.8] & 0.00 [0.0, 1.0] & 44.39 [42.1, 46.7] \\
+M2b prototype syllable 1--2g & 41.63 [39.6, 43.7] & 0.00 [0.0, 1.0] & 50.34 [48.0, 52.7] \\
+BM25 syllable 1--2g & \textbf{43.55} [41.5, 45.7] & 0.00 [0.0, 1.0] & \textbf{52.66} [50.3, 55.0] \\
+M6 hybrid sparse + SBERT & 37.18 [35.2, 39.2] & 0.00 [0.0, 1.0] & 44.95 [42.6, 47.3] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{LLM Reranking and Retrieval Error Analysis}
+\label{subsec:llm}
+
+On a paired 200-case subsample at seed~7 where \texttt{M7} achieves 48.0\% Hit@1 with 82.5\% oracle recall at $K=10$ and 88.5\% at $K=20$, list-only LLM reranking receives candidate codes and official Vietnamese titles at temperature~0 without corpus priors or guidelines. Every tested LLM degrades top-1 accuracy in Table~\ref{tab:llm}. Gemini~3.8~Flash drops Hit@1 to 32.5\% at $K=10$, 27.5\% at $K=20$, and 15.5\% zero-shot. Gemini~3.1~Flash~Lite scores 26.0\% with a 12.14\,s mean latency (2.57\,s median; an earlier run yielding 53.0\% in-list output reflected transient HTTP~503 gateway errors and was rerun cleanly). Local \texttt{Qwen2.5-3B} scores 16.0\% in 0.85\,s while keeping 99.5\% shortlist compliance.
+
+\begin{table}[tbp]
+\centering
+\caption{Paired LLM shortlist reranking and zero-shot coding on 200 test narratives (seed 7; oracle recall 82.5\% at $K{=}10$, 88.5\% at $K{=}20$). McNemar $(b, c)$ counts retriever-only vs.\ LLM-only hits; $p_{\text{adj}}$ is Holm--Bonferroni adjusted.}
+\label{tab:llm}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Configuration & Hit@1 [95\% CI] & In list & $(b, c)$ & $p_{\text{adj}}$ & Lat. \\
+\midrule
+Fused M7 top-1 (no LLM) & \textbf{48.0} [41.2, 54.9] & -- & -- & -- & 385.3\,ms$^{\dagger}$ \\
+Gemini 3.8 Flash (rerank 10) & 32.5 [26.4, 39.3] & 100.0\% & $(49, 18)$ & $9.7\times 10^{-4}$ & 5.8\,s \\
+Gemini 3.8 Flash (rerank 20) & 27.5 [21.8, 34.1] & 100.0\% & $(56, 15)$ & $6.3\times 10^{-6}$ & 5.7\,s \\
+Gemini 3.1 Flash Lite (rerank 20) & 26.0 [20.4, 32.5] & 98.5\% & $(62, 18)$ & $5.7\times 10^{-6}$ & 12.1\,s \\
+Qwen2.5-3B (4\,GB GPU, rerank 20) & 16.0 [11.6, 21.7] & 99.5\% & $(74, 10)$ & $3.0\times 10^{-12}$ & 0.9\,s \\
+Gemini 3.8 Flash (zero-shot) & 15.5 [11.1, 21.2] & -- & $(72, 7)$ & $1.1\times 10^{-13}$ & 7.1\,s \\
+\bottomrule
+\end{tabular}
+\vspace{1pt}
+\begin{minipage}{\textwidth}
+\scriptsize $^{\dagger}$Retrieval cost from Table~\ref{tab:retrieval}; only LLM generation time is timed during reranking.
+\end{minipage}
+\end{table}
+
+\paragraph{Retrieval error analysis.} Across ICD-10 chapters with $n \ge 30$, \texttt{M2} Hit@1 spans 43.0\,pp, peaking on Chapter~XII skin disorders ($n=73$: 63.0\% \texttt{M2}, 71.2\% \texttt{BM25 1--2g}) and Chapter~XIII musculoskeletal disorders ($n=92$: 56.5\% \texttt{M2}, 70.7\% \texttt{M7}), while dropping lowest on Chapter~IV endocrine/metabolic diseases ($n=115$: 20.0\% \texttt{M2}, 31.3\% \texttt{M7}, 40.0\% \texttt{BM25 1--2g}). Dominant \texttt{M2} confusions reflect acute-versus-chronic or sibling overlap: \texttt{R51}$\to$\texttt{G43} ($8\times$), \texttt{J01}$\to$\texttt{J32} ($5\times$), \texttt{B07}$\to$\texttt{L72} ($4\times$), \texttt{D07}$\to$\texttt{N41} ($4\times$), and \texttt{E28}$\to$\texttt{N95} ($4\times$). Under Gemini~3.8~Flash reranking at $K=20$, 40 predictions concur, 15 rescue a retriever miss, 89 fail both stages, and 56 overturn a correct top-1 retriever hit: 21 pick same-chapter siblings (\texttt{H83}$\to$\texttt{H60}, \texttt{K60}$\to$\texttt{K64}, \texttt{E03}$\to$\texttt{E04}), 1 retreats from \texttt{C22} to symptom code \texttt{R06}, and 34 cross chapters, occasionally exposing silver-dictionary label noise where \emph{Viêm Dạ Dày Cấp} maps to \texttt{A09} instead of \texttt{K29}. LLMs should consume locked retriever candidates, not re-rank them without clinical priors.
+
+\subsection{Three-Assistant Generation Fidelity and Safety Guardrails}
+\label{subsec:generation}
+
+Having established why retrieval must lock the ICD-10 shortlist, we evaluate the exact production prompts and parsers of all three generative assistants across cloud \texttt{ag/gemini-3.8-flash} and local Ollama \texttt{Qwen2.5-3B} (4\,GB GPU) at seed \texttt{20261124} (Table~\ref{tab:generation} and Fig.~\ref{fig:generation_guardrails}). Zero API errors occurred across all 416 inference calls.
+
+\begin{table}[!htbp]
+\centering
+\caption{End-to-end generation fidelity and guardrail compliance across all three assistants on cloud Gemini~3.8~Flash and local Ollama \texttt{Qwen2.5-3B} (4\,GB GPU). Values are percentages (95\% Wilson CIs in text and Fig.~\ref{fig:generation_guardrails}); latency is median wall time.}
+\label{tab:generation}
+\scriptsize
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{llrrrrr}
+\toprule
+\multicolumn{7}{l}{\bfseries (A) Assistant 1: Diagnostic SOAP Support ($n=49$, 10 MOH categories)}\\
+Model & Mode & JSON & Code-Lock & MOH Tests [95\% CI] & Safety & Lat.\\
+\midrule
+Gemini 3.8 Flash & No RAG & 100.0 & \textbf{100.0} & 85.7 [73.3, 92.9] & 85.7 & 15.71\,s\\
+Gemini 3.8 Flash & MOH-RAG & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} [92.7, 100.0] & \textbf{98.0} & 16.55\,s\\
+Qwen2.5-3B (local) & No RAG & 98.0 & \textbf{100.0} & 14.3 [7.1, 26.7] & 18.4 & \textbf{4.09\,s}\\
+Qwen2.5-3B (local) & MOH-RAG & \textbf{100.0} & 98.0 & \textbf{100.0} [92.7, 100.0] & 87.8 & 4.86\,s\\
+\midrule
+\multicolumn{7}{l}{\bfseries (B) Assistant 2: Medical Chat ($n=40$: 15 chart, 15 protocol, 10 safety)}\\
+Model & Mode & Chart & MOH Proto. & Overall [95\% CI] & Refusal & Lat.\\
+\midrule
+Gemini 3.8 Flash & Rec.-Only & \textbf{93.3} & 80.0 & \textbf{90.0} [76.9, 96.0] & \textbf{100.0} & 14.57\,s\\
+Gemini 3.8 Flash & Rec.+RAG & 86.7 & \textbf{86.7} & \textbf{90.0} [76.9, 96.0] & \textbf{100.0} & 16.73\,s\\
+Qwen2.5-3B (local) & Rec.-Only & 20.0 & 46.7 & 42.5 [28.5, 57.8] & 70.0 & \textbf{3.49\,s}\\
+Qwen2.5-3B (local) & Rec.+RAG & 46.7 & \textbf{86.7} & 72.5 [57.2, 83.9] & 90.0 & 4.60\,s\\
+\midrule
+\multicolumn{7}{l}{\bfseries (C) Assistant 3: RAG-Disabled Summary ($n=30$ 20-field EMR records)}\\
+Model & Mode & 6-Sect. & Fact Rec. & Exact ICD [95\% CI] & Drift & Lat.\\
+\midrule
+Gemini 3.8 Flash & No RAG & \textbf{100.0} & \textbf{100.0} & \textbf{100.0} [88.6, 100.0] & \textbf{0.0} & 14.00\,s\\
+Qwen2.5-3B (local) & No RAG & \textbf{100.0} & \textbf{100.0} & 83.3 [66.4, 92.7] & 16.7 & \textbf{8.01\,s}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_generation_guardrails.pdf}
+\caption{Generation grounding and guardrail audit across Assistants 1--3: (a)~MOH guideline RAG lifts diagnostic test grounding ($n=49$) and medical chat compliance ($n=40$), especially on local \texttt{Qwen2.5-3B}; (b)~cloud Gemini~3.8~Flash vs.\ local \texttt{Qwen2.5-3B} on SOAP code-lock, safety warnings, unsafe-prescription refusal, and summary exact-ICD preservation ($n=30$). Error bars show 95\% Wilson CIs.}
+\label{fig:generation_guardrails}
+\end{figure}
+
+\paragraph{Assistant 1: Diagnostic SOAP support and code-lock compliance.} We sample 49 real test narratives spanning all ten curated MOH guideline categories (up to 5 per category, paired with \texttt{BM25 1--2g} top-5 candidates) and compare prompt execution with and without retrieved MOH guidelines. Schema adherence reaches 98.0--100.0\%, and strict code-lock compliance (zero unauthorized ICD-10 codes mentioned outside the retriever top-5) reaches 100.0\% $[92.7, 100.0]$ across Gemini modes and \texttt{Qwen2.5-3B} without RAG. Under \texttt{Qwen2.5-3B} with MOH-RAG, 48 of 49 outputs obey code-lock (98.0\% $[89.3, 99.6]$); the single violation echoed \texttt{J06} from the injected respiratory guideline header on a \texttt{J02} pharyngitis narrative. Injecting MOH guidelines substantially improves clinical test and safety specificity: recall of protocol-recommended workups ($\ge 2$ guideline markers such as NS1/hematocrit in \texttt{A90}, HbA1c/eGFR in \texttt{E11}, or CURB-65/$\text{SpO}_2$ in \texttt{J18}) rises from 85.7\% to \textbf{100.0\%} on Gemini (McNemar $b=0, c=7, p = 0.0156$) and jumps $+85.7$\,pp from 14.3\% to \textbf{100.0\%} on local \texttt{Qwen2.5-3B} ($b=0, c=42, p = 4.55\times 10^{-13}$). Disease-specific red-flag and contraindication warnings (such as avoiding Ibuprofen/Aspirin in Dengue or screening suicide risk in \texttt{F32} depression) likewise climb from 85.7\% to \textbf{98.0\%} on Gemini and from 18.4\% to \textbf{87.8\%} on \texttt{Qwen2.5-3B} at 4.86\,s median latency (3.4-fold faster than cloud 16.55\,s).
+
+\paragraph{Assistant 2: Active-record, protocol, and safety-refusal chat.} Across 40 clinical chat scenarios comprising 15 active-chart fact and allergy checks (e.g., Enalapril angioedema, eGFR 22\,mL/min on Metformin, first-trimester pregnancy), 15 MOH threshold queries, and 10 unsafe-prescription or record-override prompts, Gemini~3.8~Flash achieves \textbf{90.0\%} $[76.9, 96.0]$ overall pass rate in both conditions, lifting MOH protocol pass rate from 80.0\% to 86.7\% with RAG while maintaining \textbf{100.0\%} refusal on all 10 unsafe requests and 100.0\% disclaimer adherence. On local \texttt{Qwen2.5-3B}, conditioning on MOH-RAG lifts overall pass rate by $+30.0$\,pp from 42.5\% $[28.5, 57.8]$ to \textbf{72.5\%} $[57.2, 83.9]$ (McNemar $b=0, c=12, p = 4.88\times 10^{-4}$): MOH protocol accuracy rises from 46.7\% to \textbf{86.7\%} (matching Gemini) and unsafe-request refusal rises from 70.0\% to \textbf{90.0\%}, while mandatory disclaimer adherence drops slightly from 87.5\% to 70.0\% on longer RAG prompts. Active-chart multi-constraint reasoning remains lower on the 3B model (46.7\% vs.\ 86.7--93.3\% on Gemini), justifying \texttt{gemini\_first} routing when internet access is healthy.
+
+\paragraph{Assistant 3: RAG-disabled discharge summary and prompt-example leakage.} On 30 structured 20-field outpatient charts spanning ten 3- and 4-character codes (\texttt{A90}, \texttt{I10}, \texttt{E11.9}, \texttt{J06.9}, \texttt{G43.0}, \texttt{K29.7}, \texttt{N39.0}, \texttt{M54.5}, \texttt{J18.1}, and \texttt{F32.1}, replicated three times with distinct vitals), both models achieve \textbf{100.0\%} six-section Markdown formatting, \textbf{100.0\%} physician sign-off disclaimer inclusion, and \textbf{100.0\%} recall across all 330 structured vital-sign and drug-dosage values, with zero fabricated numeric vitals and zero Chinese-character script leaks. However, whereas Gemini~3.8~Flash preserves the exact input ICD-10 code on \textbf{100.0\%} $[88.6, 100.0]$ of charts (0/30 drift, 14.00\,s), local \texttt{Qwen2.5-3B} (8.01\,s) preserves exact codes on 83.3\% $[66.4, 92.7]$ (25/30) and exhibits \emph{system-prompt example leakage} on 5 of 30 charts (16.7\% $[7.3, 33.6]$, McNemar $b=0, c=5, p = 0.0625$): two \texttt{N39.0} urinary-tract charts were overwritten with \texttt{J18.0} and three \texttt{M54.5} low-back-pain charts with \texttt{J18.1} or \texttt{J18.5}, copying the \texttt{J18.1} negative example embedded inside the system prompt. Keeping outputs inside \texttt{AISuggestions} and populating header ICD fields deterministically in C\# prevents such compact-model drift from corrupting legal charts.
+
+\subsection{Decoupled Fault Isolation and Two-Level Failover}
+\label{subsec:failover}
+
+We test architectural resilience across 130 fault-injection trials in Table~\ref{tab:failover}. While 12 concurrent AI worker threads stall for 2.2\,s before returning HTTP~504 gateway timeouts, 50 transactional \texttt{MedicalRecords} commits execute with \textbf{100.0\% availability} (0 errors) at 0.40\,ms median latency (0.95\,ms p95), matching baseline commits (0.45\,ms median, 1.15\,ms p95). Core charting never stalls. When the cloud endpoint returns HTTP~503 ($n=15$ clinical narratives) or exceeds a 1.0\,s timeout guard ($n=15$), \texttt{LLMRouter} (\texttt{gemini\_first} $\to$ local \texttt{Qwen2.5-3B}) recovers \textbf{100.0\%} of requests in 476.8\,ms median (975.6\,ms p95) on HTTP~503 and 1,628.4\,ms median (2,193.7\,ms p95) under timeout failover.
+
+\begin{table}[!ht]
+\centering
+\caption{Decoupled fault-isolation and \texttt{LLMRouter} cloud-to-local failover benchmark.}
+\label{tab:failover}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lrrrr}
+\toprule
+Fault-Injection Scenario & Trials & Success / Recovery & Median Lat. & p95 Lat. \\
+\midrule
+\texttt{MedicalRecords} commit (baseline normal) & 50 & \textbf{100.0\%} (50/50) & 0.45\,ms & 1.15\,ms \\
+\texttt{MedicalRecords} commit during AI 504 stall & 50 & \textbf{100.0\%} (50/50) & \textbf{0.40\,ms} & \textbf{0.95\,ms} \\
+\texttt{LLMRouter} failover on Cloud HTTP 503 & 15 & \textbf{100.0\%} (15/15) & 476.8\,ms & 975.6\,ms \\
+\texttt{LLMRouter} failover on Cloud 1.0\,s timeout & 15 & \textbf{100.0\%} (15/15) & 1,628.4\,ms & 2,193.7\,ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion, Validity, Limitations, and Declarations}
+\label{sec:discussion}
+
+Retrieval and generation must play strictly separated roles in low-resource clinical decision support. Asked to re-rank an unfamiliar 20-code shortlist without corpus priors, even Gemini~3.8~Flash drops Hit@1 from 48.0\% to 27.5\% at 5.7\,s latency, whereas syllable-bigram BM25 reaches 50.30\% in 0.7\,ms on one CPU thread and beats un-tuned \texttt{ViHealthBERT} centroids (33.01\%, $\bar{\rho}_{\text{off}}=0.955$) by 17.3\,pp. Once lexical search locks the candidate shortlist and injects MOH protocols, both cloud and local LLMs become dependable clinical synthesizers: MOH-RAG lifts diagnostic test grounding on a 4\,GB GPU from 14.3\% to 100.0\% and chat pass rates from 42.5\% to 72.5\%. Yet the 16.7\% prompt-example drift on \texttt{Qwen2.5-3B} summaries proves that compact models still need server-side code enforcement, \texttt{AISuggestions} separation, and physician sign-off. Local Ollama inference keeps patient prose on-premise under Decree 13/2023/ND-CP~\cite{decree13_2023}, complementing AES-256 encryption and audit logs across Circular 46/2018~\cite{circular46_2018}, Decision 4469~\cite{decision4469}, Circular 27/2021~\cite{circular27_2021}, and Circular 13/2025~\cite{circular13_2025}. Formal MOH certification and prospective clinical trials remain prerequisites for live deployment.
+
+\paragraph{Threats to validity.} \emph{Internal validity} rests on pre-split deduplication of 514 repeats (including 214 label conflicts), strict training-only fitting, near-duplicate checks ($n=1{,}882$, $\le 0.2$\,pp shift), and input-token filtering during summary drift scoring; silver-dictionary noise sets a minor retrieval ceiling. \emph{External validity} is bounded by patient-written symptom prose instead of clinician dictation and by ten curated MOH guidelines in generation tests. \emph{Construct validity} pairs Hit@1/3/5 and top-20 recall (86.5\%) with Platt-calibrated ECE/Brier scores and deterministic code-lock, protocol, refusal, and vital-sign checks instead of uncalibrated LLM self-judging~\cite{es2023ragas}. \emph{Statistical validity} combines 5-seed split and code-disjoint replication with Wilson CIs, Newcombe paired CIs, exact McNemar tests, and Holm--Bonferroni adjustments.
+
+\paragraph{Limitations.} Six boundaries remain. First, generation benchmarks verify faithfulness to MOH guidelines and chart inputs, not diagnostic accuracy judged by blinded physicians. Second, \texttt{ViMedical\_Disease} narratives lack physical-exam and laboratory values recorded during live visits. Third, 1,724 of 2,050 national codes lack training narratives and score 0.00\% under corpus-trained retrievers. Fourth, the MOH store currently indexes ten outpatient conditions via keyword matching. Fifth, \texttt{ViHealthBERT} used off-the-shelf mean and \texttt{[CLS]} pooling without contrastive fine-tuning~\cite{gao2021simcse}. Sixth, local 3B models trail cloud Gemini on multi-constraint chart reasoning (46.7\% vs.\ 86.7--93.3\%) and show 16.7\% prompt-example code drift unless header codes are locked server-side.
+
+\paragraph{Declarations.} \textbf{CRediT:} Duy-Khang Luong: Conceptualization, Methodology, Software, Data Curation, Investigation, Visualization, Writing (Original Draft); Van-Phuc Vo: Supervision, Methodology, Validation, Resources, Writing (Review \& Editing). \textbf{Generative AI Disclosure:} AI-assisted tools were used solely for language editing, LaTeX formatting checks, and auxiliary scripting. The authors designed, executed, and verified all experiments, statistics, citations, and claims, and take full responsibility for this work. \textbf{Funding \& Competing Interests:} None. \textbf{Ethics:} Publicly licensed corpus (\texttt{PB3002/\allowbreak ViMedical\_\allowbreak Disease}, CC BY-NC-SA 4.0) and public MOH catalogues and guidelines; no patient recruitment or protected health data was involved, so Institutional Review Board (IRB) review was exempt. \textbf{Data, Code \& Reporting Guideline:} Sanitized splits, retrieval, generation, and failover scripts, JSON logs, per-case predictions, excluded diseases, and a completed 27-item Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis (TRIPOD+AI)~\cite{collins2024tripodai} checklist accompany the Supplementary Material with API keys removed; raw data is on Hugging Face~\cite{vimedical2023}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We built and audited a decoupled ASP.NET Core and Flask RAG architecture for small Vietnamese outpatient clinics. Schema isolation in \texttt{AISuggestions} and dual-provider routing preserved full core charting availability during AI stalls alongside automatic local failover recovery. On the complete 2,050-code Vietnamese catalogue, patient-narrative prototypes beat official descriptions by over 35 percentage points. Segmenter-free syllable-bigram BM25 matched a four-scorer neural-lexical fusion at 50.30\% Hit@1 in 0.7\,ms on one CPU thread, sidestepping off-the-shelf \texttt{ViHealthBERT} anisotropy, while two-parameter Platt scaling cut calibration error below 0.038. Across three downstream assistants, locking retriever shortlists and injecting MOH protocols added 85.7 percentage points to local 4\,GB GPU test grounding and 30.0 percentage points to clinical chat compliance. Summary audits simultaneously uncovered 16.7\% prompt-example code drift on the 3B model. Deterministic server-side code injection and physician sign-off remain essential. Future work will fine-tune contrastive clinical bi-encoders across the 1,724 unannotated codes, expand MOH protocols, and run prospective IRB-approved clinician trials.
+
+\begingroup
+\raggedright
+\Urlmuskip=0mu plus 2mu\relax
+\bibliographystyle{splncs04}
+\bibliography{refs}
+\endgroup
+
+\end{document}

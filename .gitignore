@@ -55,6 +55,8 @@ env/
 
 # Ignore sensitive data
 *.bak
+*.bak*
+*.orig
 *.key
 *.pem
 *.pfx

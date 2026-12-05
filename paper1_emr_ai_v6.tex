@@ -1,0 +1,333 @@
+\documentclass[runningheads]{llncs}
+%
+\usepackage[T5,T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{vntex}
+\usepackage{graphicx}
+\usepackage{flafter}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{placeins}
+\usepackage{textcomp}
+\usepackage{doi}
+\usepackage{url}
+\usepackage[framemethod=TikZ]{mdframed}
+\hypersetup{hidelinks}
+\mdfdefinestyle{clinicalbox}{
+  linecolor=black!40,
+  backgroundcolor=gray!5,
+  innertopmargin=6pt,
+  innerbottommargin=6pt,
+  innerleftmargin=8pt,
+  innerrightmargin=8pt,
+  roundcorner=3pt
+}
+
+\graphicspath{{}{archived/paper/figures/}}
+
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\setlength{\parskip}{0pt}
+\setlength{\textfloatsep}{5pt plus 1pt minus 2pt}
+\setlength{\floatsep}{4pt plus 1pt minus 2pt}
+\setlength{\intextsep}{4pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{-3pt}
+\setlength{\abovedisplayskip}{5pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+
+%
+\begin{document}
+\emergencystretch=1.5em
+%
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Table}
+\renewcommand{\refname}{References}
+%
+\title{The Grounding Layer of a Retrieval-Augmented Clinical Decision Support System for Vietnamese Electronic Medical Records}
+%
+\titlerunning{Grounding Layer of a RAG Decision Support System for Vietnamese EMR}
+%
+\author{\mbox{Duy-Khang LUONG}\inst{1}[0009-0002-4052-6894] \and \mbox{Van-Phuc VO}\inst{2}[0009-0007-8899-6904]}
+%
+\authorrunning{Duy-Khang LUONG, Van-Phuc VO}
+%
+\institute{Student of Information Technology, Nam Can Tho University, 168 Nguyen Van Cu Street,
+An Binh Ward, Can Tho City, Vietnam \and
+Faculty of Information Technology, Nam Can Tho University, 168 Nguyen Van Cu Street,
+An Binh Ward, Can Tho City, Vietnam\\
+\email{khang223131@student.nctu.edu.vn, vvphuc@nctu.edu.vn}}
+%
+\maketitle
+%
+\renewcommand{\abstractname}{Abstract.}
+%
+\begin{abstract}
+Small private clinics in Vietnam still run on paper. The EMR platforms that exist assume hospital-scale budgets, and rule-based decision support cannot read the narrative history a physician actually writes. We describe a decision support prototype embedded in a lightweight, regulation-compliant EMR, in which an ASP.NET Core application and a Flask service host three LLM/RAG assistants behind a four-mode router with automatic failover. The paper then quantifies the stage that decides whether those assistants are usable at all, namely the retrieval of the ICD-10 code that grounds every suggestion. We evaluate on 10,546 Vietnamese patient narratives covering 552 diseases and 327 ICD-10 codes, retrieved against the full 2,050-code catalogue of Decision 4469/QD-BYT, under a leakage-free per-disease split (8,413/2,133) taken after exact duplicates are removed. Representing each code by the centroid of its training narratives lifts Hit@1 from 5.9\% for official-label matching to 40.9\% (95\% CI 38.8--43.0), with Hit@3 of 59.2\%, Hit@5 of 66.0\% and 16.8\,ms per query on one CPU core. Dense sentence embeddings (27.8\%), chapter routing (41.2\%) and hybrid reranking (41.5\%) do not improve on that baseline reliably, four fused scorers add 9.5 points, and the correct code is among the top-20 candidates for 86.5\% of narratives. What limits the system is coverage: when 20\% of the codes are held out of training, prototypes return the correct code for none of the 368 affected cases. A Gemini reranker over the shortlist lowers Hit@1 from 48.0\% to 27.5\%, and zero-shot coding reaches 15.5\%. The generator cannot repair a code that was never retrieved.
+
+\keywords{Electronic Medical Record \and Clinical Decision Support \and Retrieval-Augmented Generation \and Large Language Models \and Vietnamese Health NLP.}
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Small private outpatient clinics in Vietnam operate under tight budgets, short consultation times and limited IT support. The Ministry of Health (MOH) has promoted electronic medical record (EMR) adoption through a series of regulatory instruments, among them Circular 46/2018/TT-BYT, Decision 4469/QD-BYT, Circular 27/2021/TT-BYT, Circular 13/2025/TT-BYT and Decree 13/2023/ND-CP on personal data protection. Paper-based workflows nevertheless remain the norm, because the EMR platforms on the market are expensive, complex, or built around hospital-scale processes that do not match the way a local clinic works \cite{fpt2024,openemr2024,athena2024a}.
+
+The mismatch extends to clinical decision support. Conventional clinical AI takes static symptom checkboxes as input and predicts a small set of labels, whereas a patient reports a chronology of symptoms, history and examination findings. To be useful, a Clinical Decision Support System (CDSS) has to read that narrative and return reasoning, differential diagnoses, recommended tests and safety warnings inside a Subjective-Objective-Assessment-Plan (SOAP) structure \cite{yang2020soap}. Rule-based systems \cite{sutton2020} and the early clinical AI surveyed by Jiang~\textit{et al.} \cite{jiang2017ai} were not designed for that input, and that is the gap this prototype addresses.
+
+We build the prototype around one retrieval layer rather than around a larger language model. A regulation-aware schema turns the legal requirements above into constraints on record structure, electronic prescriptions and data protection. Three decoupled assistants then share the same retrieval layer (Section~\ref{sec:proposed}): diagnosis from the narrative history of present illness (HPI) together with examination notes and vitals, a guideline chat over the active record, and a structured discharge summary. Credentials stay inside ASP.NET Core, and a stateless proxy routes each inference either to Google Gemini 3.8 Flash \cite{geminiteam2024gemini} or to a local Ollama server \cite{qwen2024technical}, failing over from one to the other when needed.
+
+The contribution is deliberately narrow, and it is stated here so that it can be checked against the evidence later. It has three parts. (i)~A regulation-aware EMR design that a clinic without IT staff can operate, in which AI output is isolated from the clinical tables. (ii)~A grounding layer for Vietnamese narratives that assigns ICD-10 codes over the full national catalogue of 2,050 codes instead of a closed label set, together with a measurement of how far that grounding reaches. (iii)~An account of where the remaining error comes from, which lies in coverage of the code space, and then in retrieval. We make no claim of clinical validity: the assistants are assessed qualitatively, and the quantitative evaluation is restricted to retrieval (Section~\ref{sec:evaluation}).
+
+Section~\ref{sec:related} reviews related work, Section~\ref{sec:proposed} describes the architecture and the RAG pipeline, Section~\ref{sec:evaluation} reports the evaluation, and Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss deployment trade-offs, threats to validity and future work.
+
+\section{Related Work}
+\label{sec:related}
+
+Electronic Medical Record (EMR) adoption in Vietnam has been examined from readiness assessments \cite{hochwarter2014}, hospital-level implementation challenges \cite{nguyen2024,do2023}, and physician-acceptance perspectives. These studies converge on high licensing costs, interface complexity, weak local-language support and low institutional readiness, but none proposes a deployable lightweight architecture addressing them together for the local outpatient clinic. Studies of the same barrier profile in other low-resource settings report that cost, infrastructure and staff training dominate, and that physician acceptance is the binding constraint on sustained use rather than the software itself \cite{emwodew2021emr}.
+
+Commercial and open-source platforms carry deployment assumptions that limit their fit: FPT.EMR offers native Vietnamese support but targets large facilities \cite{fpt2024}, OpenEMR needs substantial localisation and dedicated IT staff to meet Vietnamese regulatory and language standards \cite{openemr2024}, and athenaOne's native NLP sits inside a U.S. billing workflow that a Vietnamese clinic cannot reuse \cite{athena2024a}. Table~\ref{tab:comparison} summarises the differences.
+
+\begin{table}[!htbp]
+\centering
+\caption{Deployment-fit comparison of EMR platforms for Vietnamese small clinics.}
+\label{tab:comparison}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.16\textwidth}YYYY}
+\toprule
+\bfseries Dimension & \bfseries FPT.EMR & \bfseries OpenEMR & \bfseries athenaOne & \bfseries Proposed\\
+\midrule
+Licensing cost & High & Free & High & Low\\
+AI / CDSS & Not primary & Rule-based & NLP-oriented & LLM+RAG prototype\\
+MOH regulatory fit & Native & Requires localization & Not native & Prototype-aligned\\
+Vietnamese language & Native & Partial & Not native & Native\\
+Clinic size fit & Large-site & Moderate & U.S.-workflow & Small-clinic\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Assigning codes, not labels.} ICD-10 coding has been posed as multi-label classification over the label set observed in a corpus: attention over segments (CAML) and pretrained encoders (PLM-ICD) report strong micro-F1 on MIMIC over a few thousand codes \cite{mullenbach2018caml,huang2022plmicd}. In hospital systems the same task is solved as supervised prediction or manual coding with tool support \cite{chen2021,masud2023}, and symptom-based screening models are reported on small single-centre label sets \cite{fuster2024}. All fix the code space at training time, so a code with no training note is unreachable by construction; Section~\ref{subsec:codedisjoint} measures that loss.
+
+\paragraph{Grounding instead of memorising.} Retrieval-augmented generation grounds an answer in retrieved evidence rather than in parameters \cite{lewis2020retrieval}. In medicine it attaches guideline text to an answer \cite{singhal2023large,nori2023capabilities}; a systematic review finds most gains come from the retriever, with few studies separating retriever from generator \cite{liu2024improving}. Retrieval itself is normally dense \cite{karpukhin2020dpr}, but BEIR showed across eighteen datasets that a lexical baseline stays competitive once the domain shifts \cite{thakur2021beir}; the clinical result below is the same finding in miniature, where a character $n$-gram index beats a Vietnamese sentence encoder by 13 points of Hit@1.
+
+\paragraph{Vietnamese clinical language.} Vietnamese clinical text adds tone marks, ambiguous word boundaries and scarce annotated corpora, which motivated domain-specific encoders such as ViHealthBERT \cite{vihealthbert2022}. Imaging work such as CheXNet \cite{rajpurkar2017chexnet} and the public medical question answering sets \cite{jin2021medqa,pal2022medmcqa} are the other evaluation resources in this space, and the Vietnamese symptom corpus used here \cite{vimedical2023} is a third. None evaluates code assignment against the full national catalogue, which is the setting of Section~\ref{sec:evaluation}. The gap remains that no lightweight, regulation-compliant EMR architecture integrates RAG-driven decision support for local outpatient clinics.
+
+\section{Proposed System Architecture}
+\label{sec:proposed}
+
+Three roles---admin, physician and receptionist---keep the interface learnable in a clinic without IT staff. Vietnamese regulatory requirements are translated into constraints on record structure, ICD-10 selection, prescription storage and data protection. A standard three-tier split separates Razor Views with Bootstrap 5.3, ASP.NET Core MVC services, and Entity Framework Core 8 over SQL Server 2019, so that clinic workflows are unaffected by AI-service latency or failure (Fig.~\ref{fig:architecture}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=1.0\textwidth]{fig1_architecture.png}
+\caption{Three-tier architecture with a decoupled AI microservice: the EMR stores clinical data, the Flask service handles RAG retrieval, LLM routing and structured parsing.}
+\label{fig:architecture}
+\end{figure}
+
+The clinical narrative (chief complaint, history, examination, test results) lives in \texttt{MedicalRecords}; each generated answer goes to \texttt{AISuggestions} with the suggested code, the model version, an audit blob of candidates and the review state, so the model never writes to the clinical tables.
+
+A stateless proxy keeps API keys off the client: every request is authenticated and forwarded by an ASP.NET Core controller, and \texttt{LLMRouter} offers four modes (\texttt{gemini\_first}, \texttt{ollama\_first}, \texttt{gemini\_only}, \texttt{ollama\_only}). In the default mode requests go to the Gemini API and fall back to the local Ollama Qwen service \cite{qwen2024technical} after a 30\,s timeout; if the Flask microservice itself does not answer within 10\,s, the EMR queries Ollama directly, so neither an internet outage nor a service crash stops the clinic. A two-stage retrieval pipeline grounds the suggestions:
+\begin{enumerate}
+\item \textbf{ICD-10 Catalogue Search}: Two interchangeable indexes sit behind one interface: a dense 768-dimensional ViHealthBERT embedding (\texttt{demdecuong/\allowbreak vihealthbert-base-syllable}) and a lexical character $n$-gram prototype index over training narratives; the latter measures better (Section~\ref{subsec:results}) and is the default. The top-$k$ codes (default $k=5$) are injected as context.
+\item \textbf{Medical Guidelines Retrieval}: The guidelines index holds Vietnamese clinical protocols from the Ministry of Health (\texttt{medical\_\allowbreak guidelines.json}); keywords extracted from the active record (symptoms, chief complaints) are matched against guideline-section metadata to retrieve diagnosis criteria and treatment guidance.
+\end{enumerate}
+
+The index holds 12{,}219 catalogue entries (2{,}050 distinct 3-character codes, the candidate space of Section~\ref{subsec:results}), five Ministry of Health guideline documents and five structured protocol summaries, i.e.\ ten documents in total.
+
+These blocks are injected into the system prompt with the patient record, and the model must answer with a JSON payload holding diagnoses, confidences, differentials, reasoning, tests and warnings.
+
+\label{subsec:chat_assistant}
+The Medical Knowledge Chat assistant answers open-ended multi-turn dialogue, retrieving guideline context from the query and the active record; its Vietnamese prompt casts the model as a senior consultant that answers concisely and appends a safety disclaimer.
+
+\label{subsec:summary_generator}
+The Clinical Summary Generator turns over 20 EMR fields (HPI, vitals, prescriptions) into discharge summaries and referral letters with administrative, diagnostic and treatment sections; RAG is disabled here so the summary stays grounded in the record.
+
+
+\section{Evaluation}
+\label{sec:evaluation}
+
+The clinical value of the system rests on its grounding stage: if the ICD-10 retriever does not surface the right code, neither the LLM prompt nor the JSON post-processor can recover it. We therefore quantify the grounding stage on a public Vietnamese symptom corpus and report the three assistants qualitatively. A generation-level score would require a clinician-scored differential-diagnosis benchmark for Vietnamese narratives, which does not exist to our knowledge, and RAG-evaluation suites \cite{es2023ragas} need such a reference set; we therefore restrict the quantitative part to retrieval, where every prediction is auditable case by case.
+
+\subsection{Benchmark}
+\label{subsec:setup}
+
+\paragraph{Corpus.} We use the public \texttt{PB3002/ViMedical\_Disease} corpus: 12{,}060 narratives written in the patient's own words over 603 Vietnamese diseases. The curated mapping table of the project assigns an ICD-10 \cite{decision4469} code to 553 of the 603 diseases, and every one of those codes exists in the official catalogue of Decision 4469/QD-BYT (12{,}219 entries); the 553 diseases map onto 327 distinct 3-character codes. The remaining 50 diseases are ambiguous or absent from the catalogue, so we excluded them instead of guessing, together with their 1{,}000 narratives. Before splitting we removed exact duplicate narratives: 514 of the 11{,}060 retained narratives repeat an earlier one verbatim, and 214 of those repeats carry a different code, an inconsistency in the source corpus that we did not introduce. The 10{,}546 distinct narratives that remain cover 552 diseases and 327 codes, so no narrative can appear in both halves of the split.
+
+\paragraph{Closed-vocabulary, open-catalogue candidate space.} Retrieval is performed over the \emph{entire} catalogue of 2{,}050 distinct 3-character ICD-10 codes across 22 chapters, not over a closed 10-disease label set. We call the setting \emph{closed-vocabulary, open-catalogue}: the labels observed in training form a fixed vocabulary of 327 codes, while the candidate space scored at query time is the whole catalogue. This is the regime of a clinic that does not know the diagnosis when the search starts; it is not yet the fully open problem (Section~\ref{subsec:codedisjoint} opens the vocabulary too), and it is why absolute accuracies sit far below those of closed-set symptom classifiers.
+
+\paragraph{Split and leakage control.} The corpus is split per disease (80/20, seed 42), giving 8{,}413 training and 2{,}133 test narratives. Every index component---vectorizer vocabulary, per-code prototype centroids, LSA projection, sentence-encoder centroids and the chapter router---is fitted on the training split only; test narratives are never used for fitting. The gold code of every test narrative but one has a training prototype; that case is scored as a miss, the correct treatment for a code the index cannot represent. The corpus is published and was not generated by any model under evaluation, which removes the contamination risk of LLM-generated case sets.
+
+\paragraph{Implementation.} All measurements come from one CPU core (11th Gen Intel Core i5-11300H, no GPU) with Python 3.12, NumPy 2.5.4, scikit-learn 1.9.1 and sentence-transformers 6.2.0. Latency is the mean per-query cost over three passes of 300 queries on an idle machine. Every component is deterministic given the split, so there is no run-to-run variance to average over; the only sampling is the candidate-list resampling below, whose standard deviation is 0.5 points over 200 repeats. The lexical indices use word unigrams and bigrams and character $n$-grams of order three to five, both with \texttt{min\_df} $=2$ and sublinear term frequency, and all vocabulary, centroids and projections are fitted on the training half only. The split, the per-case predictions of every configuration, the results file and the evaluation script are included in the supplementary material; the \texttt{ViMedical\_\allowbreak Disease} corpus keeps its CC~BY-NC-SA~4.0 licence, and the catalogue derives from Decision 4469/QD-BYT, a public administrative document.
+
+\subsection{Metrics}
+\label{subsec:metrics}
+
+Let $N=2{,}133$ be the number of test narratives, $c_i$ the gold 3-character code and $R_i$ the ranked candidate list returned for narrative $i$:
+\begin{equation}
+\text{Hit@}k = \frac{1}{N}\sum_{i=1}^{N} \mathbf{1}\!\left(c_i \in R_i[1..k]\right),
+\qquad
+\text{MRR} = \frac{1}{N}\sum_{i=1}^{N} \frac{1}{\operatorname{rank}_i(c_i)} .
+\label{eq:hitk}
+\end{equation}
+Hit@1 is the clinically actionable criterion, since the first candidate is displayed as the primary diagnosis; Hit@3 measures survival in a three-item differential list; MRR weighs the whole ranking. 95\% confidence intervals are Wilson score intervals, and paired comparisons use McNemar's exact test on per-case Hit@1 outcomes.
+
+\subsection{Results}
+\label{subsec:results}
+
+Table~\ref{tab:retrieval} compares seven configurations over the same candidate space. M0 ranks the official label text of each code with no learning, and serves as the no-grounding control. M1 adds the disease names seen in training; M2 represents each code by the centroid of the character $n$-gram vectors of its training narratives and is the deployed configuration; M3 is the same idea after a 256-dimensional LSA projection, M5 after sentence-encoder embedding, M6 the average of the two, and M4 routes to the three most likely ICD-10 chapters before ranking.
+
+\begin{table}[tbp]
+\centering
+\caption{Closed-vocabulary, open-catalogue ICD-10 retrieval on the held-out split ($n=2133$ narratives, 2050 candidate 3-character codes). Hit@$k$: correct code within the top $k$; MRR: mean reciprocal rank; latency is the mean per-query cost (encoding + full-catalogue ranking) on one CPU thread.}
+\label{tab:retrieval}
+\footnotesize
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{lrrrrr}
+\toprule
+Method & Hit@1 [95\% CI] & Hit@3 & Hit@5 & MRR & Lat. (ms) \\
+\midrule
+M0 label match (no grounding) & 5.91 [5.0, 7.0] & 10.50 & 12.99 & 0.084 & 7.1 \\
+M1 label + disease names & 10.83 [9.6, 12.2] & 16.50 & 19.46 & 0.140 & 7.1 \\
+\textbf{M2 prototype (deployed)} & 40.88 [38.8, 43.0] & 59.17 & 66.01 & 0.505 & 16.8 \\
+M3 prototype + LSA-256 & 24.75 [23.0, 26.6] & 41.49 & 49.55 & 0.340 & 5.1 \\
+M4 chapter cascade & 41.16 [39.1, 43.3] & 52.37 & 55.79 & 0.469 & 17.1 \\
+M5 prototype + SBERT & 27.80 [25.9, 29.7] & 42.66 & 49.84 & 0.360 & 46.4 \\
+M6 hybrid sparse+SBERT & 41.54 [39.5, 43.6] & 59.92 & 66.85 & 0.513 & 63.3 \\
+M7 fusion, 4 scorers & 50.40 [48.3, 52.5] & 68.26 & 73.65 & 0.614 & 385 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Grounding, not vocabulary, carries the signal.}
+Matching a narrative against the official ICD-10 label text yields only 5.9\% Hit@1 (M0): official terminology and patient language barely overlap. Adding the disease names observed in training reaches 10.8\% (M1), so the missing ingredient is not vocabulary but the mapping from narrative phrasing to codes. Representing each code by the centroid of its training narratives (M2) raises Hit@1 to 40.9\% (95\% CI 38.8--43.0), a 6.9-fold gain over M0 ($b=40$, $c=786$, McNemar $p<10^{-4}$): what has to be retrieved is not the definition of a code but the way patients describe the condition.
+
+\paragraph{Dense representations lose the discriminative terms.}
+Compressing the same representation to 256 LSA dimensions costs 16.1 points of Hit@1 (24.8\%, M3), and centroids of \texttt{keepitreal/vietnamese-sbert} embeddings (768 dimensions) give 27.8\% (M5), significantly below the sparse prototype index ($b=377$, $c=98$, $p<10^{-4}$). Sentence encoders summarise what a narrative is about, whereas short Vietnamese clinical narratives are decided by a few highly discriminative expressions (\emph{vàng da}, \emph{tiểu buốt}, \emph{đau sau xương ức}) that character $n$-gram matching preserves exactly. This qualifies the assumption that dense retrieval is always preferable for clinical text, and it compares two implementations rather than two families (Section~\ref{sec:discussion}).
+
+\paragraph{Chapter routing and hybrid reranking do not pay off.}
+The cascade (M4) routes each narrative to its three most likely chapters with a TF-IDF logistic-regression router (chapter accuracy 59.8\%) and ranks inside them: $+0.3$ points of Hit@1 over M2 but $-6.8$ points of Hit@3, not significant ($b=159$, $c=165$, $p=0.78$), because router errors delete the gold code before ranking. Weighting sparse and Sentence-BERT scores equally (M6) reaches 41.5\% Hit@1, again without a significant gain ($b=34$, $c=48$, $p=0.15$) and at 3.8 times the latency. We therefore keep M2 deployed.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_retrieval_hitk.pdf}
+\caption{Retrieval accuracy per configuration on the held-out split ($n=2{,}133$ narratives, 2{,}050 candidate codes). M2 is the deployed configuration.}
+\label{fig:hit_at_k}
+\end{figure}
+
+\paragraph{The candidate space determines the number.} The same index reaches 82.0\% Hit@1 when the candidate list is a closed set of ten codes---the gold code plus nine randomly drawn distractors from the 327 codes that have a prototype, over 200 resamples with a standard deviation of 0.5---and 57.2\% with 100 candidates, against 40.9\% over the full 2{,}050-code space; with the fused scorer below the corresponding values are 85.8\%, 65.6\% and 50.4\%. Composition matters as much as size: a shortlist of the 100 most frequent training codes, which covers only 57.7\% of the test cases, leaves 36.2\% Hit@1, because frequent codes are also the most confusable ones. After deduplication only 326 of the 2{,}050 codes have any training narrative (median 16, range 6--238), so 1{,}724 codes cannot be retrieved \emph{by this index}, and what sets the ceiling is corpus coverage. Shrinking the candidate list is therefore a diagnostic that locates where accuracy is lost, not a deployment option, because a shortlist can only be drawn once the gold code is known. An accuracy figure is uninterpretable unless both the size and the composition of its candidate space are reported.
+
+\paragraph{Improving a single scorer.} Word-level prototypes beat character $n$-grams (46.8\% versus 40.9\% Hit@1); the word-level index needs a Vietnamese word segmenter, which the character $n$-gram index does not, so we report it as an upper bound on that idea, not as a deployment choice. Fusing four scorers---word prototype, character $k$-NN, Sentence-BERT $k$-NN and Sentence-BERT prototype---with weights 1.0, 0.5, 2.0 and 0.15, tuned on a 1{,}089-query development slice drawn from the training split, yields 50.4\% Hit@1 (95\% CI 48.3--52.5), 68.3\% Hit@3, 73.7\% Hit@5 and MRR 0.614 (M7, Table~\ref{tab:retrieval}), i.e.\ $+9.5$ points at no LLM cost ($b=73$, $c=276$, McNemar $p<10^{-4}$); M7 is a dense reference implementation that scores all four indexes per query, so its 385\,ms bounds the cost of the accuracy it buys. The weights are frozen before test scoring; the chapter prior alone reaches only 25.5\% and receives zero weight.
+
+\paragraph{Two-stage operation.} Read as a candidate generator rather than as a coder, the same fused index places the gold code inside the top-20 in 86.5\% of test narratives, inside the top-50 in 94.2\%. The physician's queue almost always contains the right code; the open problem is choosing among candidates. Learning that choice does not pay: a gradient-boosted ranker over eight features, trained on 8{,}119 training queries, reproduces the tuned fusion on test (50.6\% versus 50.4\%) and does not beat it on a code-grouped held-out half of the training split (48.8\% versus 49.6\%), so the representation, not the combiner, is the bottleneck.
+
+\paragraph{Where retrieval is hard.}
+Figure~\ref{fig:risk_coverage} reads the same scores as a selective-prediction problem \cite{geifman2017selective}: with the margin between the top two codes as confidence, precision rises from 40.9\% to 78.0\% on the most confident quarter. One threshold fixed on the development slice covers 31.9\% of test narratives at 70\% precision (72.4\% realised) and 2.2\% at 90\%; per-chapter thresholds reach 33.5\% and 13.3\% at 66.0\% and 83.1\%, buying coverage at the strict end but not accuracy, so at 327 codes the chapter carries little extra signal.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.80\textwidth]{fig_risk_coverage_single.pdf}
+\caption{Precision on the accepted cases as a function of coverage, with the margin between the top two codes as confidence; dotted line: 40.9\% over the whole split.}
+\label{fig:risk_coverage}
+\end{figure}
+
+\paragraph{What a threshold means.}
+The margin in Fig.~\ref{fig:risk_coverage} is a ranking signal, not a probability, so the natural question is how far it can be read as one. We calibrate it on the development slice and evaluate on test (Fig.~\ref{fig:calibration}). Raw margins are badly over-confident: the expected calibration error over ten equal-width bins is 0.267 for M2, 0.290 for M6 and 0.350 for M7, with the maximum bin error between 0.45 and 0.58. A single-parameter Platt fit on the 1{,}089 development queries removes most of that gap, lowering ECE to 0.039, 0.032 and 0.028 respectively, and it does so without overfitting: development ECE after the fit is 0.026, 0.038 and 0.045. The risk--coverage curve itself is unchanged, because a monotone map cannot reorder cases, and an acceptance policy stated on the calibrated scale is easy to reason about: requiring $P(\text{correct})\ge 0.9$ accepts 4.2\% of test narratives at 91\% precision for M2 and 12.1\% at 94\% for M7, whereas the same number read on the raw margin accepts between 0.05\% and 0.3\%. For a clinic, the calibrated form is the one a policy can be written against.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.62\textwidth]{fig_calibration.pdf}
+\caption{Reliability of the retrieval confidence on test, before and after Platt scaling fitted on the development slice: M2, M6 and M7. Bars: observed accuracy per decile of confidence.}
+\label{fig:calibration}
+\end{figure}
+
+\subsection{Opening the vocabulary: a code-disjoint split}
+\label{subsec:codedisjoint}
+
+The setting above is open on the catalogue side only. To open the vocabulary as well we remove every training narrative of a random 20\% of the 327 codes (65 codes, seed 42) and rerun the pipeline---vectorizer, prototypes, chapter router, SBERT centroids---on the remaining 6{,}954 narratives. The 368 test cases whose gold code was removed (17.3\% of 2{,}133) can still be returned as candidates, since their catalogue entry is untouched, but nothing in the index describes them.
+
+\begin{table}[tbp]
+\centering
+\caption{Code-disjoint evaluation: 65 of the 327 training codes are removed from the training split entirely. Hit@1 over all test cases, the 368 cases whose gold code was never observed, and the 1{,}764 whose code was; candidate space as in Table~\ref{tab:retrieval}.}
+\label{tab:codedisjoint}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrr}
+\toprule
+Method & All ($n{=}2133$) & Held-out ($n{=}368$) & Seen ($n{=}1764$) \\
+\midrule
+M0 label match (no grounding) & 5.95 [5.0, 7.0] & 7.61 [5.3, 10.8] & 5.56 \\
+M1 label + disease names & 10.31 [9.1, 11.7] & 7.07 [4.9, 10.2] & 10.94 \\
+M2 prototype (deployed) & 36.71 [34.7, 38.8] & 0.00 [0.0, 1.0] & 44.39 \\
+M6 hybrid sparse+SBERT & 37.18 [35.2, 39.2] & 0.00 [0.0, 1.0] & 44.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Overall Hit@1 falls from 40.9\% to 36.7\% for M2 and from 41.5\% to 37.2\% for M6, and the loss is exactly where it must be: on the 368 held-out-code cases every prototype configuration scores 0.00\% (95\% CI 0.0--1.0), while on the 1{,}764 seen-code cases M2 rises to 44.4\%. The label-matching control reverses this, keeping 7.6\% on held-out cases because a code's official name stays in the catalogue without narratives, but only 5.6\% on seen ones. Prototype grounding therefore works as a coverage mechanism: it answers only for codes the corpus describes, and the 1{,}724 catalogue codes without narratives stay unreachable.
+
+\subsection{LLM reranking and zero-shot coding}
+\label{subsec:llm}
+
+\paragraph{Reranking does not repair retrieval.}
+The fused scorer proposes its top-$K$ codes and Gemini 3.8 Flash, a model of the Gemini family accessed through the public API \cite{geminiteam2024gemini}, must return one of them, on 200 test narratives drawn with a fixed seed, so every row of Table~\ref{tab:llm} is paired with the retriever's top-1 on exactly the same cases. Reranking reduces Hit@1 from 48.0\% to 32.5\% at $K=10$ and 27.5\% at $K=20$ (McNemar $b=18$, $c=49$, $p=2\times10^{-4}$ at $K=10$), although the gold code is inside the 20-code shortlist 88.5\% of the time: the loss comes from reordering, not from recall. Both configurations respect the candidate list in 100\% of answers, so it needs no schema-level guard; a 3B Qwen2.5 on a local 4\,GB GPU reaches 16.0\% at 0.9\,s per query. Gemini 3.1 Flash Lite reaches 26.0\% at $K=20$, within 1.5 points of the larger model but with a latency tail (median 2.6\,s, mean 12.1\,s), so it serves as a fallback, degraded but cheaper; an earlier 53\% in-list rate for that configuration came from gateway HTTP~503s, not from the model.
+
+\paragraph{Zero-shot coding.}
+Without a candidate list, Gemini 3.8 Flash reaches 15.5\% Hit@1 on the same 200 narratives: rough ICD-10 knowledge exists, but it barely exceeds the label-matching control. The three levels---15.5\% zero-shot, 27.5\% reranking, 48.0\% retrieval---locate the bottleneck in the retriever. Retrieval costs 17\,ms per query on the deployed index (385\,ms for the fusion) against 5.7--12.1\,s for a cloud completion: retrieval, not generation, fits inside a 30-second consultation.
+
+\begin{table}[tbp]
+\centering
+\caption{LLM reranking and zero-shot coding on 200 test narratives (same cases, seed 7). ``In list'' is the share of answers that named a candidate from the shortlist; latency is the mean per query. Every row is paired with the same fused retriever, whose top-1 scores 48.0\% [41.2, 54.9] on these cases. $^{\dagger}$Retrieval cost from Table~\ref{tab:retrieval}; fused scores were precomputed, so only generation time is measured.}
+\label{tab:llm}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & Hit@1 [95\% CI] & In list & Latency \\
+\midrule
+Fused retriever, top-1 (no LLM) & 48.0 [41.2, 54.9] & -- & 385\,ms$^{\dagger}$ \\
+Gemini 3.8 Flash, rerank 10 & 32.5 [26.4, 39.3] & 100.0\% & 5.8\,s \\
+Gemini 3.8 Flash, rerank 20 & 27.5 [21.8, 34.1] & 100.0\% & 5.7\,s \\
+Gemini 3.1 Flash Lite, rerank 20 & 26.0 [20.4, 32.5] & 98.5\% & 12.1\,s \\
+Qwen2.5-3B (local, 4\,GB GPU), rerank 20 & 16.0 [11.6, 21.7] & 99.5\% & 0.9\,s \\
+Gemini 3.8 Flash, zero-shot & 15.5 [11.1, 21.2] & -- & 7.1\,s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+The generator cannot compensate for retrieval: reranking twenty candidates scored 27.5\% against 48.0\% for the retriever alone, and zero-shot coding reached 15.5\% (Section~\ref{subsec:llm}). The router, by contrast, is justified on availability and cost, not on accuracy: cloud inference is metered per token, the local pathway has no marginal cost but needs a 4\,GB GPU and an operator, and Decree 13/2023/ND-CP makes local inference easier to defend because no narrative leaves the premises.
+
+\paragraph{Vietnamese Health Data Regulations.}
+To comply with Circular 46, Decree 13, Circular 27 and Circular 13, sensitive fields are encrypted with AES-256, every inference, override and record change enters a tamper-evident trail, and suggestions stay advisory: nothing is attached to the record before a physician confirms, and warnings such as drug contraindications are marked non-certified. The prototype has had no clinical safety testing, a prerequisite for deployment.
+
+With Hit@1 of 40.9\% the first suggestion is wrong in 59.1\% of narratives, so the JSON contract exposes the suggestion, its differentials and the evidence, and the EMR waits for a physician decision. Improving the lexical index (chapter-aware prototypes, clinician-curated synonyms) would buy more end-to-end accuracy than swapping the LLM, because generation cannot recover a code that was never retrieved.
+
+\subsection{Threats to validity}
+\label{subsec:threats}
+
+Four threats deserve to be named separately from the limitations above. \emph{Internal validity} rests on the split itself: diseases are partitioned, so no patient phrasing crosses the boundary, and every index component is fitted on the training half only. Duplicate removal matters for the same reason, and 214 of the 514 exact duplicates carried a different code, a defect of the source corpus that would otherwise have been scored as model error. \emph{External validity} is weaker. The narratives are patient-worded and short, a real record also contains examination findings, prior diagnoses and laboratory values, and the catalogue is the Vietnamese adaptation of ICD-10, so the absolute figures should not be carried to another language or to a hospital setting without rerunning the evaluation. \emph{Construct validity} rests on Hit@1 as a proxy for clinical usefulness, which holds only if the physician reads the first candidate; Section~\ref{subsec:results} therefore reports Hit@3, Hit@5 and top-20 recall as well, and the risk--coverage curve in Fig.~\ref{fig:risk_coverage} shows what a selective policy would buy. \emph{Statistical validity} is limited by a single deterministic pipeline: every configuration reproduces bit for bit, so there is no run-to-run variance to average over, and the paired McNemar tests compare configurations on the same cases rather than generalising over corpora.
+
+The corpus is a published dataset and the guidelines are public policy text; no patient data were collected, so no Institutional Review Board (IRB) review was required.
+
+Six limitations bound what the numbers mean. Only retrieval is quantified, because the assistants are validated qualitatively and no clinician-scored generation benchmark for Vietnamese narratives exists, so end-to-end accuracy remains unmeasured. The corpus holds narratives written in the patients' own words and not dictated by a physician, so the shift to real EMR text is untested, and only 327 of the 2{,}050 codes have training narratives (Section~\ref{subsec:codedisjoint}), which is why a wrong first suggestion in 59.1\% of cases makes physician confirmation a design requirement. The guideline index covers ten conditions and is retrieved by keyword matching. On the systems side, the cloud pathway depends on a commercial API whose Vietnamese clinical behaviour cannot be audited, and the local pathway depends on consumer hardware. Each family is also represented by a single implementation, one lexical index, one sentence encoder and one LSA reduction, so the comparison concerns these instantiations and not the families; qualitative review found schema violations (local Qwen emitting invalid JSON) and over-specific codes such as N39.01. Finally, the confidence the language model reports about its own answer is uncalibrated~\cite{guo2017calibration}, so it ranks candidates and does not express a probability; only the retrieval margin has been calibrated (Section~\ref{subsec:results}), and the two are different quantities. What follows from this is a clinician-scored generation benchmark, a larger guideline library, and a prospective pilot in a partner clinic.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This paper presented a clinical decision support prototype inside a lightweight Vietnamese EMR: a decoupled ASP.NET Core and Flask architecture hosting three LLM/RAG assistants behind a four-mode router with failover. On a reproducible closed-vocabulary, open-catalogue benchmark over the full 2{,}050-code catalogue, train-fitted prototypes lifted Hit@1 from 5.9\% to 40.9\% at 16.8\,ms per query, while dense embeddings, chapter routing and hybrid reranking did not improve reliably, and a Gemini reranker cut Hit@1 from 48.0\% to 27.5\% on 200 paired cases: retrieval, not generation, is the bottleneck. Opening the vocabulary showed why the absolute level is what it is---codes without training narratives are never retrieved, so coverage rather than scoring sets the ceiling, and every accuracy figure should be reported together with the size and composition of its candidate space.
+
+\footnotesize
+\bibliographystyle{splncs04}
+\bibliography{refs}
+
+
+\end{document}

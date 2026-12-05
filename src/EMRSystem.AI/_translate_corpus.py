@@ -46,7 +46,7 @@ Please translate the clinical description to Vietnamese following the rules. Ret
     response = requests.post(
         "http://localhost:20128/v1/chat/completions",
         headers={
-            "Authorization": "Bearer <REDACTED_API_KEY>",
+            "Authorization": f"Bearer {os.environ.get('GEMINI_API_KEY', '')}",
             "Content-Type": "application/json",
         },
         json={

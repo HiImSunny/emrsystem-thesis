@@ -3,7 +3,7 @@ import requests, json, time, re, os, sys
 sys.stdout.reconfigure(encoding='utf-8')
 
 API_URL = "http://localhost:20128/v1/chat/completions"
-API_KEY = "<REDACTED_API_KEY>"
+API_KEY = os.environ.get("GEMINI_API_KEY", "")
 MODEL = "ag/gemini-3-flash-agent"
 OUTPUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "test_cases_v2.json")
 

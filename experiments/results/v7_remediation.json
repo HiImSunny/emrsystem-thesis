@@ -1,0 +1,3420 @@
+{
+  "experiment": "v7 remediation evaluation (CPU-only, deterministic)",
+  "timestamp_utc": "2026-11-22T03:50:30Z",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "scikit_learn": "1.9.1",
+    "single_thread_env": true
+  },
+  "dataset_contract": {
+    "load_stats": {
+      "rows_in_csv": 12060,
+      "cases_kept": 10546,
+      "dropped_disease_not_mapped": 1000,
+      "dropped_code_not_in_catalog": 0,
+      "distinct_diseases_kept": 552,
+      "distinct_codes_kept": 327,
+      "dedupe": {
+        "rows_removed": 514,
+        "dropped_duplicates_with_different_code": 214,
+        "narratives_after_dedupe": 10546
+      }
+    },
+    "n_train": 8413,
+    "n_test": 2133,
+    "n_catalog_codes": 2050,
+    "n_train_codes": 326,
+    "n_codes_without_train_data": 1724,
+    "preexisting_zero_support_test_cases": [
+      {
+        "disease": "U Não",
+        "code": "C71"
+      }
+    ]
+  },
+  "m0_catalogue_only_check": {
+    "standard_split": {
+      "n_test": 2133,
+      "hit1": 5.63,
+      "hit3": 10.22,
+      "hit5": 12.52,
+      "mrr": 0.0813,
+      "mrr_full": 0.0938,
+      "hit1_count": 120,
+      "hit3_count": 218,
+      "hit5_count": 267,
+      "hit1_ci95": [
+        4.7,
+        6.7
+      ],
+      "hit3_ci95": [
+        9.0,
+        11.6
+      ],
+      "hit5_ci95": [
+        11.2,
+        14.0
+      ],
+      "encode_ms": 0.508,
+      "rank_ms_mean": 7.2,
+      "total_ms": 7.708,
+      "n_queries": 900
+    },
+    "code_disjoint_split_all": {
+      "n_test": 2133,
+      "hit1": 5.63,
+      "hit3": 10.22,
+      "hit5": 12.52,
+      "mrr": 0.0813,
+      "mrr_full": 0.0938,
+      "hit1_count": 120,
+      "hit3_count": 218,
+      "hit5_count": 267,
+      "hit1_ci95": [
+        4.7,
+        6.7
+      ],
+      "hit3_ci95": [
+        9.0,
+        11.6
+      ],
+      "hit5_ci95": [
+        11.2,
+        14.0
+      ]
+    },
+    "invariant_across_splits": true,
+    "legacy_results_json_m0_std": 5.91
+  },
+  "main_table_v7": {
+    "M0_official_label": {
+      "n_test": 2133,
+      "hit1": 5.63,
+      "hit3": 10.22,
+      "hit5": 12.52,
+      "mrr": 0.0813,
+      "mrr_full": 0.0938,
+      "hit1_count": 120,
+      "hit3_count": 218,
+      "hit5_count": 267,
+      "hit1_ci95": [
+        4.7,
+        6.7
+      ],
+      "hit3_ci95": [
+        9.0,
+        11.6
+      ],
+      "hit5_ci95": [
+        11.2,
+        14.0
+      ],
+      "encode_ms": 0.508,
+      "rank_ms_mean": 7.2,
+      "total_ms": 7.708,
+      "n_queries": 900
+    },
+    "M1_enriched_label": {
+      "n_test": 2133,
+      "hit1": 10.83,
+      "hit3": 16.5,
+      "hit5": 19.46,
+      "mrr": 0.14,
+      "mrr_full": 0.1545,
+      "hit1_count": 231,
+      "hit3_count": 352,
+      "hit5_count": 415,
+      "hit1_ci95": [
+        9.6,
+        12.2
+      ],
+      "hit3_ci95": [
+        15.0,
+        18.1
+      ],
+      "hit5_ci95": [
+        17.8,
+        21.2
+      ],
+      "encode_ms": 0.464,
+      "rank_ms_mean": 7.428,
+      "total_ms": 7.892,
+      "n_queries": 900
+    },
+    "BM25_word1": {
+      "n_test": 2133,
+      "hit1": 39.71,
+      "hit3": 58.13,
+      "hit5": 65.07,
+      "mrr": 0.4933,
+      "mrr_full": 0.5137,
+      "hit1_count": 847,
+      "hit3_count": 1240,
+      "hit5_count": 1388,
+      "hit1_ci95": [
+        37.7,
+        41.8
+      ],
+      "hit3_ci95": [
+        56.0,
+        60.2
+      ],
+      "hit5_ci95": [
+        63.0,
+        67.1
+      ],
+      "encode_ms": 0.04,
+      "rank_ms_mean": 0.215,
+      "total_ms": 0.255,
+      "n_queries": 900
+    },
+    "M2_prototype_sparse": {
+      "n_test": 2133,
+      "hit1": 40.88,
+      "hit3": 59.17,
+      "hit5": 66.01,
+      "mrr": 0.5048,
+      "mrr_full": 0.5273,
+      "hit1_count": 872,
+      "hit3_count": 1262,
+      "hit5_count": 1408,
+      "hit1_ci95": [
+        38.8,
+        43.0
+      ],
+      "hit3_ci95": [
+        57.1,
+        61.2
+      ],
+      "hit5_ci95": [
+        64.0,
+        68.0
+      ],
+      "encode_ms": 0.462,
+      "rank_ms_mean": 17.264,
+      "total_ms": 17.726,
+      "n_queries": 900,
+      "total_ms_csr": 2.786
+    },
+    "M2b_prototype_word": {
+      "n_test": 2133,
+      "hit1": 46.79,
+      "hit3": 63.99,
+      "hit5": 70.98,
+      "mrr": 0.5597,
+      "mrr_full": 0.578,
+      "hit1_count": 998,
+      "hit3_count": 1365,
+      "hit5_count": 1514,
+      "hit1_ci95": [
+        44.7,
+        48.9
+      ],
+      "hit3_ci95": [
+        61.9,
+        66.0
+      ],
+      "hit5_ci95": [
+        69.0,
+        72.9
+      ],
+      "encode_ms": 0.404,
+      "rank_ms_mean": 7.082,
+      "total_ms": 7.486,
+      "n_queries": 900,
+      "total_ms_csr": 1.019
+    },
+    "BM25_word12": {
+      "n_test": 2133,
+      "hit1": 50.3,
+      "hit3": 65.87,
+      "hit5": 71.21,
+      "mrr": 0.5851,
+      "mrr_full": 0.6027,
+      "hit1_count": 1073,
+      "hit3_count": 1405,
+      "hit5_count": 1519,
+      "hit1_ci95": [
+        48.2,
+        52.4
+      ],
+      "hit3_ci95": [
+        63.8,
+        67.9
+      ],
+      "hit5_ci95": [
+        69.3,
+        73.1
+      ],
+      "encode_ms": 0.048,
+      "rank_ms_mean": 0.675,
+      "total_ms": 0.723,
+      "n_queries": 900
+    },
+    "M3_prototype_lsa256": {
+      "n_test": 2133,
+      "hit1": 24.75,
+      "hit3": 41.49,
+      "hit5": 49.55,
+      "mrr": 0.3395,
+      "mrr_full": 0.3681,
+      "hit1_count": 528,
+      "hit3_count": 885,
+      "hit5_count": 1057,
+      "hit1_ci95": [
+        23.0,
+        26.6
+      ],
+      "hit3_ci95": [
+        39.4,
+        43.6
+      ],
+      "hit5_ci95": [
+        47.4,
+        51.7
+      ],
+      "encode_ms": 0.442,
+      "rank_ms_mean": 5.659,
+      "total_ms": 6.101,
+      "n_queries": 900
+    },
+    "M4_chapter_cascade": {
+      "n_test": 2133,
+      "hit1": 41.21,
+      "hit3": 52.37,
+      "hit5": 55.79,
+      "mrr": 0.4698,
+      "mrr_full": null,
+      "hit1_count": 879,
+      "hit3_count": 1117,
+      "hit5_count": 1190,
+      "hit1_ci95": [
+        39.1,
+        43.3
+      ],
+      "hit3_ci95": [
+        50.2,
+        54.5
+      ],
+      "hit5_ci95": [
+        53.7,
+        57.9
+      ],
+      "encode_ms": 0.457,
+      "rank_ms_mean": 22.312,
+      "total_ms": 22.769,
+      "n_queries": 900
+    },
+    "M5_prototype_sbert": {
+      "n_test": 2133,
+      "hit1": 27.8,
+      "hit3": 42.66,
+      "hit5": 49.84,
+      "mrr": 0.3599,
+      "mrr_full": 0.3876,
+      "hit1_count": 593,
+      "hit3_count": 910,
+      "hit5_count": 1063,
+      "hit1_ci95": [
+        25.9,
+        29.7
+      ],
+      "hit3_ci95": [
+        40.6,
+        44.8
+      ],
+      "hit5_ci95": [
+        47.7,
+        52.0
+      ],
+      "encode_ms": 46.372,
+      "rank_ms_mean": 0.02,
+      "total_ms": 46.392,
+      "latency_source": "results.json (same i5-11300H 1-core)"
+    },
+    "M6_hybrid_sparse_sbert": {
+      "n_test": 2133,
+      "hit1": 41.54,
+      "hit3": 59.92,
+      "hit5": 66.85,
+      "mrr": 0.5131,
+      "mrr_full": 0.5357,
+      "hit1_count": 886,
+      "hit3_count": 1278,
+      "hit5_count": 1426,
+      "hit1_ci95": [
+        39.5,
+        43.6
+      ],
+      "hit3_ci95": [
+        57.8,
+        62.0
+      ],
+      "hit5_ci95": [
+        64.8,
+        68.8
+      ],
+      "encode_ms": 46.372,
+      "rank_ms_mean": 16.921,
+      "total_ms": 63.293,
+      "latency_source": "results.json (same i5-11300H 1-core)"
+    },
+    "M7_fusion_4scorers": {
+      "n_test": 2133,
+      "hit1": 50.4,
+      "hit3": 68.26,
+      "hit5": 73.65,
+      "mrr": 0.5968,
+      "mrr_full": 0.6135,
+      "hit1_count": 1075,
+      "hit3_count": 1456,
+      "hit5_count": 1571,
+      "hit1_ci95": [
+        48.3,
+        52.5
+      ],
+      "hit3_ci95": [
+        66.3,
+        70.2
+      ],
+      "hit5_ci95": [
+        71.7,
+        75.5
+      ],
+      "encode_ms": 70.89,
+      "rank_ms_mean": 314.38,
+      "total_ms": 385.27,
+      "latency_source": "fusion_profile.json (900 queries, 1-core)"
+    }
+  },
+  "code_disjoint_v7": {
+    "seed": 42,
+    "holdout_fraction": 0.2,
+    "n_held_codes": 65,
+    "n_remaining_train_codes": 261,
+    "n_train_after_holdout": 6954,
+    "n_test_all": 2133,
+    "n_test_held_out": 368,
+    "n_test_seen": 1764,
+    "n_test_preexisting_unseen": 1,
+    "results": {
+      "M0_official_label": {
+        "all": {
+          "n_test": 2133,
+          "hit1": 5.63,
+          "hit3": 10.22,
+          "hit5": 12.52,
+          "mrr": 0.0813,
+          "mrr_full": 0.0938,
+          "hit1_count": 120,
+          "hit3_count": 218,
+          "hit5_count": 267,
+          "hit1_ci95": [
+            4.7,
+            6.7
+          ],
+          "hit3_ci95": [
+            9.0,
+            11.6
+          ],
+          "hit5_ci95": [
+            11.2,
+            14.0
+          ]
+        },
+        "held_out": {
+          "n_test": 368,
+          "hit1": 7.07,
+          "hit3": 12.77,
+          "hit5": 15.76,
+          "mrr": 0.1017,
+          "mrr_full": 0.1104,
+          "hit1_count": 26,
+          "hit3_count": 47,
+          "hit5_count": 58,
+          "hit1_ci95": [
+            4.9,
+            10.2
+          ],
+          "hit3_ci95": [
+            9.7,
+            16.6
+          ],
+          "hit5_ci95": [
+            12.4,
+            19.8
+          ]
+        },
+        "seen": {
+          "n_test": 1764,
+          "hit1": 5.33,
+          "hit3": 9.69,
+          "hit5": 11.85,
+          "mrr": 0.0771,
+          "mrr_full": 0.0904,
+          "hit1_count": 94,
+          "hit3_count": 171,
+          "hit5_count": 209,
+          "hit1_ci95": [
+            4.4,
+            6.5
+          ],
+          "hit3_ci95": [
+            8.4,
+            11.2
+          ],
+          "hit5_ci95": [
+            10.4,
+            13.4
+          ]
+        }
+      },
+      "M1_enriched_label": {
+        "all": {
+          "n_test": 2133,
+          "hit1": 10.31,
+          "hit3": 16.03,
+          "hit5": 18.94,
+          "mrr": 0.1346,
+          "mrr_full": 0.1494,
+          "hit1_count": 220,
+          "hit3_count": 342,
+          "hit5_count": 404,
+          "hit1_ci95": [
+            9.1,
+            11.7
+          ],
+          "hit3_ci95": [
+            14.5,
+            17.7
+          ],
+          "hit5_ci95": [
+            17.3,
+            20.7
+          ]
+        },
+        "held_out": {
+          "n_test": 368,
+          "hit1": 7.07,
+          "hit3": 12.23,
+          "hit5": 14.4,
+          "mrr": 0.098,
+          "mrr_full": 0.1102,
+          "hit1_count": 26,
+          "hit3_count": 45,
+          "hit5_count": 53,
+          "hit1_ci95": [
+            4.9,
+            10.2
+          ],
+          "hit3_ci95": [
+            9.3,
+            16.0
+          ],
+          "hit5_ci95": [
+            11.2,
+            18.4
+          ]
+        },
+        "seen": {
+          "n_test": 1764,
+          "hit1": 10.94,
+          "hit3": 16.78,
+          "hit5": 19.84,
+          "mrr": 0.1417,
+          "mrr_full": 0.1571,
+          "hit1_count": 193,
+          "hit3_count": 296,
+          "hit5_count": 350,
+          "hit1_ci95": [
+            9.6,
+            12.5
+          ],
+          "hit3_ci95": [
+            15.1,
+            18.6
+          ],
+          "hit5_ci95": [
+            18.0,
+            21.8
+          ]
+        }
+      },
+      "BM25_word1": {
+        "all": {
+          "n_test": 2133,
+          "hit1": 34.83,
+          "hit3": 50.26,
+          "hit5": 56.49,
+          "mrr": 0.4313,
+          "mrr_full": 0.4483,
+          "hit1_count": 743,
+          "hit3_count": 1072,
+          "hit5_count": 1205,
+          "hit1_ci95": [
+            32.8,
+            36.9
+          ],
+          "hit3_ci95": [
+            48.1,
+            52.4
+          ],
+          "hit5_ci95": [
+            54.4,
+            58.6
+          ]
+        },
+        "held_out": {
+          "n_test": 368,
+          "hit1": 0.0,
+          "hit3": 0.0,
+          "hit5": 0.0,
+          "mrr": 0.0,
+          "mrr_full": 0.0038,
+          "hit1_count": 0,
+          "hit3_count": 0,
+          "hit5_count": 0,
+          "hit1_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit3_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit5_ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "seen": {
+          "n_test": 1764,
+          "hit1": 42.12,
+          "hit3": 60.77,
+          "hit5": 68.31,
+          "mrr": 0.5215,
+          "mrr_full": 0.5412,
+          "hit1_count": 743,
+          "hit3_count": 1072,
+          "hit5_count": 1205,
+          "hit1_ci95": [
+            39.8,
+            44.4
+          ],
+          "hit3_ci95": [
+            58.5,
+            63.0
+          ],
+          "hit5_ci95": [
+            66.1,
+            70.4
+          ]
+        }
+      },
+      "M2_prototype_sparse": {
+        "all": {
+          "n_test": 2133,
+          "hit1": 36.71,
+          "hit3": 52.6,
+          "hit5": 59.02,
+          "mrr": 0.4516,
+          "mrr_full": 0.4684,
+          "hit1_count": 783,
+          "hit3_count": 1122,
+          "hit5_count": 1259,
+          "hit1_ci95": [
+            34.7,
+            38.8
+          ],
+          "hit3_ci95": [
+            50.5,
+            54.7
+          ],
+          "hit5_ci95": [
+            56.9,
+            61.1
+          ]
+        },
+        "held_out": {
+          "n_test": 368,
+          "hit1": 0.0,
+          "hit3": 0.0,
+          "hit5": 0.0,
+          "mrr": 0.0,
+          "mrr_full": 0.0038,
+          "hit1_count": 0,
+          "hit3_count": 0,
+          "hit5_count": 0,
+          "hit1_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit3_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit5_ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "seen": {
+          "n_test": 1764,
+          "hit1": 44.39,
+          "hit3": 63.61,
+          "hit5": 71.37,
+          "mrr": 0.546,
+          "mrr_full": 0.5655,
+          "hit1_count": 783,
+          "hit3_count": 1122,
+          "hit5_count": 1259,
+          "hit1_ci95": [
+            42.1,
+            46.7
+          ],
+          "hit3_ci95": [
+            61.3,
+            65.8
+          ],
+          "hit5_ci95": [
+            69.2,
+            73.4
+          ]
+        }
+      },
+      "M2b_prototype_word": {
+        "all": {
+          "n_test": 2133,
+          "hit1": 41.63,
+          "hit3": 56.82,
+          "hit5": 62.07,
+          "mrr": 0.4954,
+          "mrr_full": 0.5098,
+          "hit1_count": 888,
+          "hit3_count": 1212,
+          "hit5_count": 1324,
+          "hit1_ci95": [
+            39.6,
+            43.7
+          ],
+          "hit3_ci95": [
+            54.7,
+            58.9
+          ],
+          "hit5_ci95": [
+            60.0,
+            64.1
+          ]
+        },
+        "held_out": {
+          "n_test": 368,
+          "hit1": 0.0,
+          "hit3": 0.0,
+          "hit5": 0.0,
+          "mrr": 0.0,
+          "mrr_full": 0.0038,
+          "hit1_count": 0,
+          "hit3_count": 0,
+          "hit5_count": 0,
+          "hit1_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit3_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit5_ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "seen": {
+          "n_test": 1764,
+          "hit1": 50.34,
+          "hit3": 68.71,
+          "hit5": 75.06,
+          "mrr": 0.5991,
+          "mrr_full": 0.6156,
+          "hit1_count": 888,
+          "hit3_count": 1212,
+          "hit5_count": 1324,
+          "hit1_ci95": [
+            48.0,
+            52.7
+          ],
+          "hit3_ci95": [
+            66.5,
+            70.8
+          ],
+          "hit5_ci95": [
+            73.0,
+            77.0
+          ]
+        }
+      },
+      "BM25_word12": {
+        "all": {
+          "n_test": 2133,
+          "hit1": 43.55,
+          "hit3": 56.54,
+          "hit5": 61.65,
+          "mrr": 0.5051,
+          "mrr_full": 0.5192,
+          "hit1_count": 929,
+          "hit3_count": 1206,
+          "hit5_count": 1315,
+          "hit1_ci95": [
+            41.5,
+            45.7
+          ],
+          "hit3_ci95": [
+            54.4,
+            58.6
+          ],
+          "hit5_ci95": [
+            59.6,
+            63.7
+          ]
+        },
+        "held_out": {
+          "n_test": 368,
+          "hit1": 0.0,
+          "hit3": 0.0,
+          "hit5": 0.0,
+          "mrr": 0.0,
+          "mrr_full": 0.0038,
+          "hit1_count": 0,
+          "hit3_count": 0,
+          "hit5_count": 0,
+          "hit1_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit3_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit5_ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "seen": {
+          "n_test": 1764,
+          "hit1": 52.66,
+          "hit3": 68.37,
+          "hit5": 74.55,
+          "mrr": 0.6108,
+          "mrr_full": 0.627,
+          "hit1_count": 929,
+          "hit3_count": 1206,
+          "hit5_count": 1315,
+          "hit1_ci95": [
+            50.3,
+            55.0
+          ],
+          "hit3_ci95": [
+            66.2,
+            70.5
+          ],
+          "hit5_ci95": [
+            72.5,
+            76.5
+          ]
+        }
+      },
+      "M3_prototype_lsa256": {
+        "all": {
+          "n_test": 2133,
+          "hit1": 22.78,
+          "hit3": 37.74,
+          "hit5": 44.87,
+          "mrr": 0.3107,
+          "mrr_full": 0.335,
+          "hit1_count": 486,
+          "hit3_count": 805,
+          "hit5_count": 957,
+          "hit1_ci95": [
+            21.1,
+            24.6
+          ],
+          "hit3_ci95": [
+            35.7,
+            39.8
+          ],
+          "hit5_ci95": [
+            42.8,
+            47.0
+          ]
+        },
+        "held_out": {
+          "n_test": 368,
+          "hit1": 0.0,
+          "hit3": 0.0,
+          "hit5": 0.0,
+          "mrr": 0.0,
+          "mrr_full": 0.0038,
+          "hit1_count": 0,
+          "hit3_count": 0,
+          "hit5_count": 0,
+          "hit1_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit3_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit5_ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "seen": {
+          "n_test": 1764,
+          "hit1": 27.55,
+          "hit3": 45.63,
+          "hit5": 54.25,
+          "mrr": 0.3757,
+          "mrr_full": 0.4042,
+          "hit1_count": 486,
+          "hit3_count": 805,
+          "hit5_count": 957,
+          "hit1_ci95": [
+            25.5,
+            29.7
+          ],
+          "hit3_ci95": [
+            43.3,
+            48.0
+          ],
+          "hit5_ci95": [
+            51.9,
+            56.6
+          ]
+        }
+      },
+      "M4_chapter_cascade": {
+        "all": {
+          "n_test": 2133,
+          "hit1": 36.94,
+          "hit3": 46.6,
+          "hit5": 49.04,
+          "mrr": 0.419,
+          "mrr_full": null,
+          "hit1_count": 788,
+          "hit3_count": 994,
+          "hit5_count": 1046,
+          "hit1_ci95": [
+            34.9,
+            39.0
+          ],
+          "hit3_ci95": [
+            44.5,
+            48.7
+          ],
+          "hit5_ci95": [
+            46.9,
+            51.2
+          ]
+        },
+        "held_out": null,
+        "seen": null
+      },
+      "M5_prototype_sbert": {
+        "all": {
+          "n_test": 2133,
+          "hit1": 24.66,
+          "hit3": 37.97,
+          "hit5": 43.98,
+          "mrr": 0.319,
+          "mrr_full": 0.3429,
+          "hit1_count": 526,
+          "hit3_count": 810,
+          "hit5_count": 938,
+          "hit1_ci95": [
+            22.9,
+            26.5
+          ],
+          "hit3_ci95": [
+            35.9,
+            40.1
+          ],
+          "hit5_ci95": [
+            41.9,
+            46.1
+          ]
+        },
+        "held_out": {
+          "n_test": 368,
+          "hit1": 0.0,
+          "hit3": 0.0,
+          "hit5": 0.0,
+          "mrr": 0.0,
+          "mrr_full": 0.0038,
+          "hit1_count": 0,
+          "hit3_count": 0,
+          "hit5_count": 0,
+          "hit1_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit3_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit5_ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "seen": {
+          "n_test": 1764,
+          "hit1": 29.82,
+          "hit3": 45.92,
+          "hit5": 53.17,
+          "mrr": 0.3857,
+          "mrr_full": 0.4138,
+          "hit1_count": 526,
+          "hit3_count": 810,
+          "hit5_count": 938,
+          "hit1_ci95": [
+            27.7,
+            32.0
+          ],
+          "hit3_ci95": [
+            43.6,
+            48.3
+          ],
+          "hit5_ci95": [
+            50.8,
+            55.5
+          ]
+        }
+      },
+      "M6_hybrid_sparse_sbert": {
+        "all": {
+          "n_test": 2133,
+          "hit1": 37.18,
+          "hit3": 53.54,
+          "hit5": 59.68,
+          "mrr": 0.4575,
+          "mrr_full": 0.474,
+          "hit1_count": 793,
+          "hit3_count": 1142,
+          "hit5_count": 1273,
+          "hit1_ci95": [
+            35.2,
+            39.2
+          ],
+          "hit3_ci95": [
+            51.4,
+            55.6
+          ],
+          "hit5_ci95": [
+            57.6,
+            61.7
+          ]
+        },
+        "held_out": {
+          "n_test": 368,
+          "hit1": 0.0,
+          "hit3": 0.0,
+          "hit5": 0.0,
+          "mrr": 0.0,
+          "mrr_full": 0.0038,
+          "hit1_count": 0,
+          "hit3_count": 0,
+          "hit5_count": 0,
+          "hit1_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit3_ci95": [
+            0.0,
+            1.0
+          ],
+          "hit5_ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "seen": {
+          "n_test": 1764,
+          "hit1": 44.95,
+          "hit3": 64.74,
+          "hit5": 72.17,
+          "mrr": 0.5532,
+          "mrr_full": 0.5723,
+          "hit1_count": 793,
+          "hit3_count": 1142,
+          "hit5_count": 1273,
+          "hit1_ci95": [
+            42.6,
+            47.3
+          ],
+          "hit3_ci95": [
+            62.5,
+            66.9
+          ],
+          "hit5_ci95": [
+            70.0,
+            74.2
+          ]
+        }
+      }
+    }
+  },
+  "five_seed_split_stability": {
+    "M0_official_label": {
+      "hit1_mean": 5.65,
+      "hit1_sd": 0.53,
+      "hit3_mean": 9.8,
+      "hit3_sd": 0.69,
+      "hit5_mean": 12.42,
+      "hit5_sd": 0.65,
+      "mrr_mean": 0.0802,
+      "mrr_sd": 0.006,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_test": 2133,
+          "hit1": 5.63,
+          "hit3": 10.22,
+          "hit5": 12.52,
+          "mrr": 0.0813,
+          "mrr_full": 0.0938,
+          "hit1_count": 120,
+          "hit3_count": 218,
+          "hit5_count": 267,
+          "hit1_ci95": [
+            4.7,
+            6.7
+          ],
+          "hit3_ci95": [
+            9.0,
+            11.6
+          ],
+          "hit5_ci95": [
+            11.2,
+            14.0
+          ]
+        },
+        {
+          "seed": 43,
+          "n_test": 2133,
+          "hit1": 6.42,
+          "hit3": 10.5,
+          "hit5": 13.31,
+          "mrr": 0.088,
+          "mrr_full": 0.0989,
+          "hit1_count": 137,
+          "hit3_count": 224,
+          "hit5_count": 284,
+          "hit1_ci95": [
+            5.5,
+            7.5
+          ],
+          "hit3_ci95": [
+            9.3,
+            11.9
+          ],
+          "hit5_ci95": [
+            11.9,
+            14.8
+          ]
+        },
+        {
+          "seed": 44,
+          "n_test": 2133,
+          "hit1": 4.92,
+          "hit3": 8.81,
+          "hit5": 11.53,
+          "mrr": 0.0716,
+          "mrr_full": 0.0841,
+          "hit1_count": 105,
+          "hit3_count": 188,
+          "hit5_count": 246,
+          "hit1_ci95": [
+            4.1,
+            5.9
+          ],
+          "hit3_ci95": [
+            7.7,
+            10.1
+          ],
+          "hit5_ci95": [
+            10.2,
+            13.0
+          ]
+        },
+        {
+          "seed": 45,
+          "n_test": 2133,
+          "hit1": 5.72,
+          "hit3": 10.08,
+          "hit5": 12.61,
+          "mrr": 0.082,
+          "mrr_full": 0.0946,
+          "hit1_count": 122,
+          "hit3_count": 215,
+          "hit5_count": 269,
+          "hit1_ci95": [
+            4.8,
+            6.8
+          ],
+          "hit3_ci95": [
+            8.9,
+            11.4
+          ],
+          "hit5_ci95": [
+            11.3,
+            14.1
+          ]
+        },
+        {
+          "seed": 46,
+          "n_test": 2133,
+          "hit1": 5.58,
+          "hit3": 9.38,
+          "hit5": 12.14,
+          "mrr": 0.0782,
+          "mrr_full": 0.0902,
+          "hit1_count": 119,
+          "hit3_count": 200,
+          "hit5_count": 259,
+          "hit1_ci95": [
+            4.7,
+            6.6
+          ],
+          "hit3_ci95": [
+            8.2,
+            10.7
+          ],
+          "hit5_ci95": [
+            10.8,
+            13.6
+          ]
+        }
+      ]
+    },
+    "M1_enriched_label": {
+      "hit1_mean": 10.64,
+      "hit1_sd": 0.5,
+      "hit3_mean": 16.73,
+      "hit3_sd": 0.54,
+      "hit5_mean": 19.71,
+      "hit5_sd": 0.51,
+      "mrr_mean": 0.1396,
+      "mrr_sd": 0.005,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_test": 2133,
+          "hit1": 10.83,
+          "hit3": 16.5,
+          "hit5": 19.46,
+          "mrr": 0.14,
+          "mrr_full": 0.1545,
+          "hit1_count": 231,
+          "hit3_count": 352,
+          "hit5_count": 415,
+          "hit1_ci95": [
+            9.6,
+            12.2
+          ],
+          "hit3_ci95": [
+            15.0,
+            18.1
+          ],
+          "hit5_ci95": [
+            17.8,
+            21.2
+          ]
+        },
+        {
+          "seed": 43,
+          "n_test": 2133,
+          "hit1": 10.78,
+          "hit3": 17.11,
+          "hit5": 20.16,
+          "mrr": 0.1427,
+          "mrr_full": 0.1562,
+          "hit1_count": 230,
+          "hit3_count": 365,
+          "hit5_count": 430,
+          "hit1_ci95": [
+            9.5,
+            12.2
+          ],
+          "hit3_ci95": [
+            15.6,
+            18.8
+          ],
+          "hit5_ci95": [
+            18.5,
+            21.9
+          ]
+        },
+        {
+          "seed": 44,
+          "n_test": 2133,
+          "hit1": 10.03,
+          "hit3": 15.89,
+          "hit5": 19.32,
+          "mrr": 0.1334,
+          "mrr_full": 0.1469,
+          "hit1_count": 214,
+          "hit3_count": 339,
+          "hit5_count": 412,
+          "hit1_ci95": [
+            8.8,
+            11.4
+          ],
+          "hit3_ci95": [
+            14.4,
+            17.5
+          ],
+          "hit5_ci95": [
+            17.7,
+            21.0
+          ]
+        },
+        {
+          "seed": 45,
+          "n_test": 2133,
+          "hit1": 11.3,
+          "hit3": 17.21,
+          "hit5": 20.35,
+          "mrr": 0.1458,
+          "mrr_full": 0.1593,
+          "hit1_count": 241,
+          "hit3_count": 367,
+          "hit5_count": 434,
+          "hit1_ci95": [
+            10.0,
+            12.7
+          ],
+          "hit3_ci95": [
+            15.7,
+            18.9
+          ],
+          "hit5_ci95": [
+            18.7,
+            22.1
+          ]
+        },
+        {
+          "seed": 46,
+          "n_test": 2133,
+          "hit1": 10.27,
+          "hit3": 16.92,
+          "hit5": 19.27,
+          "mrr": 0.1362,
+          "mrr_full": 0.1502,
+          "hit1_count": 219,
+          "hit3_count": 361,
+          "hit5_count": 411,
+          "hit1_ci95": [
+            9.0,
+            11.6
+          ],
+          "hit3_ci95": [
+            15.4,
+            18.6
+          ],
+          "hit5_ci95": [
+            17.7,
+            21.0
+          ]
+        }
+      ]
+    },
+    "BM25_word1": {
+      "hit1_mean": 40.45,
+      "hit1_sd": 0.64,
+      "hit3_mean": 58.15,
+      "hit3_sd": 0.39,
+      "hit5_mean": 64.82,
+      "hit5_sd": 0.46,
+      "mrr_mean": 0.4977,
+      "mrr_sd": 0.0052,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_test": 2133,
+          "hit1": 39.71,
+          "hit3": 58.13,
+          "hit5": 65.07,
+          "mrr": 0.4933,
+          "mrr_full": 0.5137,
+          "hit1_count": 847,
+          "hit3_count": 1240,
+          "hit5_count": 1388,
+          "hit1_ci95": [
+            37.7,
+            41.8
+          ],
+          "hit3_ci95": [
+            56.0,
+            60.2
+          ],
+          "hit5_ci95": [
+            63.0,
+            67.1
+          ]
+        },
+        {
+          "seed": 43,
+          "n_test": 2133,
+          "hit1": 41.35,
+          "hit3": 58.7,
+          "hit5": 65.45,
+          "mrr": 0.5059,
+          "mrr_full": 0.5264,
+          "hit1_count": 882,
+          "hit3_count": 1252,
+          "hit5_count": 1396,
+          "hit1_ci95": [
+            39.3,
+            43.5
+          ],
+          "hit3_ci95": [
+            56.6,
+            60.8
+          ],
+          "hit5_ci95": [
+            63.4,
+            67.4
+          ]
+        },
+        {
+          "seed": 44,
+          "n_test": 2133,
+          "hit1": 40.32,
+          "hit3": 58.09,
+          "hit5": 64.74,
+          "mrr": 0.4967,
+          "mrr_full": 0.5171,
+          "hit1_count": 860,
+          "hit3_count": 1239,
+          "hit5_count": 1381,
+          "hit1_ci95": [
+            38.3,
+            42.4
+          ],
+          "hit3_ci95": [
+            56.0,
+            60.2
+          ],
+          "hit5_ci95": [
+            62.7,
+            66.7
+          ]
+        },
+        {
+          "seed": 45,
+          "n_test": 2133,
+          "hit1": 40.79,
+          "hit3": 58.23,
+          "hit5": 64.6,
+          "mrr": 0.4992,
+          "mrr_full": 0.5213,
+          "hit1_count": 870,
+          "hit3_count": 1242,
+          "hit5_count": 1378,
+          "hit1_ci95": [
+            38.7,
+            42.9
+          ],
+          "hit3_ci95": [
+            56.1,
+            60.3
+          ],
+          "hit5_ci95": [
+            62.5,
+            66.6
+          ]
+        },
+        {
+          "seed": 46,
+          "n_test": 2133,
+          "hit1": 40.08,
+          "hit3": 57.62,
+          "hit5": 64.23,
+          "mrr": 0.4935,
+          "mrr_full": 0.5154,
+          "hit1_count": 855,
+          "hit3_count": 1229,
+          "hit5_count": 1370,
+          "hit1_ci95": [
+            38.0,
+            42.2
+          ],
+          "hit3_ci95": [
+            55.5,
+            59.7
+          ],
+          "hit5_ci95": [
+            62.2,
+            66.2
+          ]
+        }
+      ]
+    },
+    "M2_prototype_sparse": {
+      "hit1_mean": 41.13,
+      "hit1_sd": 0.38,
+      "hit3_mean": 58.99,
+      "hit3_sd": 0.46,
+      "hit5_mean": 66.25,
+      "hit5_sd": 0.75,
+      "mrr_mean": 0.5063,
+      "mrr_sd": 0.0034,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_test": 2133,
+          "hit1": 40.88,
+          "hit3": 59.17,
+          "hit5": 66.01,
+          "mrr": 0.5048,
+          "mrr_full": 0.5273,
+          "hit1_count": 872,
+          "hit3_count": 1262,
+          "hit5_count": 1408,
+          "hit1_ci95": [
+            38.8,
+            43.0
+          ],
+          "hit3_ci95": [
+            57.1,
+            61.2
+          ],
+          "hit5_ci95": [
+            64.0,
+            68.0
+          ]
+        },
+        {
+          "seed": 43,
+          "n_test": 2133,
+          "hit1": 41.68,
+          "hit3": 59.07,
+          "hit5": 66.24,
+          "mrr": 0.5097,
+          "mrr_full": 0.5307,
+          "hit1_count": 889,
+          "hit3_count": 1260,
+          "hit5_count": 1413,
+          "hit1_ci95": [
+            39.6,
+            43.8
+          ],
+          "hit3_ci95": [
+            57.0,
+            61.1
+          ],
+          "hit5_ci95": [
+            64.2,
+            68.2
+          ]
+        },
+        {
+          "seed": 44,
+          "n_test": 2133,
+          "hit1": 40.69,
+          "hit3": 59.21,
+          "hit5": 66.71,
+          "mrr": 0.5064,
+          "mrr_full": 0.5267,
+          "hit1_count": 868,
+          "hit3_count": 1263,
+          "hit5_count": 1423,
+          "hit1_ci95": [
+            38.6,
+            42.8
+          ],
+          "hit3_ci95": [
+            57.1,
+            61.3
+          ],
+          "hit5_ci95": [
+            64.7,
+            68.7
+          ]
+        },
+        {
+          "seed": 45,
+          "n_test": 2133,
+          "hit1": 41.3,
+          "hit3": 59.31,
+          "hit5": 67.14,
+          "mrr": 0.509,
+          "mrr_full": 0.5294,
+          "hit1_count": 881,
+          "hit3_count": 1265,
+          "hit5_count": 1432,
+          "hit1_ci95": [
+            39.2,
+            43.4
+          ],
+          "hit3_ci95": [
+            57.2,
+            61.4
+          ],
+          "hit5_ci95": [
+            65.1,
+            69.1
+          ]
+        },
+        {
+          "seed": 46,
+          "n_test": 2133,
+          "hit1": 41.12,
+          "hit3": 58.18,
+          "hit5": 65.17,
+          "mrr": 0.5014,
+          "mrr_full": 0.5239,
+          "hit1_count": 877,
+          "hit3_count": 1241,
+          "hit5_count": 1390,
+          "hit1_ci95": [
+            39.0,
+            43.2
+          ],
+          "hit3_ci95": [
+            56.1,
+            60.3
+          ],
+          "hit5_ci95": [
+            63.1,
+            67.2
+          ]
+        }
+      ]
+    },
+    "M2b_prototype_word": {
+      "hit1_mean": 47.35,
+      "hit1_sd": 0.62,
+      "hit3_mean": 64.48,
+      "hit3_sd": 0.99,
+      "hit5_mean": 70.97,
+      "hit5_sd": 0.73,
+      "mrr_mean": 0.5642,
+      "mrr_sd": 0.0063,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_test": 2133,
+          "hit1": 46.79,
+          "hit3": 63.99,
+          "hit5": 70.98,
+          "mrr": 0.5597,
+          "mrr_full": 0.578,
+          "hit1_count": 998,
+          "hit3_count": 1365,
+          "hit5_count": 1514,
+          "hit1_ci95": [
+            44.7,
+            48.9
+          ],
+          "hit3_ci95": [
+            61.9,
+            66.0
+          ],
+          "hit5_ci95": [
+            69.0,
+            72.9
+          ]
+        },
+        {
+          "seed": 43,
+          "n_test": 2133,
+          "hit1": 47.96,
+          "hit3": 65.31,
+          "hit5": 71.03,
+          "mrr": 0.5694,
+          "mrr_full": 0.5868,
+          "hit1_count": 1023,
+          "hit3_count": 1393,
+          "hit5_count": 1515,
+          "hit1_ci95": [
+            45.8,
+            50.1
+          ],
+          "hit3_ci95": [
+            63.3,
+            67.3
+          ],
+          "hit5_ci95": [
+            69.1,
+            72.9
+          ]
+        },
+        {
+          "seed": 44,
+          "n_test": 2133,
+          "hit1": 46.69,
+          "hit3": 64.28,
+          "hit5": 70.75,
+          "mrr": 0.5599,
+          "mrr_full": 0.5782,
+          "hit1_count": 996,
+          "hit3_count": 1371,
+          "hit5_count": 1509,
+          "hit1_ci95": [
+            44.6,
+            48.8
+          ],
+          "hit3_ci95": [
+            62.2,
+            66.3
+          ],
+          "hit5_ci95": [
+            68.8,
+            72.6
+          ]
+        },
+        {
+          "seed": 45,
+          "n_test": 2133,
+          "hit1": 48.01,
+          "hit3": 65.64,
+          "hit5": 72.06,
+          "mrr": 0.5727,
+          "mrr_full": 0.5902,
+          "hit1_count": 1024,
+          "hit3_count": 1400,
+          "hit5_count": 1537,
+          "hit1_ci95": [
+            45.9,
+            50.1
+          ],
+          "hit3_ci95": [
+            63.6,
+            67.6
+          ],
+          "hit5_ci95": [
+            70.1,
+            73.9
+          ]
+        },
+        {
+          "seed": 46,
+          "n_test": 2133,
+          "hit1": 47.3,
+          "hit3": 63.2,
+          "hit5": 70.04,
+          "mrr": 0.5594,
+          "mrr_full": 0.5786,
+          "hit1_count": 1009,
+          "hit3_count": 1348,
+          "hit5_count": 1494,
+          "hit1_ci95": [
+            45.2,
+            49.4
+          ],
+          "hit3_ci95": [
+            61.1,
+            65.2
+          ],
+          "hit5_ci95": [
+            68.1,
+            71.9
+          ]
+        }
+      ]
+    },
+    "BM25_word12": {
+      "hit1_mean": 50.44,
+      "hit1_sd": 0.57,
+      "hit3_mean": 65.97,
+      "hit3_sd": 0.64,
+      "hit5_mean": 71.78,
+      "hit5_sd": 0.87,
+      "mrr_mean": 0.5869,
+      "mrr_sd": 0.0067,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_test": 2133,
+          "hit1": 50.3,
+          "hit3": 65.87,
+          "hit5": 71.21,
+          "mrr": 0.5851,
+          "mrr_full": 0.6027,
+          "hit1_count": 1073,
+          "hit3_count": 1405,
+          "hit5_count": 1519,
+          "hit1_ci95": [
+            48.2,
+            52.4
+          ],
+          "hit3_ci95": [
+            63.8,
+            67.9
+          ],
+          "hit5_ci95": [
+            69.3,
+            73.1
+          ]
+        },
+        {
+          "seed": 43,
+          "n_test": 2133,
+          "hit1": 50.82,
+          "hit3": 66.76,
+          "hit5": 72.81,
+          "mrr": 0.5925,
+          "mrr_full": 0.6079,
+          "hit1_count": 1084,
+          "hit3_count": 1424,
+          "hit5_count": 1553,
+          "hit1_ci95": [
+            48.7,
+            52.9
+          ],
+          "hit3_ci95": [
+            64.7,
+            68.7
+          ],
+          "hit5_ci95": [
+            70.9,
+            74.7
+          ]
+        },
+        {
+          "seed": 44,
+          "n_test": 2133,
+          "hit1": 50.07,
+          "hit3": 65.68,
+          "hit5": 71.35,
+          "mrr": 0.5831,
+          "mrr_full": 0.5999,
+          "hit1_count": 1068,
+          "hit3_count": 1401,
+          "hit5_count": 1522,
+          "hit1_ci95": [
+            48.0,
+            52.2
+          ],
+          "hit3_ci95": [
+            63.6,
+            67.7
+          ],
+          "hit5_ci95": [
+            69.4,
+            73.2
+          ]
+        },
+        {
+          "seed": 45,
+          "n_test": 2133,
+          "hit1": 51.2,
+          "hit3": 66.43,
+          "hit5": 72.62,
+          "mrr": 0.595,
+          "mrr_full": 0.6118,
+          "hit1_count": 1092,
+          "hit3_count": 1417,
+          "hit5_count": 1549,
+          "hit1_ci95": [
+            49.1,
+            53.3
+          ],
+          "hit3_ci95": [
+            64.4,
+            68.4
+          ],
+          "hit5_ci95": [
+            70.7,
+            74.5
+          ]
+        },
+        {
+          "seed": 46,
+          "n_test": 2133,
+          "hit1": 49.79,
+          "hit3": 65.12,
+          "hit5": 70.93,
+          "mrr": 0.579,
+          "mrr_full": 0.5972,
+          "hit1_count": 1062,
+          "hit3_count": 1389,
+          "hit5_count": 1513,
+          "hit1_ci95": [
+            47.7,
+            51.9
+          ],
+          "hit3_ci95": [
+            63.1,
+            67.1
+          ],
+          "hit5_ci95": [
+            69.0,
+            72.8
+          ]
+        }
+      ]
+    }
+  },
+  "five_seed_code_disjoint_stability": {
+    "M0_official_label": {
+      "all_mean": 5.63,
+      "all_sd": 0.0,
+      "held_mean": 5.46,
+      "held_sd": 1.37,
+      "seen_mean": 5.69,
+      "seen_sd": 0.32,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_held": 368,
+          "n_seen": 1764,
+          "all_hit1": 5.63,
+          "held_hit1": 7.07,
+          "seen_hit1": 5.33
+        },
+        {
+          "seed": 43,
+          "n_held": 373,
+          "n_seen": 1759,
+          "all_hit1": 5.63,
+          "held_hit1": 4.29,
+          "seen_hit1": 5.91
+        },
+        {
+          "seed": 44,
+          "n_held": 393,
+          "n_seen": 1739,
+          "all_hit1": 5.63,
+          "held_hit1": 6.62,
+          "seen_hit1": 5.41
+        },
+        {
+          "seed": 45,
+          "n_held": 507,
+          "n_seen": 1625,
+          "all_hit1": 5.63,
+          "held_hit1": 5.33,
+          "seen_hit1": 5.72
+        },
+        {
+          "seed": 46,
+          "n_held": 452,
+          "n_seen": 1680,
+          "all_hit1": 5.63,
+          "held_hit1": 3.98,
+          "seen_hit1": 6.07
+        }
+      ]
+    },
+    "M1_enriched_label": {
+      "all_mean": 10.0,
+      "all_sd": 0.64,
+      "held_mean": 5.42,
+      "held_sd": 1.6,
+      "seen_mean": 11.08,
+      "seen_sd": 0.46,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_held": 368,
+          "n_seen": 1764,
+          "all_hit1": 10.31,
+          "held_hit1": 7.07,
+          "seen_hit1": 10.94
+        },
+        {
+          "seed": 43,
+          "n_held": 373,
+          "n_seen": 1759,
+          "all_hit1": 10.31,
+          "held_hit1": 4.56,
+          "seen_hit1": 11.48
+        },
+        {
+          "seed": 44,
+          "n_held": 393,
+          "n_seen": 1739,
+          "all_hit1": 10.22,
+          "held_hit1": 5.85,
+          "seen_hit1": 11.16
+        },
+        {
+          "seed": 45,
+          "n_held": 507,
+          "n_seen": 1625,
+          "all_hit1": 10.31,
+          "held_hit1": 6.51,
+          "seen_hit1": 11.45
+        },
+        {
+          "seed": 46,
+          "n_held": 452,
+          "n_seen": 1680,
+          "all_hit1": 8.86,
+          "held_hit1": 3.1,
+          "seen_hit1": 10.36
+        }
+      ]
+    },
+    "BM25_word1": {
+      "all_mean": 34.1,
+      "all_sd": 0.83,
+      "held_mean": 0.0,
+      "held_sd": 0.0,
+      "seen_mean": 42.48,
+      "seen_sd": 1.02,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_held": 368,
+          "n_seen": 1764,
+          "all_hit1": 34.83,
+          "held_hit1": 0.0,
+          "seen_hit1": 42.12
+        },
+        {
+          "seed": 43,
+          "n_held": 373,
+          "n_seen": 1759,
+          "all_hit1": 34.97,
+          "held_hit1": 0.0,
+          "seen_hit1": 42.41
+        },
+        {
+          "seed": 44,
+          "n_held": 393,
+          "n_seen": 1739,
+          "all_hit1": 34.04,
+          "held_hit1": 0.0,
+          "seen_hit1": 41.75
+        },
+        {
+          "seed": 45,
+          "n_held": 507,
+          "n_seen": 1625,
+          "all_hit1": 33.71,
+          "held_hit1": 0.0,
+          "seen_hit1": 44.25
+        },
+        {
+          "seed": 46,
+          "n_held": 452,
+          "n_seen": 1680,
+          "all_hit1": 32.96,
+          "held_hit1": 0.0,
+          "seen_hit1": 41.85
+        }
+      ]
+    },
+    "M2_prototype_sparse": {
+      "all_mean": 35.07,
+      "all_sd": 1.26,
+      "held_mean": 0.0,
+      "held_sd": 0.0,
+      "seen_mean": 43.67,
+      "seen_sd": 1.13,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_held": 368,
+          "n_seen": 1764,
+          "all_hit1": 36.71,
+          "held_hit1": 0.0,
+          "seen_hit1": 44.39
+        },
+        {
+          "seed": 43,
+          "n_held": 373,
+          "n_seen": 1759,
+          "all_hit1": 35.26,
+          "held_hit1": 0.0,
+          "seen_hit1": 42.75
+        },
+        {
+          "seed": 44,
+          "n_held": 393,
+          "n_seen": 1739,
+          "all_hit1": 35.63,
+          "held_hit1": 0.0,
+          "seen_hit1": 43.7
+        },
+        {
+          "seed": 45,
+          "n_held": 507,
+          "n_seen": 1625,
+          "all_hit1": 34.36,
+          "held_hit1": 0.0,
+          "seen_hit1": 45.11
+        },
+        {
+          "seed": 46,
+          "n_held": 452,
+          "n_seen": 1680,
+          "all_hit1": 33.38,
+          "held_hit1": 0.0,
+          "seen_hit1": 42.38
+        }
+      ]
+    },
+    "M2b_prototype_word": {
+      "all_mean": 39.58,
+      "all_sd": 1.69,
+      "held_mean": 0.0,
+      "held_sd": 0.0,
+      "seen_mean": 49.27,
+      "seen_sd": 1.16,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_held": 368,
+          "n_seen": 1764,
+          "all_hit1": 41.63,
+          "held_hit1": 0.0,
+          "seen_hit1": 50.34
+        },
+        {
+          "seed": 43,
+          "n_held": 373,
+          "n_seen": 1759,
+          "all_hit1": 40.65,
+          "held_hit1": 0.0,
+          "seen_hit1": 49.29
+        },
+        {
+          "seed": 44,
+          "n_held": 393,
+          "n_seen": 1739,
+          "all_hit1": 39.8,
+          "held_hit1": 0.0,
+          "seen_hit1": 48.82
+        },
+        {
+          "seed": 45,
+          "n_held": 507,
+          "n_seen": 1625,
+          "all_hit1": 38.35,
+          "held_hit1": 0.0,
+          "seen_hit1": 50.34
+        },
+        {
+          "seed": 46,
+          "n_held": 452,
+          "n_seen": 1680,
+          "all_hit1": 37.46,
+          "held_hit1": 0.0,
+          "seen_hit1": 47.56
+        }
+      ]
+    },
+    "BM25_word12": {
+      "all_mean": 42.36,
+      "all_sd": 1.06,
+      "held_mean": 0.0,
+      "held_sd": 0.0,
+      "seen_mean": 52.75,
+      "seen_sd": 1.05,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_held": 368,
+          "n_seen": 1764,
+          "all_hit1": 43.55,
+          "held_hit1": 0.0,
+          "seen_hit1": 52.66
+        },
+        {
+          "seed": 43,
+          "n_held": 373,
+          "n_seen": 1759,
+          "all_hit1": 42.8,
+          "held_hit1": 0.0,
+          "seen_hit1": 51.9
+        },
+        {
+          "seed": 44,
+          "n_held": 393,
+          "n_seen": 1739,
+          "all_hit1": 42.94,
+          "held_hit1": 0.0,
+          "seen_hit1": 52.67
+        },
+        {
+          "seed": 45,
+          "n_held": 507,
+          "n_seen": 1625,
+          "all_hit1": 41.54,
+          "held_hit1": 0.0,
+          "seen_hit1": 54.52
+        },
+        {
+          "seed": 46,
+          "n_held": 452,
+          "n_seen": 1680,
+          "all_hit1": 40.98,
+          "held_hit1": 0.0,
+          "seen_hit1": 52.02
+        }
+      ]
+    },
+    "M5_prototype_sbert": {
+      "all_mean": 23.7,
+      "all_sd": 1.11,
+      "held_mean": 0.0,
+      "held_sd": 0.0,
+      "seen_mean": 29.5,
+      "seen_sd": 0.7,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_held": 368,
+          "n_seen": 1764,
+          "all_hit1": 24.66,
+          "held_hit1": 0.0,
+          "seen_hit1": 29.82
+        },
+        {
+          "seed": 43,
+          "n_held": 373,
+          "n_seen": 1759,
+          "all_hit1": 24.66,
+          "held_hit1": 0.0,
+          "seen_hit1": 29.9
+        },
+        {
+          "seed": 44,
+          "n_held": 393,
+          "n_seen": 1739,
+          "all_hit1": 24.14,
+          "held_hit1": 0.0,
+          "seen_hit1": 29.61
+        },
+        {
+          "seed": 45,
+          "n_held": 507,
+          "n_seen": 1625,
+          "all_hit1": 22.78,
+          "held_hit1": 0.0,
+          "seen_hit1": 29.91
+        },
+        {
+          "seed": 46,
+          "n_held": 452,
+          "n_seen": 1680,
+          "all_hit1": 22.27,
+          "held_hit1": 0.0,
+          "seen_hit1": 28.27
+        }
+      ]
+    },
+    "M6_hybrid_sparse_sbert": {
+      "all_mean": 35.56,
+      "all_sd": 1.45,
+      "held_mean": 0.0,
+      "held_sd": 0.0,
+      "seen_mean": 44.28,
+      "seen_sd": 1.16,
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_held": 368,
+          "n_seen": 1764,
+          "all_hit1": 37.18,
+          "held_hit1": 0.0,
+          "seen_hit1": 44.95
+        },
+        {
+          "seed": 43,
+          "n_held": 373,
+          "n_seen": 1759,
+          "all_hit1": 36.1,
+          "held_hit1": 0.0,
+          "seen_hit1": 43.77
+        },
+        {
+          "seed": 44,
+          "n_held": 393,
+          "n_seen": 1739,
+          "all_hit1": 36.33,
+          "held_hit1": 0.0,
+          "seen_hit1": 44.57
+        },
+        {
+          "seed": 45,
+          "n_held": 507,
+          "n_seen": 1625,
+          "all_hit1": 34.69,
+          "held_hit1": 0.0,
+          "seen_hit1": 45.54
+        },
+        {
+          "seed": 46,
+          "n_held": 452,
+          "n_seen": 1680,
+          "all_hit1": 33.52,
+          "held_hit1": 0.0,
+          "seen_hit1": 42.56
+        }
+      ]
+    }
+  },
+  "near_duplicate_audit": {
+    "metric": "max cosine similarity between test narrative and all training narratives (char_wb 3-5 TF-IDF fitted on train)",
+    "n_test": 2133,
+    "char_ge_0.85_count": 251,
+    "char_ge_0.85_pct": 11.77,
+    "char_ge_0.85_same_code_count": 119,
+    "char_ge_0.85_diff_code_count": 132,
+    "char_ge_0.90_count": 127,
+    "char_ge_0.90_pct": 5.95,
+    "word12_ge_0.85_count": 164,
+    "word12_ge_0.85_pct": 7.69,
+    "n_strict_non_dup_lt_0.85": 1882,
+    "accuracy_by_subset": {
+      "M2_prototype_sparse": {
+        "strict_non_dup_cos_lt_0.85": {
+          "n_test": 1882,
+          "hit1": 40.97,
+          "hit3": 59.4,
+          "hit5": 66.47,
+          "mrr": 0.5069,
+          "mrr_full": 0.5293,
+          "hit1_count": 771,
+          "hit3_count": 1118,
+          "hit5_count": 1251,
+          "hit1_ci95": [
+            38.8,
+            43.2
+          ],
+          "hit3_ci95": [
+            57.2,
+            61.6
+          ],
+          "hit5_ci95": [
+            64.3,
+            68.6
+          ]
+        },
+        "near_dup_cos_ge_0.85": {
+          "n_test": 251,
+          "hit1": 40.24,
+          "hit3": 57.37,
+          "hit5": 62.55,
+          "mrr": 0.4891,
+          "mrr_full": 0.512,
+          "hit1_count": 101,
+          "hit3_count": 144,
+          "hit5_count": 157,
+          "hit1_ci95": [
+            34.4,
+            46.4
+          ],
+          "hit3_ci95": [
+            51.2,
+            63.3
+          ],
+          "hit5_ci95": [
+            56.4,
+            68.3
+          ]
+        }
+      },
+      "M2b_prototype_word": {
+        "strict_non_dup_cos_lt_0.85": {
+          "n_test": 1882,
+          "hit1": 46.87,
+          "hit3": 64.51,
+          "hit5": 71.31,
+          "mrr": 0.5616,
+          "mrr_full": 0.5799,
+          "hit1_count": 882,
+          "hit3_count": 1214,
+          "hit5_count": 1342,
+          "hit1_ci95": [
+            44.6,
+            49.1
+          ],
+          "hit3_ci95": [
+            62.3,
+            66.6
+          ],
+          "hit5_ci95": [
+            69.2,
+            73.3
+          ]
+        },
+        "near_dup_cos_ge_0.85": {
+          "n_test": 251,
+          "hit1": 46.22,
+          "hit3": 60.16,
+          "hit5": 68.53,
+          "mrr": 0.5452,
+          "mrr_full": 0.5642,
+          "hit1_count": 116,
+          "hit3_count": 151,
+          "hit5_count": 172,
+          "hit1_ci95": [
+            40.2,
+            52.4
+          ],
+          "hit3_ci95": [
+            54.0,
+            66.0
+          ],
+          "hit5_ci95": [
+            62.5,
+            74.0
+          ]
+        }
+      },
+      "BM25_word1": {
+        "strict_non_dup_cos_lt_0.85": {
+          "n_test": 1882,
+          "hit1": 39.0,
+          "hit3": 57.92,
+          "hit5": 65.04,
+          "mrr": 0.4883,
+          "mrr_full": 0.5093,
+          "hit1_count": 734,
+          "hit3_count": 1090,
+          "hit5_count": 1224,
+          "hit1_ci95": [
+            36.8,
+            41.2
+          ],
+          "hit3_ci95": [
+            55.7,
+            60.1
+          ],
+          "hit5_ci95": [
+            62.9,
+            67.2
+          ]
+        },
+        "near_dup_cos_ge_0.85": {
+          "n_test": 251,
+          "hit1": 45.02,
+          "hit3": 59.76,
+          "hit5": 65.34,
+          "mrr": 0.5309,
+          "mrr_full": 0.5467,
+          "hit1_count": 113,
+          "hit3_count": 150,
+          "hit5_count": 164,
+          "hit1_ci95": [
+            39.0,
+            51.2
+          ],
+          "hit3_ci95": [
+            53.6,
+            65.6
+          ],
+          "hit5_ci95": [
+            59.3,
+            71.0
+          ]
+        }
+      },
+      "BM25_word12": {
+        "strict_non_dup_cos_lt_0.85": {
+          "n_test": 1882,
+          "hit1": 50.21,
+          "hit3": 66.21,
+          "hit5": 71.52,
+          "mrr": 0.5856,
+          "mrr_full": 0.6036,
+          "hit1_count": 945,
+          "hit3_count": 1246,
+          "hit5_count": 1346,
+          "hit1_ci95": [
+            48.0,
+            52.5
+          ],
+          "hit3_ci95": [
+            64.0,
+            68.3
+          ],
+          "hit5_ci95": [
+            69.4,
+            73.5
+          ]
+        },
+        "near_dup_cos_ge_0.85": {
+          "n_test": 251,
+          "hit1": 51.0,
+          "hit3": 63.35,
+          "hit5": 68.92,
+          "mrr": 0.5817,
+          "mrr_full": 0.5964,
+          "hit1_count": 128,
+          "hit3_count": 159,
+          "hit5_count": 173,
+          "hit1_ci95": [
+            44.8,
+            57.1
+          ],
+          "hit3_ci95": [
+            57.2,
+            69.1
+          ],
+          "hit5_ci95": [
+            62.9,
+            74.3
+          ]
+        }
+      },
+      "M6_hybrid_sparse_sbert": {
+        "strict_non_dup_cos_lt_0.85": {
+          "n_test": 1882,
+          "hit1": 41.87,
+          "hit3": 60.41,
+          "hit5": 67.48,
+          "mrr": 0.5169,
+          "mrr_full": 0.5391,
+          "hit1_count": 788,
+          "hit3_count": 1137,
+          "hit5_count": 1270,
+          "hit1_ci95": [
+            39.7,
+            44.1
+          ],
+          "hit3_ci95": [
+            58.2,
+            62.6
+          ],
+          "hit5_ci95": [
+            65.3,
+            69.6
+          ]
+        },
+        "near_dup_cos_ge_0.85": {
+          "n_test": 251,
+          "hit1": 39.04,
+          "hit3": 56.18,
+          "hit5": 62.15,
+          "mrr": 0.4847,
+          "mrr_full": 0.5098,
+          "hit1_count": 98,
+          "hit3_count": 141,
+          "hit5_count": 156,
+          "hit1_ci95": [
+            33.2,
+            45.2
+          ],
+          "hit3_ci95": [
+            50.0,
+            62.2
+          ],
+          "hit5_ci95": [
+            56.0,
+            67.9
+          ]
+        }
+      },
+      "M7_fusion_4scorers": {
+        "strict_non_dup_cos_lt_0.85": {
+          "n_test": 1882,
+          "hit1": 50.21,
+          "hit3": 68.6,
+          "hit5": 74.28,
+          "mrr": 0.598,
+          "mrr_full": 0.6141,
+          "hit1_count": 945,
+          "hit3_count": 1291,
+          "hit5_count": 1398,
+          "hit1_ci95": [
+            48.0,
+            52.5
+          ],
+          "hit3_ci95": [
+            66.5,
+            70.7
+          ],
+          "hit5_ci95": [
+            72.3,
+            76.2
+          ]
+        },
+        "near_dup_cos_ge_0.85": {
+          "n_test": 251,
+          "hit1": 51.79,
+          "hit3": 65.74,
+          "hit5": 68.92,
+          "mrr": 0.5882,
+          "mrr_full": 0.609,
+          "hit1_count": 130,
+          "hit3_count": 165,
+          "hit5_count": 173,
+          "hit1_ci95": [
+            45.6,
+            57.9
+          ],
+          "hit3_ci95": [
+            59.7,
+            71.3
+          ],
+          "hit5_ci95": [
+            62.9,
+            74.3
+          ]
+        }
+      }
+    }
+  },
+  "paired_significance_holm": [
+    {
+      "comparison": "M0_vs_M2",
+      "n": 2133,
+      "hit1_A": 5.63,
+      "hit1_B": 40.88,
+      "b_A_only": 37,
+      "c_B_only": 789,
+      "delta_pp": 35.26,
+      "delta_ci95_newcombe": [
+        33.07,
+        37.42
+      ],
+      "discordant_or": 21.324,
+      "discordant_or_ci95": [
+        15.335,
+        29.652
+      ],
+      "p_raw": 1.2739033256270678e-184,
+      "p_adj_retrieval_family": 1.2739033256270678e-183,
+      "p_adj_all_15": 1.910854988440602e-183
+    },
+    {
+      "comparison": "M2_vs_BM25_word1",
+      "n": 2133,
+      "hit1_A": 40.88,
+      "hit1_B": 39.71,
+      "b_A_only": 252,
+      "c_B_only": 227,
+      "delta_pp": -1.17,
+      "delta_ci95_newcombe": [
+        -3.18,
+        0.84
+      ],
+      "discordant_or": 0.901,
+      "discordant_or_ci95": [
+        0.753,
+        1.078
+      ],
+      "p_raw": 0.2728048516796211,
+      "p_adj_retrieval_family": 0.8184145550388633,
+      "p_adj_all_15": 0.8184145550388633
+    },
+    {
+      "comparison": "M2_vs_M2b_word",
+      "n": 2133,
+      "hit1_A": 40.88,
+      "hit1_B": 46.79,
+      "b_A_only": 54,
+      "c_B_only": 180,
+      "delta_pp": 5.91,
+      "delta_ci95_newcombe": [
+        4.52,
+        7.29
+      ],
+      "discordant_or": 3.333,
+      "discordant_or_ci95": [
+        2.459,
+        4.518
+      ],
+      "p_raw": 5.0261616369097863e-17,
+      "p_adj_retrieval_family": 3.015696982145872e-16,
+      "p_adj_all_15": 5.528777800600765e-16
+    },
+    {
+      "comparison": "M2_vs_BM25_word12",
+      "n": 2133,
+      "hit1_A": 40.88,
+      "hit1_B": 50.3,
+      "b_A_only": 136,
+      "c_B_only": 337,
+      "delta_pp": 9.42,
+      "delta_ci95_newcombe": [
+        7.46,
+        11.37
+      ],
+      "discordant_or": 2.478,
+      "discordant_or_ci95": [
+        2.031,
+        3.024
+      ],
+      "p_raw": 9.54224786110923e-21,
+      "p_adj_retrieval_family": 6.679573502776461e-20,
+      "p_adj_all_15": 1.1450697433331077e-19
+    },
+    {
+      "comparison": "M2_vs_M4",
+      "n": 2133,
+      "hit1_A": 40.88,
+      "hit1_B": 41.21,
+      "b_A_only": 158,
+      "c_B_only": 165,
+      "delta_pp": 0.33,
+      "delta_ci95_newcombe": [
+        -1.32,
+        1.98
+      ],
+      "discordant_or": 1.044,
+      "discordant_or_ci95": [
+        0.84,
+        1.299
+      ],
+      "p_raw": 0.7385516041250159,
+      "p_adj_retrieval_family": 1.0,
+      "p_adj_all_15": 1.0
+    },
+    {
+      "comparison": "M2_vs_M5",
+      "n": 2133,
+      "hit1_A": 40.88,
+      "hit1_B": 27.8,
+      "b_A_only": 377,
+      "c_B_only": 98,
+      "delta_pp": -13.08,
+      "delta_ci95_newcombe": [
+        -15.0,
+        -11.15
+      ],
+      "discordant_or": 0.26,
+      "discordant_or_ci95": [
+        0.208,
+        0.325
+      ],
+      "p_raw": 1.2739370797530318e-39,
+      "p_adj_retrieval_family": 1.1465433717777287e-38,
+      "p_adj_all_15": 1.7835119116542445e-38
+    },
+    {
+      "comparison": "M2_vs_M6",
+      "n": 2133,
+      "hit1_A": 40.88,
+      "hit1_B": 41.54,
+      "b_A_only": 34,
+      "c_B_only": 48,
+      "delta_pp": 0.66,
+      "delta_ci95_newcombe": [
+        -0.18,
+        1.49
+      ],
+      "discordant_or": 1.412,
+      "discordant_or_ci95": [
+        0.91,
+        2.191
+      ],
+      "p_raw": 0.15067520762630385,
+      "p_adj_retrieval_family": 0.6027008305052154,
+      "p_adj_all_15": 0.6027008305052154
+    },
+    {
+      "comparison": "M2_vs_M7",
+      "n": 2133,
+      "hit1_A": 40.88,
+      "hit1_B": 50.4,
+      "b_A_only": 73,
+      "c_B_only": 276,
+      "delta_pp": 9.52,
+      "delta_ci95_newcombe": [
+        7.84,
+        11.18
+      ],
+      "discordant_or": 3.781,
+      "discordant_or_ci95": [
+        2.921,
+        4.893
+      ],
+      "p_raw": 6.69503825702303e-29,
+      "p_adj_retrieval_family": 5.356030605618424e-28,
+      "p_adj_all_15": 8.703549734129939e-28
+    },
+    {
+      "comparison": "M2b_vs_M7",
+      "n": 2133,
+      "hit1_A": 46.79,
+      "hit1_B": 50.4,
+      "b_A_only": 81,
+      "c_B_only": 158,
+      "delta_pp": 3.61,
+      "delta_ci95_newcombe": [
+        2.2,
+        5.02
+      ],
+      "discordant_or": 1.951,
+      "discordant_or_ci95": [
+        1.492,
+        2.55
+      ],
+      "p_raw": 7.148956650674231e-07,
+      "p_adj_retrieval_family": 3.574478325337115e-06,
+      "p_adj_all_15": 5.7191653205393844e-06
+    },
+    {
+      "comparison": "BM25_word12_vs_M7",
+      "n": 2133,
+      "hit1_A": 50.3,
+      "hit1_B": 50.4,
+      "b_A_only": 154,
+      "c_B_only": 156,
+      "delta_pp": 0.09,
+      "delta_ci95_newcombe": [
+        -1.52,
+        1.71
+      ],
+      "discordant_or": 1.013,
+      "discordant_or_ci95": [
+        0.811,
+        1.266
+      ],
+      "p_raw": 0.9547197331420494,
+      "p_adj_retrieval_family": 1.0,
+      "p_adj_all_15": 1.0
+    },
+    {
+      "comparison": "Retriever_vs_Gemini3.8_k10",
+      "n": 200,
+      "hit1_A": 48.0,
+      "hit1_B": 32.5,
+      "b_A_only": 49,
+      "c_B_only": 18,
+      "delta_pp": -15.5,
+      "delta_ci95_newcombe": [
+        -23.01,
+        -7.68
+      ],
+      "discordant_or": 0.367,
+      "discordant_or_ci95": [
+        0.214,
+        0.63
+      ],
+      "p_raw": 0.0001942977864148144,
+      "p_adj_llm_family": 0.0001942977864148144,
+      "p_adj_all_15": 0.0009714889320740721
+    },
+    {
+      "comparison": "Retriever_vs_Gemini3.8_k20",
+      "n": 200,
+      "hit1_A": 48.0,
+      "hit1_B": 27.5,
+      "b_A_only": 56,
+      "c_B_only": 15,
+      "delta_pp": -20.5,
+      "delta_ci95_newcombe": [
+        -28.0,
+        -12.6
+      ],
+      "discordant_or": 0.268,
+      "discordant_or_ci95": [
+        0.152,
+        0.474
+      ],
+      "p_raw": 1.0414019304757919e-06,
+      "p_adj_llm_family": 2.4427999874985862e-06,
+      "p_adj_all_15": 6.248411582854751e-06
+    },
+    {
+      "comparison": "Retriever_vs_FlashLite_k20",
+      "n": 200,
+      "hit1_A": 48.0,
+      "hit1_B": 26.0,
+      "b_A_only": 62,
+      "c_B_only": 18,
+      "delta_pp": -22.0,
+      "delta_ci95_newcombe": [
+        -29.93,
+        -13.61
+      ],
+      "discordant_or": 0.29,
+      "discordant_or_ci95": [
+        0.172,
+        0.491
+      ],
+      "p_raw": 8.142666624995287e-07,
+      "p_adj_llm_family": 2.4427999874985862e-06,
+      "p_adj_all_15": 5.7191653205393844e-06
+    },
+    {
+      "comparison": "Retriever_vs_Qwen2.5_3B_k20",
+      "n": 200,
+      "hit1_A": 48.0,
+      "hit1_B": 16.0,
+      "b_A_only": 74,
+      "c_B_only": 10,
+      "delta_pp": -32.0,
+      "delta_ci95_newcombe": [
+        -39.49,
+        -23.93
+      ],
+      "discordant_or": 0.135,
+      "discordant_or_ci95": [
+        0.07,
+        0.262
+      ],
+      "p_raw": 3.2856922591567363e-13,
+      "p_adj_llm_family": 1.3142769036626945e-12,
+      "p_adj_all_15": 2.9571230332410627e-12
+    },
+    {
+      "comparison": "Retriever_vs_Gemini3.8_zeroshot",
+      "n": 200,
+      "hit1_A": 48.0,
+      "hit1_B": 15.5,
+      "b_A_only": 72,
+      "c_B_only": 7,
+      "delta_pp": -32.5,
+      "delta_ci95_newcombe": [
+        -39.67,
+        -24.81
+      ],
+      "discordant_or": 0.097,
+      "discordant_or_ci95": [
+        0.045,
+        0.211
+      ],
+      "p_raw": 1.059068672061396e-14,
+      "p_adj_llm_family": 5.2953433603069797e-14,
+      "p_adj_all_15": 1.0590686720613959e-13
+    }
+  ],
+  "error_analysis": {
+    "chapter_breakdown": [
+      {
+        "chapter": "I",
+        "chapter_vi": "Bệnh nhiễm trùng và ký sinh trùng",
+        "n_cases": 305,
+        "hit1_M2": 31.48,
+        "hit1_M2b": 36.07,
+        "hit1_BM25_12": 40.0,
+        "hit1_M7": 41.97
+      },
+      {
+        "chapter": "XIV",
+        "chapter_vi": "Bệnh hệ sinh dục, tiết niệu",
+        "n_cases": 247,
+        "hit1_M2": 42.91,
+        "hit1_M2b": 46.56,
+        "hit1_BM25_12": 53.04,
+        "hit1_M7": 53.04
+      },
+      {
+        "chapter": "IX",
+        "chapter_vi": "Bệnh hệ tuần hoàn",
+        "n_cases": 196,
+        "hit1_M2": 40.82,
+        "hit1_M2b": 47.96,
+        "hit1_BM25_12": 50.0,
+        "hit1_M7": 50.51
+      },
+      {
+        "chapter": "XI",
+        "chapter_vi": "Bệnh hệ tiêu hóa",
+        "n_cases": 196,
+        "hit1_M2": 35.71,
+        "hit1_M2b": 40.31,
+        "hit1_BM25_12": 46.43,
+        "hit1_M7": 45.41
+      },
+      {
+        "chapter": "XVIII",
+        "chapter_vi": "Các triệu chứng, dấu hiệu và những bất thường lâm sàng, cận lâm sàng chưa được phân loại ở nơi khác",
+        "n_cases": 146,
+        "hit1_M2": 39.73,
+        "hit1_M2b": 54.11,
+        "hit1_BM25_12": 54.79,
+        "hit1_M7": 60.27
+      },
+      {
+        "chapter": "X",
+        "chapter_vi": "Bệnh hệ hô hấp",
+        "n_cases": 136,
+        "hit1_M2": 38.24,
+        "hit1_M2b": 41.91,
+        "hit1_BM25_12": 50.0,
+        "hit1_M7": 47.06
+      },
+      {
+        "chapter": "II",
+        "chapter_vi": "U tân sinh",
+        "n_cases": 128,
+        "hit1_M2": 48.44,
+        "hit1_M2b": 50.78,
+        "hit1_BM25_12": 61.72,
+        "hit1_M7": 57.03
+      },
+      {
+        "chapter": "IV",
+        "chapter_vi": "Bệnh nội tiết, dinh dưỡng và chuyển hóa",
+        "n_cases": 115,
+        "hit1_M2": 20.0,
+        "hit1_M2b": 25.22,
+        "hit1_BM25_12": 40.0,
+        "hit1_M7": 31.3
+      },
+      {
+        "chapter": "XV",
+        "chapter_vi": "Thai nghén, sinh đẻ và hậu sản",
+        "n_cases": 99,
+        "hit1_M2": 59.6,
+        "hit1_M2b": 61.62,
+        "hit1_BM25_12": 64.65,
+        "hit1_M7": 64.65
+      },
+      {
+        "chapter": "XIII",
+        "chapter_vi": "Bệnh hệ cơ, xương khớp và mô liên kết",
+        "n_cases": 92,
+        "hit1_M2": 56.52,
+        "hit1_M2b": 65.22,
+        "hit1_BM25_12": 64.13,
+        "hit1_M7": 70.65
+      },
+      {
+        "chapter": "VI",
+        "chapter_vi": "Bệnh hệ thần kinh",
+        "n_cases": 79,
+        "hit1_M2": 32.91,
+        "hit1_M2b": 37.97,
+        "hit1_BM25_12": 35.44,
+        "hit1_M7": 40.51
+      },
+      {
+        "chapter": "VII",
+        "chapter_vi": "Bệnh mắt và phần phụ",
+        "n_cases": 76,
+        "hit1_M2": 46.05,
+        "hit1_M2b": 52.63,
+        "hit1_BM25_12": 47.37,
+        "hit1_M7": 50.0
+      },
+      {
+        "chapter": "XVII",
+        "chapter_vi": "Dị tật bẩm sinh, biến dạng và bất thường về nhiễm sắc thể",
+        "n_cases": 74,
+        "hit1_M2": 45.95,
+        "hit1_M2b": 47.3,
+        "hit1_BM25_12": 54.05,
+        "hit1_M7": 52.7
+      },
+      {
+        "chapter": "XII",
+        "chapter_vi": "Bệnh của da và tổ chức dưới da",
+        "n_cases": 73,
+        "hit1_M2": 63.01,
+        "hit1_M2b": 67.12,
+        "hit1_BM25_12": 71.23,
+        "hit1_M7": 64.38
+      },
+      {
+        "chapter": "VIII",
+        "chapter_vi": "Bệnh của tai và xương chũm",
+        "n_cases": 52,
+        "hit1_M2": 51.92,
+        "hit1_M2b": 67.31,
+        "hit1_BM25_12": 55.77,
+        "hit1_M7": 55.77
+      },
+      {
+        "chapter": "V",
+        "chapter_vi": "Rối loạn tâm thần và hành vi",
+        "n_cases": 36,
+        "hit1_M2": 36.11,
+        "hit1_M2b": 44.44,
+        "hit1_BM25_12": 36.11,
+        "hit1_M7": 36.11
+      },
+      {
+        "chapter": "XIX",
+        "chapter_vi": "Vết thương, ngộ độc và hậu quả của một số nguyên nhân từ bên ngoài",
+        "n_cases": 35,
+        "hit1_M2": 48.57,
+        "hit1_M2b": 54.29,
+        "hit1_BM25_12": 40.0,
+        "hit1_M7": 48.57
+      },
+      {
+        "chapter": "XVI",
+        "chapter_vi": "Một số bệnh lý khởi phát trong thời kỳ chu sinh",
+        "n_cases": 16,
+        "hit1_M2": 12.5,
+        "hit1_M2b": 43.75,
+        "hit1_BM25_12": 25.0,
+        "hit1_M7": 31.25
+      },
+      {
+        "chapter": "III",
+        "chapter_vi": "Bệnh máu, cơ quan tạo máu và các rối loạn liên quan đến cơ chế miễn dịch",
+        "n_cases": 12,
+        "hit1_M2": 41.67,
+        "hit1_M2b": 58.33,
+        "hit1_BM25_12": 58.33,
+        "hit1_M7": 50.0
+      },
+      {
+        "chapter": "XXII",
+        "chapter_vi": "Mã phục vụ những mục đích đặc biệt",
+        "n_cases": 12,
+        "hit1_M2": 33.33,
+        "hit1_M2b": 41.67,
+        "hit1_BM25_12": 58.33,
+        "hit1_M7": 58.33
+      },
+      {
+        "chapter": "XXI",
+        "chapter_vi": "Các yếu tố liên quan đến tình trạng sức khỏe và tìm kiếm dịch vụ y tế",
+        "n_cases": 8,
+        "hit1_M2": 62.5,
+        "hit1_M2b": 75.0,
+        "hit1_BM25_12": 62.5,
+        "hit1_M7": 62.5
+      }
+    ],
+    "chapters_ge30_summary": {
+      "count": 17,
+      "best_M2": {
+        "chapter": "XII",
+        "chapter_vi": "Bệnh của da và tổ chức dưới da",
+        "n_cases": 73,
+        "hit1_M2": 63.01,
+        "hit1_M2b": 67.12,
+        "hit1_BM25_12": 71.23,
+        "hit1_M7": 64.38
+      },
+      "worst_M2": {
+        "chapter": "IV",
+        "chapter_vi": "Bệnh nội tiết, dinh dưỡng và chuyển hóa",
+        "n_cases": 115,
+        "hit1_M2": 20.0,
+        "hit1_M2b": 25.22,
+        "hit1_BM25_12": 40.0,
+        "hit1_M7": 31.3
+      },
+      "best_M7": {
+        "chapter": "XIII",
+        "chapter_vi": "Bệnh hệ cơ, xương khớp và mô liên kết",
+        "n_cases": 92,
+        "hit1_M2": 56.52,
+        "hit1_M2b": 65.22,
+        "hit1_BM25_12": 64.13,
+        "hit1_M7": 70.65
+      },
+      "worst_M7": {
+        "chapter": "IV",
+        "chapter_vi": "Bệnh nội tiết, dinh dưỡng và chuyển hóa",
+        "n_cases": 115,
+        "hit1_M2": 20.0,
+        "hit1_M2b": 25.22,
+        "hit1_BM25_12": 40.0,
+        "hit1_M7": 31.3
+      }
+    },
+    "top_confused_pairs_M2": [
+      {
+        "gold": "R51",
+        "gold_vi": "Đau đầu",
+        "gold_en": "Headache",
+        "pred": "G43",
+        "pred_vi": "Migraine",
+        "pred_en": "Migraine",
+        "count": 8
+      },
+      {
+        "gold": "J01",
+        "gold_vi": "Viêm xoang cấp",
+        "gold_en": "Acute sinusitis",
+        "pred": "J32",
+        "pred_vi": "Viêm xoang mãn tính",
+        "pred_en": "Chronic sinusitis",
+        "count": 5
+      },
+      {
+        "gold": "B07",
+        "gold_vi": "Bệnh mụn cóc do virus",
+        "gold_en": "Viral warts",
+        "pred": "L72",
+        "pred_vi": "Kén nang lông của da và tổ chức dưới da",
+        "pred_en": "Follicular cysts of skin and subcutaneous tissue",
+        "count": 4
+      },
+      {
+        "gold": "D07",
+        "gold_vi": "Ung thư biểu mô tại chỗ của cơ quan sinh dục khác và không xác định",
+        "gold_en": "Carcinoma in situ of other and unspecified genital organs",
+        "pred": "N41",
+        "pred_vi": "Các bệnh viêm tuyến tiền liệt",
+        "pred_en": "Inflammatory diseases of prostate",
+        "count": 4
+      },
+      {
+        "gold": "E28",
+        "gold_vi": "Rối loạn chức năng buồng trứng",
+        "gold_en": "Ovarian dysfunction",
+        "pred": "N95",
+        "pred_vi": "Rối loạn mãn kinh và rối loạn chu mãn kinh",
+        "pred_en": "Menopausal and other perimenopausal disorders",
+        "count": 4
+      },
+      {
+        "gold": "G47",
+        "gold_vi": "Rối loạn giấc ngủ",
+        "gold_en": "Sleep disorders",
+        "pred": "R40",
+        "pred_vi": "Buồn ngủ, ngẩn ngơ và hôn mê",
+        "pred_en": "Somnolence, stupor and coma",
+        "count": 4
+      },
+      {
+        "gold": "I21",
+        "gold_vi": "Nhồi máu cơ tim cấp",
+        "gold_en": "Acute myocardial infarction",
+        "pred": "I25",
+        "pred_vi": "Bệnh tim thiếu máu cục bộ mạn",
+        "pred_en": "Chronic ischaemic heart disease",
+        "count": 4
+      },
+      {
+        "gold": "J18",
+        "gold_vi": "Viêm phổi, tác nhân không xác định",
+        "gold_en": "Pneumonia, organism unspecified",
+        "pred": "J15",
+        "pred_vi": "Viêm phổi do vi khuẩn, chưa được phân loại nơi khác",
+        "pred_en": "Bacterial pneumonia, not elsewhere classified",
+        "count": 4
+      }
+    ],
+    "top_confused_pairs_M2b": [
+      {
+        "gold": "J02",
+        "gold_vi": "Viêm họng cấp",
+        "gold_en": "Acute pharyngitis",
+        "pred": "R07",
+        "pred_vi": "Đau họng và ngực",
+        "pred_en": "Pain in throat and chest",
+        "count": 6
+      },
+      {
+        "gold": "N18",
+        "gold_vi": "Suy thận mãn tính",
+        "gold_en": "Chronic renal failure",
+        "pred": "D05",
+        "pred_vi": "Ung thư biểu mô tại chỗ của vú",
+        "pred_en": "Carcinoma in situ of breast",
+        "count": 5
+      },
+      {
+        "gold": "R05",
+        "gold_vi": "Ho",
+        "gold_en": "Cough",
+        "pred": "Q69",
+        "pred_vi": "Tật đa ngón",
+        "pred_en": "Polydactyly",
+        "count": 5
+      },
+      {
+        "gold": "B07",
+        "gold_vi": "Bệnh mụn cóc do virus",
+        "gold_en": "Viral warts",
+        "pred": "L72",
+        "pred_vi": "Kén nang lông của da và tổ chức dưới da",
+        "pred_en": "Follicular cysts of skin and subcutaneous tissue",
+        "count": 4
+      },
+      {
+        "gold": "D01",
+        "gold_vi": "Ung thư biểu mô tại chỗ của cơ quan tiêu hóa khác và không xác định",
+        "gold_en": "Carcinoma in situ of other and unspecified digestive organs",
+        "pred": "K63",
+        "pred_vi": "Bệnh khác của ruột",
+        "pred_en": "Other diseases of intestine",
+        "count": 4
+      },
+      {
+        "gold": "J01",
+        "gold_vi": "Viêm xoang cấp",
+        "gold_en": "Acute sinusitis",
+        "pred": "J32",
+        "pred_vi": "Viêm xoang mãn tính",
+        "pred_en": "Chronic sinusitis",
+        "count": 4
+      },
+      {
+        "gold": "M14",
+        "gold_vi": "Bệnh khớp trong các bệnh không được xếp loại ở mục khác",
+        "gold_en": "Arthropathies in other diseases classified elsewhere",
+        "pred": "A08",
+        "pred_vi": "Nhiễm trùng đường ruột do virus và tác nhân xác định khác",
+        "pred_en": "Viral and other specified intestinal infections",
+        "count": 4
+      },
+      {
+        "gold": "R51",
+        "gold_vi": "Đau đầu",
+        "gold_en": "Headache",
+        "pred": "G43",
+        "pred_vi": "Migraine",
+        "pred_en": "Migraine",
+        "count": 4
+      }
+    ],
+    "top_confused_pairs_M7": [
+      {
+        "gold": "B07",
+        "gold_vi": "Bệnh mụn cóc do virus",
+        "gold_en": "Viral warts",
+        "pred": "L72",
+        "pred_vi": "Kén nang lông của da và tổ chức dưới da",
+        "pred_en": "Follicular cysts of skin and subcutaneous tissue",
+        "count": 4
+      },
+      {
+        "gold": "D07",
+        "gold_vi": "Ung thư biểu mô tại chỗ của cơ quan sinh dục khác và không xác định",
+        "gold_en": "Carcinoma in situ of other and unspecified genital organs",
+        "pred": "N41",
+        "pred_vi": "Các bệnh viêm tuyến tiền liệt",
+        "pred_en": "Inflammatory diseases of prostate",
+        "count": 4
+      },
+      {
+        "gold": "J01",
+        "gold_vi": "Viêm xoang cấp",
+        "gold_en": "Acute sinusitis",
+        "pred": "J32",
+        "pred_vi": "Viêm xoang mãn tính",
+        "pred_en": "Chronic sinusitis",
+        "count": 4
+      },
+      {
+        "gold": "K60",
+        "gold_vi": "rò vùng hậu môn và trực tràng",
+        "gold_en": "Fissure and fistula of anal and rectal regions",
+        "pred": "K61",
+        "pred_vi": "áp xe vùng hậu môn - trực tràng",
+        "pred_en": "Abscess of anal and rectal regions",
+        "count": 4
+      },
+      {
+        "gold": "M14",
+        "gold_vi": "Bệnh khớp trong các bệnh không được xếp loại ở mục khác",
+        "gold_en": "Arthropathies in other diseases classified elsewhere",
+        "pred": "A08",
+        "pred_vi": "Nhiễm trùng đường ruột do virus và tác nhân xác định khác",
+        "pred_en": "Viral and other specified intestinal infections",
+        "count": 4
+      },
+      {
+        "gold": "A88",
+        "gold_vi": "Nhiễm virus khác của hệ thần kinh trung ương, chưa phân loại",
+        "gold_en": "Other viral infections of central nervous system, not elsewhere classified",
+        "pred": "H81",
+        "pred_vi": "Rối loạn chức năng tiền đình",
+        "pred_en": "Disorders of vestibular function",
+        "count": 3
+      },
+      {
+        "gold": "G47",
+        "gold_vi": "Rối loạn giấc ngủ",
+        "gold_en": "Sleep disorders",
+        "pred": "R40",
+        "pred_vi": "Buồn ngủ, ngẩn ngơ và hôn mê",
+        "pred_en": "Somnolence, stupor and coma",
+        "count": 3
+      },
+      {
+        "gold": "H52",
+        "gold_vi": "Bệnh khúc xạ và điều tiết",
+        "gold_en": "Disorders of refraction and accommodation",
+        "pred": "H25",
+        "pred_vi": "Đục thủy tinh thể người già",
+        "pred_en": "Senile cataract",
+        "count": 3
+      }
+    ],
+    "llm_rerank_flip_summary": {
+      "Retriever_vs_Gemini3.8_k10": {
+        "n": 200,
+        "both_right": 47,
+        "flipped_right_to_wrong": 49,
+        "rescued_wrong_to_right": 18,
+        "both_wrong": 86,
+        "flips_same_icd_letter": 19,
+        "flips_to_R_symptom_chapter": 1
+      },
+      "Retriever_vs_Gemini3.8_k20": {
+        "n": 200,
+        "both_right": 40,
+        "flipped_right_to_wrong": 56,
+        "rescued_wrong_to_right": 15,
+        "both_wrong": 89,
+        "flips_same_icd_letter": 21,
+        "flips_to_R_symptom_chapter": 1
+      },
+      "Retriever_vs_FlashLite_k20": {
+        "n": 200,
+        "both_right": 34,
+        "flipped_right_to_wrong": 62,
+        "rescued_wrong_to_right": 18,
+        "both_wrong": 86,
+        "flips_same_icd_letter": 25,
+        "flips_to_R_symptom_chapter": 0
+      },
+      "Retriever_vs_Qwen2.5_3B_k20": {
+        "n": 200,
+        "both_right": 22,
+        "flipped_right_to_wrong": 74,
+        "rescued_wrong_to_right": 10,
+        "both_wrong": 94,
+        "flips_same_icd_letter": 26,
+        "flips_to_R_symptom_chapter": 1
+      }
+    },
+    "llm_k20_representative_flips": [
+      {
+        "category": "over_general_symptom_R_fallback",
+        "test_idx": 316,
+        "disease": "Ung Thư Phổi Không Tế Bào Nhỏ Giai Đoạn 1",
+        "narrative_excerpt": "Tôi đang cảm thấy hụt hơi, khó thở khi leo cầu thang và mệt mỏi. Tôi có thể đang bị bệnh gì?",
+        "gold": "C22",
+        "gold_en": "Malignant neoplasm of liver and intrahepatic bile ducts",
+        "gold_vi": "U ác của gan và đường mật trong gan",
+        "retriever_top1": "C22",
+        "llm_pred": "R06",
+        "llm_pred_en": "Abnormalities of breathing",
+        "llm_pred_vi": "Bất thường về thở"
+      },
+      {
+        "category": "same_chapter_sibling_confusion",
+        "test_idx": 450,
+        "disease": "Ung Thư Tuyến Giáp",
+        "narrative_excerpt": "Tôi hay bị mệt mỏi, khó nuốt và có khối u ở cổ. Tôi có thể đang bị bệnh gì?",
+        "gold": "E03",
+        "gold_en": "Other hypothyroidism",
+        "gold_vi": "Suy giáp khác",
+        "retriever_top1": "E03",
+        "llm_pred": "E04",
+        "llm_pred_en": "Other nontoxic goitre",
+        "llm_pred_vi": "Bướu không độc khác"
+      },
+      {
+        "category": "cross_chapter_symptom_shift",
+        "test_idx": 29,
+        "disease": "Viêm Dạ Dày Cấp",
+        "narrative_excerpt": "Tôi hiện đang có các triệu chứng như dạ dày đau hoặc khó chịu. Tôi có thể đang bị bệnh gì?",
+        "gold": "A09",
+        "gold_en": "Other gastroenteritis and colitis of infectious and unspecified origin",
+        "gold_vi": "Viêm dạ dày - ruột và đại tràng do nguyên nhân nhiễm trùng và chưa xác định được nguồn gốc nhiễm trùng",
+        "retriever_top1": "A09",
+        "llm_pred": "K29",
+        "llm_pred_en": "Gastritis and duodenitis",
+        "llm_pred_vi": "Viêm dạ dày và tá tràng"
+      }
+    ]
+  },
+  "elapsed_s": 167.91
+}

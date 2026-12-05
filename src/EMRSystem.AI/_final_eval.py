@@ -15,7 +15,7 @@ from services.icd10_retriever import ICD10Retriever
 print("Loading models...")
 proto_ret = PrototypeICDRetriever.load("data/prototype_index_train.json")
 llm = LLMRouter(
-    gemini_key=os.environ.get("GEMINI_API_KEY", "<REDACTED_API_KEY>"),
+    gemini_key=os.environ.get("GEMINI_API_KEY", ""),
     gemini_model="gemini/gemini-3.1-flash-lite",
     priority="gemini_only",
     gemini_base_url=os.environ.get("GEMINI_BASE_URL", "http://localhost:20128/v1"),

@@ -1,4 +1,4 @@
-import requests, json, sys
+import os, requests, json, sys
 sys.stdout.reconfigure(encoding='utf-8')
 
 models_to_test = [
@@ -17,7 +17,7 @@ results = []
 for model in models_to_test:
     for prompt in prompts:
         resp = requests.post("http://localhost:20128/v1/chat/completions",
-            headers={"Authorization": "Bearer <REDACTED_API_KEY>"},
+            headers={"Authorization": f"Bearer {os.environ.get('GEMINI_API_KEY', '')}"},
             json={"model": model, "messages": [
                 {"role": "user", "content": prompt}
             ], "temperature": 0.1, "stream": False},

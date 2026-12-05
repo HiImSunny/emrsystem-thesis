@@ -31,7 +31,7 @@ v4 = V4Pipeline(v3, retriever)
 # Flash agent
 print("=== V4 with ag/gemini-3-flash-agent ===")
 v4_result_agent = v4.diagnose(clinical_text, {}, {
-    "gemini_api_key": "<REDACTED_API_KEY>",
+    "gemini_api_key": os.environ.get("GEMINI_API_KEY", ""),
     "gemini_model": "ag/gemini-3-flash-agent",
     "gemini_base_url": "http://localhost:20128/v1",
     "provider_priority": "gemini_first",
@@ -44,7 +44,7 @@ print()
 # Flash lite
 print("=== V4 with gemini/gemini-3.1-flash-lite ===")
 v4_result_lite = v4.diagnose(clinical_text, {}, {
-    "gemini_api_key": "<REDACTED_API_KEY>",
+    "gemini_api_key": os.environ.get("GEMINI_API_KEY", ""),
     "gemini_model": "gemini/gemini-3.1-flash-lite",
     "gemini_base_url": "http://localhost:20128/v1",
     "provider_priority": "gemini_first",

@@ -56,7 +56,7 @@ def fig_hitk() -> None:
     methods = [m for m in ORDER if m in res]
     x = np.arange(len(methods))
     w = 0.26
-    fig, ax = plt.subplots(figsize=(6.4, 2.75))
+    fig, ax = plt.subplots(figsize=(4.5, 1.95))
     style = [("Hit@1", "hit1", 0.75, "//"), ("Hit@3", "hit3", 0.45, "\\\\"),
              ("Hit@5", "hit5", 0.15, "..")]
     for i, (name, key, grey, hatch) in enumerate(style):
@@ -65,14 +65,14 @@ def fig_hitk() -> None:
                       edgecolor="black", linewidth=0.5, hatch=hatch)
         for b, v in zip(bars, vals):
             ax.text(b.get_x() + b.get_width() / 2, v + 1.2, f"{v:.0f}", ha="center",
-                    va="bottom", fontsize=6.5,
+                    va="bottom", fontsize=5.6,
                     bbox=dict(fc="white", ec="none", pad=0.4))
     ax.set_xticks(x)
-    ax.set_xticklabels([SHORT[m] for m in methods], fontsize=7.2)
+    ax.set_xticklabels([SHORT[m] for m in methods], fontsize=6.4)
     ax.set_ylabel("Retrieval accuracy (%)")
     ax.set_ylim(0, 75)
     ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.18),
-              fontsize=7.2, handlelength=1.6, columnspacing=1.4)
+              fontsize=6.6, handlelength=1.2, columnspacing=1.0)
     ax.grid(axis="y", linewidth=0.3, alpha=0.4)
     ax.set_axisbelow(True)
     fig.tight_layout()
